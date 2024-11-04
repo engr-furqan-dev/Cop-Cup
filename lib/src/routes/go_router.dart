@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +17,24 @@ class MyAppRouter {
           context: context,
           state: state,
           child: const SplashScreen(),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.getStartedPage,
+        path: '/${AppRoute.getStartedPage}',
+        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
+          context: context,
+          state: state,
+          child: const GetStartedPage(),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.roleSelectionPage,
+        path: '/${AppRoute.roleSelectionPage}',
+        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
+          context: context,
+          state: state,
+          child: const RoleSelectionPage(),
         ),
       ),
     ],
@@ -34,4 +54,7 @@ class MyAppRouter {
 class AppRoute {
   static const String errorPage = 'error-page';
   static const splashScreen = 'splash-screen';
+  // Get Started
+  static const String getStartedPage = 'getStartedPage';
+  static const roleSelectionPage = 'roleSelectionPage';
 }
