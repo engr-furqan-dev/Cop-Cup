@@ -7,6 +7,7 @@ class AppImages {
   static String purpleLogo = 'assets/images/purple_logo.png';
   static String usFlag = 'assets/images/us_flag.png';
   static String franceFlag = 'assets/images/france_flag.png';
+  static String vectorImage = 'assets/images/sigin_method_vector.png';
 }
 
 class AppIcons {

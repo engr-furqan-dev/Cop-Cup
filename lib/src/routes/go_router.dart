@@ -3,14 +3,19 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/signin_.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/sig_in_method_selection_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_in_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.signInPage}',
+    initialLocation: '/${AppRoute.splashScreen}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -44,7 +49,37 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: ChooseLanguagePage()),
         path: '/${AppRoute.chooseLanguagePage}',
-      )
+      ),
+      GoRoute(
+        name: AppRoute.sigInMethodSelectionPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SigInMethodSelectionPage()),
+        path: '/${AppRoute.sigInMethodSelectionPage}',
+      ),
+      GoRoute(
+        name: AppRoute.signUpPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SignUpPage()),
+        path: '/${AppRoute.signUpPage}',
+      ),
+      GoRoute(
+        name: AppRoute.forgotPasswordPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ForgotPasswordPage()),
+        path: '/${AppRoute.forgotPasswordPage}',
+      ),
+      GoRoute(
+        name: AppRoute.otpVerificationEmailPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: OtpVerifyWithEmailPage()),
+        path: '/${AppRoute.otpVerificationEmailPage}',
+      ),
+      GoRoute(
+        name: AppRoute.otpVerificationPhoneNoPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: OtpVerifyWithPhonePage()),
+        path: '/${AppRoute.otpVerificationPhoneNoPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -61,10 +96,18 @@ class MyAppRouter {
 
 class AppRoute {
   static const String errorPage = 'error-page';
-  static const splashScreen = 'splash-screen';
-  static const signInPage = 'signin-page';
+  static const String splashScreen = 'splash-screen';
+
   // get Started Page
   static const String getStartedPage = 'getStartedPage';
   static const String roleSelectionPage = 'roleSelectionPage';
   static const String chooseLanguagePage = 'chooseLanguagePage';
+
+  // auth section
+  static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
+  static const String signInPage = 'signin-page';
+  static const String signUpPage = 'signUpPage';
+  static const String forgotPasswordPage = 'forgotPasswordPage';
+  static const String otpVerificationPhoneNoPage = 'otpVerificationPhoneNoPage';
+  static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
 }
