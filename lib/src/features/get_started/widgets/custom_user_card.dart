@@ -11,6 +11,7 @@ class CustomUserCard extends StatelessWidget {
   final Color onTapBackgroundColor;
   final Color textColor;
   final double borderRadius;
+  final VoidCallback? onTap;
 
   const CustomUserCard({
     Key? key,
@@ -22,6 +23,7 @@ class CustomUserCard extends StatelessWidget {
     this.onTapBackgroundColor = Colors.blue,
     this.textColor = Colors.black,
     this.borderRadius = 12.0,
+    this.onTap,
   }) : super(key: key);
 
   @override
