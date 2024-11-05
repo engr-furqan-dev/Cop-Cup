@@ -9,8 +9,12 @@ import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_veri
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sig_in_method_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_in_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_up_page.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
+import '../features/user/auth/pages/change_password_page.dart';
 import 'error_route.dart';
 
 class MyAppRouter {
@@ -80,6 +84,24 @@ class MyAppRouter {
             context: context, state: state, child: OtpVerifyWithPhonePage()),
         path: '/${AppRoute.otpVerificationPhoneNoPage}',
       ),
+      GoRoute(
+        name: AppRoute.changePasswordPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ChangePasswordPage()),
+        path: '/${AppRoute.changePasswordPage}',
+      ),
+      GoRoute(
+        name: AppRoute.allCatagoriesPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: AllCategoriesPage()),
+        path: '/${AppRoute.allCatagoriesPage}',
+      ),
+      GoRoute(
+        name: AppRoute.userBottomNavBar,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: UserBottomNavBar()),
+        path: '/${AppRoute.userBottomNavBar}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -102,7 +124,7 @@ class AppRoute {
   static const String getStartedPage = 'getStartedPage';
   static const String roleSelectionPage = 'roleSelectionPage';
   static const String chooseLanguagePage = 'chooseLanguagePage';
-
+//User Section
   // auth section
   static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
   static const String signInPage = 'signin-page';
@@ -110,4 +132,11 @@ class AppRoute {
   static const String forgotPasswordPage = 'forgotPasswordPage';
   static const String otpVerificationPhoneNoPage = 'otpVerificationPhoneNoPage';
   static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
+  static const String changePasswordPage = 'changePasswordPage';
+
+  /// bottom Nav bar
+  static const String userBottomNavBar = 'userBottomNavBar';
+
+  ///
+  static const String allCatagoriesPage = 'allCatagoriesPage';
 }

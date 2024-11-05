@@ -8,6 +8,19 @@ class AppImages {
   static String usFlag = 'assets/images/us_flag.png';
   static String franceFlag = 'assets/images/france_flag.png';
   static String vectorImage = 'assets/images/sigin_method_vector.png';
+  static String successOtpImage = 'assets/images/success_otp.png';
+  static String festivalsImage = 'assets/images/festival.png';
+  static String carnivalsImage = 'assets/images/carnival.png';
+  static String nightClubsImage = 'assets/images/night_club.png';
+  static String concertImage = 'assets/images/concerts.png';
+  static String artShowsImage = 'assets/images/art_shows.png';
+  static String culturalEvensImage = 'assets/images/culture_events.png';
+  static String outDoorEvents = 'assets/images/out_door_events.png';
+  static String workShopsEvents = 'assets/images/work_shops.png';
+  static String sportingEvents = 'assets/images/sport_event.png';
+  static String fairExpos = 'assets/images/fair_expo.png';
+  static String filmScreening = 'assets/images/film_screamings.png';
+  static String musicFestivals = 'assets/images/music_festivals.png';
 }
 
 class AppIcons {
@@ -16,4 +29,15 @@ class AppIcons {
   static String emailIcon = 'assets/icons/email_icon.svg';
   static String lockIcon = 'assets/icons/lock_icon.svg';
   static String visibilityIcon = 'assets/icons/visibility_off.svg';
+  static String homeActiveIcon = 'assets/icons/home_active_icon.svg';
+  static String homeInActiveIcon = 'assets/icons/home_inactive_icon.svg';
+  static String searchActiveIcon = 'assets/icons/search_active_icon.svg';
+  static String searchInActiveIcon = 'assets/icons/search_inactive_icon.svg';
+  static String calenderActiveIcon = 'assets/icons/calender_active_icon.svg';
+  static String calenderInActiveIcon =
+      'assets/icons/calender_inactive_icon.svg';
+  static String profileActiveIcon = 'assets/icons/profile_active_icon.svg';
+  static String profileInActiveIcon = 'assets/icons/profile_inactive_icon.svg';
+  static String qrIcon = 'assets/icons/qr_icon.svg';
+  static const menuIcon = 'assets/icons/menu_icon.svg';
 }

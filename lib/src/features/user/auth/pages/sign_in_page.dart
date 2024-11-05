@@ -5,7 +5,6 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -95,7 +94,7 @@ class _SignInPageState extends State<SignInPage> {
               height: 60,
               focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
               contentPadding:
-                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  EdgeInsets.symmetric(vertical: 20, horizontal: 10),
               prefixIcon: Padding(
                 padding: const EdgeInsets.all(15.0),
                 child: SvgPicture.asset(
@@ -189,7 +188,9 @@ class _SignInPageState extends State<SignInPage> {
               arrowCircleColor: colorScheme(context).surface,
               text: 'Sign In',
               backgroundColor: colorScheme(context).primary,
-              onPressed: () {},
+              onPressed: () {
+                context.pushNamed(AppRoute.userBottomNavBar);
+              },
             ),
             const SizedBox(
               height: 20,
@@ -203,7 +204,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
             ),
             const SizedBox(
-              height: 30,
+              height: 25,
             ),
             CustomSigInButton(
               svgIconPath: AppIcons.googleIcon,
