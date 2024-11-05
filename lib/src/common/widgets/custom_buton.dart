@@ -29,6 +29,12 @@ class CustomButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                  color: colorScheme(context).onSurface.withOpacity(.30),
+                  offset: Offset(1, 2),
+                  blurRadius: 8)
+            ],
             color: backgroundColor ?? colorScheme(context).primary,
             borderRadius: BorderRadius.circular(30)),
         width: double.infinity,

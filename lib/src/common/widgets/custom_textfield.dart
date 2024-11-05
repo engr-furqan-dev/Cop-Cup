@@ -15,6 +15,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? hint;
   final String? labelText;
   final String? initialValue;
+  final FormFieldValidator<String>? validator;
   final bool? obscureText;
   final bool? filled;
   final bool? isCollapsed;
@@ -91,6 +92,7 @@ class CustomTextFormField extends StatelessWidget {
     this.onTapOutside,
     this.controller,
     this.validationType,
+    this.validator,
   });
 
   @override
@@ -173,7 +175,7 @@ class CustomTextFormField extends StatelessWidget {
               borderRadius: BorderRadius.circular(borderRadius ?? 6),
             ),
           ),
-      validator: (value) => _validateInput(value),
+      validator: validator ?? (value) => _validateInput(value),
       onFieldSubmitted: onFieldSubmitted,
       onTapOutside: onTapOutside ??
           (event) {
@@ -185,14 +187,43 @@ class CustomTextFormField extends StatelessWidget {
   String? _validateInput(String? value) {
     switch (validationType) {
       case ValidationType.email:
-        if (value == null || !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+        if (value == null || value.trim().isEmpty) {
+          return 'Please enter an email';
+        }
+
+        // Regular expression for validating an email
+        final RegExp emailRegExp = RegExp(
+          r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+        );
+
+        if (!emailRegExp.hasMatch(value)) {
           return 'Please enter a valid email address';
         }
+
+        // if (value == null || !RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value)) {
+        //   return 'Please enter a valid email address';
+        // }
         break;
       case ValidationType.password:
-        if (value == null || value.length < 8) {
-          return 'Password must be at least 8 characters long';
+        if (value == null || value.trim().isEmpty) {
+          return 'Please enter your password'; // Message for empty password
         }
+        if (value.length < 8) {
+          return 'Password must be at least 8 characters long'; // Message for minimum length
+        }
+        if (!RegExp(r'[A-Z]').hasMatch(value)) {
+          return 'Password must contain at least one uppercase letter'; // Message for missing uppercase
+        }
+        if (!RegExp(r'[a-z]').hasMatch(value)) {
+          return 'Password must contain at least one lowercase letter'; // Message for missing lowercase
+        }
+        if (!RegExp(r'[0-9]').hasMatch(value)) {
+          return 'Password must contain at least one number'; // Message for missing number
+        }
+
+        // if (value == null || value.length < 8) {
+        //   return 'Password must be at least 8 characters long';
+        // }
         break;
       case ValidationType.phoneNumber:
         if (value == null || !RegExp(r'^\d{10,11}$').hasMatch(value)) {

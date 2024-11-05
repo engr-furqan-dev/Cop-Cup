@@ -5,8 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_field_style.dart';
 import 'package:otp_text_field/style.dart';
@@ -17,31 +21,7 @@ class SellerCreatePinPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize(
-          preferredSize: Size(double.infinity, 80),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 10.0),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 20,
-                ),
-                SvgPicture.asset(
-                  AppIcons.backIcon,
-                ),
-                SizedBox(
-                  width: 10,
-                ),
-                Text(
-                  'Create New Pin',
-                  style: textTheme(context).bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.naviBlueColor,
-                      fontSize: 18),
-                ),
-              ],
-            ),
-          )),
+      appBar: CustomAppBar(title: 'Create New Pin'),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.0),
         child: Column(
@@ -53,7 +33,7 @@ class SellerCreatePinPage extends StatelessWidget {
                   color: AppColor.appGreyColor, fontWeight: FontWeight.w500),
             ),
             SizedBox(
-              height: 130,
+              height: 100,
             ),
             OTPTextField(
               obscureText: true,
@@ -80,7 +60,10 @@ class SellerCreatePinPage extends StatelessWidget {
             ),
             CustomButton(
               text: 'Continue',
-              onPressed: () {},
+              onPressed: () {
+                context.pushNamed(AppRoute.sellerCreatePassword);
+              },
+              backgroundColor: colorScheme(context).secondary,
               iconColor: colorScheme(context).secondary,
             ),
           ],

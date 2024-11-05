@@ -22,4 +22,18 @@ class SellerAuthProvider with ChangeNotifier {
     _remember = !_remember;
     notifyListeners();
   }
+
+  bool _createdPassword = false;
+  bool get createdPassword => _createdPassword;
+  void createdPasswordvisibilityChange() {
+    _createdPassword = !_createdPassword;
+    notifyListeners();
+  }
+
+  bool _confirmPassword = false;
+  bool get confirmPassword => _confirmPassword;
+  void confirmPasswordvisibilityChange() {
+    _confirmPassword = !_confirmPassword;
+    notifyListeners();
+  }
 }

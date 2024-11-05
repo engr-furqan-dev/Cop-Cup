@@ -56,6 +56,7 @@ class SellerSigninPage extends StatelessWidget {
               ),
               CustomTextFormField(
                 validationType: ValidationType.email,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
                 hint: 'Email',
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(.5),
@@ -81,6 +82,7 @@ class SellerSigninPage extends StatelessWidget {
                 height: 20,
               ),
               CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
                 hint: 'Password',
                 validationType: ValidationType.password,
                 borderRadius: 12,
