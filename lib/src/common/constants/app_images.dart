@@ -5,6 +5,8 @@ class AppImages {
   static String userImage = 'assets/images/user.png';
   static String professionalImage = 'assets/images/professional.png';
   static String purpleLogo = 'assets/images/purple_logo.png';
+  static String usFlag = 'assets/images/us_flag.png';
+  static String franceFlag = 'assets/images/france_flag.png';
 }
 
 class AppIcons {

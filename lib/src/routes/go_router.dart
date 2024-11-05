@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
@@ -37,6 +38,15 @@ class MyAppRouter {
           child: const RoleSelectionPage(),
         ),
       ),
+      GoRoute(
+        name: AppRoute.chooseLanguagePage,
+        path: '/${AppRoute.chooseLanguagePage}',
+        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
+          context: context,
+          state: state,
+          child: ChooseLanguagePage(),
+        ),
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -53,8 +63,9 @@ class MyAppRouter {
 
 class AppRoute {
   static const String errorPage = 'error-page';
-  static const splashScreen = 'splash-screen';
+  static const String splashScreen = 'splash-screen';
   // Get Started
   static const String getStartedPage = 'getStartedPage';
-  static const roleSelectionPage = 'roleSelectionPage';
+  static const String roleSelectionPage = 'roleSelectionPage';
+  static const String chooseLanguagePage = 'chooseLanguagePage';
 }

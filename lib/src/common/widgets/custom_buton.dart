@@ -21,10 +21,10 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(5.0),
         child: SizedBox(
-          width: double.infinity, // Full width
-          height: height, // Set the custom height
+          width: double.infinity,
+          height: height,
           child: ElevatedButton(
             onPressed: onPressed,
             style: ElevatedButton.styleFrom(

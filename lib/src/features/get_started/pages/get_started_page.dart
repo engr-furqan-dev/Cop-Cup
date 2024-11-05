@@ -30,10 +30,10 @@ class GetStartedPage extends StatelessWidget {
                 width: size.width,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.bottomRight,
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
                     colors: [
-                      colorScheme(context).surface.withOpacity(0.0),
+                      Colors.transparent,
                       colorScheme(context).surface,
                     ],
                   ),
@@ -45,8 +45,16 @@ class GetStartedPage extends StatelessWidget {
                     Text(
                       "Discover Existing\nEvents Near You",
                       style: textTheme(context).headlineLarge?.copyWith(
-                          color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w700),
+                        color: colorScheme(context).onSurface,
+                        fontWeight: FontWeight.w700,
+                        shadows: [
+                          Shadow(
+                            blurRadius: 10.0,
+                            color: Colors.black.withOpacity(0.5),
+                            offset: const Offset(2, 2),
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(
                       height: 30,
@@ -55,8 +63,16 @@ class GetStartedPage extends StatelessWidget {
                       child: Text(
                         "From food festivals to live music, explore\n a variety of events happening around\n you. Tailor your experience by selecting\n your favorite event categories.",
                         style: textTheme(context).bodyLarge?.copyWith(
-                            color: colorScheme(context).onSurface,
-                            fontWeight: FontWeight.w500),
+                          color: colorScheme(context).onSurface,
+                          fontWeight: FontWeight.w500,
+                          shadows: [
+                            Shadow(
+                              blurRadius: 10.0,
+                              color: Colors.black.withOpacity(0.5),
+                              offset: const Offset(1, 1),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     SizedBox(

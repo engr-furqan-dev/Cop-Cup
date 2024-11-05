@@ -39,6 +39,8 @@ dependencies:
   google_fonts: ^6.2.1
   loader_overlay: ^4.0.1
   flutter_launcher_icons: ^0.14.1
+  provider: ^6.1.2
+  country_picker: ^2.0.26
 dev_dependencies:
   flutter_test:
     sdk: flutter
