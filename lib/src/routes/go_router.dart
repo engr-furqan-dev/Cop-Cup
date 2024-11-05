@@ -16,7 +16,6 @@ import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_in_
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
-import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 import '../features/user/auth/pages/change_password_page.dart';
