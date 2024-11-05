@@ -1,3 +1,5 @@
+// ignore_for_file: use_super_parameters
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 
@@ -18,7 +20,7 @@ class CustomButton extends StatelessWidget {
     this.backgroundColor,
     this.textColor = Colors.white,
     required this.onPressed,
-    this.height = 60.0, // Default height
+    this.height = 65.0,
   }) : super(key: key);
 
   @override

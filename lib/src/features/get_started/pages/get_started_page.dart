@@ -15,7 +15,7 @@ class GetStartedPage extends StatelessWidget {
     return Scaffold(
         body: Column(children: [
       Container(
-        height: size.height,
+        height: size.height * 0.97,
         width: size.width,
         decoration: BoxDecoration(
           image: DecorationImage(
@@ -24,9 +24,9 @@ class GetStartedPage extends StatelessWidget {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 400),
+              padding: const EdgeInsets.only(top: 335),
               child: Container(
-                height: size.height * 0.5,
+                height: size.height * 0.55,
                 width: size.width,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -57,7 +57,7 @@ class GetStartedPage extends StatelessWidget {
                       ),
                     ),
                     SizedBox(
-                      height: 30,
+                      height: 20,
                     ),
                     Center(
                       child: Text(
@@ -76,11 +76,16 @@ class GetStartedPage extends StatelessWidget {
                       ),
                     ),
                     SizedBox(
-                      height: 30,
+                      height: 50,
                     ),
                     CustomButton(
+<<<<<<< HEAD
                       arrowCircleColor: colorScheme(context).secondary,
                       iconColor: colorScheme(context).secondary,
+=======
+                      iconColor: colorScheme(context).primary,
+                      arrowCircleColor: colorScheme(context).surface,
+>>>>>>> e4f0677bee0e4a6a9a074b2c3b2c4c90ee4659a4
                       text: 'Next',
                       backgroundColor: colorScheme(context).primary,
                       onPressed: () {

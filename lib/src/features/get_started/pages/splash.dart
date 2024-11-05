@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Column(
         children: [
           Container(
-            height: size.height,
+            height: size.height * 0.9,
             width: size.width,
             decoration: BoxDecoration(
               image: DecorationImage(
