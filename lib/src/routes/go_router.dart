@@ -26,6 +26,24 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: const SignInPage()),
         path: '/${AppRoute.signInPage}',
+      ),
+      GoRoute(
+        name: AppRoute.getStartedPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: const GetStartedPage()),
+        path: '/${AppRoute.getStartedPage}',
+      ),
+      GoRoute(
+        name: AppRoute.roleSelectionPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: const RoleSelectionPage()),
+        path: '/${AppRoute.roleSelectionPage}',
+      ),
+      GoRoute(
+        name: AppRoute.chooseLanguagePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ChooseLanguagePage()),
+        path: '/${AppRoute.chooseLanguagePage}',
       )
     ],
     errorPageBuilder: (context, state) {
@@ -45,4 +63,8 @@ class AppRoute {
   static const String errorPage = 'error-page';
   static const splashScreen = 'splash-screen';
   static const signInPage = 'signin-page';
+  // get Started Page
+  static const String getStartedPage = 'getStartedPage';
+  static const String roleSelectionPage = 'roleSelectionPage';
+  static const String chooseLanguagePage = 'chooseLanguagePage';
 }
