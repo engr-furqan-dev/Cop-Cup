@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -19,6 +21,15 @@ void main() async {
         ChangeNotifierProvider(
           create: (_) => LanguageProvider(),
         ),
+        ChangeNotifierProvider(
+          create: (_) => PasswordVisibilityProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CheckboxProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CountryPickerProvider(),
+        ),
       ],
       child: MyApp(),
     ),
@@ -31,14 +42,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlobalLoaderOverlay(
-      child: MaterialApp.router(
-        title: 'CopCup',
-        debugShowCheckedModeBanner: false,
-        scaffoldMessengerKey: scaffoldMessengerKey,
-        theme: AppTheme.instance.lightTheme,
-        routerDelegate: MyAppRouter.router.routerDelegate,
-        routeInformationParser: MyAppRouter.router.routeInformationParser,
-        routeInformationProvider: MyAppRouter.router.routeInformationProvider,
+      child: SafeArea(
+        child: MaterialApp.router(
+          title: 'CopCup',
+          debugShowCheckedModeBanner: false,
+          scaffoldMessengerKey: scaffoldMessengerKey,
+          theme: AppTheme.instance.lightTheme,
+          routerDelegate: MyAppRouter.router.routerDelegate,
+          routeInformationParser: MyAppRouter.router.routeInformationParser,
+          routeInformationProvider: MyAppRouter.router.routeInformationProvider,
+        ),
       ),
     );
   }

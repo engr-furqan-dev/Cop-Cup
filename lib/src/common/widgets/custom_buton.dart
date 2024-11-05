@@ -1,27 +1,33 @@
+// ignore_for_file: use_super_parameters
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
-  final Color backgroundColor;
-  final Color textColor;
+  final Color? backgroundColor;
+  final Color? textColor;
   final VoidCallback onPressed;
-  final double height; // New parameter for height
+  final double height;
+  final Color? arrowCircleColor;
+  final Color? iconColor;
 
   const CustomButton({
+    this.iconColor,
+    this.arrowCircleColor,
     Key? key,
     required this.text,
-    required this.backgroundColor,
+    this.backgroundColor,
     this.textColor = Colors.white,
     required this.onPressed,
-    this.height = 60.0, // Default height
+    this.height = 65.0,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(5.0),
+        padding: const EdgeInsets.all(10.0),
         child: SizedBox(
           width: double.infinity,
           height: height,
@@ -34,23 +40,24 @@ class CustomButton extends StatelessWidget {
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(left: 160),
+              padding: EdgeInsets.symmetric(horizontal: 8.0),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  SizedBox(
+                    width: 40,
+                  ),
                   Text(text,
                       style: textTheme(context).titleMedium?.copyWith(
                           color: colorScheme(context).surface,
                           fontWeight: FontWeight.w600)),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 140),
-                    child: CircleAvatar(
-                      radius: 23,
-                      backgroundColor: Colors.white,
-                      child: Icon(
-                        Icons.arrow_forward,
-                        color: colorScheme(context).primary,
-                        size: 24.0,
-                      ),
+                  CircleAvatar(
+                    radius: 22,
+                    backgroundColor: arrowCircleColor,
+                    child: Icon(
+                      Icons.arrow_forward,
+                      color: iconColor,
+                      size: 24.0,
                     ),
                   ),
                 ],

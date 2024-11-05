@@ -83,6 +83,8 @@ class RoleSelectionPage extends StatelessWidget {
                 height: 290,
               ),
               CustomButton(
+                iconColor: colorScheme(context).primary,
+                arrowCircleColor: colorScheme(context).surface,
                 text: 'Next',
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () {

@@ -1,12 +1,18 @@
+// ignore_for_file: use_key_in_widget_constructors
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class ChooseLanguagePage extends StatelessWidget {
   final List<Map<String, String>> languages = [
-    {'code': 'US', 'name': 'English (US)'},
-    {'code': 'FR', 'name': 'France(FR)'},
+    {'code': 'US', 'name': 'English (US)', 'flag': AppImages.usFlag},
+    {'code': 'FR', 'name': 'France (FR)', 'flag': AppImages.franceFlag},
   ];
 
   @override
@@ -15,15 +21,14 @@ class ChooseLanguagePage extends StatelessWidget {
     final languageProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("App Language"),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+      appBar: CustomAppBar(
+        title: "App Language",
+        onLeadingPressed: () {
+          Navigator.of(context).pop();
+        },
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(19.0),
         child: Column(
           children: [
             Expanded(
@@ -37,14 +42,15 @@ class ChooseLanguagePage extends StatelessWidget {
                   return GestureDetector(
                     onTap: () {
                       languageProvider.selectLanguage(language['name']!);
+                      context.pushNamed(AppRoute.sigInMethodSelectionPage);
                     },
                     child: Container(
                       margin: const EdgeInsets.symmetric(vertical: 8.0),
-                      padding: const EdgeInsets.all(12.0),
+                      padding: const EdgeInsets.all(23.0),
                       decoration: BoxDecoration(
                         border: Border.all(
                           color: isSelected
-                              ? Theme.of(context).primaryColor
+                              ? colorScheme(context).primary
                               : Colors.transparent,
                           width: 2.0,
                         ),
@@ -54,15 +60,17 @@ class ChooseLanguagePage extends StatelessWidget {
                       child: Row(
                         children: [
                           Container(
-                            height: size.height * 0.08,
-                            width: size.width * 0.1,
+                            height: size.height * 0.05,
+                            width: size.width * 0.11,
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(5),
                               image: DecorationImage(
-                                  image: AssetImage(AppImages.usFlag)),
+                                image: AssetImage(language['flag']!),
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: 20),
                           Expanded(
                             child: Text(
                               language['name']!,
@@ -76,10 +84,8 @@ class ChooseLanguagePage extends StatelessWidget {
                             ),
                           ),
                           if (isSelected)
-                            Icon(
-                              Icons.check,
-                              color: Theme.of(context).primaryColor,
-                            ),
+                            Icon(Icons.check,
+                                color: colorScheme(context).primary),
                         ],
                       ),
                     ),
