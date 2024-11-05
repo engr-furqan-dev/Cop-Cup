@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 
 ColorScheme colorSchemeLight = const ColorScheme(
   brightness: Brightness.light,
-  primary: Color(0xff0B19B7),
+  primary: Color(0xff462B9C),
   onPrimary: Colors.white,
-  secondary: Color(0xff462B9C),
+  secondary: Color(0xff0B19B7),
   onSecondary: Colors.white,
   error: Colors.red,
   onError: Colors.white,
