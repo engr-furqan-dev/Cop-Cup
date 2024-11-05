@@ -109,7 +109,9 @@ class _SignInPageState extends State<SignInPage> {
                 ),
                 Text(
                   'Remember Me',
-                  style: textTheme(context).bodyLarge?.copyWith(),
+                  style: textTheme(context)
+                      .bodyLarge
+                      ?.copyWith(color: AppColor.appGreyColor),
                 )
               ],
             )
