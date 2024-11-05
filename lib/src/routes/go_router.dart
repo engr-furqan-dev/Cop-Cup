@@ -3,13 +3,14 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/pages/signin_.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.splashScreen}',
+    initialLocation: '/${AppRoute.signInPage}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -21,32 +22,11 @@ class MyAppRouter {
         ),
       ),
       GoRoute(
-        name: AppRoute.getStartedPage,
-        path: '/${AppRoute.getStartedPage}',
-        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
-          context: context,
-          state: state,
-          child: const GetStartedPage(),
-        ),
-      ),
-      GoRoute(
-        name: AppRoute.roleSelectionPage,
-        path: '/${AppRoute.roleSelectionPage}',
-        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
-          context: context,
-          state: state,
-          child: const RoleSelectionPage(),
-        ),
-      ),
-      GoRoute(
-        name: AppRoute.chooseLanguagePage,
-        path: '/${AppRoute.chooseLanguagePage}',
-        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
-          context: context,
-          state: state,
-          child: ChooseLanguagePage(),
-        ),
-      ),
+        name: AppRoute.signInPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: const SignInPage()),
+        path: '/${AppRoute.signInPage}',
+      )
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -63,9 +43,6 @@ class MyAppRouter {
 
 class AppRoute {
   static const String errorPage = 'error-page';
-  static const String splashScreen = 'splash-screen';
-  // Get Started
-  static const String getStartedPage = 'getStartedPage';
-  static const String roleSelectionPage = 'roleSelectionPage';
-  static const String chooseLanguagePage = 'chooseLanguagePage';
+  static const splashScreen = 'splash-screen';
+  static const signInPage = 'signin-page';
 }
