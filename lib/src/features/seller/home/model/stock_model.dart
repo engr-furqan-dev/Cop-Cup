@@ -26,7 +26,7 @@ class CategoryModel {
 
 List<CategoryModel> categoryList = [
   CategoryModel(image: AppImages.convenienceImage, name: 'Convenience'),
-  CategoryModel(image: AppImages.alcoholImage, name: 'Alcohol'),
+  CategoryModel(image: AppImages.alcholImage, name: 'Alcohol'),
   CategoryModel(image: AppImages.petSuppliesImage, name: 'Pet Supplies'),
   CategoryModel(image: AppImages.flowerCategory, name: 'Flowers'),
   CategoryModel(image: AppImages.grocery, name: 'Grocery'),

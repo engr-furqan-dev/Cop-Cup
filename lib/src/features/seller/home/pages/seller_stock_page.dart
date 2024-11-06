@@ -22,7 +22,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
   @override
   List<String> categoryListImage = [
     AppImages.convenienceImage,
-    AppImages.alcoholImage,
+    AppImages.alcholImage,
     AppImages.petSuppliesImage,
     AppImages.petSuppliesImage,
   ];
