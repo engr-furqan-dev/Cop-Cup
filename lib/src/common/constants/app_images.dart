@@ -10,6 +10,7 @@ class AppImages {
   static String vectorImage = 'assets/images/sigin_method_vector.png';
   static String createPasswordImage = 'assets/images/create_password_image.png';
   static String sellerUser = 'assets/images/seller_user.png';
+  static String burgerImage = 'assets/images/burger.png';
 }
 
 class AppIcons {
