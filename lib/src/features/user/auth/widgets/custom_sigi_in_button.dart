@@ -38,7 +38,7 @@ class CustomSigInButton extends StatelessWidget {
               width: 23,
               height: 23,
             ),
-            const SizedBox(width: 90),
+            const SizedBox(width: 60),
             Text(text,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.7),

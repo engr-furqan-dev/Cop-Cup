@@ -6,7 +6,9 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class SellerCreatePasswordPage extends StatelessWidget {
@@ -22,6 +24,9 @@ class SellerCreatePasswordPage extends StatelessWidget {
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBar(
         title: 'Create New Pin',
+        onLeadingPressed: () {
+          context.pop();
+        },
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -147,7 +152,9 @@ class SellerCreatePasswordPage extends StatelessWidget {
               CustomButton(
                 text: 'Continue',
                 onPressed: () {
-                  if (_formkey.currentState!.validate()) {}
+                  if (_formkey.currentState!.validate()) {
+                    context.pushNamed(AppRoute.sellerHomePage);
+                  }
                 },
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,

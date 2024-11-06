@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart'; // Import GoRouter for navigation
 
 class CustomUserCard extends StatelessWidget {
   final double height;
   final double width;
   final String imagePath;
   final String username;
-  final Color defaultBackgroundColor;
-  final Color onTapBackgroundColor;
+  final Color? defaultBackgroundColor;
+  final Color? onTapBackgroundColor;
   final Color textColor;
   final double borderRadius;
-  final VoidCallback? onTap;
+  final String navigateTo;
 
   const CustomUserCard({
     Key? key,
@@ -19,11 +20,11 @@ class CustomUserCard extends StatelessWidget {
     required this.width,
     required this.imagePath,
     required this.username,
-    this.defaultBackgroundColor = Colors.grey,
-    this.onTapBackgroundColor = Colors.blue,
+    this.defaultBackgroundColor,
+    this.onTapBackgroundColor,
     this.textColor = Colors.black,
     this.borderRadius = 12.0,
-    this.onTap,
+    required this.navigateTo, // Require this parameter for navigation
   }) : super(key: key);
 
   @override
@@ -34,6 +35,8 @@ class CustomUserCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         roleProvider.selectRole(username);
+
+        context.pushNamed(navigateTo);
       },
       child: Container(
         height: height,

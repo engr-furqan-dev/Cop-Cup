@@ -21,7 +21,12 @@ class SellerCreatePinPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Create New Pin'),
+      appBar: CustomAppBar(
+        title: 'Create New Pin',
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.0),
         child: Column(

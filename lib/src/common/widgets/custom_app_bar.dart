@@ -18,6 +18,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 20),
       child: AppBar(
+        forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
         title: Text(
           title,

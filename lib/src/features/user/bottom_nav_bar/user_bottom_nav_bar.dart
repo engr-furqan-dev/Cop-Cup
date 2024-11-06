@@ -2,7 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
+import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
@@ -11,10 +14,10 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 class UserBottomNavBar extends StatelessWidget {
   final List<Widget> _pages = [
     UserHomePage(),
-    const Center(child: Text("Search Page")),
+    FindEventsPage(),
     const Center(child: Text("QR Scanner Page")),
-    const Center(child: Text("Calendar Page")),
-    const Center(child: Text("Profile Page")),
+    EventDetailPage(),
+    ProfilePage(),
   ];
 
   final List<String> _inactiveIcons = [

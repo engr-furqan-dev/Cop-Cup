@@ -56,6 +56,7 @@ class RoleSelectionPage extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   CustomUserCard(
+                    navigateTo: AppRoute.chooseLanguagePage,
                     height: size.height * 0.18,
                     width: size.width * 0.35,
                     imagePath: AppImages.userImage,
@@ -67,6 +68,7 @@ class RoleSelectionPage extends StatelessWidget {
                     borderRadius: 12.0,
                   ),
                   CustomUserCard(
+                    navigateTo: AppRoute.sellerSignIn,
                     height: size.height * 0.18,
                     width: size.width * 0.35,
                     imagePath: AppImages.professionalImage,
@@ -80,16 +82,19 @@ class RoleSelectionPage extends StatelessWidget {
                 ],
               ),
               SizedBox(
-                height: 290,
+                height: 210,
               ),
-              CustomButton(
-                iconColor: colorScheme(context).primary,
-                arrowCircleColor: colorScheme(context).surface,
-                text: 'Next',
-                backgroundColor: colorScheme(context).primary,
-                onPressed: () {
-                  context.pushNamed(AppRoute.chooseLanguagePage);
-                },
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CustomButton(
+                  iconColor: colorScheme(context).primary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  text: 'Next',
+                  backgroundColor: colorScheme(context).primary,
+                  onPressed: () {
+                    context.pushNamed(AppRoute.chooseLanguagePage);
+                  },
+                ),
               ),
             ],
           ),
