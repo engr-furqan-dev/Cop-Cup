@@ -7,7 +7,11 @@ import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
@@ -23,7 +27,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.sellerHomePage}',
+    initialLocation: '/${AppRoute.sellerOrderPage}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -136,6 +140,30 @@ class MyAppRouter {
             context: context, state: state, child: SellerHomePage()),
         path: '/${AppRoute.sellerHomePage}',
       ),
+      GoRoute(
+        name: AppRoute.sellerQrPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerQrPage()),
+        path: '/${AppRoute.sellerQrPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerStockPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerStockPage()),
+        path: '/${AppRoute.sellerStockPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerCategoryPage()),
+        path: '/${AppRoute.sellerCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerOrderPage()),
+        path: '/${AppRoute.sellerOrderPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -179,4 +207,9 @@ class AppRoute {
   static const String sellerCreatePin = 'sellerCreatePin';
   static const String sellerCreatePassword = 'sellerCreatePassword';
   static const String sellerHomePage = 'sellerHomePage';
+
+  static const String sellerQrPage = 'sellerQrPage';
+  static const String sellerStockPage = 'sellerStockPage';
+  static const String sellerCategoryPage = 'sellerCategoryPage';
+  static const String sellerOrderPage = 'sellerOrderPage';
 }

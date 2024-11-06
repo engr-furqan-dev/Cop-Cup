@@ -24,6 +24,38 @@ class AppImages {
   static String createPasswordImage = 'assets/images/create_password_image.png';
   static String sellerUser = 'assets/images/seller_user.png';
   static String burgerImage = 'assets/images/burger.png';
+  static String customerImage = 'assets/images/customer.png';
+  static String cancleImage = 'assets/images/cancle.png';
+
+  //______________________-category and stok images_______________-
+
+  static String convenienceImage = 'assets/images/convenience.png';
+  static String alcoholImage = 'assets/images/alcohol.png';
+  static String petSuppliesImage = 'assets/images/pet.png';
+
+  static String stockTwo = 'assets/images/stock_two.png';
+  static String stockThree = 'assets/images/stock_three.png';
+  static String stockFour = 'assets/images/stock_four.png';
+
+  static String flowerCategory = 'assets/images/flower.png';
+  static String grocery = 'assets/images/grocery.png';
+  static String american = 'assets/images/american.png';
+  static String speciality = 'assets/images/speciality.png';
+  static String takeoutFood = 'assets/images/takeout.png';
+  static String asianFood = 'assets/images/asian.png';
+  static String icecream = 'assets/images/icecream.png';
+  static String halal = 'assets/images/halal.png';
+  static String retails = 'assets/images/retails.png';
+  static String carribean = 'assets/images/carribean.png';
+  static String indian = 'assets/images/indian.png';
+  static String french = 'assets/images/french.png';
+  static String fast_food = 'assets/images/fast_food.png';
+  static String categoryBurger = 'assets/images/category_burger.png';
+  static String chinese = 'assets/images/chinese.png';
+  static String dessert = 'assets/images/dessert.png';
+  static String kfcBroast = 'assets/images/kfc_broast.png';
+  static String desiBariyani = 'assets/images/desi_bariyani.png';
+  static String chickenCurry = 'assets/images/chicken_curry.png';
 }
 
 class AppIcons {
@@ -31,6 +63,8 @@ class AppIcons {
   static String backIcon = 'assets/icons/back_icon.svg';
   static String searchIcon = 'assets/icons/search_icon.svg';
   static String moreIcon = 'assets/icons/more_icon.svg';
+  static String editIcon = 'assets/icons/edit_icon.svg';
+  static String deleteIcon = 'assets/icons/delet_icon.svg';
 
   static String bellIcon = 'assets/icons/bell_icon.svg';
   static String appleIcon = 'assets/icons/apple_icon.svg';
@@ -50,4 +84,7 @@ class AppIcons {
   static const menuIcon = 'assets/icons/menu_icon.svg';
 
   static String sellerCopCapIcon = 'assets/icons/seller_cop_cap_icon.svg';
+  //
+
+  // static String  french = 'assets/icons/french.svg';
 }
