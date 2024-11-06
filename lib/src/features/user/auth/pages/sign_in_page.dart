@@ -31,7 +31,7 @@ class _SignInPageState extends State<SignInPage> {
     final checkboxProvider = Provider.of<CheckboxProvider>(context);
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 70),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 35),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -165,7 +165,7 @@ class _SignInPageState extends State<SignInPage> {
                       ?.copyWith(color: AppColor.appGreyColor),
                 ),
                 SizedBox(
-                  width: 140,
+                  width: 50,
                 ),
                 TextButton(
                   onPressed: () {

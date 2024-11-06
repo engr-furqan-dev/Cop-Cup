@@ -1,0 +1,282 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+
+class ProfilePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: "Profile",
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Center(
+                child: Stack(
+                  children: [
+                    Container(
+                      height: 110,
+                      width: 130,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: colorScheme(context).primary),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CircleAvatar(
+                            radius: 50,
+                            backgroundImage: NetworkImage(
+                              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () {},
+                        child: Container(
+                          padding: EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                color: colorScheme(context).primary, width: 4),
+                            borderRadius: BorderRadius.circular(12),
+                            color: colorScheme(context).surface,
+                          ),
+                          child: Icon(Icons.photo_outlined,
+                              color: colorScheme(context).primary, size: 20),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 10),
+              Text(
+                "James S. Hernandez",
+                style: textTheme(context).headlineMedium?.copyWith(
+                    fontSize: 24,
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w600),
+              ),
+              SizedBox(height: 10),
+              Text(
+                "hernandex.redial@gmail.ac.in",
+                style: textTheme(context).bodySmall?.copyWith(
+                    fontSize: 13,
+                    color: colorScheme(context).onSurface.withOpacity(0.4),
+                    fontWeight: FontWeight.w700),
+              ),
+              SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () {
+                  context.pushNamed(AppRoute.editProfilePage);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: colorScheme(context).primary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                child: Text(
+                  "Edit Profile",
+                  style: textTheme(context).labelSmall?.copyWith(
+                      color: colorScheme(context).surface,
+                      fontWeight: FontWeight.w400),
+                ),
+              ),
+              SizedBox(height: 20),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  "General information",
+                  style: textTheme(context).headlineSmall?.copyWith(
+                      color: colorScheme(context).onSurface,
+                      fontWeight: FontWeight.w500),
+                ),
+              ),
+              SizedBox(height: 10),
+              GestureDetector(
+                onTap: () {
+                  context.pushNamed(AppRoute.editProfilePage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.profileInActiveIcon,
+                  title: "Edit Profile",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+              SizedBox(height: 10),
+              GestureDetector(
+                onTap: () {
+                  context.pushNamed(AppRoute.notificationsPage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.notificationIcon,
+                  title: "Notifications",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+              SettingsOption(
+                imagesvg: AppIcons.languageIcon,
+                title: "Language",
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  context.pushNamed(AppRoute.changePasswordPage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.lockIcon,
+                  title: "Change Password",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+              SettingsOption(
+                imagesvg: AppIcons.deleteIcon,
+                title: "Delete Account",
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  context.pushNamed(AppRoute.contactUsPage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.profileInActiveIcon,
+                  title: "Contact Us",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  context.pushNamed(AppRoute.termsConditionPage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.languageIcon,
+                  title: "Terms & Condition",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  context.pushNamed(AppRoute.changePasswordPage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.moreIcon,
+                  title: "Log Out",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class SettingsOption extends StatelessWidget {
+  final String imagesvg;
+  final String title;
+  final Widget trailing;
+
+  const SettingsOption({
+    required this.imagesvg,
+    required this.title,
+    required this.trailing,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10.0),
+      child: Container(
+        height: 60,
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        decoration: BoxDecoration(
+          color: colorScheme(context).surface,
+          border: Border.all(
+              color: colorScheme(context).onSurface.withOpacity(0.15)),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: colorScheme(context).onSurface.withOpacity(0.2),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SvgPicture.asset(
+                    imagesvg,
+                    height: 14,
+                    width: 14,
+                    color: colorScheme(context).onSurface,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: 15),
+            Expanded(
+              child: Text(
+                title,
+                style: textTheme(context).bodyLarge?.copyWith(
+                    color: colorScheme(context).onSurface.withOpacity(0.7),
+                    fontWeight: FontWeight.w700),
+              ),
+            ),
+            trailing,
+          ],
+        ),
+      ),
+    );
+  }
+}

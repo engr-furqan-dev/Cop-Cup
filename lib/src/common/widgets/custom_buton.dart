@@ -25,44 +25,44 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: SizedBox(
-          width: double.infinity,
-          height: height,
-          child: ElevatedButton(
-            onPressed: onPressed,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: backgroundColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(30.0),
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        decoration: BoxDecoration(
+            boxShadow: [
+              BoxShadow(
+                  color: colorScheme(context).onSurface.withOpacity(.30),
+                  offset: Offset(1, 2),
+                  blurRadius: 8)
+            ],
+            color: backgroundColor ?? colorScheme(context).primary,
+            borderRadius: BorderRadius.circular(30)),
+        width: double.infinity,
+        height: height,
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SizedBox(
+                width: 40,
               ),
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(
-                    width: 40,
+              Text(text,
+                  style: textTheme(context).titleMedium?.copyWith(
+                      color: textColor ?? colorScheme(context).surface,
+                      fontWeight: FontWeight.w600)),
+              CircleAvatar(
+                radius: 23,
+                backgroundColor: colorScheme(context).onSecondary,
+                child: Center(
+                  child: Icon(
+                    Icons.arrow_forward,
+                    color: iconColor ?? iconColor,
+                    size: 25.0,
                   ),
-                  Text(text,
-                      style: textTheme(context).titleMedium?.copyWith(
-                          color: colorScheme(context).surface,
-                          fontWeight: FontWeight.w600)),
-                  CircleAvatar(
-                    radius: 22,
-                    backgroundColor: arrowCircleColor,
-                    child: Icon(
-                      Icons.arrow_forward,
-                      color: iconColor,
-                      size: 24.0,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class CategoryProvider extends ChangeNotifier {
-  int _selectedIndex = -1;
+  String? _selectedCategory;
 
-  int get selectedIndex => _selectedIndex;
+  String? get selectedCategory => _selectedCategory;
 
-  void selectCategory(int index) {
-    _selectedIndex = index;
+  void selectCategory(String category) {
+    _selectedCategory = category;
     notifyListeners();
   }
 }

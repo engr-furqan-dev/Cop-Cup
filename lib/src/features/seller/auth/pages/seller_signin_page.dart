@@ -1,0 +1,246 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+class SellerSigninPage extends StatelessWidget {
+  SellerSigninPage({super.key});
+
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  @override
+  final _formkey = GlobalKey<FormState>();
+  Widget build(BuildContext context) {
+    final provider = Provider.of<SellerAuthProvider>(context);
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 18.0),
+        child: Form(
+          key: _formkey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                height: 30,
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Text(
+                'Let’s Sign In.!',
+                style: textTheme(context).headlineMedium!.copyWith(
+                    color: AppColor.naviBlueColor, fontWeight: FontWeight.w600),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Text(
+                'Fill the information to login account!',
+                style: textTheme(context).headlineMedium!.copyWith(
+                    color: AppColor.appGreyColor,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13),
+              ),
+              SizedBox(
+                height: 40,
+              ),
+              CustomTextFormField(
+                validationType: ValidationType.email,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Email',
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(.5),
+                controller: emailController,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: SvgPicture.asset(
+                    AppIcons.emailIcon,
+                    height: 15,
+                  ),
+                ),
+                isDense: true,
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Password',
+                validationType: ValidationType.password,
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(.5),
+                controller: passwordController,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: SvgPicture.asset(
+                    AppIcons.lockIcon,
+                    height: 19,
+                  ),
+                ),
+                obscureText: provider.visibility,
+                suffixIcon: Padding(
+                    padding: const EdgeInsets.all(18.0),
+                    child: Consumer<SellerAuthProvider>(
+                      builder: (context, value, child) {
+                        return GestureDetector(
+                          onTap: () {
+                            value.visibilityChange();
+                          },
+                          child: Icon(value.visibility == false
+                              ? Icons.visibility
+                              : Icons.visibility_off),
+                        );
+                      },
+                    )),
+                isDense: true,
+              ),
+              SizedBox(
+                height: 25,
+              ),
+              Row(
+                children: [
+                  Consumer<SellerAuthProvider>(
+                    builder: (context, value, child) => GestureDetector(
+                      onTap: () {
+                        value.rememberChangeStatus();
+                      },
+                      child: Container(
+                        height: 19,
+                        width: 19,
+                        child: value.remember == true
+                            ? Icon(
+                                Icons.check,
+                                size: 15,
+                              )
+                            : SizedBox(),
+                        decoration: BoxDecoration(
+                            border: Border.all(
+                                color: AppColor.appGreenColor, width: 1.5)),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 5.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        provider.rememberChangeStatus();
+                      },
+                      child: Text(
+                        'Remember Me',
+                        style: textTheme(context)
+                            .bodyLarge
+                            ?.copyWith(color: AppColor.appGreyColor),
+                      ),
+                    ),
+                  ),
+                  Spacer(),
+                  Text(
+                    'Forgot Password?',
+                    style: textTheme(context)
+                        .bodyLarge
+                        ?.copyWith(color: AppColor.appGreyColor),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 70,
+              ),
+              CustomButton(
+                text: 'Sign In',
+                height: 55,
+                onPressed: () {
+                  if (_formkey.currentState!.validate()) {
+                    context.pushNamed(AppRoute.sellerCreatePin);
+                  }
+                },
+                backgroundColor: colorScheme(context).secondary,
+                iconColor: colorScheme(context).secondary,
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Center(
+                child: Text(
+                  'Or Continue With',
+                  style: textTheme(context)
+                      .labelLarge
+                      ?.copyWith(fontWeight: FontWeight.w400, fontSize: 12),
+                ),
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Column(
+                children: List.generate(2, (index) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10.0),
+                    child: CustomContainer(
+                      onTap: () {},
+                      height: 50,
+                      width: MediaQuery.of(context).size.width * 1,
+                      borderColor: AppColor.appGreyColor.withOpacity(.3),
+                      borderRadius: 30,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 12.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SvgPicture.asset(
+                              index == 0
+                                  ? AppIcons.googleIcon
+                                  : AppIcons.appleIcon,
+                              height: 20,
+                            ),
+                            Text(
+                              index == 0
+                                  ? 'Continue with Google'
+                                  : 'Continue with Apple',
+                              style: textTheme(context).bodyMedium?.copyWith(
+                                    color: AppColor.appGreyColor,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                            ),
+                            SizedBox(
+                              width: 0,
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +13,20 @@ class AllCategoriesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<Category> categories = [
+      Category(icon: AppImages.festivalsImage, label: 'Festival'),
+      Category(icon: AppImages.carnivalsImage, label: 'Carnivals'),
+      Category(icon: AppImages.nightClubsImage, label: 'Night Clubs'),
+      Category(icon: AppImages.concertImage, label: 'Concerts'),
+      Category(icon: AppImages.artShowsImage, label: 'Art shows'),
+      Category(icon: AppImages.culturalEvensImage, label: 'Cultural Events'),
+      Category(icon: AppImages.outDoorEvents, label: 'Outdoor Events'),
+      Category(icon: AppImages.workShopsEvents, label: 'Workshops'),
+      Category(icon: AppImages.sportingEvents, label: 'Sporting Events'),
+      Category(icon: AppImages.fairExpos, label: 'Fairs and Expos'),
+      Category(icon: AppImages.filmScreening, label: 'Film Screenings'),
+      Category(icon: AppImages.musicFestivals, label: 'Music Festivals'),
+    ];
     return ChangeNotifierProvider(
       create: (context) => CategoryProvider(),
       child: Scaffold(
@@ -21,7 +37,7 @@ class AllCategoriesPage extends StatelessWidget {
           },
         ),
         body: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(10),
           child: Consumer<CategoryProvider>(
             builder: (context, categoryProvider, child) {
               return GridView.builder(
@@ -34,16 +50,16 @@ class AllCategoriesPage extends StatelessWidget {
                 ),
                 itemCount: 12, // Change this if you have a dynamic count
                 itemBuilder: (context, index) {
-                  // Build category widget using the provider's selected index
-                  return GestureDetector(
+                  final category = categories[index];
+                  final isSelected =
+                      categoryProvider.selectedCategory == category.label;
+
+                  return CategoryItem(
+                    category: category,
+                    isSelected: isSelected,
                     onTap: () {
-                      categoryProvider.selectCategory(index);
+                      categoryProvider.selectCategory(category.label);
                     },
-                    child: _buildCategoryItem(
-                      context,
-                      categoryProvider.selectedIndex,
-                      index,
-                    ),
                   );
                 },
               );
@@ -74,35 +90,35 @@ class AllCategoriesPage extends StatelessWidget {
     Map<String, String> category = categories[index];
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 5),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            height: 75,
-            width: 75,
-            decoration: BoxDecoration(
-              color: selectedIndex == index
-                  ? colorScheme(context).primary
-                  : Colors.white,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: colorScheme(context).onSurface.withOpacity(0.5),
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: AssetImage(category['icon']!),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 5),
-          Text(category['label']!, style: const TextStyle(fontSize: 12)),
+          // Container(
+          //   height: 120,
+          //   width: 110,
+          //   decoration: BoxDecoration(
+          //     color: selectedIndex == index
+          //         ? colorScheme(context).primary
+          //         : Colors.white,
+          //     shape: BoxShape.circle,
+          //     border: Border.all(
+          //       color: colorScheme(context).onSurface.withOpacity(0.5),
+          //     ),
+          //   ),
+          //   child: Column(
+          //     mainAxisAlignment: MainAxisAlignment.center,
+          //     crossAxisAlignment: CrossAxisAlignment.center,
+          //     children: [
+          //       CircleAvatar(
+          //         radius: 20,
+          //         backgroundImage: AssetImage(category['icon']!),
+          //       ),
+          //     ],
+          //   ),
+          // ),
+          // const SizedBox(height: 5),
+          // Text(category['label']!, style: const TextStyle(fontSize: 10)),
         ],
       ),
     );

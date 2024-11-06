@@ -3,6 +3,11 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
@@ -11,7 +16,11 @@ import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_in_
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
-import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/contact_us_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_profile_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
+import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 import '../features/user/auth/pages/change_password_page.dart';
@@ -102,6 +111,66 @@ class MyAppRouter {
             context: context, state: state, child: UserBottomNavBar()),
         path: '/${AppRoute.userBottomNavBar}',
       ),
+      GoRoute(
+        name: AppRoute.sellerGetStarted,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerGetStartedPage()),
+        path: '/${AppRoute.sellerGetStarted}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerSignIn,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerSigninPage()),
+        path: '/${AppRoute.sellerSignIn}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerCreatePin,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerCreatePinPage()),
+        path: '/${AppRoute.sellerCreatePin}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerCreatePassword,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerCreatePasswordPage()),
+        path: '/${AppRoute.sellerCreatePassword}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerHomePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerHomePage()),
+        path: '/${AppRoute.sellerHomePage}',
+      ),
+      GoRoute(
+        name: AppRoute.searchEventsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: FindEventsPage()),
+        path: '/${AppRoute.searchEventsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.notificationsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: NotificationPage()),
+        path: '/${AppRoute.notificationsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.termsConditionPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: TermsConditionPage()),
+        path: '/${AppRoute.termsConditionPage}',
+      ),
+      GoRoute(
+        name: AppRoute.contactUsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ContactUsPage()),
+        path: '/${AppRoute.contactUsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.editProfilePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: EditProfilePage()),
+        path: '/${AppRoute.editProfilePage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -139,4 +208,17 @@ class AppRoute {
 
   ///
   static const String allCatagoriesPage = 'allCatagoriesPage';
+  //_______________________Seller routes
+  static const String sellerGetStarted = 'sellerGetStarted';
+  static const String sellerSignIn = 'sellerSignIn';
+  static const String sellerCreatePin = 'sellerCreatePin';
+  static const String sellerCreatePassword = 'sellerCreatePassword';
+  static const String sellerHomePage = 'sellerHomePage';
+  // search pages
+  static const String searchEventsPage = 'searchEventsPage';
+  // profile
+  static const String notificationsPage = 'notificationsPage';
+  static const String termsConditionPage = 'termsConditionPage';
+  static const String contactUsPage = 'contactUsPage';
+  static const String editProfilePage = 'editProfilePage';
 }

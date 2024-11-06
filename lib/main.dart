@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -23,6 +26,7 @@ void main() async {
         ChangeNotifierProvider(
           create: (_) => LanguageProvider(),
         ),
+        ChangeNotifierProvider(create: (_) => SellerAuthProvider()),
         ChangeNotifierProvider(
           create: (_) => PasswordVisibilityProvider(),
         ),
@@ -37,6 +41,12 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => CategoryProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => SellerHomeProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => FavoritesProvider(),
         ),
       ],
       child: MyApp(),
