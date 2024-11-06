@@ -15,22 +15,25 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      automaticallyImplyLeading: false,
-      title: Text(
-        title,
-        style: textTheme(context).headlineSmall?.copyWith(
-              fontSize: 18,
-              color: colorScheme(context).onSurface,
-              fontWeight: FontWeight.w500,
-            ),
-      ),
-      leading: IconButton(
-        icon: Icon(
-          Icons.arrow_back,
-          color: colorScheme(context).onSurface,
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text(
+          title,
+          style: textTheme(context).headlineSmall?.copyWith(
+                fontSize: 21,
+                color: colorScheme(context).onSurface,
+                fontWeight: FontWeight.w600,
+              ),
         ),
-        onPressed: onLeadingPressed,
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back,
+            color: colorScheme(context).onSurface,
+          ),
+          onPressed: onLeadingPressed,
+        ),
       ),
     );
   }
