@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_svg/svg.dart';
+
+class SellerContactUsPage extends StatelessWidget {
+  SellerContactUsPage({super.key});
+
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController msgController = TextEditingController();
+  final _formkey = GlobalKey<FormState>();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomInset: false,
+      appBar: CustomAppBar(
+        title: 'Contact Us',
+        onLeadingPressed: () {
+          // Navigator.pop(context);
+        },
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 15.0),
+        child: Form(
+          key: _formkey,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                Container(
+                  height: 115,
+                  width: 115,
+                  child: Center(
+                      child: SvgPicture.asset(
+                    AppIcons.sellerContactUsIcon,
+                    height: 40,
+                  )),
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colorScheme(context).secondary,
+                      border: Border.all(
+                        color: colorScheme(context).surface,
+                        width: 4,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(.25),
+                            offset: Offset(0, 2),
+                            blurRadius: 10)
+                      ]),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Name',
+                    style: textTheme(context)
+                        .titleSmall
+                        ?.copyWith(color: colorScheme(context).onSurface),
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomTextFormField(
+                  fillColor: colorScheme(context).surface,
+                  filled: true,
+                  controller: nameController,
+                  validationType: ValidationType.name,
+                  borderRadius: 12,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  borderColor: AppColor.appGreyColor.withOpacity(.15),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  hint: 'Enter here name',
+                  hintSize: 12,
+                  hintColor: AppColor.appGreyColor.withOpacity(.7),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Email',
+                    style: textTheme(context)
+                        .titleSmall
+                        ?.copyWith(color: colorScheme(context).onSurface),
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomTextFormField(
+                  fillColor: colorScheme(context).surface,
+                  filled: true,
+                  controller: emailController,
+                  validationType: ValidationType.email,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  borderRadius: 12,
+                  borderColor: AppColor.appGreyColor.withOpacity(.15),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  hint: 'Enter here email',
+                  hintSize: 12,
+                  hintColor: AppColor.appGreyColor.withOpacity(.7),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Massage',
+                    style: textTheme(context)
+                        .titleSmall
+                        ?.copyWith(color: colorScheme(context).onSurface),
+                  ),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomTextFormField(
+                  maxline: 8,
+                  fillColor: colorScheme(context).surface,
+                  filled: true,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  controller: msgController,
+                  validationType: ValidationType.title,
+                  borderRadius: 12,
+                  focusBorderColor: AppColor.appGreyColor.withOpacity(.15),
+                  borderColor: AppColor.appGreyColor.withOpacity(.15),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                  hint: 'Enter here massage...',
+                  hintSize: 12,
+                  hintColor: AppColor.appGreyColor.withOpacity(.7),
+                ),
+                SizedBox(
+                  height: 30,
+                ),
+                CustomButton(
+                  height: 55,
+                  arrowCircleRadius: 22,
+                  text: 'Submit',
+                  onPressed: () {
+                    if (_formkey.currentState!.validate()) {}
+                  },
+                  iconColor: colorScheme(context).secondary,
+                  textColor: colorScheme(context).surface,
+                  arrowCircleColor: colorScheme(context).surface,
+                  backgroundColor: colorScheme(context).secondary,
+                  boxShadow: [BoxShadow()],
+                ),
+                SizedBox(
+                  height: 20,
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

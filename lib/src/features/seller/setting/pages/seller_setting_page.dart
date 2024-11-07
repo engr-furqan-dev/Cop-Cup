@@ -4,8 +4,14 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/widget/seller_logout_dialogue.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class SellerSettingPage extends StatelessWidget {
   const SellerSettingPage({super.key});
@@ -15,188 +21,287 @@ class SellerSettingPage extends StatelessWidget {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 15.0),
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            SizedBox(
-              height: m.height * 0.9,
-              child: Center(
-                child: CustomContainer(
-                  height: m.height * 0.75,
-                  // padding: EdgeInsets.symmetric(vertical: 5.0),
-                  width: m.width * 0.9,
-                  borderRadius: 16,
-                  borderColor: colorScheme(context).secondary,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10.0),
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          child: Column(
-                            children: [
-                              SizedBox(
-                                height: 50,
-                              ),
-                              Text(
-                                'James S. Hernandez',
-                                style: textTheme(context).titleLarge?.copyWith(
-                                    fontSize: 20, fontWeight: FontWeight.w600),
-                              ),
-                              SizedBox(
-                                height: 5,
-                              ),
-                              Text(
-                                'hernandex.redial@gmail.ac.in',
-                                style: textTheme(context).titleLarge?.copyWith(
-                                    color: AppColor.appGreyColor,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 15,
-                        ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 5.0),
-                            child: Text(
-                              'My Setting',
-                              style: textTheme(context).titleLarge?.copyWith(
-                                  color: colorScheme(context).onSurface,
-                                  fontSize: 20,
-                                  fontWeight: FontWeight.w500),
+          padding: EdgeInsets.symmetric(horizontal: 15.0),
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                SizedBox(
+                  height: m.height * 0.8,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      CustomContainer(
+                        height: m.height * 0.75,
+                        // padding: EdgeInsets.symmetric(vertical: 5.0),
+                        width: m.width * 0.9,
+                        borderRadius: 16,
+                        borderColor: colorScheme(context).secondary,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 10.0),
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                SizedBox(
+                                  child: Column(
+                                    children: [
+                                      SizedBox(
+                                        height: 50,
+                                      ),
+                                      Text(
+                                        'James S. Hernandez',
+                                        style: textTheme(context)
+                                            .titleLarge
+                                            ?.copyWith(
+                                                fontSize: 20,
+                                                fontWeight: FontWeight.w600),
+                                      ),
+                                      SizedBox(
+                                        height: 5,
+                                      ),
+                                      Text(
+                                        'hernandex.redial@gmail.ac.in',
+                                        style: textTheme(context)
+                                            .titleLarge
+                                            ?.copyWith(
+                                                color: AppColor.appGreyColor,
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w600),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 15,
+                                ),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5.0),
+                                    child: Text(
+                                      'My Setting',
+                                      style: textTheme(context)
+                                          .titleLarge
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w500),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  ontap: () {
+                                    context.goNamed(AppRoute.sellerProfilePage);
+                                  },
+                                  iconImage: AppIcons.sellerProfileOutline,
+                                  settingName: 'Profile',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  ontap: () {
+                                    context.goNamed(
+                                        AppRoute.sellerNotificationPage);
+                                  },
+                                  iconImage: AppIcons.bellIcon,
+                                  settingName: 'Notifications',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  iconImage: AppIcons.sellerProfileOutline,
+                                  settingName: 'Personal data management',
+                                  ontap: () {
+                                    // context
+                                    //     .goNamed(AppRoute.sellerContactUsPage);
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  iconImage: AppIcons.sellerProfileOutline,
+                                  settingName: 'Contact Us',
+                                  ontap: () {
+                                    context
+                                        .goNamed(AppRoute.sellerContactUsPage);
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  iconImage: AppIcons.sellerProfileOutline,
+                                  settingName: 'Terms & Conditions',
+                                  ontap: () {
+                                    context.goNamed(
+                                        AppRoute.sellerTermAndConditionPage);
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  // ontap: () {
+                                  // },
+                                  iconImage: AppIcons.sellerApplicationIcon,
+                                  settingName: 'Application theme management',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  ontap: () {
+                                    context.goNamed(
+                                        AppRoute.sellerMaximumOrderPage);
+                                  },
+                                  iconImage: AppIcons.sellerPrivacyIcon,
+                                  settingName: 'Maximum Order Limits',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  ontap: () {
+                                    // context.goNamed(
+                                    //     AppRoute.sellerTermAndConditionPage);
+                                  },
+                                  iconImage: AppIcons.sellerPrivacyIcon,
+                                  settingName: 'Privacy',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  ontap: () {
+                                    context.goNamed(AppRoute.sellerFAQSPage);
+                                  },
+                                  iconImage: AppIcons.sellerPrivacyIcon,
+                                  settingName: 'FAQS',
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    'General information',
+                                    style: textTheme(context)
+                                        .titleMedium
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 18,
+                                            letterSpacing: 0.2),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  iconImage: AppIcons.sellerHelpIcon,
+                                  settingName: 'Help',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  iconImage: AppIcons.sellerLanguageIcon,
+                                  settingName: 'Language',
+                                  forwardIcon: Row(
+                                    children: [
+                                      Text(
+                                        'English (US)',
+                                        style: textTheme(context)
+                                            .bodyMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.w700,
+                                                color: colorScheme(context)
+                                                    .secondary),
+                                      ),
+                                      Icon(Icons.arrow_forward_ios_outlined)
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                CustomButton(
+                                  text: 'Logout',
+                                  onPressed: () {
+                                    showModalBottomSheet(
+                                        context: context,
+                                        builder: (context) =>
+                                            SellerLogOutDialogue());
+                                  },
+                                  height: 54,
+                                  arrowCircleRadius: 22,
+                                  borderColor: colorScheme(context).secondary,
+                                  iconColor: colorScheme(context).surface,
+                                  arrowCircleColor:
+                                      colorScheme(context).secondary,
+                                  backgroundColor: colorScheme(context).surface,
+                                  textColor: colorScheme(context).secondary,
+                                  boxShadow: [BoxShadow()],
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          ontap: () {},
-                          iconImage: AppIcons.sellerProfileOutline,
-                          settingName: 'Profile',
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.bellIcon,
-                          settingName: 'Notifications',
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.sellerProfileOutline,
-                          settingName: 'Personal data management',
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.sellerApplicationIcon,
-                          settingName: 'Application theme management',
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.sellerPrivacyIcon,
-                          settingName: 'Maximum Order Limits',
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.sellerPrivacyIcon,
-                          settingName: 'Privacy',
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'General information',
-                            style: textTheme(context).titleMedium?.copyWith(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 18,
-                                letterSpacing: 0.2),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.sellerHelpIcon,
-                          settingName: 'Help',
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SettingRowWidget(
-                          iconImage: AppIcons.sellerLanguageIcon,
-                          settingName: 'Language',
-                          forwardIcon: Row(
-                            children: [
-                              Text(
-                                'English (US)',
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: colorScheme(context).secondary),
-                              ),
-                              Icon(Icons.arrow_forward_ios_outlined)
-                            ],
-                          ),
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        CustomButton(
-                          text: 'Logout',
-                          onPressed: () {},
-                          height: 54,
-                          arrowCircleRadius: 22,
-                          borderColor: colorScheme(context).secondary,
-                          iconColor: colorScheme(context).surface,
-                          arrowCircleColor: colorScheme(context).secondary,
-                          backgroundColor: colorScheme(context).surface,
-                          textColor: colorScheme(context).secondary,
-                          boxShadow: [BoxShadow()],
-                        )
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
+                Consumer<SellerSettingProvider>(
+                  builder: (context, value, child) => Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      Container(
+                        height: 90,
+                        width: 90,
+                        decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            image: value.imageFile != null
+                                ? DecorationImage(
+                                    image: FileImage(value.imageFile!))
+                                : DecorationImage(
+                                    image: AssetImage(AppImages.sellerUser)),
+                            border: Border.all(
+                                color: colorScheme(context).secondary,
+                                width: 2)),
+                      ),
+                      CustomContainer(
+                        onTap: () {
+                          value.pickImageFromGallery();
+                        },
+                        height: 28,
+                        width: 28,
+                        borderRadius: 8,
+                        borderColor: colorScheme(context).secondary,
+                        borderWidth: 2,
+                        child: Center(
+                            child: SvgPicture.asset(
+                          AppIcons.galleryIcon,
+                          height: 13,
+                        )),
+                        color: colorScheme(context).surface,
+                      )
+                    ],
+                  ),
+                ),
+              ],
             ),
-            Container(
-              height: 90,
-              width: 90,
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  image:
-                      DecorationImage(image: AssetImage(AppImages.sellerUser)),
-                  border: Border.all(
-                      color: colorScheme(context).secondary, width: 2)),
-            ),
-
-            // CircleAvatar(
-            //   radius: 30,
-            //   backgroundColor: Colors.amber,
-            //   child: Image.asset(
-            //     AppImages.userImage,
-            //     fit: BoxFit.cover,
-            //   ),
-            // )
-          ],
-        ),
-      ),
+          )),
     );
   }
 }

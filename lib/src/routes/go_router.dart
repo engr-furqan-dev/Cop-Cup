@@ -13,7 +13,13 @@ import 'package:flutter_application_copcup/src/features/seller/home/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_contact_us_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_faqs_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_maximum_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_notification_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_term_and_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
@@ -29,7 +35,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.sellerBottomBar}',
+    initialLocation: '/${AppRoute.sellerGetStarted}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -178,6 +184,44 @@ class MyAppRouter {
             context: context, state: state, child: SellerSettingPage()),
         path: '/${AppRoute.sellerSettingPage}',
       ),
+      GoRoute(
+        name: AppRoute.sellerProfilePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerProfilePage()),
+        path: '/${AppRoute.sellerProfilePage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerNotificationPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerNotificationPage()),
+        path: '/${AppRoute.sellerNotificationPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerContactUsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerContactUsPage()),
+        path: '/${AppRoute.sellerContactUsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerTermAndConditionPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: SellerTermAndConditionPage()),
+        path: '/${AppRoute.sellerTermAndConditionPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerFAQSPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerFAQSPage()),
+        path: '/${AppRoute.sellerFAQSPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerMaximumOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerMaximumOrderPage()),
+        path: '/${AppRoute.sellerMaximumOrderPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -228,4 +272,10 @@ class AppRoute {
   static const String sellerOrderPage = 'sellerOrderPage';
   static const String sellerBottomBar = 'sellerBottomBar';
   static const String sellerSettingPage = 'sellerSettingPage';
+  static const String sellerProfilePage = 'sellerProfilePage';
+  static const String sellerNotificationPage = 'sellerNotificationPage';
+  static const String sellerContactUsPage = 'sellerContactUsPage';
+  static const String sellerTermAndConditionPage = 'sellerTermAndConditionPage';
+  static const String sellerFAQSPage = 'sellerFAQSPage';
+  static const String sellerMaximumOrderPage = 'sellerMaximumOrderPage';
 }

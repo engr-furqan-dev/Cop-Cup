@@ -61,7 +61,21 @@ class AppImages {
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String galleryIcon = 'assets/icons/gallery_icon.svg';
+  static String sellerNotificationProfile =
+      'assets/icons/seller_noti_profile.svg';
+
+  static String fillBellIcon = 'assets/icons/fill_bell.svg';
+  static String sellerContactUsIcon = 'assets/icons/seller_contact_us.svg';
+
+  static String notificationLanguageIcon =
+      'assets/icons/notification_language.svg';
+
   static String sellerHome = 'assets/icons/seller_home.svg';
+
+  static String sellerDiscount = 'assets/icons/seller_discount.svg';
+  static String sellerSetup = 'assets/icons/seller_setup.svg';
+
   static String sellerHomeOutline = 'assets/icons/seller_home_fill.svg';
   static String sellerOrder = 'assets/icons/seller_order.svg';
   static String sellerOrderOutline = 'assets/icons/seller_order_fill.svg';
