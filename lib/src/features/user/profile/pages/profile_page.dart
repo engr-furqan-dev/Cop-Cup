@@ -44,24 +44,24 @@ class ProfilePage extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Positioned(
-                      bottom: 0,
-                      right: 0,
-                      child: GestureDetector(
-                        onTap: () {},
-                        child: Container(
-                          padding: EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                                color: colorScheme(context).primary, width: 4),
-                            borderRadius: BorderRadius.circular(12),
-                            color: colorScheme(context).surface,
-                          ),
-                          child: Icon(Icons.photo_outlined,
-                              color: colorScheme(context).primary, size: 20),
-                        ),
-                      ),
-                    ),
+                    // Positioned(
+                    //   bottom: 0,
+                    //   right: 0,
+                    //   child: GestureDetector(
+                    //     onTap: () {},
+                    //     child: Container(
+                    //       padding: EdgeInsets.all(6),
+                    //       decoration: BoxDecoration(
+                    //         border: Border.all(
+                    //             color: colorScheme(context).primary, width: 4),
+                    //         borderRadius: BorderRadius.circular(12),
+                    //         color: colorScheme(context).surface,
+                    //       ),
+                    //       child: Icon(Icons.photo_outlined,
+                    //           color: colorScheme(context).primary, size: 20),
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
@@ -140,7 +140,7 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
               SettingsOption(
-                imagesvg: AppIcons.languageIcon,
+                imagesvg: AppIcons.languageXaIcon,
                 title: "Language",
                 trailing: Icon(
                   Icons.arrow_forward,
@@ -162,13 +162,18 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               ),
-              SettingsOption(
-                imagesvg: AppIcons.deleteIcon,
-                title: "Delete Account",
-                trailing: Icon(
-                  Icons.arrow_forward,
-                  color: colorScheme(context).primary,
-                  size: 18,
+              GestureDetector(
+                onTap: () {
+                  _showDeleteBottomSheet(context);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.deleteIcon1,
+                  title: "Delete Account",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
                 ),
               ),
               GestureDetector(
@@ -187,10 +192,24 @@ class ProfilePage extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
+                  context.pushNamed(AppRoute.transactionPage);
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.profileInActiveIcon,
+                  title: "Transaction",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
                   context.pushNamed(AppRoute.termsConditionPage);
                 },
                 child: SettingsOption(
-                  imagesvg: AppIcons.languageIcon,
+                  imagesvg: AppIcons.termsConditionIcon,
                   title: "Terms & Condition",
                   trailing: Icon(
                     Icons.arrow_forward,
@@ -201,10 +220,10 @@ class ProfilePage extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  context.pushNamed(AppRoute.changePasswordPage);
+                  _showLogoutBottomSheet(context);
                 },
                 child: SettingsOption(
-                  imagesvg: AppIcons.moreIcon,
+                  imagesvg: AppIcons.logOutIcon,
                   title: "Log Out",
                   trailing: Icon(
                     Icons.arrow_forward,
@@ -219,6 +238,210 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
+}
+
+void _showDeleteBottomSheet(BuildContext context) {
+  final size = MediaQuery.of(context).size;
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.white,
+    builder: (BuildContext context) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Are you sure to delete?',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  width: size.width * 0.4,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      context.pushNamed(AppRoute.signInPage);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).surface,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Cancel',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).primary,
+                                fontWeight: FontWeight.w600)),
+                        SizedBox(
+                          width: 13,
+                        ),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).primary,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).surface,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: size.width * 0.48,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      context.pushNamed(AppRoute.signInPage);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).primary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Yes ',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).primary,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+void _showLogoutBottomSheet(BuildContext context) {
+  final size = MediaQuery.of(context).size;
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.white,
+    builder: (BuildContext context) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Are you sure to logout?',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  width: size.width * 0.4,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      context.pushNamed(AppRoute.signInPage);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).surface,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Cancel',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).primary,
+                                fontWeight: FontWeight.w600)),
+                        SizedBox(
+                          width: 13,
+                        ),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).primary,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).surface,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: size.width * 0.48,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      context.pushNamed(AppRoute.signInPage);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).primary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Yes Logout ',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).primary,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 class SettingsOption extends StatelessWidget {

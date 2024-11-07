@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
@@ -15,7 +16,7 @@ class UserBottomNavBar extends StatelessWidget {
   final List<Widget> _pages = [
     UserHomePage(),
     FindEventsPage(),
-    const Center(child: Text("QR Scanner Page")),
+    SellerQrPage(),
     EventDetailPage(),
     ProfilePage(),
   ];

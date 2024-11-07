@@ -227,7 +227,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                                             width: 24,
                                             child: Center(
                                                 child: SvgPicture.asset(
-                                              AppIcons.deleteIcon,
+                                              AppIcons.deleteIcon2,
                                               height: 12,
                                             )),
                                             decoration: BoxDecoration(

@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/features/user/home/model/event_mo
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
+import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
@@ -58,13 +59,19 @@ class UserHomePage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: const Color(0xFF6A1B9A),
         elevation: 0,
-        leading: IconButton(
-          icon: SvgPicture.asset(
-            AppIcons.menuIcon,
-            height: 15,
-            width: 15,
-          ),
-          onPressed: () {},
+        leading: Builder(
+          builder: (context) {
+            return IconButton(
+              icon: SvgPicture.asset(
+                AppIcons.menuIcon,
+                height: 15,
+                width: 15,
+              ),
+              onPressed: () {
+                Scaffold.of(context).openDrawer();
+              },
+            );
+          },
         ),
         actions: const [
           Padding(
@@ -76,6 +83,7 @@ class UserHomePage extends StatelessWidget {
           )
         ],
       ),
+      drawer: CustomDrawer(),
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -231,7 +239,9 @@ class UserHomePage extends StatelessWidget {
                     width: 10,
                   ),
                   TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.pushNamed(AppRoute.favouriteEventPage);
+                    },
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

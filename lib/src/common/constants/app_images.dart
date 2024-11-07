@@ -59,6 +59,12 @@ class AppImages {
   static String kfcBroast = 'assets/images/kfc_broast.png';
   static String desiBariyani = 'assets/images/desi_bariyani.png';
   static String chickenCurry = 'assets/images/chicken_curry.png';
+  static String cuponImage = 'assets/images/cupon.png';
+  static String masterCardImage = 'assets/images/master_card.png';
+  static String payPalImage = 'assets/images/pay_pal.png';
+  static String googleImage = 'assets/images/google.png';
+  static const String cardImage = 'assets/images/card.png';
+  static const String messageImage = 'assets/images/message.png';
 }
 
 class AppIcons {
@@ -67,7 +73,7 @@ class AppIcons {
   static String searchIcon = 'assets/icons/search_icon.svg';
   static String moreIcon = 'assets/icons/more_icon.svg';
   static String editIcon = 'assets/icons/edit_icon.svg';
-  static String deleteIcon = 'assets/icons/delet_icon.svg';
+  static String deleteIcon2 = 'assets/icons/delete_icon2.svg';
 
   static String bellIcon = 'assets/icons/bell_icon.svg';
   static String appleIcon = 'assets/icons/apple_icon.svg';
@@ -93,11 +99,15 @@ class AppIcons {
   static const String calenderIcon = 'assets/icons/calender_icon.svg';
   static const String notificationIcon = 'assets/icons/notification_icon.svg';
   static const String languageIcon = 'assets/icons/language_icon.svg';
-  // static const String deleteIcon = 'assets/icons/delete_icon.svg';
+  static const String deleteIcon1 = 'assets/icons/delet_icon.svg';
   static const String bookMarkIcon = 'assets/icons/book_mark.svg';
   static const String recipientIcon = 'assets/icons/recipent_icon.svg';
   static const String contactUsIcon = 'assets/icons/contact_us_icon.svg';
-  //
-
-  // static String  french = 'assets/icons/french.svg';
+  static const String termsConditionIcon =
+      'assets/icons/terms_condition_icon.svg';
+  static const String languageXaIcon = 'assets/icons/langu_a_icon.svg';
+  static const String logOutIcon = 'assets/icons/log_out_icon.svg';
+  static const String cuponIcon = 'assets/icons/coupon_icon.svg';
+  static const String cartIcon = 'assets/icons/cart_icon.svg';
+  static const String homeIcon = 'assets/icons/home_icon.svg';
 }

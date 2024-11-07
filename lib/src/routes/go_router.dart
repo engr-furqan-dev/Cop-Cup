@@ -19,11 +19,20 @@ import 'package:flutter_application_copcup/src/features/user/auth/pages/sig_in_m
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_in_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/add_new_card.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/check_out_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/my_cart_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/my_order_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/payement_method_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/favourite_event_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/transaction_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
@@ -169,16 +178,18 @@ class MyAppRouter {
             context: context, state: state, child: ContactUsPage()),
         path: '/${AppRoute.contactUsPage}',
       ),
-      // GoRoute(
-      //   name: AppRoute.editProfilePage,
-      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
-      //       context: context, state: state, child: EditProfilePage()),
-      //   path: '/${AppRoute.editProfilePage}',
-      //   name: AppRoute.sellerQrPage,
-      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
-      //       context: context, state: state, child: SellerQrPage()),
-      //   path: '/${AppRoute.sellerQrPage}',
-      // ),
+      GoRoute(
+        name: AppRoute.editProfilePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: EditProfilePage()),
+        path: '/${AppRoute.editProfilePage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerQrPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerQrPage()),
+        path: '/${AppRoute.sellerQrPage}',
+      ),
       GoRoute(
         name: AppRoute.sellerStockPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -196,6 +207,61 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: SellerOrderPage()),
         path: '/${AppRoute.sellerOrderPage}',
+      ),
+      GoRoute(
+        name: AppRoute.transactionPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: TransactionPage()),
+        path: '/${AppRoute.transactionPage}',
+      ),
+      //
+      GoRoute(
+        name: AppRoute.myCartPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: MyCartPage()),
+        path: '/${AppRoute.myCartPage}',
+      ),
+      GoRoute(
+        name: AppRoute.checkOutPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: CheckOutPage()),
+        path: '/${AppRoute.checkOutPage}',
+      ),
+      GoRoute(
+        name: AppRoute.payementMethodPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: PayementMethod()),
+        path: '/${AppRoute.payementMethodPage}',
+      ),
+      GoRoute(
+        name: AppRoute.addNewCardPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: AddNewCard()),
+        path: '/${AppRoute.addNewCardPage}',
+      ),
+      GoRoute(
+        name: AppRoute.trackOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: TrackOrder()),
+        path: '/${AppRoute.trackOrderPage}',
+      ),
+      GoRoute(
+        name: AppRoute.myOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: MyOrderPage()),
+        path: '/${AppRoute.myOrderPage}',
+      ),
+      GoRoute(
+        name: AppRoute.allOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: AllOrdersPage()),
+        path: '/${AppRoute.allOrderPage}',
+      ),
+      GoRoute(
+        name: AppRoute.favouriteEventPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: FavoritesEventsPage()),
+        path: '/${AppRoute.favouriteEventPage}',
       ),
     ],
     errorPageBuilder: (context, state) {
@@ -240,6 +306,9 @@ class AppRoute {
   static const String sellerCreatePin = 'sellerCreatePin';
   static const String sellerCreatePassword = 'sellerCreatePassword';
   static const String sellerHomePage = 'sellerHomePage';
+
+  ///home
+  static const String favouriteEventPage = 'favouriteEventPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';
   // profile
@@ -247,9 +316,18 @@ class AppRoute {
   static const String termsConditionPage = 'termsConditionPage';
   static const String contactUsPage = 'contactUsPage';
   static const String editProfilePage = 'editProfilePage';
-
+  static const String transactionPage = 'transactionPage';
+//seller
   static const String sellerQrPage = 'sellerQrPage';
   static const String sellerStockPage = 'sellerStockPage';
   static const String sellerCategoryPage = 'sellerCategoryPage';
   static const String sellerOrderPage = 'sellerOrderPage';
+  // calender
+  static const String myCartPage = 'myCartPage';
+  static const String checkOutPage = 'checkOutPage';
+  static const String payementMethodPage = 'payementMethodPage';
+  static const String addNewCardPage = 'addNewCardPage';
+  static const String trackOrderPage = 'trackOrderPage';
+  static const String myOrderPage = 'myOrderPage';
+  static const String allOrderPage = 'allOrderPage';
 }
