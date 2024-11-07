@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/seller_food_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
 
@@ -373,7 +374,7 @@ class SellerHomePage extends StatelessWidget {
                           context: context,
                           builder: (context) => Center(
                             child: CustomContainer(
-                              height: m.height * 0.7,
+                              height: m.height * 0.67,
                               width: m.width * 0.9,
                               borderRadius: 24,
                               color: colorScheme(context).surface,
@@ -382,7 +383,7 @@ class SellerHomePage extends StatelessWidget {
                                 child: Column(
                                   children: [
                                     SizedBox(
-                                      height: 15,
+                                      height: 10,
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -406,9 +407,14 @@ class SellerHomePage extends StatelessWidget {
                                               child: Image.asset(
                                                 AppImages.cancleImage,
                                                 height: 25,
+                                                color: colorScheme(context)
+                                                    .onSurface,
                                               ),
                                             )
                                           ]),
+                                    ),
+                                    SizedBox(
+                                      height: 10,
                                     ),
                                     Row(children: [
                                       SizedBox(
@@ -470,7 +476,7 @@ class SellerHomePage extends StatelessWidget {
                                       )
                                     ]),
                                     SizedBox(
-                                      height: 50,
+                                      height: 20,
                                     ),
                                     Row(
                                       crossAxisAlignment:
@@ -675,7 +681,9 @@ class SellerHomePage extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    Spacer(),
+                                    SizedBox(
+                                      height: 25,
+                                    ),
                                     CustomButton(
                                       text: 'Accept Order',
                                       onPressed: () {},
@@ -688,6 +696,10 @@ class SellerHomePage extends StatelessWidget {
                                       height: 10,
                                     ),
                                     CustomButton(
+                                      boxShadow: [
+                                        BoxShadow(
+                                            color: colorScheme(context).surface)
+                                      ],
                                       text: 'Decline Order',
                                       onPressed: () {},
                                       borderColor:

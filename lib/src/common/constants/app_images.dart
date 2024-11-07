@@ -56,10 +56,28 @@ class AppImages {
   static String kfcBroast = 'assets/images/kfc_broast.png';
   static String desiBariyani = 'assets/images/desi_bariyani.png';
   static String chickenCurry = 'assets/images/chicken_curry.png';
+  static String nikeSneakers = 'assets/images/nike_sneakers.png';
 }
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String sellerHome = 'assets/icons/seller_home.svg';
+  static String sellerHomeOutline = 'assets/icons/seller_home_fill.svg';
+  static String sellerOrder = 'assets/icons/seller_order.svg';
+  static String sellerOrderOutline = 'assets/icons/seller_order_fill.svg';
+  static String sellerProfile = 'assets/icons/seller_profile.svg';
+
+  static String sellerLanguageIcon = 'assets/icons/seller_language_icon.svg';
+  static String sellerHelpIcon = 'assets/icons/seller_help_icon.svg';
+  static String sellerPrivacyIcon = 'assets/icons/seller_privacy_icon.svg';
+  static String sellerApplicationIcon =
+      'assets/icons/seller_application_icon.svg';
+
+  static String sellerProfileOutline =
+      'assets/icons/seller_profile_outline.svg';
+  static String sellerStock = 'assets/icons/seller_stock.svg';
+  static String sellerStockOutline = 'assets/icons/seller_stock_fill.svg';
+
   static String backIcon = 'assets/icons/back_icon.svg';
   static String searchIcon = 'assets/icons/search_icon.svg';
   static String moreIcon = 'assets/icons/more_icon.svg';

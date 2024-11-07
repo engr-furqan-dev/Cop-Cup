@@ -8,10 +8,12 @@ import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
@@ -27,7 +29,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.sellerOrderPage}',
+    initialLocation: '/${AppRoute.sellerBottomBar}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -164,6 +166,18 @@ class MyAppRouter {
             context: context, state: state, child: SellerOrderPage()),
         path: '/${AppRoute.sellerOrderPage}',
       ),
+      GoRoute(
+        name: AppRoute.sellerBottomBar,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerBottomBar()),
+        path: '/${AppRoute.sellerBottomBar}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerSettingPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerSettingPage()),
+        path: '/${AppRoute.sellerSettingPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -212,4 +226,6 @@ class AppRoute {
   static const String sellerStockPage = 'sellerStockPage';
   static const String sellerCategoryPage = 'sellerCategoryPage';
   static const String sellerOrderPage = 'sellerOrderPage';
+  static const String sellerBottomBar = 'sellerBottomBar';
+  static const String sellerSettingPage = 'sellerSettingPage';
 }

@@ -6,8 +6,11 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class SellerStockPage extends StatefulWidget {
   SellerStockPage({super.key});
@@ -89,6 +92,11 @@ class _SellerStockPageState extends State<SellerStockPage> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     CustomContainer(
+                      onTap: () {
+                        if (index == 3) {
+                          context.pushNamed(AppRoute.sellerCategoryPage);
+                        }
+                      },
                       height: 73,
                       width: 75,
                       borderRadius: 5,
