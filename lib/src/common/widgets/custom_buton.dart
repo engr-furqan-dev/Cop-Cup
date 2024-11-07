@@ -11,6 +11,10 @@ class CustomButton extends StatelessWidget {
   final double height;
   final Color? arrowCircleColor;
   final Color? iconColor;
+  final Color? borderColor;
+  final double? arrowCircleRadius;
+
+  final List<BoxShadow>? boxShadow;
 
   const CustomButton({
     this.iconColor,
@@ -21,6 +25,9 @@ class CustomButton extends StatelessWidget {
     this.textColor = Colors.white,
     required this.onPressed,
     this.height = 65.0,
+    this.borderColor,
+    this.boxShadow,
+    this.arrowCircleRadius,
   }) : super(key: key);
 
   @override
@@ -29,12 +36,15 @@ class CustomButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                  color: colorScheme(context).onSurface.withOpacity(.30),
-                  offset: Offset(1, 2),
-                  blurRadius: 8)
-            ],
+            boxShadow: boxShadow ??
+                [
+                  BoxShadow(
+                      color: colorScheme(context).onSurface.withOpacity(.30),
+                      offset: Offset(1, 2),
+                      blurRadius: 8)
+                ],
+            border: Border.all(
+                color: borderColor ?? colorScheme(context).secondary, width: 1),
             color: backgroundColor ?? colorScheme(context).primary,
             borderRadius: BorderRadius.circular(30)),
         width: double.infinity,
@@ -52,8 +62,9 @@ class CustomButton extends StatelessWidget {
                       color: textColor ?? colorScheme(context).surface,
                       fontWeight: FontWeight.w600)),
               CircleAvatar(
-                radius: 23,
-                backgroundColor: colorScheme(context).onSecondary,
+                radius: arrowCircleRadius ?? 23,
+                backgroundColor:
+                    arrowCircleColor ?? colorScheme(context).onSecondary,
                 child: Center(
                   child: Icon(
                     Icons.arrow_forward,
