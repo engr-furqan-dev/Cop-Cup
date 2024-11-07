@@ -6,7 +6,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/seller_food_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -77,8 +76,8 @@ class SellerHomePage extends StatelessWidget {
                                 ],
                               ),
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8.0),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 10.0, horizontal: 8),
                                 child: Text(
                                   'Hey Sayef!',
                                   style: textTheme(context)
@@ -87,14 +86,19 @@ class SellerHomePage extends StatelessWidget {
                                           color: colorScheme(context).surface),
                                 ),
                               ),
-                              Text(
-                                'What you wanna \nto do as Seller?',
-                                style: textTheme(context)
-                                    .headlineLarge
-                                    ?.copyWith(
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8.0),
+                                child: Text(
+                                  'What you wanna \nto do as Seller?',
+                                  style: textTheme(context)
+                                      .headlineLarge
+                                      ?.copyWith(
                                         color: colorScheme(context).surface,
                                         fontWeight: FontWeight.w600,
-                                        fontSize: 30),
+                                        fontSize: 28,
+                                      ),
+                                ),
                               ),
                             ],
                           ),
@@ -373,7 +377,7 @@ class SellerHomePage extends StatelessWidget {
                           context: context,
                           builder: (context) => Center(
                             child: CustomContainer(
-                              height: m.height * 0.7,
+                              height: m.height * 0.67,
                               width: m.width * 0.9,
                               borderRadius: 24,
                               color: colorScheme(context).surface,
@@ -382,7 +386,7 @@ class SellerHomePage extends StatelessWidget {
                                 child: Column(
                                   children: [
                                     SizedBox(
-                                      height: 15,
+                                      height: 10,
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -406,9 +410,14 @@ class SellerHomePage extends StatelessWidget {
                                               child: Image.asset(
                                                 AppImages.cancleImage,
                                                 height: 25,
+                                                color: colorScheme(context)
+                                                    .onSurface,
                                               ),
                                             )
                                           ]),
+                                    ),
+                                    SizedBox(
+                                      height: 10,
                                     ),
                                     Row(children: [
                                       SizedBox(
@@ -470,7 +479,7 @@ class SellerHomePage extends StatelessWidget {
                                       )
                                     ]),
                                     SizedBox(
-                                      height: 50,
+                                      height: 20,
                                     ),
                                     Row(
                                       crossAxisAlignment:
@@ -675,7 +684,9 @@ class SellerHomePage extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    Spacer(),
+                                    SizedBox(
+                                      height: 25,
+                                    ),
                                     CustomButton(
                                       text: 'Accept Order',
                                       onPressed: () {},
@@ -688,6 +699,10 @@ class SellerHomePage extends StatelessWidget {
                                       height: 10,
                                     ),
                                     CustomButton(
+                                      boxShadow: [
+                                        BoxShadow(
+                                            color: colorScheme(context).surface)
+                                      ],
                                       text: 'Decline Order',
                                       onPressed: () {},
                                       borderColor:
@@ -769,19 +784,21 @@ class SellerHomePage extends StatelessWidget {
                                             ?.copyWith(
                                                 color: colorScheme(context)
                                                     .onSurface
-                                                    .withOpacity(.5)),
+                                                    .withOpacity(.5),
+                                                fontSize: 13),
                                       ),
                                       CustomContainer(
                                         borderRadius: 50,
                                         color: colorScheme(context).secondary,
                                         padding: EdgeInsets.symmetric(
-                                            horizontal: 10, vertical: 2),
+                                            horizontal: 10, vertical: 1.5),
                                         child: Text('Accept',
                                             style: textTheme(context)
                                                 .bodyMedium
                                                 ?.copyWith(
                                                     color: colorScheme(context)
-                                                        .surface)),
+                                                        .surface,
+                                                    fontSize: 13)),
                                       )
                                     ])
                               ],
