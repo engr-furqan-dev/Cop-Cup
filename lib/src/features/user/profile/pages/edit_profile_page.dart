@@ -66,7 +66,7 @@ class EditProfilePage extends StatelessWidget {
                               backgroundImage: profileImage != null
                                   ? FileImage(profileImage) as ImageProvider
                                   : NetworkImage(
-                                      'https://example.com/profile.jpg'), // Default image URL
+                                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s'), // Default image URL
                             );
                           },
                         ),
