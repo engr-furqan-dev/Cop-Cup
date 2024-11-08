@@ -5,11 +5,13 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
+  final Widget? action;
   final Function()? onLeadingPressed;
 
   const CustomAppBar({
     Key? key,
     required this.title,
+    this.action,
     this.onLeadingPressed,
   }) : super(key: key);
 
@@ -35,6 +37,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           onPressed: onLeadingPressed,
         ),
+        actions: action != null ? [action!] : null,
       ),
     );
   }

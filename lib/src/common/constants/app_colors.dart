@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class AppColor {
-  static Color appYellow = const Color(0xFFF1B207);
+  static Color appYellow = const Color(0xFFFFC727);
   static Color appGreyColor = const Color(0xff545454);
   static Color appGreenColor = const Color(0xff167F71);
   static Color switchColor = const Color(0xff6262628F);
@@ -12,6 +12,7 @@ class AppColor {
   static Color kellyGreen = const Color(0xff28B446);
   static Color settingIconColor = const Color(0xffe7e7e7);
   static Color textFieldHintColor = const Color(0xffE4E4E4);
+  static Color greenish = const Color(0xff10B981);
 
   static Color orderBarColor = const Color(0xfff4f4f4);
   static Color lightOrange = const Color(0xffE95322);

@@ -3,13 +3,14 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
+
+import '../../../responsible/pages/responsible_home_page.dart';
 
 class SellerBottomBar extends StatelessWidget {
   SellerBottomBar({super.key});
@@ -70,7 +71,7 @@ class SellerBottomBar extends StatelessWidget {
     'Profile',
   ];
   final List<Widget> _pages = [
-    SellerHomePage(),
+    ResponsibleHomePage(),
     SellerStockPage(),
     SellerQrPage(),
     SellerOrderPage(),

@@ -3,12 +3,15 @@ class AppImages {
   static String splashImage = 'assets/images/splash.png';
   static String getStartedImage = 'assets/images/get_started.png';
   static String userImage = 'assets/images/user.png';
+  static String gPick = 'assets/images/g_pic.png';
   static String professionalImage = 'assets/images/professional.png';
   static String purpleLogo = 'assets/images/purple_logo.png';
+  static String personPic = 'assets/images/persons.png';
   static String usFlag = 'assets/images/us_flag.png';
   static String franceFlag = 'assets/images/france_flag.png';
   static String vectorImage = 'assets/images/sigin_method_vector.png';
   static String successOtpImage = 'assets/images/success_otp.png';
+  static String cPick = 'assets/images/c_pic.png';
   static String festivalsImage = 'assets/images/festival.png';
   static String carnivalsImage = 'assets/images/carnival.png';
   static String nightClubsImage = 'assets/images/night_club.png';
@@ -16,6 +19,7 @@ class AppImages {
   static String cardImage = 'assets/images/card_image.png';
 
   static String artShowsImage = 'assets/images/art_shows.png';
+  static String linkDin = 'assets/images/link_din.png';
   static String culturalEvensImage = 'assets/images/culture_events.png';
   static String outDoorEvents = 'assets/images/out_door_events.png';
   static String workShopsEvents = 'assets/images/work_shops.png';
@@ -66,9 +70,11 @@ class AppImages {
   static String masterCardImage = 'assets/images/master_card.png';
   static String payPalImage = 'assets/images/pay_pal.png';
   static String googleImage = 'assets/images/google.png';
-  static const String cardImage = 'assets/images/card.png';
+  // static const String cardImage = 'assets/images/card.png';
   static const String messageImage = 'assets/images/message.png';
   static String nikeSneakers = 'assets/images/nike_sneakers.png';
+
+  // static String alcholImage = 'assets/images/alchole.png';
 }
 
 class AppIcons {
@@ -100,6 +106,8 @@ class AppIcons {
   static String sellerOrder = 'assets/icons/seller_order.svg';
   static String sellerOrderOutline = 'assets/icons/seller_order_fill.svg';
   static String sellerProfile = 'assets/icons/seller_profile.svg';
+  static String clipCircle = 'assets/icons/circle_icon.svg';
+  static String clipSecondCircle = 'assets/icons/clip_second_circle.svg';
 
   static String sellerLanguageIcon = 'assets/icons/seller_language_icon.svg';
   static String sellerHelpIcon = 'assets/icons/seller_help_icon.svg';
@@ -161,4 +169,11 @@ class AppIcons {
   static const String privacyIcon = 'assets/icons/privacy_icon.svg';
   static const String callIcon = 'assets/icons/call_icon.svg';
   static const String settingsIcon = 'assets/icons/settings_icon.svg';
+  // static const String bookMarkIcon = 'assets/icons/book_mark.svg';
+  // static const String recipientIcon = 'assets/icons/recipent_icon.svg';
+  // static const String contactUsIcon = 'assets/icons/contact_us_icon.svg';
+  static const String uploadIcon = 'assets/icons/upload_icon.svg';
+  //
+
+  // static String  french = 'assets/icons/french.svg';
 }

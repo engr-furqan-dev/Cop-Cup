@@ -44,7 +44,7 @@ class CustomButton extends StatelessWidget {
                       blurRadius: 8)
                 ],
             border: Border.all(
-                color: borderColor ?? colorScheme(context).primary, width: 1),
+                color: borderColor ?? colorScheme(context).secondary, width: 1),
             color: backgroundColor ?? colorScheme(context).primary,
             borderRadius: BorderRadius.circular(30)),
         width: double.infinity,

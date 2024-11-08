@@ -52,6 +52,16 @@ import 'package:flutter_application_copcup/src/features/user/profile/pages/trans
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
+
+import '../features/responsible/pages/responsible_add_category.dart';
+import '../features/responsible/pages/responsible_bottom_bar.dart';
+import '../features/responsible/pages/responsible_category_page.dart';
+import '../features/responsible/pages/responsible_chat_page.dart';
+import '../features/responsible/pages/responsible_create_item.dart';
+import '../features/responsible/pages/responsible_home_page.dart';
+import '../features/responsible/pages/responsible_manage_category_page.dart';
+import '../features/responsible/pages/responsible_stock.dart';
+import '../features/responsible/pages/responsible_support_request_page.dart';
 import '../features/user/auth/pages/change_password_page.dart';
 import 'error_route.dart';
 
@@ -375,7 +385,70 @@ class MyAppRouter {
         name: AppRoute.selectCardPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: SelectCardPage()),
-        path: '/${AppRoute.selectCardPage}',
+        path: '/${AppRoute.selectCardPage}',),
+        GoRoute(
+        name: AppRoute.responsibleHomePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleHomePage()),
+        path: '/${AppRoute.responsibleHomePage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleStock,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleStock()),
+        path: '/${AppRoute.responsibleStock}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleBottomBar,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleBottomBar()),
+        path: '/${AppRoute.responsibleBottomBar}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleCategoryPage()),
+        path: '/${AppRoute.responsibleCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleManageCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: ResponsibleManageCategoryPage()),
+        path: '/${AppRoute.responsibleManageCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleCreateItemPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleCreateItemPage()),
+        path: '/${AppRoute.responsibleCreateItemPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleAddCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: ResponsibleAddCategoryPage()),
+        path: '/${AppRoute.responsibleAddCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleSupportRequestPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleSupportRequestPage(),
+        ),
+        path: '/${AppRoute.responsibleSupportRequestPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleChatPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleChatPage(),
+        ),
+        path: '/${AppRoute.responsibleChatPage}',
       ),
     ],
     errorPageBuilder: (context, state) {
@@ -399,6 +472,7 @@ class AppRoute {
   static const String getStartedPage = 'getStartedPage';
   static const String roleSelectionPage = 'roleSelectionPage';
   static const String chooseLanguagePage = 'chooseLanguagePage';
+
 //User Section
   // auth section
   static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
@@ -414,6 +488,7 @@ class AppRoute {
 
   ///
   static const String allCatagoriesPage = 'allCatagoriesPage';
+
   //_______________________Seller routes
   static const String sellerGetStarted = 'sellerGetStarted';
   static const String sellerSignIn = 'sellerSignIn';
@@ -426,6 +501,7 @@ class AppRoute {
   static const String searchPage = 'searchPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';
+
   // profile
   static const String notificationsPage = 'notificationsPage';
   static const String termsConditionPage = 'termsConditionPage';
@@ -433,6 +509,7 @@ class AppRoute {
   static const String editProfilePage = 'editProfilePage';
   static const String transactionPage = 'transactionPage';
 //seller
+
   static const String sellerQrPage = 'sellerQrPage';
   static const String sellerStockPage = 'sellerStockPage';
   static const String sellerCategoryPage = 'sellerCategoryPage';
@@ -460,4 +537,19 @@ class AppRoute {
   static const String cardPage = 'cardPage';
   static const String moneyTransferPage = 'moneyTransferPage';
   static const String selectCardPage = 'selectCardPage';
+
+  //Responsible
+  static const String responsibleHomePage = 'responsible-home-page';
+  static const String responsibleStock = 'responsible-stock';
+  static const String responsibleBottomBar = 'responsible-bottom-bar';
+  static const String responsibleCategoryPage = 'responsible-category_page';
+  static const String responsibleManageCategoryPage =
+      'responsible-manage-category-page';
+  static const String responsibleCreateItemPage =
+      'responsible-create-item-page';
+  static const String responsibleAddCategoryPage =
+      'responsible-add-category_page';
+  static const String responsibleSupportRequestPage =
+      'responsible-support-request-page';
+  static const String responsibleChatPage = 'responsible-chat_page';
 }
