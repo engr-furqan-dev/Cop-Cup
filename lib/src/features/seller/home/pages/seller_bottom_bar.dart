@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
@@ -18,15 +19,30 @@ class SellerBottomBar extends StatelessWidget {
     final navigationProvider = Provider.of<SellerHomeProvider>(context);
     bool isActive = navigationProvider.currentIndex == index;
 
-    return IconButton(
-      icon: SvgPicture.asset(
-        isActive ? activeIcons[index] : inactiveIcons[index],
-        width: 24,
-        height: 24,
-      ),
-      onPressed: () {
-        navigationProvider.setCurrentIndex(index);
-      },
+    return Column(
+      children: [
+        SizedBox(
+          height: 20,
+        ),
+        GestureDetector(
+          child: SvgPicture.asset(
+            isActive ? activeIcons[index] : inactiveIcons[index],
+            width: 24,
+            height: 24,
+          ),
+          onTap: () {
+            navigationProvider.setCurrentIndex(index);
+          },
+        ),
+        Text(
+          bottomBarText[index],
+          style: textTheme(context).labelSmall?.copyWith(
+              fontSize: 8,
+              color: isActive
+                  ? colorScheme(context).surface
+                  : AppColor.appGreyColor.withOpacity(.75)),
+        ),
+      ],
     );
   }
 
@@ -44,6 +60,14 @@ class SellerBottomBar extends StatelessWidget {
     AppIcons.qrIcon,
     AppIcons.sellerOrderOutline,
     AppIcons.sellerProfileOutline,
+  ];
+
+  final List<String> bottomBarText = [
+    'Home',
+    'Stocks',
+    '',
+    'Orders',
+    'Profile',
   ];
   final List<Widget> _pages = [
     SellerHomePage(),
@@ -69,14 +93,18 @@ class SellerBottomBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Consumer(
-                  builder: (context, value, child) => Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  builder: (context, value, child) => Column(
                     children: [
-                      _buildNavBarItem(context, index: 0),
-                      _buildNavBarItem(context, index: 1),
-                      const SizedBox(width: 60),
-                      _buildNavBarItem(context, index: 3),
-                      _buildNavBarItem(context, index: 4),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          _buildNavBarItem(context, index: 0),
+                          _buildNavBarItem(context, index: 1),
+                          const SizedBox(width: 60),
+                          _buildNavBarItem(context, index: 3),
+                          _buildNavBarItem(context, index: 4),
+                        ],
+                      ),
                     ],
                   ),
                 ),

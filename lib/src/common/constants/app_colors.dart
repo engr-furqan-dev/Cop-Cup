@@ -11,6 +11,7 @@ class AppColor {
   static Color naviBlueColor = const Color(0xff202244);
   static Color kellyGreen = const Color(0xff28B446);
   static Color settingIconColor = const Color(0xffe7e7e7);
+  static Color textFieldHintColor = const Color(0xffE4E4E4);
 
   static Color orderBarColor = const Color(0xfff4f4f4);
   static Color lightOrange = const Color(0xffE95322);
@@ -19,6 +20,7 @@ class AppColor {
   static Color darkGreyColor = const Color(0xff32343E);
   static Color redColor = const Color(0xffFF1A1A);
 
+  static Color paymentShadowColor = const Color(0xff32324714);
   static Color categoryColor = const Color(0xfff5f5f5);
   static Color darkBrown = const Color(0xff391713);
 }
