@@ -9,10 +9,20 @@ class SellerHomeProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  int _categoryIndex = 0;
+  int _categoryIndex = -1;
   int get categoryIndex => _categoryIndex;
   void selectedCategory(index) {
     _categoryIndex = index;
+    notifyListeners();
+  }
+
+  //_____________________Btm BAr_________________________
+  int _currentIndex = 0;
+
+  int get currentIndex => _currentIndex;
+
+  void setCurrentIndex(int index) {
+    _currentIndex = index;
     notifyListeners();
   }
 }

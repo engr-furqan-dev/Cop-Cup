@@ -153,7 +153,7 @@ class SellerCreatePasswordPage extends StatelessWidget {
                 text: 'Continue',
                 onPressed: () {
                   if (_formkey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.sellerHomePage);
+                    context.pushNamed(AppRoute.sellerBottomBar);
                   }
                 },
                 iconColor: colorScheme(context).secondary,

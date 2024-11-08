@@ -101,8 +101,8 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                             borderRadius: BorderRadius.circular(8),
                             child: Image.network(
                               'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg', // Replace with actual image URL
-                              width: 110,
-                              height: 80,
+                              width: 80,
+                              height: 75,
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -117,7 +117,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                     Text(
                                       'Nike Sneakers',
                                       style: textTheme(context)
-                                          .titleMedium
+                                          .titleSmall
                                           ?.copyWith(
                                               color: colorScheme(context)
                                                   .onSurface,
@@ -228,7 +228,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                       CustomContainer(
                                         onTap: () {},
                                         height: 26,
-                                        width: 121,
+                                        width: 90,
                                         color: colorScheme(context).primary,
                                         borderRadius: 100,
                                         child: Center(
@@ -246,7 +246,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                       CustomContainer(
                                         onTap: () {},
                                         height: 26,
-                                        width: 100,
+                                        width: 90,
                                         color: colorScheme(context).surface,
                                         borderColor:
                                             colorScheme(context).primary,
@@ -304,29 +304,28 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                         ],
                       ),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: Image.network(
                               'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg', // Replace with actual image URL
-                              width: 110,
-                              height: 80,
+                              width: 90,
+                              height: 75,
                               fit: BoxFit.cover,
                             ),
                           ),
-                          const SizedBox(width: 12),
                           Expanded(
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
                                     Text(
                                       'Nike Sneakers',
                                       style: textTheme(context)
-                                          .titleMedium
+                                          .titleSmall
                                           ?.copyWith(
                                               color: colorScheme(context)
                                                   .onSurface,
@@ -334,72 +333,74 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                               fontSize: 16,
                                               letterSpacing: 0.0),
                                     ),
+                                    Text(
+                                      '29 Nov,01:20 pm ',
+                                      style: textTheme(context)
+                                          .labelMedium
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w500,
+                                              letterSpacing: 0.0),
+                                    ),
                                   ],
                                 ),
                                 Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
                                   children: [
-                                    Container(
-                                      height: 12,
-                                      width: 12,
-                                      child: Icon(
-                                        Icons.check,
-                                        size: 10,
-                                        color: AppColor.lightOrange,
-                                      ),
-                                      decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                              color: AppColor.lightOrange)),
-                                    ),
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      'Order Cancel',
-                                      style: textTheme(context)
-                                          .bodyLarge
-                                          ?.copyWith(
+                                    Row(
+                                      children: [
+                                        Container(
+                                          height: 12,
+                                          width: 12,
+                                          child: Icon(
+                                            Icons.check,
+                                            size: 10,
                                             color: AppColor.lightOrange,
-                                            fontWeight: FontWeight.w300,
                                           ),
+                                          decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              border: Border.all(
+                                                  color: AppColor.lightOrange)),
+                                        ),
+                                        SizedBox(
+                                          width: 3,
+                                        ),
+                                        Text(
+                                          'Order Cancel',
+                                          style: textTheme(context)
+                                              .bodyLarge
+                                              ?.copyWith(
+                                                color: AppColor.lightOrange,
+                                                fontWeight: FontWeight.w300,
+                                              ),
+                                        ),
+                                      ],
                                     ),
+                                    Row(children: [
+                                      Text('2 items',
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .primary,
+                                                  fontSize: 8.5,
+                                                  fontWeight: FontWeight.w500)),
+                                      Text(
+                                        '\$50.00',
+                                        style: textTheme(context)
+                                            .bodyLarge
+                                            ?.copyWith(
+                                              color: colorScheme(context).error,
+                                            ),
+                                      ),
+                                    ]),
                                   ],
                                 ),
                               ],
                             ),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Text(
-                                '29 Nov, 01:20 pm ',
-                                style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context).onSurface,
-                                    fontWeight: FontWeight.w500,
-                                    letterSpacing: 0.0),
-                              ),
-                              Row(children: [
-                                Text('2 items',
-                                    style: textTheme(context)
-                                        .bodySmall
-                                        ?.copyWith(
-                                            color: colorScheme(context).primary,
-                                            fontSize: 8.5,
-                                            fontWeight: FontWeight.w500)),
-                                SizedBox(
-                                  height: 5,
-                                ),
-                                Text(
-                                  '\$50.00',
-                                  style:
-                                      textTheme(context).titleMedium?.copyWith(
-                                            color: colorScheme(context).error,
-                                          ),
-                                ),
-                              ]),
-                              const SizedBox(height: 8),
-                            ],
-                          ),
+                          )
                         ],
                       ),
                     );
@@ -483,8 +484,8 @@ class OrderItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -503,19 +504,19 @@ class OrderItemCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             child: Image.network(
               'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg', // Replace with actual image URL
-              width: 110,
-              height: 80,
+              width: 85,
+              height: 75,
               fit: BoxFit.cover,
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 5),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Nike Sneakers',
-                  style: textTheme(context).titleMedium?.copyWith(
+                  style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w600),
                 ),
@@ -531,8 +532,6 @@ class OrderItemCard extends StatelessWidget {
                     Icon(Icons.star, color: Colors.orange, size: 16),
                     Icon(Icons.star, color: Colors.orange, size: 16),
                     Icon(Icons.star, color: Colors.orange, size: 16),
-                    Icon(Icons.star_half, color: Colors.orange, size: 16),
-                    SizedBox(width: 4),
                     Text(
                       'Upto 33% off',
                       style: TextStyle(color: Colors.red, fontSize: 5),
@@ -540,15 +539,13 @@ class OrderItemCard extends StatelessWidget {
                   ],
                 ),
                 Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Text(
                       '\$34.00 ',
                       style: textTheme(context).bodySmall?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontWeight: FontWeight.w500),
-                    ),
-                    SizedBox(
-                      width: 30,
                     ),
                     Text(
                       '\$64.00',

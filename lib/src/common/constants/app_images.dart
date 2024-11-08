@@ -65,10 +65,42 @@ class AppImages {
   static String googleImage = 'assets/images/google.png';
   static const String cardImage = 'assets/images/card.png';
   static const String messageImage = 'assets/images/message.png';
+  static String nikeSneakers = 'assets/images/nike_sneakers.png';
 }
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String galleryIcon = 'assets/icons/gallery_icon.svg';
+  static String sellerNotificationProfile =
+      'assets/icons/seller_noti_profile.svg';
+
+  static String fillBellIcon = 'assets/icons/fill_bell.svg';
+  static String sellerContactUsIcon = 'assets/icons/seller_contact_us.svg';
+
+  static String notificationLanguageIcon =
+      'assets/icons/notification_language.svg';
+
+  static String sellerHome = 'assets/icons/seller_home.svg';
+
+  static String sellerDiscount = 'assets/icons/seller_discount.svg';
+  static String sellerSetup = 'assets/icons/seller_setup.svg';
+
+  static String sellerHomeOutline = 'assets/icons/seller_home_fill.svg';
+  static String sellerOrder = 'assets/icons/seller_order.svg';
+  static String sellerOrderOutline = 'assets/icons/seller_order_fill.svg';
+  static String sellerProfile = 'assets/icons/seller_profile.svg';
+
+  static String sellerLanguageIcon = 'assets/icons/seller_language_icon.svg';
+  static String sellerHelpIcon = 'assets/icons/seller_help_icon.svg';
+  static String sellerPrivacyIcon = 'assets/icons/seller_privacy_icon.svg';
+  static String sellerApplicationIcon =
+      'assets/icons/seller_application_icon.svg';
+
+  static String sellerProfileOutline =
+      'assets/icons/seller_profile_outline.svg';
+  static String sellerStock = 'assets/icons/seller_stock.svg';
+  static String sellerStockOutline = 'assets/icons/seller_stock_fill.svg';
+
   static String backIcon = 'assets/icons/back_icon.svg';
   static String searchIcon = 'assets/icons/search_icon.svg';
   static String moreIcon = 'assets/icons/more_icon.svg';
@@ -110,4 +142,12 @@ class AppIcons {
   static const String cuponIcon = 'assets/icons/coupon_icon.svg';
   static const String cartIcon = 'assets/icons/cart_icon.svg';
   static const String homeIcon = 'assets/icons/home_icon.svg';
+  static const String generalInfoIcon = 'assets/icons/info_icon.svg';
+  static const String timerIcon = 'assets/icons/timer_icon.svg';
+  static const String shareIcon = 'assets/icons/share_icon.svg';
+  static const String cookieIcon = 'assets/icons/cookie_icon.svg';
+  static const String favouriteIcon = 'assets/icons/favourite_icon.svg';
+  static const String privacyIcon = 'assets/icons/privacy_icon.svg';
+  static const String callIcon = 'assets/icons/call_icon.svg';
+  static const String settingsIcon = 'assets/icons/settings_icon.svg';
 }

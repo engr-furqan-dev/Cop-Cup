@@ -12,6 +12,8 @@ class CustomButton extends StatelessWidget {
   final Color? arrowCircleColor;
   final Color? iconColor;
   final Color? borderColor;
+  final double? arrowCircleRadius;
+
   final List<BoxShadow>? boxShadow;
 
   const CustomButton({
@@ -25,6 +27,7 @@ class CustomButton extends StatelessWidget {
     this.height = 65.0,
     this.borderColor,
     this.boxShadow,
+    this.arrowCircleRadius,
   }) : super(key: key);
 
   @override
@@ -59,7 +62,7 @@ class CustomButton extends StatelessWidget {
                       color: textColor ?? colorScheme(context).surface,
                       fontWeight: FontWeight.w600)),
               CircleAvatar(
-                radius: 23,
+                radius: arrowCircleRadius ?? 23,
                 backgroundColor:
                     arrowCircleColor ?? colorScheme(context).onSecondary,
                 child: Center(

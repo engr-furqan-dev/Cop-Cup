@@ -13,7 +13,7 @@ class SellerQrPage extends StatelessWidget {
         appBar: CustomAppBar(
           title: '',
           onLeadingPressed: () {
-            Navigator.pop(context);
+            Navigator.of(context).pop();
           },
         ),
         body: Center(

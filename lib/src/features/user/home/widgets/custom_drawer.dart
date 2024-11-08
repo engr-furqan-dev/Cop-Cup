@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomDrawer extends StatelessWidget {
   @override
@@ -41,64 +46,78 @@ class CustomDrawer extends StatelessWidget {
               padding: EdgeInsets.zero,
               children: [
                 DrawerItem(
-                  icon: Icons.home,
+                  svgImage: AppIcons.homeIcon,
                   text: 'Home',
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(AppRoute.userBottomNavBar);
+                  },
                 ),
                 DrawerItem(
-                  icon: Icons.search,
+                  svgImage: AppIcons.searchIcon,
                   text: 'Search Event',
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(AppRoute.searchPage);
+                  },
                 ),
                 DrawerItem(
-                  icon: Icons.info,
+                  svgImage: AppIcons.generalInfoIcon,
                   text: 'General Information',
                   onTap: () {},
                 ),
                 DrawerItem(
-                  icon: Icons.cookie,
+                  svgImage: AppIcons.cookieIcon,
                   text: 'Cookie Management',
                   onTap: () {},
                 ),
                 DrawerItem(
-                  icon: Icons.shopping_cart,
+                  svgImage: AppIcons.timerIcon,
                   text: 'Add My Orders',
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(AppRoute.myOrderPage);
+                  },
                 ),
                 DrawerItem(
-                  icon: Icons.person_add,
+                  svgImage: AppIcons.shareIcon,
                   text: 'Invite Friends',
                   onTap: () {},
                 ),
                 DrawerItem(
-                  icon: Icons.notifications,
+                  svgImage: AppIcons.notificationIcon,
                   text: 'Notifications',
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(AppRoute.notificationsPage);
+                  },
                 ),
                 DrawerItem(
-                  icon: Icons.favorite,
+                  svgImage: AppIcons.favouriteIcon,
                   text: 'Favorites',
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(AppRoute.favouriteEventPage);
+                  },
                 ),
                 DrawerItem(
-                  icon: Icons.privacy_tip,
+                  svgImage: AppIcons.privacyIcon,
                   text: 'Privacy',
                   onTap: () {},
                 ),
                 DrawerItem(
-                  icon: Icons.contact_phone,
+                  svgImage: AppIcons.callIcon,
                   text: 'Contact Us',
-                  onTap: () {},
+                  onTap: () {
+                    context.pushNamed(AppRoute.contactUsPage);
+                  },
                 ),
                 DrawerItem(
-                  icon: Icons.settings,
+                  svgImage: AppIcons.settingsIcon,
                   text: 'Settings',
                   onTap: () {},
                 ),
                 DrawerItem(
-                  icon: Icons.logout,
+                  svgImage: AppIcons.logOutIcon,
                   text: 'Logout',
-                  onTap: () {},
+                  onTap: () {
+                    _showLogoutBottomSheet(context);
+                  },
                 ),
               ],
             ),
@@ -110,13 +129,13 @@ class CustomDrawer extends StatelessWidget {
 }
 
 class DrawerItem extends StatelessWidget {
-  final IconData icon;
+  final String svgImage;
   final String text;
   final VoidCallback onTap;
 
   const DrawerItem({
     Key? key,
-    required this.icon,
+    required this.svgImage,
     required this.text,
     required this.onTap,
   }) : super(key: key);
@@ -124,15 +143,115 @@ class DrawerItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: Colors.black),
+      leading: SvgPicture.asset(
+        svgImage,
+        height: 15,
+        width: 15,
+      ),
       title: Text(
         text,
-        style: TextStyle(
-          fontSize: 16,
-          color: Colors.black,
-        ),
+        style: textTheme(context).titleSmall?.copyWith(
+            color: colorScheme(context).onSurface, fontWeight: FontWeight.w700),
       ),
       onTap: onTap,
     );
   }
+}
+
+void _showLogoutBottomSheet(BuildContext context) {
+  final size = MediaQuery.of(context).size;
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.white,
+    builder: (BuildContext context) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Are you sure to logout?',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  width: size.width * 0.4,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).surface,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Cancel',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).primary,
+                                fontWeight: FontWeight.w600)),
+                        SizedBox(
+                          width: 13,
+                        ),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).primary,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).surface,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: size.width * 0.48,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).primary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Yes Logout ',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).primary,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }

@@ -10,6 +10,7 @@ class AppColor {
   static Color lightGreenColor = const Color(0xffE1FFE7);
   static Color naviBlueColor = const Color(0xff202244);
   static Color kellyGreen = const Color(0xff28B446);
+  static Color settingIconColor = const Color(0xffe7e7e7);
 
   static Color orderBarColor = const Color(0xfff4f4f4);
   static Color lightOrange = const Color(0xffE95322);

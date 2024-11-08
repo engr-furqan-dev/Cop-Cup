@@ -8,10 +8,18 @@ import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_contact_us_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_faqs_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_maximum_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_notification_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_profile_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_term_and_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
@@ -28,6 +36,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/pages/paye
 import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/favourite_event_page.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/search_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';
@@ -263,6 +272,62 @@ class MyAppRouter {
             context: context, state: state, child: FavoritesEventsPage()),
         path: '/${AppRoute.favouriteEventPage}',
       ),
+      GoRoute(
+        name: AppRoute.sellerBottomBar,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerBottomBar()),
+        path: '/${AppRoute.sellerBottomBar}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerSettingPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerSettingPage()),
+        path: '/${AppRoute.sellerSettingPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerProfilePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerProfilePage()),
+        path: '/${AppRoute.sellerProfilePage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerNotificationPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerNotificationPage()),
+        path: '/${AppRoute.sellerNotificationPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerContactUsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerContactUsPage()),
+        path: '/${AppRoute.sellerContactUsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerTermAndConditionPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: SellerTermAndConditionPage()),
+        path: '/${AppRoute.sellerTermAndConditionPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerFAQSPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerFAQSPage()),
+        path: '/${AppRoute.sellerFAQSPage}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerMaximumOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SellerMaximumOrderPage()),
+        path: '/${AppRoute.sellerMaximumOrderPage}',
+      ),
+      GoRoute(
+        name: AppRoute.searchPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SearchPage()),
+        path: '/${AppRoute.searchPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -309,6 +374,7 @@ class AppRoute {
 
   ///home
   static const String favouriteEventPage = 'favouriteEventPage';
+  static const String searchPage = 'searchPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';
   // profile
@@ -324,10 +390,18 @@ class AppRoute {
   static const String sellerOrderPage = 'sellerOrderPage';
   // calender
   static const String myCartPage = 'myCartPage';
-  static const String checkOutPage = 'checkOutPage';
   static const String payementMethodPage = 'payementMethodPage';
   static const String addNewCardPage = 'addNewCardPage';
   static const String trackOrderPage = 'trackOrderPage';
   static const String myOrderPage = 'myOrderPage';
   static const String allOrderPage = 'allOrderPage';
+  static const String checkOutPage = 'checkOutPage';
+  static const String sellerProfilePage = 'sellerProfilePage';
+  static const String sellerBottomBar = 'sellerBottomBar';
+  static const String sellerSettingPage = 'sellerSettingPage';
+  static const String sellerNotificationPage = 'sellerNotificationPage';
+  static const String sellerContactUsPage = 'sellerContactUsPage';
+  static const String sellerTermAndConditionPage = 'sellerTermAndConditionPage';
+  static const String sellerFAQSPage = 'sellerFAQSPage';
+  static const String sellerMaximumOrderPage = 'sellerMaximumOrderPage';
 }
