@@ -377,7 +377,7 @@ class SellerHomePage extends StatelessWidget {
                           context: context,
                           builder: (context) => Center(
                             child: CustomContainer(
-                              height: m.height * 0.67,
+                              height: m.height * 0.75,
                               width: m.width * 0.9,
                               borderRadius: 24,
                               color: colorScheme(context).surface,

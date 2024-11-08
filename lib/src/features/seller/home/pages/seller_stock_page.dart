@@ -38,7 +38,12 @@ class _SellerStockPageState extends State<SellerStockPage> {
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: CustomAppBar(title: 'Stock'),
+      appBar: CustomAppBar(
+        title: "Stock",
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(

@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class SellerCategoryPage extends StatelessWidget {
@@ -14,9 +15,9 @@ class SellerCategoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBar(
-          title: 'All Categories',
+          title: "All Catagories",
           onLeadingPressed: () {
-            Navigator.pop(context);
+            context.pop();
           },
         ),
         body: Padding(

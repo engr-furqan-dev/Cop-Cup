@@ -4,7 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/seller_logout_dialogue.dart';
@@ -108,7 +108,7 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(
+                                    context.pushNamed(
                                         AppRoute.sellerNotificationPage);
                                   },
                                   iconImage: AppIcons.bellIcon,
@@ -121,8 +121,8 @@ class SellerSettingPage extends StatelessWidget {
                                   iconImage: AppIcons.sellerProfileOutline,
                                   settingName: 'Personal data management',
                                   ontap: () {
-                                    // context
-                                    //     .goNamed(AppRoute.sellerContactUsPage);
+                                    context.pushNamed(
+                                        AppRoute.sellerContactUsPage);
                                   },
                                 ),
                                 SizedBox(
@@ -133,7 +133,7 @@ class SellerSettingPage extends StatelessWidget {
                                   settingName: 'Contact Us',
                                   ontap: () {
                                     context
-                                        .goNamed(AppRoute.sellerContactUsPage);
+                                        .pushNamed(AppRoute.sellerContactUsPage);
                                   },
                                 ),
                                 SizedBox(
@@ -143,7 +143,7 @@ class SellerSettingPage extends StatelessWidget {
                                   iconImage: AppIcons.sellerProfileOutline,
                                   settingName: 'Terms & Conditions',
                                   ontap: () {
-                                    context.goNamed(
+                                    context.pushNamed(
                                         AppRoute.sellerTermAndConditionPage);
                                   },
                                 ),
@@ -161,7 +161,7 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(
+                                    context.pushNamed(
                                         AppRoute.sellerMaximumOrderPage);
                                   },
                                   iconImage: AppIcons.sellerPrivacyIcon,
@@ -183,7 +183,7 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(AppRoute.sellerFAQSPage);
+                                    context.pushNamed(AppRoute.sellerFAQSPage);
                                   },
                                   iconImage: AppIcons.sellerPrivacyIcon,
                                   settingName: 'FAQS',

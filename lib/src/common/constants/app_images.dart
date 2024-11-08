@@ -73,7 +73,7 @@ class AppImages {
   // static const String cardImage = 'assets/images/card.png';
   static const String messageImage = 'assets/images/message.png';
   static String nikeSneakers = 'assets/images/nike_sneakers.png';
-
+  static const String responsibleImage = 'assets/images/responsible.jpg';
   // static String alcholImage = 'assets/images/alchole.png';
 }
 
@@ -173,6 +173,13 @@ class AppIcons {
   // static const String recipientIcon = 'assets/icons/recipent_icon.svg';
   // static const String contactUsIcon = 'assets/icons/contact_us_icon.svg';
   static const String uploadIcon = 'assets/icons/upload_icon.svg';
+  static const String supportRequestIcon =
+      'assets/icons/support_request_icon.svg';
+  static const String salesIcon = 'assets/icons/sales_icon.svg';
+  static const String circleQuestionIcon =
+      'assets/icons/circle_question_icon.svg';
+  static const String boxIcon = 'assets/icons/box_icon.svg';
+
   //
 
   // static String  french = 'assets/icons/french.svg';
