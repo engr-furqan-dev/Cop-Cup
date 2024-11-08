@@ -3,12 +3,12 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/responsible/pages/responsible_home_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/pages/responsible_stock.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/pages/responsible_support_request_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
+import '../order/pages/responsible_order_page.dart';
 import '../provider/responsible_bottom_bar.dart';
 
 class ResponsibleBottomBar extends StatelessWidget {
@@ -49,8 +49,8 @@ class ResponsibleBottomBar extends StatelessWidget {
   final List<Widget> _pages = [
     ResponsibleHomePage(),
     ResponsibleStock(),
-    SellerQrPage(),
-    SellerOrderPage(),
+    ResponsibleSupportRequestPage(),
+    ResponsibleOrderPage(),
     SellerSettingPage(),
   ];
 

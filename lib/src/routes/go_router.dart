@@ -25,12 +25,15 @@ import 'package:flutter_application_copcup/src/features/user/home/pages/all_cata
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/responsible/pages/responsible_add_category.dart';
 import '../features/responsible/pages/responsible_bottom_bar.dart';
 import '../features/responsible/pages/responsible_category_page.dart';
+import '../features/responsible/pages/responsible_chat_page.dart';
 import '../features/responsible/pages/responsible_create_item.dart';
 import '../features/responsible/pages/responsible_home_page.dart';
 import '../features/responsible/pages/responsible_manage_category_page.dart';
 import '../features/responsible/pages/responsible_stock.dart';
+import '../features/responsible/pages/responsible_support_request_page.dart';
 import '../features/user/auth/pages/change_password_page.dart';
 import 'error_route.dart';
 
@@ -223,6 +226,32 @@ class MyAppRouter {
             context: context, state: state, child: ResponsibleCreateItemPage()),
         path: '/${AppRoute.responsibleCreateItemPage}',
       ),
+      GoRoute(
+        name: AppRoute.responsibleAddCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: ResponsibleAddCategoryPage()),
+        path: '/${AppRoute.responsibleAddCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleSupportRequestPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleSupportRequestPage(),
+        ),
+        path: '/${AppRoute.responsibleSupportRequestPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleChatPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleChatPage(),
+        ),
+        path: '/${AppRoute.responsibleChatPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -294,4 +323,9 @@ class AppRoute {
       'responsible-manage-category-page';
   static const String responsibleCreateItemPage =
       'responsible-create-item-page';
+  static const String responsibleAddCategoryPage =
+      'responsible-add-category_page';
+  static const String responsibleSupportRequestPage =
+      'responsible-support-request-page';
+  static const String responsibleChatPage = 'responsible-chat_page';
 }

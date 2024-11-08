@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +25,14 @@ class ResponsibleCreateItemPage extends StatefulWidget {
 class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
   final ImagePicker _picker = ImagePicker();
   XFile? _selectedImage;
+  final TextEditingController _controller = TextEditingController();
+  final List<String> alcoholTypes = [
+    'Beer',
+    'Wine',
+    'Whiskey',
+    'Non-Alcoholic'
+  ];
+  final _formKey = GlobalKey<FormState>();
 
   Future<void> _showImagePickerDialog() async {
     showDialog(
@@ -62,93 +71,143 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
           Navigator.pop(context);
         },
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: Column(
-          children: [
-            GestureDetector(
-              onTap: _showImagePickerDialog,
-              child: Container(
-                height: 220,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: colorScheme(context).surface,
-                  boxShadow: [
-                    BoxShadow(
-                      color: colorScheme(context).outline.withOpacity(0.4),
-                      offset: const Offset(3, 3),
-                      blurRadius: 6,
-                    ),
-                  ],
-                ),
-                child: _selectedImage == null
-                    ? Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Center(
-                              child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: SvgPicture.asset(
-                              AppIcons.uploadIcon,
-                              fit: BoxFit.fill,
-                            ),
-                          )),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          Text(
-                            'Upload Icon',
-                            style: textTheme(context).titleMedium?.copyWith(
-                                fontSize: 16,
-                                color: colorScheme(context).onSurface),
-                          )
-                        ],
-                      )
-                    : Image.file(
-                        File(_selectedImage!.path),
-                        fit: BoxFit.cover,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              GestureDetector(
+                onTap: _showImagePickerDialog,
+                child: Container(
+                  height: 220,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: colorScheme(context).surface,
+                    boxShadow: [
+                      BoxShadow(
+                        color: colorScheme(context).outline.withOpacity(0.4),
+                        offset: const Offset(3, 3),
+                        blurRadius: 6,
                       ),
+                    ],
+                  ),
+                  child: _selectedImage == null
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(
+                                child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: SvgPicture.asset(
+                                AppIcons.uploadIcon,
+                                fit: BoxFit.fill,
+                              ),
+                            )),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              'Upload Icon',
+                              style: textTheme(context).titleMedium?.copyWith(
+                                  fontSize: 16,
+                                  color: colorScheme(context).onSurface),
+                            )
+                          ],
+                        )
+                      : Image.file(
+                          File(_selectedImage!.path),
+                          fit: BoxFit.cover,
+                        ),
+                ),
               ),
-            ),
-            SizedBox(
-              height: 15,
-            ),
-            CustomTextFormField(
-              hint: 'Item Name',
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              child: CustomTextFormField(
-                hint: 'Item Price',
+              SizedBox(
+                height: 15,
               ),
-            ),
-            CustomTextFormField(
-              hint: 'Category',
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              child: CustomTextFormField(
-                maxline: 5,
-                hint: 'Item Description',
+              CustomTextFormField(
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Item Name'),
+                hint: 'Item Name',
               ),
-            ),
-            CustomTextFormField(
-              hint: 'Timings',
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            CustomButton(
-              height: 55,
-              iconColor: colorScheme(context).secondary,
-              backgroundColor: colorScheme(context).secondary,
-              text: 'Add Item',
-              onPressed: () {
-                context.pushNamed(AppRoute.responsibleCreateItemPage);
-              },
-            ),
-          ],
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                child: CustomTextFormField(
+                  validator: (value) =>
+                      Validation.fieldValidation(value, 'Item Price'),
+                  hint: 'Item Price',
+                ),
+              ),
+              CustomTextFormField(
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Category'),
+                hint: 'Category',
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              CustomTextFormField(
+                validator: (value) => Validation.fieldValidation(
+                    value, 'Type of Alcohol or not?'),
+                hint: 'Type of Alcohol or not?',
+                controller: _controller,
+                suffixIcon: PopupMenuButton<String>(
+                  icon: Icon(
+                    Icons.arrow_drop_down,
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withOpacity(0.4),
+                  ),
+                  onSelected: (String value) {
+                    setState(() {
+                      _controller.text = value;
+                    });
+                  },
+                  itemBuilder: (BuildContext context) {
+                    return alcoholTypes
+                        .map<PopupMenuItem<String>>((String value) {
+                      return PopupMenuItem<String>(
+                        value: value,
+                        child: Text(value),
+                      );
+                    }).toList();
+                  },
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 15),
+                child: CustomTextFormField(
+                  validator: (value) =>
+                      Validation.fieldValidation(value, 'Item Description'),
+                  maxline: 5,
+                  hint: 'Item Description',
+                ),
+              ),
+              CustomTextFormField(
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Timings'),
+                hint: 'Timings',
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              CustomButton(
+                height: 55,
+                iconColor: colorScheme(context).secondary,
+                backgroundColor: colorScheme(context).secondary,
+                text: 'Add Item',
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    context.pushNamed(AppRoute.responsibleAddCategoryPage);
+                  }
+                },
+              ),
+              SizedBox(
+                height: 15,
+              )
+            ],
+          ),
         ),
       ),
     );
