@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:go_router/go_router.dart';
 
 class SellerTermAndConditionPage extends StatelessWidget {
   const SellerTermAndConditionPage({super.key});
@@ -8,7 +9,12 @@ class SellerTermAndConditionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Terms & Conditions'),
+      appBar: CustomAppBar(
+        title: 'Terms & Conditions',
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: SingleChildScrollView(

@@ -1,0 +1,171 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
+class ResponsibleManageAccountPage extends StatefulWidget {
+  const ResponsibleManageAccountPage({super.key});
+
+  @override
+  State<ResponsibleManageAccountPage> createState() =>
+      _ResponsibleManageAccountPageState();
+}
+
+class _ResponsibleManageAccountPageState
+    extends State<ResponsibleManageAccountPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: "Profile",
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Seller Accounts',
+              style: textTheme(context).titleSmall?.copyWith(
+                  color: colorScheme(context).onSurface,
+                  fontWeight: FontWeight.w600),
+            ),
+            SizedBox(height: 10),
+            AccountCard(
+              name: 'Shayan Ahmad',
+              role: 'Seller',
+              selected: false,
+            ),
+            AccountCard(
+              name: 'Zohan Raza',
+              role: 'Seller',
+              selected: true,
+            ),
+            SizedBox(height: 20),
+            Text(
+              'Responsible Accounts',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
+            AccountCard(
+              name: 'Shayan Ahmad',
+              role: 'Responsible',
+              selected: false,
+            ),
+            AccountCard(
+              name: 'Adnan Ali',
+              role: 'Responsible',
+              selected: false,
+            ),
+            Spacer(),
+            CustomButton(
+              text: 'Add Seller Account',
+              onPressed: () {
+                context.pushNamed(AppRoute.addSellerAccount);
+              },
+              backgroundColor: colorScheme(context).secondary,
+              iconColor: colorScheme(context).secondary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class AccountCard extends StatelessWidget {
+  final String name;
+  final String role;
+  final bool selected;
+
+  AccountCard({required this.name, required this.role, required this.selected});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border:
+            Border.all(color: colorScheme(context).onSurface.withOpacity(0.1)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.shade200,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+              radius: 19,
+              backgroundColor: colorScheme(context).primary,
+              child: SvgPicture.asset(
+                AppIcons.profileInActiveIcon,
+                height: 17,
+              )),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: textTheme(context).bodyLarge?.copyWith(
+                      color: colorScheme(context).onSurface,
+                      fontWeight: FontWeight.w600),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  role,
+                  style: textTheme(context).labelMedium?.copyWith(
+                      color: colorScheme(context).onSurface.withOpacity(0.3),
+                      fontWeight: FontWeight.w600),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CircleAvatar(
+              radius: 15,
+              backgroundColor: Colors.green,
+              child: IconButton(
+                onPressed: () {},
+                icon: Icon(
+                  Icons.edit,
+                  color: colorScheme(context).surface,
+                  size: 15,
+                ),
+              ),
+            ),
+          ),
+          CircleAvatar(
+            radius: 15,
+            backgroundColor: Colors.red,
+            child: IconButton(
+              onPressed: () {},
+              icon: Icon(
+                Icons.delete,
+                color: colorScheme(context).surface,
+                size: 15,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

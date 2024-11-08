@@ -1,0 +1,354 @@
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/widgets/bar_chart_file.dart';
+import 'package:go_router/go_router.dart';
+
+class ResponsibleSalesReportPage extends StatefulWidget {
+  const ResponsibleSalesReportPage({super.key});
+
+  @override
+  State<ResponsibleSalesReportPage> createState() =>
+      _ResponsibleSalesReportPageState();
+}
+
+class _ResponsibleSalesReportPageState
+    extends State<ResponsibleSalesReportPage> {
+  // Helper function to ensure safe values
+  double safeValue(double value) {
+    return value.isNaN || value.isInfinite ? 0 : value;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: CustomAppBar(
+          title: "Sales Report",
+          onLeadingPressed: () {
+            context.pop();
+          },
+        ),
+        body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text('Total Amount',
+                      style: textTheme(context).titleSmall?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.4),
+                          fontWeight: FontWeight.w500)),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Text(
+                    '\$2500.00',
+                    style: textTheme(context).headlineLarge?.copyWith(
+                        fontSize: 30,
+                        color: colorScheme(context).onSurface,
+                        fontWeight: FontWeight.w700),
+                  ),
+                  SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).primary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                    ),
+                    child: Text('Withdraw',
+                        style: textTheme(context).bodyLarge?.copyWith(
+                            color: colorScheme(context).surface,
+                            fontWeight: FontWeight.w500)),
+                  ),
+                  SizedBox(height: 20),
+                  Container(
+                    padding: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.shade200,
+                          blurRadius: 10,
+                          offset: Offset(0, 5),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('Items Sold',
+                                style: textTheme(context)
+                                    .headlineMedium
+                                    ?.copyWith(
+                                        color: colorScheme(context).onSurface,
+                                        fontWeight: FontWeight.w700)),
+                            DropdownButton<String>(
+                              value: 'This month',
+                              items: <String>[
+                                'This month',
+                                'Last month',
+                                'This year'
+                              ].map((String value) {
+                                return DropdownMenuItem<String>(
+                                  value: value,
+                                  child: Text(value),
+                                );
+                              }).toList(),
+                              onChanged: (_) {},
+                            ),
+                          ],
+                        ),
+                        SizedBox(
+                          height: 20,
+                        ),
+                        Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(
+                                height: 100,
+                                width: 100,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    CircularProgressIndicator(
+                                      value: 0.4,
+                                      strokeWidth: 10,
+                                      color: Colors.blue,
+                                      backgroundColor: Colors.grey.shade300,
+                                    ),
+                                    SizedBox(
+                                      height: 80,
+                                      width: 80,
+                                      child: CircularProgressIndicator(
+                                        value: 0.6,
+                                        strokeWidth: 10,
+                                        color: Colors.green,
+                                        backgroundColor: Colors.grey.shade300,
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      height: 60,
+                                      width: 60,
+                                      child: CircularProgressIndicator(
+                                        value: 1.0,
+                                        strokeWidth: 10,
+                                        color: Colors.grey.shade300,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      CircleAvatar(
+                                          radius: 5,
+                                          backgroundColor:
+                                              colorScheme(context).secondary),
+                                      SizedBox(width: 8),
+                                      Text(
+                                        'By Category',
+                                        style: TextStyle(
+                                            fontSize: 14, color: Colors.black),
+                                      ),
+                                    ],
+                                  ),
+                                  Text(
+                                    '10K',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: colorScheme(context).secondary,
+                                    ),
+                                  ),
+                                  SizedBox(height: 10),
+                                  Row(
+                                    children: [
+                                      CircleAvatar(
+                                          radius: 5,
+                                          backgroundColor: Colors.green),
+                                      SizedBox(width: 8),
+                                      Text(
+                                        'Most Sold Item',
+                                        style: TextStyle(
+                                            fontSize: 14, color: Colors.black),
+                                      ),
+                                    ],
+                                  ),
+                                  Text(
+                                    '4K',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.green,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ]),
+                        SizedBox(height: 20),
+                        Container(
+                          padding: EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.shade200,
+                                blurRadius: 10,
+                                offset: Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "Seller's Activity",
+                                style: textTheme(context)
+                                    .headlineMedium
+                                    ?.copyWith(
+                                        color: colorScheme(context).onSurface,
+                                        fontWeight: FontWeight.w700),
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: BarChartSample1(),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        Container(
+                          padding: EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.grey.shade200,
+                                blurRadius: 10,
+                                offset: Offset(0, 5),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text('Top Products',
+                                      style: textTheme(context)
+                                          .headlineMedium
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w700)),
+                                ],
+                              ),
+                              SizedBox(height: 10),
+                              ProductProgress(
+                                  index: '01',
+                                  title: 'Burgers',
+                                  percentage: 45,
+                                  color: Colors.blue),
+                              ProductProgress(
+                                  index: '02',
+                                  title: 'Alcohol',
+                                  percentage: 29,
+                                  color: Colors.green),
+                              ProductProgress(
+                                  index: '03',
+                                  title: 'Schizo',
+                                  percentage: 18,
+                                  color: Colors.purple),
+                              ProductProgress(
+                                  index: '04',
+                                  title: 'Apple Smartwatches',
+                                  percentage: 25,
+                                  color: Colors.orange),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ])));
+  }
+}
+
+class ProductProgress extends StatelessWidget {
+  final String index;
+  final String title;
+  final int percentage;
+  final Color color;
+
+  ProductProgress({
+    required this.index,
+    required this.title,
+    required this.percentage,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5.0),
+      child: Row(
+        children: [
+          Text(index,
+              style: textTheme(context).bodyLarge?.copyWith(
+                  color: colorScheme(context).onSurface,
+                  fontWeight: FontWeight.w700)),
+          SizedBox(width: 10),
+          Expanded(
+            flex: 3,
+            child: Text(title,
+                style: textTheme(context).bodyLarge?.copyWith(
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w400)),
+          ),
+          Expanded(
+            flex: 5,
+            child: LinearProgressIndicator(
+              value: percentage / 100,
+              color: color,
+              backgroundColor: Colors.grey.shade300,
+            ),
+          ),
+          SizedBox(width: 10),
+          Container(
+            height: 30,
+            width: 40,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Colors.blue),
+            ),
+            child: Center(
+              child: Text('$percentage%',
+                  style: TextStyle(
+                      fontWeight: FontWeight.bold, fontSize: 14, color: color)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

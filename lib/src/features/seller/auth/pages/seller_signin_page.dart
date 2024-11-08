@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable, override_on_non_overriding_member
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -5,7 +7,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
+
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -160,11 +162,16 @@ class SellerSigninPage extends StatelessWidget {
                     ),
                   ),
                   Spacer(),
-                  Text(
-                    'Forgot Password?',
-                    style: textTheme(context)
-                        .bodyLarge
-                        ?.copyWith(color: AppColor.appGreyColor),
+                  TextButton(
+                    onPressed: () {
+                      context.pushNamed(AppRoute.sellerCreatePin);
+                    },
+                    child: Text(
+                      'Forgot Password?',
+                      style: textTheme(context)
+                          .bodyLarge
+                          ?.copyWith(color: AppColor.appGreyColor),
+                    ),
                   ),
                 ],
               ),

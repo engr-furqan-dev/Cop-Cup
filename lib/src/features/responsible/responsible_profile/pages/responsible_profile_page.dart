@@ -1,0 +1,248 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
+class ResponsibleProfilePage extends StatefulWidget {
+  const ResponsibleProfilePage({super.key});
+
+  @override
+  State<ResponsibleProfilePage> createState() => _ResponsibleProfilePageState();
+}
+
+class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SingleChildScrollView(
+        child: Stack(
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Stack(
+                  children: [
+                    Container(
+                      height: 250,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: NetworkImage(
+                              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXhPKv5GwWF0HSwXrd4jm26drkQ0pyQ0O4wQ&s'),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 140,
+                      child: Center(
+                        child: Stack(
+                          children: [
+                            Container(
+                              height: 110,
+                              width: 130,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                    color: colorScheme(context).primary),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  CircleAvatar(
+                                    radius: 50,
+                                    backgroundImage: NetworkImage(
+                                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 0,
+                              right: 0,
+                              child: GestureDetector(
+                                onTap: () {},
+                                child: Container(
+                                  padding: EdgeInsets.all(6),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                        color: colorScheme(context).primary,
+                                        width: 4),
+                                    borderRadius: BorderRadius.circular(12),
+                                    color: colorScheme(context).surface,
+                                  ),
+                                  child: Icon(Icons.photo_outlined,
+                                      color: colorScheme(context).primary,
+                                      size: 20),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'CopCup',
+                        style: textTheme(context).headlineMedium?.copyWith(
+                            color: colorScheme(context).onSurface,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w600),
+                      ),
+                      Text(
+                        'copcupmanager@gmail.ac.in',
+                        style: textTheme(context).labelMedium?.copyWith(
+                            color: colorScheme(context).onSurface,
+                            fontWeight: FontWeight.w500),
+                      ),
+                      SizedBox(height: 10),
+                      ElevatedButton(
+                        onPressed: () {},
+                        child: Text(
+                          'Disconnect',
+                          style: textTheme(context).labelMedium?.copyWith(
+                              color: colorScheme(context).surface,
+                              fontWeight: FontWeight.w500),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: colorScheme(context).secondary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 30),
+                      buildMenuItem(
+                        AppIcons.profileInActiveIcon,
+                        'Manage Account',
+                        () {
+                          context.pushNamed(AppRoute.responsibleManageAccount);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.boxIcon,
+                        'Modify the establishment',
+                        () {
+                          context.pushNamed(AppRoute.editSellerPage);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.boxIcon,
+                        'Manage Events',
+                        () {
+                          context
+                              .pushNamed(AppRoute.responsibleManageEventsPage);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.salesIcon,
+                        'Sales report',
+                        () {
+                          context.pushNamed(AppRoute.responsibleSalesReport);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.circleQuestionIcon,
+                        'Setting',
+                        () {},
+                      ),
+                      buildMenuItem(
+                        AppIcons.circleQuestionIcon,
+                        'Payement Methods',
+                        () {
+                          context.pushNamed(AppRoute.addPaymentPage);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.boxIcon,
+                        'Orders',
+                        () {
+                          context.pushNamed(AppRoute.responsibleOrderPage);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.boxIcon,
+                        'Add Events',
+                        () {
+                          context.pushNamed(AppRoute.addEventsPage);
+                        },
+                      ),
+                      SizedBox(height: 20),
+                      GestureDetector(
+                        onTap: () {
+                          context.pushNamed(AppRoute.chooseLanguagePage);
+                        },
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left: 16),
+                              child: SvgPicture.asset(
+                                AppIcons.languageXaIcon,
+                                height: 14,
+                                width: 14,
+                                color: colorScheme(context).onSurface,
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 90),
+                              child: Text(
+                                'Language',
+                                style: textTheme(context).bodyLarge?.copyWith(
+                                    color: colorScheme(context).onSurface,
+                                    fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(right: 30),
+                              child: Text(
+                                'English (US)',
+                                style: TextStyle(color: Colors.blue),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildMenuItem(
+      String imageSvg, String title, final VoidCallback onTap) {
+    return ListTile(
+      leading: SvgPicture.asset(
+        imageSvg,
+        height: 14,
+        width: 14,
+        color: colorScheme(context).onSurface,
+      ),
+      title: Text(
+        title,
+        style: textTheme(context).bodyLarge?.copyWith(
+            color: colorScheme(context).onSurface, fontWeight: FontWeight.w700),
+      ),
+      trailing: Icon(Icons.chevron_right),
+      onTap: onTap,
+    );
+  }
+}

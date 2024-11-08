@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:go_router/go_router.dart';
 
 class SellerMaximumOrderPage extends StatelessWidget {
   SellerMaximumOrderPage({super.key});
@@ -11,7 +12,12 @@ class SellerMaximumOrderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'Maximum Order Limit'),
+      appBar: CustomAppBar(
+        title: 'Maximum Order Limit',
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(

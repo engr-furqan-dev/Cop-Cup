@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/provider/payment_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_order/provider/responsible_order_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_bottom_nav_bar/provider/responsible_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
@@ -59,6 +62,21 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => SellerSettingProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => PaymentProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => SellerOrderProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ResponsibleOrderProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => FavoritesProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ResponsibleHomeProvider(),
         ),
       ],
       child: MyApp(),

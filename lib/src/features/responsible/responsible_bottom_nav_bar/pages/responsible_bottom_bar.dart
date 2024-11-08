@@ -1,32 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_support_request_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
-class SellerBottomBar extends StatelessWidget {
-  SellerBottomBar({super.key});
+import '../../responsible_order/pages/responsible_order_page.dart';
+import '../provider/responsible_bottom_bar.dart';
+
+class ResponsibleBottomBar extends StatelessWidget {
+  ResponsibleBottomBar({super.key});
 
   @override
   Widget _buildNavBarItem(BuildContext context, {required int index}) {
-    final navigationProvider = Provider.of<SellerHomeProvider>(context);
+    final navigationProvider = Provider.of<ResponsibleHomeProvider>(context);
     bool isActive = navigationProvider.currentIndex == index;
 
-    return IconButton(
-      icon: SvgPicture.asset(
-        isActive ? activeIcons[index] : inactiveIcons[index],
-        width: 24,
-        height: 24,
-      ),
-      onPressed: () {
-        navigationProvider.setCurrentIndex(index);
-      },
+    return Column(
+      children: [
+        SizedBox(
+          height: 20,
+        ),
+        GestureDetector(
+          child: SvgPicture.asset(
+            isActive ? activeIcons[index] : inactiveIcons[index],
+            width: 24,
+            height: 24,
+          ),
+          onTap: () {
+            navigationProvider.setCurrentIndex(index);
+          },
+        ),
+        Text(
+          bottomBarText[index],
+          style: textTheme(context).labelSmall?.copyWith(
+              fontSize: 8,
+              color: isActive
+                  ? colorScheme(context).surface
+                  : AppColor.appGreyColor.withOpacity(.75)),
+        ),
+      ],
     );
   }
 
@@ -42,26 +61,33 @@ class SellerBottomBar extends StatelessWidget {
     AppIcons.sellerHomeOutline,
     AppIcons.sellerStockOutline,
     AppIcons.qrIcon,
-    AppIcons.sellerOrderOutline,
+    AppIcons.supportRequestIcon,
     AppIcons.sellerProfileOutline,
   ];
+  final List<String> bottomBarText = [
+    'Home',
+    'Stocks',
+    '',
+    'Support',
+    'Profile',
+  ];
   final List<Widget> _pages = [
-    SellerHomePage(),
-    SellerStockPage(),
+    ResponsibleHomePage(),
+    ResponsibleStock(),
     SellerQrPage(),
-    SellerOrderPage(),
-    SellerSettingPage(),
+    ResponsibleSupportRequestPage(),
+    ResponsibleProfilePage(),
   ];
 
   Widget build(BuildContext context) {
-    return Consumer<SellerHomeProvider>(
+    return Consumer<ResponsibleHomeProvider>(
       builder: (context, value, child) => Scaffold(
         body: _pages[value.currentIndex],
         bottomNavigationBar: Stack(
           clipBehavior: Clip.none,
           children: [
             Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.all(5.0),
               child: Container(
                 height: 70,
                 decoration: BoxDecoration(

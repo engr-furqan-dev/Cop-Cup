@@ -82,7 +82,31 @@ class RoleSelectionPage extends StatelessWidget {
                 ],
               ),
               SizedBox(
-                height: 210,
+                height: 20,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(left: 30),
+                    child: CustomUserCard(
+                      navigateTo: AppRoute.responsiblesignInPage,
+                      height: size.height * 0.18,
+                      width: size.width * 0.35,
+                      imagePath: AppImages.professionalImage,
+                      username: "Responsible",
+                      defaultBackgroundColor:
+                          colorScheme(context).onSurface.withOpacity(0.3),
+                      onTapBackgroundColor: colorScheme(context).primary,
+                      textColor: colorScheme(context).surface,
+                      borderRadius: 12.0,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(
+                height: 90,
               ),
               Padding(
                 padding: const EdgeInsets.all(8.0),

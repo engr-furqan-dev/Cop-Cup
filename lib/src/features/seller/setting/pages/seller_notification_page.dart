@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/notification_card.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
 class SellerNotificationPage extends StatelessWidget {
   const SellerNotificationPage({super.key});
@@ -15,7 +16,7 @@ class SellerNotificationPage extends StatelessWidget {
       appBar: CustomAppBar(
         title: 'Notifications',
         onLeadingPressed: () {
-          // Navigator.pop(context);
+           context.pop();
         },
       ),
       body: Padding(

@@ -4,11 +4,11 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/model/order_model.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_all_order_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_cancle_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_complete_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/provider/seller_order_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_all_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_order_cancle_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_order_complete_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
+
 import 'package:provider/provider.dart';
 
 class SellerOrderPage extends StatelessWidget {

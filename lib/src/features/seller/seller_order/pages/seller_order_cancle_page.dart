@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/model/order_model.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 
 class SellerOrderCanclePage extends StatelessWidget {
   const SellerOrderCanclePage({super.key});

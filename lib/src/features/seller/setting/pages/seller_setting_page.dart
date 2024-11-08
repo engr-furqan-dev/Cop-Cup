@@ -4,7 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/seller_logout_dialogue.dart';
@@ -108,7 +108,7 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(
+                                    context.pushNamed(
                                         AppRoute.sellerNotificationPage);
                                   },
                                   iconImage: AppIcons.bellIcon,
@@ -121,8 +121,8 @@ class SellerSettingPage extends StatelessWidget {
                                   iconImage: AppIcons.sellerProfileOutline,
                                   settingName: 'Personal data management',
                                   ontap: () {
-                                    // context
-                                    //     .goNamed(AppRoute.sellerContactUsPage);
+                                    context.pushNamed(
+                                        AppRoute.sellerContactUsPage);
                                   },
                                 ),
                                 SizedBox(
@@ -133,7 +133,7 @@ class SellerSettingPage extends StatelessWidget {
                                   settingName: 'Contact Us',
                                   ontap: () {
                                     context
-                                        .goNamed(AppRoute.sellerContactUsPage);
+                                        .pushNamed(AppRoute.sellerContactUsPage);
                                   },
                                 ),
                                 SizedBox(
@@ -143,7 +143,7 @@ class SellerSettingPage extends StatelessWidget {
                                   iconImage: AppIcons.sellerProfileOutline,
                                   settingName: 'Terms & Conditions',
                                   ontap: () {
-                                    context.goNamed(
+                                    context.pushNamed(
                                         AppRoute.sellerTermAndConditionPage);
                                   },
                                 ),
@@ -161,7 +161,7 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(
+                                    context.pushNamed(
                                         AppRoute.sellerMaximumOrderPage);
                                   },
                                   iconImage: AppIcons.sellerPrivacyIcon,
@@ -183,7 +183,7 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(AppRoute.sellerFAQSPage);
+                                    context.pushNamed(AppRoute.sellerFAQSPage);
                                   },
                                   iconImage: AppIcons.sellerPrivacyIcon,
                                   settingName: 'FAQS',
@@ -239,6 +239,7 @@ class SellerSettingPage extends StatelessWidget {
                                   onPressed: () {
                                     showModalBottomSheet(
                                         context: context,
+                                        shape: Border.all(),
                                         builder: (context) =>
                                             SellerLogOutDialogue());
                                   },
@@ -274,7 +275,8 @@ class SellerSettingPage extends StatelessWidget {
                             shape: BoxShape.circle,
                             image: value.imageFile != null
                                 ? DecorationImage(
-                                    image: FileImage(value.imageFile!))
+                                    image: FileImage(value.imageFile!),
+                                    fit: BoxFit.cover)
                                 : DecorationImage(
                                     image: AssetImage(AppImages.sellerUser)),
                             border: Border.all(
@@ -283,7 +285,73 @@ class SellerSettingPage extends StatelessWidget {
                       ),
                       CustomContainer(
                         onTap: () {
-                          value.pickImageFromGallery();
+                          showModalBottomSheet(
+                            context: context,
+                            shape: Border.all(),
+                            builder: (context) => CustomContainer(
+                                height: m.height * 0.2,
+                                color: colorScheme(context).surface,
+                                child: Column(
+                                  children: [
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Text(
+                                      'Pick Image ',
+                                      style: textTheme(context)
+                                          .titleSmall
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface),
+                                    ),
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Column(
+                                      children: List.generate(2, (index) {
+                                        return Column(
+                                          children: [
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: Row(
+                                                children: [
+                                                  SizedBox(
+                                                    width: 30,
+                                                  ),
+                                                  index == 0
+                                                      ? Icon(Icons
+                                                          .camera_alt_outlined)
+                                                      : SvgPicture.asset(
+                                                          AppIcons.galleryIcon,
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .onSurface,
+                                                        ),
+                                                  SizedBox(
+                                                    width: 20,
+                                                  ),
+                                                  Text(
+                                                    index == 0
+                                                        ? 'Camera'
+                                                        : 'Gallery',
+                                                    style: textTheme(context)
+                                                        .titleSmall
+                                                        ?.copyWith(
+                                                            color: colorScheme(
+                                                                    context)
+                                                                .onSurface),
+                                                  ),
+                                                ],
+                                              ),
+                                            )
+                                          ],
+                                        );
+                                      }),
+                                    )
+                                  ],
+                                )),
+                          );
                         },
                         height: 28,
                         width: 28,

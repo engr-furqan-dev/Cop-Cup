@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:go_router/go_router.dart';
 
 class SellerFAQSPage extends StatelessWidget {
   SellerFAQSPage({super.key});
@@ -13,7 +14,9 @@ class SellerFAQSPage extends StatelessWidget {
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: CustomAppBar(title: 'FAQS'),
+      appBar: CustomAppBar(title: 'FAQS',onLeadingPressed: () {
+          context.pop();
+      },),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(

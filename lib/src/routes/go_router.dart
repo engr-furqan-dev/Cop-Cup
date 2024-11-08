@@ -3,16 +3,33 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_order_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/add_payment_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_data_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/change_payment_method_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/payemt_cards_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_enter_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_sign_in_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_sign_up_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/add_event_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/add_seller_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/edit_seller_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/manage_events_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_manage_account_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_sales_report_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/order/pages/seller_order_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_bottom_bar.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_order_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_faqs_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_maximum_order_page.dart';
@@ -20,6 +37,8 @@ import 'package:flutter_application_copcup/src/features/seller/setting/pages/sel
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_term_and_condition_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/money_transfer_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/select_card_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
@@ -45,6 +64,16 @@ import 'package:flutter_application_copcup/src/features/user/profile/pages/trans
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
+
+import '../features/responsible/responsible_home/pages/responsible_add_category.dart';
+import '../features/responsible/responsible_bottom_nav_bar/pages/responsible_bottom_bar.dart';
+import '../features/responsible/responsible_home/pages/responsible_category_page.dart';
+import '../features/responsible/responsible_home/pages/responsible_chat_page.dart';
+import '../features/responsible/responsible_home/pages/responsible_create_item.dart';
+
+import '../features/responsible/responsible_home/pages/responsible_manage_category_page.dart';
+import '../features/responsible/responsible_home/pages/responsible_stock.dart';
+import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
 import '../features/user/auth/pages/change_password_page.dart';
 import 'error_route.dart';
 
@@ -109,12 +138,12 @@ class MyAppRouter {
             context: context, state: state, child: OtpVerifyWithEmailPage()),
         path: '/${AppRoute.otpVerificationEmailPage}',
       ),
-      GoRoute(
-        name: AppRoute.otpVerificationPhoneNoPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: OtpVerifyWithPhonePage()),
-        path: '/${AppRoute.otpVerificationPhoneNoPage}',
-      ),
+      // GoRoute(
+      //   name: AppRoute.otpVerificationPhoneNoPage,
+      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
+      //       context: context, state: state, child: OtpVerifyWithPhonePage()),
+      //   path: '/${AppRoute.otpVerificationPhoneNoPage}',
+      // ),
       GoRoute(
         name: AppRoute.changePasswordPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -328,6 +357,211 @@ class MyAppRouter {
             context: context, state: state, child: SearchPage()),
         path: '/${AppRoute.searchPage}',
       ),
+      GoRoute(
+        name: AppRoute.changePaymentMethodPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ChangePaymentMethodPage()),
+        path: '/${AppRoute.changePaymentMethodPage}',
+      ),
+      GoRoute(
+        name: AppRoute.addPaymentPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: AddPaymentPage()),
+        path: '/${AppRoute.addPaymentPage}',
+      ),
+      GoRoute(
+        name: AppRoute.payemtCardsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: PayemtCardsPage()),
+        path: '/${AppRoute.payemtCardsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.cardDataPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: CardDataPage()),
+        path: '/${AppRoute.cardDataPage}',
+      ),
+      GoRoute(
+        name: AppRoute.cardPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: CardPage()),
+        path: '/${AppRoute.cardPage}',
+      ),
+      GoRoute(
+        name: AppRoute.moneyTransferPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: MoneyTransferPage()),
+        path: '/${AppRoute.moneyTransferPage}',
+      ),
+      GoRoute(
+        name: AppRoute.selectCardPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SelectCardPage()),
+        path: '/${AppRoute.selectCardPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleHomePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleHomePage()),
+        path: '/${AppRoute.responsibleHomePage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleStock,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleStock()),
+        path: '/${AppRoute.responsibleStock}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleBottomBar,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleBottomBar()),
+        path: '/${AppRoute.responsibleBottomBar}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleCategoryPage()),
+        path: '/${AppRoute.responsibleCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleManageCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: ResponsibleManageCategoryPage()),
+        path: '/${AppRoute.responsibleManageCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleCreateItemPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResponsibleCreateItemPage()),
+        path: '/${AppRoute.responsibleCreateItemPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleAddCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: ResponsibleAddCategoryPage()),
+        path: '/${AppRoute.responsibleAddCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleSupportRequestPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleSupportRequestPage(),
+        ),
+        path: '/${AppRoute.responsibleSupportRequestPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleChatPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleChatPage(),
+        ),
+        path: '/${AppRoute.responsibleChatPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsiblesignInPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleSignInPage(),
+        ),
+        path: '/${AppRoute.responsiblesignInPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsiblesignUpPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleSignUpPage(),
+        ),
+        path: '/${AppRoute.responsiblesignUpPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleotpVerificationPhoneNoPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleOtpEnterPage(),
+        ),
+        path: '/${AppRoute.responsibleotpVerificationPhoneNoPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleManageAccount,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleManageAccountPage(),
+        ),
+        path: '/${AppRoute.responsibleManageAccount}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleSalesReport,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleSalesReportPage(),
+        ),
+        path: '/${AppRoute.responsibleSalesReport}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleProfilePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleProfilePage(),
+        ),
+        path: '/${AppRoute.responsibleProfilePage}',
+      ),
+      GoRoute(
+        name: AppRoute.addSellerAccount,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AddSellerPage(),
+        ),
+        path: '/${AppRoute.addSellerAccount}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleManageEventsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ManageEventsPage(),
+        ),
+        path: '/${AppRoute.responsibleManageEventsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.editSellerPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: EditSellerPage(),
+        ),
+        path: '/${AppRoute.editSellerPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleOrderPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleOrderPage(),
+        ),
+        path: '/${AppRoute.responsibleOrderPage}',
+      ),
+      GoRoute(
+        name: AppRoute.addEventsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AddEventPage(),
+        ),
+        path: '/${AppRoute.addEventsPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -350,6 +584,7 @@ class AppRoute {
   static const String getStartedPage = 'getStartedPage';
   static const String roleSelectionPage = 'roleSelectionPage';
   static const String chooseLanguagePage = 'chooseLanguagePage';
+
 //User Section
   // auth section
   static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
@@ -363,8 +598,9 @@ class AppRoute {
   /// bottom Nav bar
   static const String userBottomNavBar = 'userBottomNavBar';
 
-  ///
+  ///home
   static const String allCatagoriesPage = 'allCatagoriesPage';
+
   //_______________________Seller routes
   static const String sellerGetStarted = 'sellerGetStarted';
   static const String sellerSignIn = 'sellerSignIn';
@@ -377,6 +613,7 @@ class AppRoute {
   static const String searchPage = 'searchPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';
+
   // profile
   static const String notificationsPage = 'notificationsPage';
   static const String termsConditionPage = 'termsConditionPage';
@@ -384,6 +621,7 @@ class AppRoute {
   static const String editProfilePage = 'editProfilePage';
   static const String transactionPage = 'transactionPage';
 //seller
+
   static const String sellerQrPage = 'sellerQrPage';
   static const String sellerStockPage = 'sellerStockPage';
   static const String sellerCategoryPage = 'sellerCategoryPage';
@@ -404,4 +642,41 @@ class AppRoute {
   static const String sellerTermAndConditionPage = 'sellerTermAndConditionPage';
   static const String sellerFAQSPage = 'sellerFAQSPage';
   static const String sellerMaximumOrderPage = 'sellerMaximumOrderPage';
+  static const String changePaymentMethodPage = 'changePaymentMethodPage';
+  static const String addPaymentPage = 'addPaymentPage';
+  static const String payemtCardsPage = 'payemtCardsPage';
+  static const String cardDataPage = 'cardDataPage';
+  static const String cardPage = 'cardPage';
+  static const String moneyTransferPage = 'moneyTransferPage';
+  static const String selectCardPage = 'selectCardPage';
+
+  //Responsible
+  static const String responsibleHomePage = 'responsible-home-page';
+  static const String responsibleStock = 'responsible-stock';
+  static const String responsibleBottomBar = 'responsible-bottom-bar';
+  static const String responsibleCategoryPage = 'responsible-category_page';
+  static const String responsibleManageCategoryPage =
+      'responsible-manage-category-page';
+  static const String responsibleCreateItemPage =
+      'responsible-create-item-page';
+  static const String responsibleAddCategoryPage =
+      'responsible-add-category_page';
+  static const String responsibleSupportRequestPage =
+      'responsible-support-request-page';
+  static const String responsibleChatPage = 'responsible-chat_page';
+  static const String responsibleOrderPage = 'responsibleOrderPage';
+  // responsible auth section
+
+  static const String responsiblesignInPage = 'responsiblesignInPage';
+  static const String responsiblesignUpPage = 'responsiblesignUpPage';
+  static const String responsibleotpVerificationPhoneNoPage =
+      'otpVerificationPhoneNoPage';
+// responsible profile section
+  static const responsibleProfilePage = 'responsibleProfilePage';
+  static const responsibleManageAccount = 'responsibleManageAccount';
+  static const responsibleSalesReport = 'responsibleSalesReport';
+  static const responsibleManageEventsPage = 'responsibleManageEventsPage';
+  static const addSellerAccount = 'addSellerAccount';
+  static const editSellerPage = 'editSellerPage';
+  static const addEventsPage = 'addEventsPage';
 }
