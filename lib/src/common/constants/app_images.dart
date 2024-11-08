@@ -142,4 +142,12 @@ class AppIcons {
   static const String cuponIcon = 'assets/icons/coupon_icon.svg';
   static const String cartIcon = 'assets/icons/cart_icon.svg';
   static const String homeIcon = 'assets/icons/home_icon.svg';
+  static const String generalInfoIcon = 'assets/icons/info_icon.svg';
+  static const String timerIcon = 'assets/icons/timer_icon.svg';
+  static const String shareIcon = 'assets/icons/share_icon.svg';
+  static const String cookieIcon = 'assets/icons/cookie_icon.svg';
+  static const String favouriteIcon = 'assets/icons/favourite_icon.svg';
+  static const String privacyIcon = 'assets/icons/privacy_icon.svg';
+  static const String callIcon = 'assets/icons/call_icon.svg';
+  static const String settingsIcon = 'assets/icons/settings_icon.svg';
 }

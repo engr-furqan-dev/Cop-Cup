@@ -178,20 +178,6 @@ class ProfilePage extends StatelessWidget {
               ),
               GestureDetector(
                 onTap: () {
-                  context.pushNamed(AppRoute.contactUsPage);
-                },
-                child: SettingsOption(
-                  imagesvg: AppIcons.profileInActiveIcon,
-                  title: "Contact Us",
-                  trailing: Icon(
-                    Icons.arrow_forward,
-                    color: colorScheme(context).primary,
-                    size: 18,
-                  ),
-                ),
-              ),
-              GestureDetector(
-                onTap: () {
                   context.pushNamed(AppRoute.transactionPage);
                 },
                 child: SettingsOption(
@@ -267,7 +253,7 @@ void _showDeleteBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.signInPage);
+                      context.pop();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).surface,
@@ -303,9 +289,7 @@ void _showDeleteBottomSheet(BuildContext context) {
                   width: size.width * 0.48,
                   height: size.height * 0.07,
                   child: ElevatedButton(
-                    onPressed: () {
-                      context.pushNamed(AppRoute.signInPage);
-                    },
+                    onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).primary,
                       shape: RoundedRectangleBorder(
@@ -369,7 +353,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.signInPage);
+                      context.pop();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).surface,

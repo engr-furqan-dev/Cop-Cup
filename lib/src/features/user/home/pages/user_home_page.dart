@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+
 import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
 import 'package:flutter_application_copcup/src/features/user/home/model/event_model.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
+
 import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
@@ -239,9 +239,7 @@ class UserHomePage extends StatelessWidget {
                     width: 10,
                   ),
                   TextButton(
-                    onPressed: () {
-                      context.pushNamed(AppRoute.favouriteEventPage);
-                    },
+                    onPressed: () {},
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

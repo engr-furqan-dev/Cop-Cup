@@ -176,7 +176,7 @@ class SellerSigninPage extends StatelessWidget {
                 height: 55,
                 onPressed: () {
                   if (_formkey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.sellerCreatePin);
+                    context.pushNamed(AppRoute.sellerBottomBar);
                   }
                 },
                 backgroundColor: colorScheme(context).secondary,

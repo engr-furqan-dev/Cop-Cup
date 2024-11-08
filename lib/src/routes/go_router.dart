@@ -36,6 +36,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/pages/paye
 import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/favourite_event_page.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/search_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';
@@ -321,6 +322,12 @@ class MyAppRouter {
             context: context, state: state, child: SellerMaximumOrderPage()),
         path: '/${AppRoute.sellerMaximumOrderPage}',
       ),
+      GoRoute(
+        name: AppRoute.searchPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: SearchPage()),
+        path: '/${AppRoute.searchPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -367,6 +374,7 @@ class AppRoute {
 
   ///home
   static const String favouriteEventPage = 'favouriteEventPage';
+  static const String searchPage = 'searchPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';
   // profile

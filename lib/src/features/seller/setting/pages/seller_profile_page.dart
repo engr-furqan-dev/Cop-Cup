@@ -5,8 +5,10 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class SellerProfilePage extends StatelessWidget {
@@ -18,7 +20,7 @@ class SellerProfilePage extends StatelessWidget {
       appBar: CustomAppBar(
         title: 'Profile',
         onLeadingPressed: () {
-          // Navigator.pop(context);
+          context.pop();
         },
       ),
       body: Center(

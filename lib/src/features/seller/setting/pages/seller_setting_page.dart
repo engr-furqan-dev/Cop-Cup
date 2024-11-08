@@ -97,7 +97,8 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
-                                    context.goNamed(AppRoute.sellerProfilePage);
+                                    context
+                                        .pushNamed(AppRoute.sellerProfilePage);
                                   },
                                   iconImage: AppIcons.sellerProfileOutline,
                                   settingName: 'Profile',
