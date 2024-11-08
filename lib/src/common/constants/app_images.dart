@@ -13,6 +13,8 @@ class AppImages {
   static String carnivalsImage = 'assets/images/carnival.png';
   static String nightClubsImage = 'assets/images/night_club.png';
   static String concertImage = 'assets/images/concerts.png';
+  static String cardImage = 'assets/images/card_image.png';
+
   static String artShowsImage = 'assets/images/art_shows.png';
   static String culturalEvensImage = 'assets/images/culture_events.png';
   static String outDoorEvents = 'assets/images/out_door_events.png';
@@ -37,6 +39,7 @@ class AppImages {
   // static String petSuppliesImage = 'assets/images/pet.png';
 
   static String stockTwo = 'assets/images/stock_two.png';
+
   static String stockThree = 'assets/images/stock_three.png';
   static String stockFour = 'assets/images/stock_four.png';
 
@@ -71,9 +74,17 @@ class AppImages {
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
   static String galleryIcon = 'assets/icons/gallery_icon.svg';
+  static String visaIcon = 'assets/icons/visa_logo.svg';
+  static String masterCardIcon = 'assets/icons/master_card_logo.svg';
+  static String americanExpressIcon = 'assets/icons/american_express_logo.svg';
+  static String paypalIcon = 'assets/icons/paypal_logo.svg';
+  static String dinnerCardIcon = 'assets/icons/dinner_card_logo.svg';
+
   static String sellerNotificationProfile =
       'assets/icons/seller_noti_profile.svg';
 
+  static String chipIcon = 'assets/icons/chip.svg';
+  static String bankLogo = 'assets/icons/bank_logo.svg';
   static String fillBellIcon = 'assets/icons/fill_bell.svg';
   static String sellerContactUsIcon = 'assets/icons/seller_contact_us.svg';
 

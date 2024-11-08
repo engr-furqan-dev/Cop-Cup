@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/payment_methid/provider/payment_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
@@ -59,6 +60,9 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => SellerSettingProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => PaymentProvider(),
         ),
       ],
       child: MyApp(),

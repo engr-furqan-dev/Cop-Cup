@@ -7,21 +7,41 @@ import 'package:image_picker/image_picker.dart';
 class SellerSettingProvider with ChangeNotifier {
   File? _imageFile;
   File? get imageFile => _imageFile;
+
   Future<void> pickImageFromGallery() async {
     try {
       final ImagePicker _picker = ImagePicker();
-      final XFile? image = await _picker.pickImage(source: ImageSource.camera);
-      notifyListeners();
-      if (image != null) {
-        _imageFile = File(image.path);
-        log('image Path: ${_imageFile}');
-        // return File(image.path);
+      if (imageIndex == 0) {
+        final XFile? image =
+            await _picker.pickImage(source: ImageSource.camera);
+        if (image != null) {
+          _imageFile = File(image.path);
+          log('image Path: ${_imageFile}');
+          // return File(image.path);
+        } else {
+          // return null; // No image selected
+        }
       } else {
-        // return null; // No image selected
+        final XFile? image =
+            await _picker.pickImage(source: ImageSource.gallery);
+        if (image != null) {
+          _imageFile = File(image.path);
+          log('image Path: ${_imageFile}');
+          // return File(image.path);
+        } else {
+          // return null; // No image selected
+        }
       }
+      notifyListeners();
     } catch (e) {
       log('image picker error: $e');
     }
+  }
+
+  int _imageIndex = 0;
+  int get imageIndex => _imageIndex;
+  void selectImageIndex(index) {
+    _imageIndex = index;
   }
 
   bool _settingSwitch = true;

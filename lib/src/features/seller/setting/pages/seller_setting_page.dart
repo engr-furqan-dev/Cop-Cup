@@ -239,6 +239,7 @@ class SellerSettingPage extends StatelessWidget {
                                   onPressed: () {
                                     showModalBottomSheet(
                                         context: context,
+                                        shape: Border.all(),
                                         builder: (context) =>
                                             SellerLogOutDialogue());
                                   },
@@ -274,7 +275,8 @@ class SellerSettingPage extends StatelessWidget {
                             shape: BoxShape.circle,
                             image: value.imageFile != null
                                 ? DecorationImage(
-                                    image: FileImage(value.imageFile!))
+                                    image: FileImage(value.imageFile!),
+                                    fit: BoxFit.cover)
                                 : DecorationImage(
                                     image: AssetImage(AppImages.sellerUser)),
                             border: Border.all(
@@ -283,7 +285,73 @@ class SellerSettingPage extends StatelessWidget {
                       ),
                       CustomContainer(
                         onTap: () {
-                          value.pickImageFromGallery();
+                          showModalBottomSheet(
+                            context: context,
+                            shape: Border.all(),
+                            builder: (context) => CustomContainer(
+                                height: m.height * 0.2,
+                                color: colorScheme(context).surface,
+                                child: Column(
+                                  children: [
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Text(
+                                      'Pick Image ',
+                                      style: textTheme(context)
+                                          .titleSmall
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface),
+                                    ),
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Column(
+                                      children: List.generate(2, (index) {
+                                        return Column(
+                                          children: [
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: Row(
+                                                children: [
+                                                  SizedBox(
+                                                    width: 30,
+                                                  ),
+                                                  index == 0
+                                                      ? Icon(Icons
+                                                          .camera_alt_outlined)
+                                                      : SvgPicture.asset(
+                                                          AppIcons.galleryIcon,
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .onSurface,
+                                                        ),
+                                                  SizedBox(
+                                                    width: 20,
+                                                  ),
+                                                  Text(
+                                                    index == 0
+                                                        ? 'Camera'
+                                                        : 'Gallery',
+                                                    style: textTheme(context)
+                                                        .titleSmall
+                                                        ?.copyWith(
+                                                            color: colorScheme(
+                                                                    context)
+                                                                .onSurface),
+                                                  ),
+                                                ],
+                                              ),
+                                            )
+                                          ],
+                                        );
+                                      }),
+                                    )
+                                  ],
+                                )),
+                          );
                         },
                         height: 28,
                         width: 28,
