@@ -58,7 +58,7 @@ import '../features/responsible/pages/responsible_bottom_bar.dart';
 import '../features/responsible/pages/responsible_category_page.dart';
 import '../features/responsible/pages/responsible_chat_page.dart';
 import '../features/responsible/pages/responsible_create_item.dart';
-import '../features/responsible/pages/responsible_home_page.dart';
+
 import '../features/responsible/pages/responsible_manage_category_page.dart';
 import '../features/responsible/pages/responsible_stock.dart';
 import '../features/responsible/pages/responsible_support_request_page.dart';
@@ -385,13 +385,14 @@ class MyAppRouter {
         name: AppRoute.selectCardPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: SelectCardPage()),
-        path: '/${AppRoute.selectCardPage}',),
-        GoRoute(
-        name: AppRoute.responsibleHomePage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: ResponsibleHomePage()),
-        path: '/${AppRoute.responsibleHomePage}',
+        path: '/${AppRoute.selectCardPage}',
       ),
+      //   GoRoute(
+      //   name: AppRoute.responsibleHomePage,
+      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
+      //       context: context, state: state, child: ResponsibleHomePage()),
+      //   path: '/${AppRoute.responsibleHomePage}',
+      // ),
       GoRoute(
         name: AppRoute.responsibleStock,
         pageBuilder: (context, state) => buildPageWithFadeTransition(

@@ -71,7 +71,8 @@ class SellerBottomBar extends StatelessWidget {
     'Profile',
   ];
   final List<Widget> _pages = [
-    ResponsibleHomePage(),
+    SellerStockPage(),
+    // ResponsibleHomePage(),
     SellerStockPage(),
     SellerQrPage(),
     SellerOrderPage(),

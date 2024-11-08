@@ -24,7 +24,8 @@ class _SellerStockPageState extends State<ResponsibleStock> {
   @override
   List<String> categoryListImage = [
     AppImages.convenienceImage,
-    AppImages.alcoholImage,
+    AppImages.convenienceImage,
+    // AppImages.alcoholImage,
     AppImages.petSuppliesImage,
     AppImages.petSuppliesImage,
   ];
@@ -233,25 +234,25 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                                         SizedBox(
                                           width: 8,
                                         ),
-                                        GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              stockList.removeAt(index);
-                                            });
-                                          },
-                                          child: Container(
-                                            height: 20,
-                                            width: 20,
-                                            child: Center(
-                                                child: SvgPicture.asset(
-                                              AppIcons.deleteIcon,
-                                              height: 10,
-                                            )),
-                                            decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: AppColor.redColor),
-                                          ),
-                                        )
+                                        // GestureDetector(
+                                        //   onTap: () {
+                                        //     setState(() {
+                                        //       stockList.removeAt(index);
+                                        //     });
+                                        //   },
+                                        //   child: Container(
+                                        //     height: 20,
+                                        //     width: 20,
+                                        //     child: Center(
+                                        //         child: SvgPicture.asset(
+                                        //       AppIcons.deleteIcon,
+                                        //       height: 10,
+                                        //     )),
+                                        //     decoration: BoxDecoration(
+                                        //         shape: BoxShape.circle,
+                                        //         color: AppColor.redColor),
+                                        //   ),
+                                        // )
                                       ],
                                     ),
                                   )

@@ -47,7 +47,8 @@ class ResponsibleBottomBar extends StatelessWidget {
     AppIcons.sellerProfileOutline,
   ];
   final List<Widget> _pages = [
-    ResponsibleHomePage(),
+    ResponsibleStock(),
+    // ResponsibleHomePage(),
     ResponsibleStock(),
     ResponsibleSupportRequestPage(),
     ResponsibleOrderPage(),
