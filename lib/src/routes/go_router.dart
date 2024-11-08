@@ -333,8 +333,9 @@ class MyAppRouter {
         name: AppRoute.searchPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: SearchPage()),
-        path: '/${AppRoute.searchPage}',),
-        GoRoute(
+        path: '/${AppRoute.searchPage}',
+      ),
+      GoRoute(
         name: AppRoute.changePaymentMethodPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: ChangePaymentMethodPage()),
