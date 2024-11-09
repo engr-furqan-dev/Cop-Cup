@@ -24,70 +24,64 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Stack(
+                  clipBehavior: Clip.none, // Ensures the avatar is not clipped
                   children: [
+                    // Background image
                     Container(
-                      height: 250,
+                      height: 200,
+                      width: double.infinity,
                       decoration: BoxDecoration(
                         image: DecorationImage(
                           image: NetworkImage(
-                              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXhPKv5GwWF0HSwXrd4jm26drkQ0pyQ0O4wQ&s'),
+                            'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZXZlbnR8ZW58MHx8MHx8fDA%3D', // Replace with your image URL or asset
+                          ),
                           fit: BoxFit.cover,
                         ),
                       ),
                     ),
+
                     Positioned(
-                      top: 140,
-                      child: Center(
-                        child: Stack(
-                          children: [
-                            Container(
-                              height: 110,
-                              width: 130,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                    color: colorScheme(context).primary),
-                              ),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 50,
-                                    backgroundImage: NetworkImage(
-                                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                    ),
-                                  ),
-                                ],
+                      bottom: -40,
+                      left: 20,
+                      child: Stack(
+                        alignment: Alignment.bottomRight,
+                        children: [
+                          CircleAvatar(
+                            radius: 45,
+                            backgroundColor: Colors.white,
+                            child: CircleAvatar(
+                              radius: 42,
+                              backgroundImage: NetworkImage(
+                                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
                               ),
                             ),
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: GestureDetector(
-                                onTap: () {},
-                                child: Container(
-                                  padding: EdgeInsets.all(6),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                        color: colorScheme(context).primary,
-                                        width: 4),
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: colorScheme(context).surface,
-                                  ),
-                                  child: Icon(Icons.photo_outlined,
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: GestureDetector(
+                              onTap: () {},
+                              child: Container(
+                                padding: EdgeInsets.all(6),
+                                decoration: BoxDecoration(
+                                  border: Border.all(
                                       color: colorScheme(context).primary,
-                                      size: 20),
+                                      width: 4),
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: colorScheme(context).surface,
                                 ),
+                                child: Icon(Icons.photo_outlined,
+                                    color: colorScheme(context).primary,
+                                    size: 20),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 10),
+                SizedBox(height: 30),
                 Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(

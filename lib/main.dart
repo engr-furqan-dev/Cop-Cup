@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/provider/payment_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/provider/responsible_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_bottom_nav_bar/provider/responsible_bottom_bar.dart';
@@ -77,6 +78,9 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => ResponsibleHomeProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => RefundProvider(),
         ),
       ],
       child: MyApp(),

@@ -24,6 +24,7 @@ class ResponsibleAddCategoryPage extends StatefulWidget {
 
 class _ResponsibleCreateItemPageState
     extends State<ResponsibleAddCategoryPage> {
+  final catagoryName = TextEditingController();
   final ImagePicker _picker = ImagePicker();
   XFile? _selectedImage;
 
@@ -121,9 +122,22 @@ class _ResponsibleCreateItemPageState
                 height: 20,
               ),
               CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Category Name',
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: catagoryName,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                isDense: true,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Category Name'),
-                hint: 'Category Name',
               ),
               Spacer(),
               CustomButton(
