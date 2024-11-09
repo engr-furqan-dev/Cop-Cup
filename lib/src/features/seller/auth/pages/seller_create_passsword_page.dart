@@ -100,12 +100,12 @@ class SellerCreatePasswordPage extends StatelessWidget {
                 obscureText: provider.confirmPassword,
                 hint: 'Confirm New Password',
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                // validationType: ValidationType.password,
+               
                 validator: (val) {
                   if (val!.isEmpty) {
                     return 'Please enter your password';
                   } else if (val.length < 8) {
-                    return 'Password must be at least 8 characters long'; // Message for minimum length
+                    return 'Password must be at least 8 characters long'; 
                   } else if (passwordController.selection ==
                       confirmPasswordController.text) {
                     return 'Password not match';
@@ -129,7 +129,7 @@ class SellerCreatePasswordPage extends StatelessWidget {
                     height: 19,
                   ),
                 ),
-                // obscureText: provider.visibility,
+  
                 suffixIcon: Padding(
                     padding: const EdgeInsets.all(18.0),
                     child: Consumer<SellerAuthProvider>(

@@ -112,7 +112,7 @@ class NotificationTile extends StatelessWidget {
         child: Row(
           children: [
             CircleAvatar(
-              radius: 20,
+              radius: 25,
               backgroundColor: colorScheme(context).primary,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -120,8 +120,8 @@ class NotificationTile extends StatelessWidget {
                 children: [
                   SvgPicture.asset(
                     imagesvg,
-                    height: 14,
-                    width: 14,
+                    height: 18,
+                    width: 18,
                     color: colorScheme(context).surface,
                   ),
                 ],

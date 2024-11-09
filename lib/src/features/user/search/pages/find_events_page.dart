@@ -8,7 +8,15 @@ import 'package:flutter_application_copcup/src/features/user/search/widgets/sect
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-class FindEventsPage extends StatelessWidget {
+class FindEventsPage extends StatefulWidget {
+  @override
+  _FindEventsPageState createState() => _FindEventsPageState();
+}
+
+class _FindEventsPageState extends State<FindEventsPage> {
+  final TextEditingController searchController = TextEditingController();
+  List<Event> allEvents = [];
+  List<Event> filteredEvents = [];
   final List<Event> aroundMeEvents = [
     Event(
         title: 'Music Concert',
@@ -21,7 +29,6 @@ class FindEventsPage extends StatelessWidget {
         imageurl:
             'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
   ];
-
   final List<Event> popularEvents = [
     Event(
         title: 'Music Concert',
@@ -49,8 +56,33 @@ class FindEventsPage extends StatelessWidget {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    allEvents = aroundMeEvents + popularEvents + lastOrders;
+    filteredEvents = allEvents;
+    searchController.addListener(_filterEvents);
+  }
+
+  @override
+  void dispose() {
+    searchController.removeListener(_filterEvents);
+    searchController.dispose();
+    super.dispose();
+  }
+
+  void _filterEvents() {
+    final query = searchController.text.toLowerCase();
+    setState(() {
+      filteredEvents = allEvents
+          .where((event) =>
+              event.title.toLowerCase().contains(query) ||
+              event.location.toLowerCase().contains(query))
+          .toList();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final search = TextEditingController();
     return Scaffold(
       appBar: CustomAppBar(
         title: "Find Events",
@@ -88,7 +120,7 @@ class FindEventsPage extends StatelessWidget {
                     SizedBox(width: 10),
                     Expanded(
                       child: TextField(
-                        controller: search,
+                        controller: searchController,
                         decoration: InputDecoration(
                           hintText: 'Search for...',
                           hintStyle: textTheme(context).titleSmall?.copyWith(
@@ -101,38 +133,35 @@ class FindEventsPage extends StatelessWidget {
                       ),
                     ),
                     Container(
-                        height: 40,
-                        width: 45,
-                        decoration: BoxDecoration(
-                          color: colorScheme(context).primary,
-                          borderRadius: BorderRadius.circular(10),
+                      height: 40,
+                      width: 45,
+                      decoration: BoxDecoration(
+                        color: colorScheme(context).primary,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Center(
+                        child: SvgPicture.asset(
+                          AppIcons.filterIcon,
+                          height: 20,
+                          width: 20,
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            SvgPicture.asset(
-                              AppIcons.filterIcon,
-                              height: 20,
-                              width: 20,
-                            ),
-                          ],
-                        )),
+                      ),
+                    ),
                   ],
                 ),
               ),
               SizedBox(height: 20),
-              SectionHeader(title: "Around me", sortOptions: true),
+              SectionHeader(title: "Around Me", sortOptions: true),
               SizedBox(height: 10),
-              buildEventList(aroundMeEvents, context),
+              buildEventList(filteredEvents, context),
               SizedBox(height: 20),
-              SectionHeader(title: "Most popular"),
+              SectionHeader(title: "Most poplar", sortOptions: true),
               SizedBox(height: 10),
-              buildEventList(popularEvents, context),
+              buildEventList(filteredEvents, context),
               SizedBox(height: 20),
-              SectionHeader(title: "Last Orders"),
+              SectionHeader(title: "Last Orders", sortOptions: true),
               SizedBox(height: 10),
-              buildEventList(lastOrders, context),
+              buildEventList(filteredEvents, context),
             ],
           ),
         ),
@@ -140,14 +169,24 @@ class FindEventsPage extends StatelessWidget {
     );
   }
 
-  Widget buildEventList(List<Event> aroundMeEvents, BuildContext context) {
+  Widget buildEventList(List<Event> events, BuildContext context) {
+    if (events.isEmpty) {
+      return Center(
+        child: Text(
+          'No events found.',
+          style: textTheme(context).bodyLarge?.copyWith(
+                color: colorScheme(context).onSurface.withOpacity(0.6),
+              ),
+        ),
+      );
+    }
     return SizedBox(
       height: 230,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: aroundMeEvents.length,
+        itemCount: events.length,
         itemBuilder: (context, index) {
-          final event = aroundMeEvents[index];
+          final event = events[index];
           return Padding(
             padding: const EdgeInsets.only(right: 10),
             child: SearchEventCard(event: event),

@@ -21,7 +21,7 @@ class _ResponsibleManageAccountPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Profile",
+        title: "Manage Accounts",
         onLeadingPressed: () {
           context.pop();
         },

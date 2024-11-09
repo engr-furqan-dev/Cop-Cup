@@ -96,7 +96,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
               height: 70,
               focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
               contentPadding:
-                  const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                  const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               isDense: true,
             ),
             const SizedBox(

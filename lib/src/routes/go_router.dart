@@ -20,6 +20,11 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_manage_account_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_sales_report_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/select_sim_card_servic_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/top_up_amount_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/top_up_sim_card_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_bank_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
@@ -562,6 +567,54 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.addEventsPage}',
       ),
+      GoRoute(
+        name: AppRoute.selectBankTransfer,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: SelectBankTransfer(),
+        ),
+        path: '/${AppRoute.selectBankTransfer}',
+      ),
+
+      GoRoute(
+        name: AppRoute.topUpSimCardPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: TopUpSimCardPage(),
+        ),
+        path: '/${AppRoute.topUpSimCardPage}',
+      ),
+
+      GoRoute(
+        name: AppRoute.topUpAmountPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: TopUpAmountPage(),
+        ),
+        path: '/${AppRoute.topUpAmountPage}',
+      ),
+      GoRoute(
+        name: AppRoute.selectSimCardServicPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: SelectSimCardServicPage(),
+        ),
+        path: '/${AppRoute.selectSimCardServicPage}',
+      ),
+
+      GoRoute(
+        name: AppRoute.transferMoneyVerifiedNumberPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: TransferMoneyVerifiedNumberPage(),
+        ),
+        path: '/${AppRoute.transferMoneyVerifiedNumberPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -679,4 +732,10 @@ class AppRoute {
   static const addSellerAccount = 'addSellerAccount';
   static const editSellerPage = 'editSellerPage';
   static const addEventsPage = 'addEventsPage';
+  static const selectBankTransfer = 'selectBankTransfer';
+  static const topUpSimCardPage = 'topUpSimCardPage';
+  static const topUpAmountPage = 'topUpAmountPage';
+  static const selectSimCardServicPage = 'selectSimCardServicPage';
+  static const transferMoneyVerifiedNumberPage =
+      'transferMoneyVerifiedNumberPage';
 }

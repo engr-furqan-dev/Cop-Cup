@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/widgets/drink_items.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_catagory.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_item_card.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -159,7 +162,7 @@ class EventDetailPage extends StatelessWidget {
                       label: "Pet Supplies",
                       imageurl: AppImages.petSuppliesImage),
                   FoodCategoryIcon(
-                      label: "More", imageurl: AppImages.convenienceImage),
+                      label: "More", imageurl: AppImages.moreImage),
                 ],
               ),
               SizedBox(
@@ -231,6 +234,17 @@ class EventDetailPage extends StatelessWidget {
                     ),
                   ],
                 ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Center(
+                child: Text(
+                    'You must have to be older than 18yo and abusing alcohol is dangerous for the health',
+                    style: textTheme(context).labelSmall?.copyWith(
+                        fontSize: 7,
+                        color: colorScheme(context).error,
+                        fontWeight: FontWeight.w600)),
               ),
               SizedBox(
                 height: 30,
@@ -408,328 +422,6 @@ class EventDetailPage extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class FoodCategoryIcon extends StatelessWidget {
-  final String label;
-  final String imageurl;
-
-  const FoodCategoryIcon({required this.label, required this.imageurl});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          height: 73,
-          width: 79,
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: colorScheme(context).onSurface.withOpacity(0.3),
-            ),
-            shape: BoxShape.circle,
-          ),
-          child: Image.asset(
-            imageurl,
-            height: 20,
-            width: 20,
-          ),
-        ),
-        SizedBox(height: 5),
-        Text(label, style: TextStyle(fontSize: 12)),
-      ],
-    );
-  }
-}
-
-class FoodItemCard extends StatelessWidget {
-  final String title;
-  final String imageUrl;
-  final String duration;
-  final double rating;
-  final double price;
-
-  const FoodItemCard({
-    required this.title,
-    required this.imageUrl,
-    required this.duration,
-    required this.rating,
-    required this.price,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(5.0),
-          child: Container(
-            margin: EdgeInsets.only(top: 50),
-            padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.2),
-                  spreadRadius: 2,
-                  blurRadius: 5,
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                SizedBox(height: 40),
-                Text(
-                  title,
-                  style: textTheme(context).bodyLarge?.copyWith(
-                      color: colorScheme(context).onSurface,
-                      fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(duration,
-                        style: TextStyle(fontSize: 14, color: Colors.grey)),
-                    SizedBox(width: 4),
-                    Icon(Icons.star, color: Colors.amber, size: 16),
-                    Text(
-                      rating.toString(),
-                      style: textTheme(context).labelMedium?.copyWith(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.3),
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    RichText(
-                      text: TextSpan(
-                        text: '\$14'.split(" ").isNotEmpty
-                            ? '\$14'.split(" ")[0] + " "
-                            : "\$14",
-                        style: textTheme(context).titleSmall!.copyWith(
-                              color: colorScheme(context).primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: '.99',
-                            style: textTheme(context).labelMedium!.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.3),
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    Container(
-                      height: 26,
-                      width: 28,
-                      decoration: BoxDecoration(
-                        color: colorScheme(context).onSurface.withOpacity(0.3),
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.remove,
-                          color: colorScheme(context).primary,
-                          size: 15,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    Text(
-                      '03',
-                      style: textTheme(context).bodyLarge?.copyWith(
-                          color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w600),
-                    ),
-                    SizedBox(width: 5),
-                    Container(
-                      height: 26,
-                      width: 28,
-                      decoration: BoxDecoration(
-                        color: colorScheme(context).primary,
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.add,
-                          color: colorScheme(context).surface,
-                          size: 15,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        Positioned(
-          top: 0,
-          child: CircleAvatar(
-            radius: 50,
-            backgroundImage: NetworkImage(imageUrl),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class DrinkItems extends StatelessWidget {
-  final String title;
-  final String imageUrl;
-  final String duration;
-  final double rating;
-  final double price;
-
-  const DrinkItems({
-    required this.title,
-    required this.imageUrl,
-    required this.duration,
-    required this.rating,
-    required this.price,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(5.0),
-          child: Container(
-            margin: EdgeInsets.only(top: 50),
-            padding: EdgeInsets.symmetric(horizontal: 28, vertical: 20),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.2),
-                  spreadRadius: 2,
-                  blurRadius: 5,
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                SizedBox(height: 40),
-                Text(
-                  title,
-                  style: textTheme(context).bodyLarge?.copyWith(
-                      color: colorScheme(context).onSurface,
-                      fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(duration,
-                        style: TextStyle(fontSize: 14, color: Colors.grey)),
-                    SizedBox(width: 4),
-                    Icon(Icons.star, color: Colors.amber, size: 16),
-                    Text(
-                      rating.toString(),
-                      style: textTheme(context).labelMedium?.copyWith(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.3),
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    RichText(
-                      text: TextSpan(
-                        text: '\$14'.split(" ").isNotEmpty
-                            ? '\$14'.split(" ")[0] + " "
-                            : "\$14",
-                        style: textTheme(context).titleSmall!.copyWith(
-                              color: colorScheme(context).primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                        children: <TextSpan>[
-                          TextSpan(
-                            text: '.99',
-                            style: textTheme(context).labelMedium!.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.3),
-                                  fontWeight: FontWeight.w700,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    Container(
-                      height: 26,
-                      width: 28,
-                      decoration: BoxDecoration(
-                        color: colorScheme(context).onSurface.withOpacity(0.3),
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.remove,
-                          color: colorScheme(context).primary,
-                          size: 15,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    Text(
-                      '03',
-                      style: textTheme(context).bodyLarge?.copyWith(
-                          color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w600),
-                    ),
-                    SizedBox(width: 5),
-                    Container(
-                      height: 26,
-                      width: 28,
-                      decoration: BoxDecoration(
-                        color: colorScheme(context).primary,
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.add,
-                          color: colorScheme(context).surface,
-                          size: 15,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        Positioned(
-          top: 0,
-          child: CircleAvatar(
-            radius: 50,
-            backgroundImage: NetworkImage(imageUrl),
-          ),
-        ),
-      ],
     );
   }
 }

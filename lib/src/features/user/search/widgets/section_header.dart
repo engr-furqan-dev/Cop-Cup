@@ -14,10 +14,13 @@ class SectionHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(title,
-            style: textTheme(context).titleMedium?.copyWith(
+        Text(
+          title,
+          style: textTheme(context).titleMedium?.copyWith(
                 color: colorScheme(context).onSurface,
-                fontWeight: FontWeight.w600)),
+                fontWeight: FontWeight.w600,
+              ),
+        ),
         if (sortOptions)
           Container(
             height: 37,
@@ -31,44 +34,49 @@ class SectionHeader extends StatelessWidget {
             ),
             child: Row(
               children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    "Sort by:",
+                    style: textTheme(context).bodySmall?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.5),
+                        ),
+                  ),
+                ),
+                SizedBox(width: 2),
                 ValueListenableBuilder<int>(
                   valueListenable: selectedKg,
                   builder: (context, value, _) {
-                    return Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        "Sort by:",
-                        style: textTheme(context).bodySmall?.copyWith(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.5),
-                            ),
-                      ),
+                    return Row(
+                      children: [
+                        DropdownButton<int>(
+                          value: value,
+                          icon: Icon(Icons.expand_more, size: 16),
+                          underline: SizedBox(),
+                          onChanged: (int? newValue) {
+                            if (newValue != null) {
+                              selectedKg.value = newValue;
+                            }
+                          },
+                          items: List.generate(5, (index) => index + 1)
+                              .map<DropdownMenuItem<int>>((int value) {
+                            return DropdownMenuItem<int>(
+                              value: value,
+                              child: Text(
+                                "$value kg",
+                                style: textTheme(context).bodySmall?.copyWith(
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.5),
+                                    ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ],
                     );
                   },
-                ),
-                SizedBox(width: 2),
-                DropdownButton<int>(
-                  value: selectedKg.value,
-                  icon: Icon(Icons.expand_more, size: 16),
-                  underline: SizedBox(),
-                  onChanged: (int? newValue) {
-                    selectedKg.value = newValue!;
-                  },
-                  items: List.generate(5, (index) => index + 1)
-                      .map<DropdownMenuItem<int>>((int value) {
-                    return DropdownMenuItem<int>(
-                      value: value,
-                      child: Text(
-                        "$value KG",
-                        style: textTheme(context).bodySmall?.copyWith(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.5),
-                            ),
-                      ),
-                    );
-                  }).toList(),
                 ),
               ],
             ),

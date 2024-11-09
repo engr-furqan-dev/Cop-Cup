@@ -177,11 +177,17 @@ class ResponsibleSignInPage extends StatelessWidget {
                     ),
                   ),
                   Spacer(),
-                  Text(
-                    'Forgot Password?',
-                    style: textTheme(context)
-                        .bodyLarge
-                        ?.copyWith(color: AppColor.appGreyColor),
+                  TextButton(
+                    onPressed: () {
+                      context.pushNamed(
+                          AppRoute.responsibleotpVerificationPhoneNoPage);
+                    },
+                    child: Text(
+                      'Forgot Password?',
+                      style: textTheme(context)
+                          .bodyLarge
+                          ?.copyWith(color: AppColor.appGreyColor),
+                    ),
                   ),
                 ],
               ),

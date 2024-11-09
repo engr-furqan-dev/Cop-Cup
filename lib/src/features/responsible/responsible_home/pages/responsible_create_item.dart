@@ -25,7 +25,13 @@ class ResponsibleCreateItemPage extends StatefulWidget {
 class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
   final ImagePicker _picker = ImagePicker();
   XFile? _selectedImage;
-  final TextEditingController _controller = TextEditingController();
+  final TextEditingController itemType = TextEditingController();
+  final itemName = TextEditingController();
+  final itemPrice = TextEditingController();
+  final itemCatagory = TextEditingController();
+
+  final itemDescription = TextEditingController();
+  final itemTiming = TextEditingController();
   final List<String> alcoholTypes = [
     'Beer',
     'Wine',
@@ -64,6 +70,7 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Manage Category',
@@ -87,7 +94,7 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                     color: colorScheme(context).surface,
                     boxShadow: [
                       BoxShadow(
-                        color: colorScheme(context).outline.withOpacity(0.4),
+                        color: colorScheme(context).outline.withOpacity(0.3),
                         offset: const Offset(3, 3),
                         blurRadius: 6,
                       ),
@@ -126,31 +133,88 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                 height: 15,
               ),
               CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Item Name',
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: itemName,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                isDense: true,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Item Name'),
-                hint: 'Item Name',
+              ),
+              SizedBox(
+                height: 10,
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  hint: 'Item Price',
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  controller: itemPrice,
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 60,
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                  isDense: true,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Item Price'),
-                  hint: 'Item Price',
                 ),
               ),
+              SizedBox(
+                height: 10,
+              ),
               CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Category',
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: itemCatagory,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                isDense: true,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Category'),
-                hint: 'Category',
               ),
               SizedBox(
-                height: 15,
+                height: 19,
               ),
               CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Type of Alcohol or not?',
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: itemType,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                isDense: true,
                 validator: (value) => Validation.fieldValidation(
                     value, 'Type of Alcohol or not?'),
-                hint: 'Type of Alcohol or not?',
-                controller: _controller,
                 suffixIcon: PopupMenuButton<String>(
                   icon: Icon(
                     Icons.arrow_drop_down,
@@ -161,7 +225,7 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                   ),
                   onSelected: (String value) {
                     setState(() {
-                      _controller.text = value;
+                      itemType.text = value;
                     });
                   },
                   itemBuilder: (BuildContext context) {
@@ -178,16 +242,42 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  hint: 'Item Description',
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  controller: itemDescription,
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 60,
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                  isDense: true,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Item Description'),
                   maxline: 5,
-                  hint: 'Item Description',
                 ),
               ),
               CustomTextFormField(
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                hint: 'Timings',
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: itemTiming,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                isDense: true,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Timings'),
-                hint: 'Timings',
               ),
               SizedBox(
                 height: 20,
@@ -199,7 +289,106 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                 text: 'Add Item',
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.responsibleAddCategoryPage);
+                    showGeneralDialog(
+                        context: context,
+                        barrierDismissible: true,
+                        barrierLabel: MaterialLocalizations.of(context)
+                            .modalBarrierDismissLabel,
+                        barrierColor: Colors.black45,
+                        transitionDuration: const Duration(milliseconds: 200),
+                        pageBuilder: (BuildContext buildContext,
+                            Animation animation, Animation secondaryAnimation) {
+                          return Center(
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(12),
+                                color: Colors.white,
+                              ),
+                              width: MediaQuery.of(context).size.width * 0.7,
+                              height: MediaQuery.of(context).size.height * 0.5,
+                              padding: EdgeInsets.all(20),
+                              child: Column(children: [
+                                Center(
+                                  child: Image.asset(
+                                    AppImages.successOtpImage,
+                                    height: 142,
+                                    width: 139,
+                                  ),
+                                ),
+                                Center(
+                                  child: Text('Congratulations',
+                                      style: textTheme(context)
+                                          .titleLarge
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w600)),
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                Center(
+                                  child: Text(
+                                      'You Have Successfully Create new item',
+                                      style: textTheme(context)
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w400)),
+                                ),
+                                const SizedBox(height: 30),
+                                SizedBox(
+                                  width: size.width * 0.7,
+                                  height: size.height * 0.07,
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      context.pushNamed(
+                                          AppRoute.responsibleAddCategoryPage);
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor:
+                                          colorScheme(context).secondary,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(30.0),
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        SizedBox(
+                                          width: 20,
+                                        ),
+                                        Text('View Item',
+                                            style: textTheme(context)
+                                                .bodySmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .surface,
+                                                    fontWeight:
+                                                        FontWeight.w600)),
+                                        CircleAvatar(
+                                          radius: 15,
+                                          backgroundColor:
+                                              colorScheme(context).surface,
+                                          child: Icon(
+                                            Icons.arrow_forward,
+                                            color:
+                                                colorScheme(context).secondary,
+                                            size: 15.0,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ]),
+                            ),
+                          );
+                        });
+                
                   }
                 },
               ),

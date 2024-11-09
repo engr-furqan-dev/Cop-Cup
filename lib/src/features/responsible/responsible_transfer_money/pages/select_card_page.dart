@@ -2,13 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/resposible_transfer_provider/reposible_transfer_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/money_transfer_appBar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/transfe_money_amount_widget.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/transfer_money_custom_button.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class SelectCardPage extends StatelessWidget {
   SelectCardPage({super.key});
 
   @override
   final _formKey = GlobalKey<FormState>();
+  TextEditingController priceController = TextEditingController();
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
@@ -21,117 +28,83 @@ class SelectCardPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 20,
+              TransfeMoneyWidget(
+                description:
+                    'Please, enter the amount of money transfer in below field.',
+                amountText: 'Enter Amount',
               ),
-              Text(
-                'Available Balance',
-                style: textTheme(context).titleMedium?.copyWith(
-                    color: AppColor.appGreyColor.withOpacity(.75),
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              Text(
-                '\$2,85,856.20',
-                style: textTheme(context).titleMedium?.copyWith(
-                    color: colorScheme(context).secondary,
-                    fontSize: 30,
-                    fontWeight: FontWeight.w600),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              Text(
-                'Please, enter the amount of money transfer in \nbelow field.',
-                style: textTheme(context).titleMedium?.copyWith(
-                    color: AppColor.appGreyColor.withOpacity(.75),
-                    fontSize: 11,
-                    fontWeight: FontWeight.w300),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              Text(
-                'Enter Amount',
-                style: textTheme(context).titleMedium?.copyWith(
-                    color: colorScheme(context).secondary,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              TextFormField(
-                validator: (val) {
-                  // validatePhoneNumber(val);
-                },
-                decoration: InputDecoration(
-                    hintText: 'Rs. 56,000.00',
-                    hintStyle: textTheme(context).bodyMedium?.copyWith(
-                          color: AppColor.appGreyColor.withOpacity(.75),
-                        ),
-                    border: UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: colorScheme(context).secondary),
-                    ),
-                    enabledBorder: UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: colorScheme(context).secondary),
-                    ),
-                    errorBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(color: colorScheme(context).error),
-                    ),
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: colorScheme(context).secondary),
-                    ),
-                    disabledBorder: UnderlineInputBorder(
-                      borderSide:
-                          BorderSide(color: colorScheme(context).secondary),
-                    ),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: Container(
-                        height: 15,
-                        width: 15,
-                        child: Icon(
-                          Icons.check,
-                          size: 10,
-                          color: colorScheme(context).surface,
-                        ),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: colorScheme(context).secondary,
-                        ),
+              Consumer<ResponsibleTransferProvider>(
+                builder: (context, value, child) => TextFormField(
+                  controller: priceController,
+                  validator: (val) {
+                    if (val!.isEmpty) {
+                      return 'Enter the amount .';
+                    } else {
+                      return null;
+                    }
+                  },
+                  onChanged: (val) {
+                    value.updatePriceValidation(val.isNotEmpty);
+                  },
+                  keyboardType: TextInputType.number,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  decoration: InputDecoration(
+                      hintText: 'Rs. 56,000.00',
+                      hintStyle: textTheme(context).bodyMedium?.copyWith(
+                            color: AppColor.appGreyColor.withOpacity(.75),
+                          ),
+                      border: UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: colorScheme(context).secondary),
                       ),
-                    )),
+                      enabledBorder: UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: colorScheme(context).secondary),
+                      ),
+                      errorBorder: UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: colorScheme(context).error),
+                      ),
+                      focusedBorder: UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: colorScheme(context).secondary),
+                      ),
+                      disabledBorder: UnderlineInputBorder(
+                        borderSide:
+                            BorderSide(color: colorScheme(context).secondary),
+                      ),
+                      suffixIcon: value.pricevalidate == false
+                          ? SizedBox()
+                          : Padding(
+                              padding: const EdgeInsets.all(15.0),
+                              child: Container(
+                                height: 15,
+                                width: 15,
+                                child: Icon(
+                                  Icons.check,
+                                  size: 10,
+                                  color: colorScheme(context).surface,
+                                ),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: colorScheme(context).secondary,
+                                ),
+                              ),
+                            )),
+                ),
               ),
               SizedBox(
                 height: 60,
               ),
               Center(
-                child: CustomContainer(
-                  onTap: () {
-                    if (_formKey.currentState!.validate()) {}
-                  },
-                  height: 60,
-                  width: 153,
-                  borderRadius: 20,
-                  color: colorScheme(context).secondary,
-                  child: Center(
-                    child: Text(
-                      'Next',
-                      style: textTheme(context).bodyMedium?.copyWith(
-                          color: colorScheme(context).surface,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600),
-                    ),
-                  ),
-                ),
-              )
+                  child: TransferMoneyCustomButton(
+                text: 'Next',
+                onTap: () {
+                  if (_formKey.currentState!.validate()) {
+                    context.pushNamed(AppRoute.selectBankTransfer);
+                  }
+                },
+              ))
             ],
           ),
         ),

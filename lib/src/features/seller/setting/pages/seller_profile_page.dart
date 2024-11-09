@@ -15,6 +15,7 @@ class SellerProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Profile',
@@ -30,47 +31,124 @@ class SellerProfilePage extends StatelessWidget {
               SizedBox(
                 height: 10,
               ),
-              Stack(
-                alignment: Alignment.bottomRight,
-                children: [
-                  Container(
-                    height: 100,
-                    width: 100,
-                    decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            color: colorScheme(context).secondary, width: 1.5)),
-                    child: Center(
-                      child: Container(
-                        height: 90,
-                        width: 90,
-                        decoration: BoxDecoration(
+              Consumer<SellerSettingProvider>(
+                builder: (context, value, child) => Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    Container(
+                      height: 100,
+                      width: 100,
+                      decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                              color: colorScheme(context).secondary,
+                              width: 1.5)),
+                      child: Center(
+                        child: Container(
+                          height: 90,
+                          width: 90,
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             image: DecorationImage(
-                                image: AssetImage(AppImages.sellerUser)),
-                            border: Border.all(
-                                color: colorScheme(context).secondary,
-                                width: 2)),
+                                image: value.profilePmageFile != null
+                                    ? FileImage(value.profilePmageFile!)
+                                    : AssetImage(AppImages.sellerUser),
+                                fit: BoxFit.cover),
+                            // border: Border.all(
+                            //   color: colorScheme(context).secondary,
+                            //   width: 2,
+                            // ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                  CustomContainer(
-                    onTap: () {
-                      // value.pickImageFromGallery();
-                    },
-                    height: 30,
-                    width: 30,
-                    borderRadius: 8,
-                    borderColor: colorScheme(context).secondary,
-                    borderWidth: 2,
-                    child: Center(
-                        child: SvgPicture.asset(
-                      AppIcons.galleryIcon,
-                      height: 13,
-                    )),
-                    color: colorScheme(context).surface,
-                  )
-                ],
+                    CustomContainer(
+                      onTap: () {
+                        showModalBottomSheet(
+                          context: context,
+                          shape: Border.all(),
+                          builder: (context) => CustomContainer(
+                              height: m.height * 0.2,
+                              color: colorScheme(context).surface,
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  Text(
+                                    'Pick Image ',
+                                    style: textTheme(context)
+                                        .titleSmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  Column(
+                                    children: List.generate(2, (index) {
+                                      return Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            value
+                                                .selectProfileImageIndex(index);
+                                            value.pickImageFromGalleryProfile();
+                                            Navigator.pop(context);
+                                          },
+                                          child: Row(
+                                            children: [
+                                              SizedBox(
+                                                width: 30,
+                                              ),
+                                              index == 0
+                                                  ? Icon(
+                                                      Icons.camera_alt_outlined)
+                                                  : SvgPicture.asset(
+                                                      AppIcons.galleryIcon,
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface,
+                                                    ),
+                                              SizedBox(
+                                                width: 20,
+                                              ),
+                                              Text(
+                                                index == 0
+                                                    ? 'Camera'
+                                                    : 'Gallery',
+                                                style: textTheme(context)
+                                                    .titleSmall
+                                                    ?.copyWith(
+                                                        color:
+                                                            colorScheme(context)
+                                                                .onSurface),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                  ),
+                                ],
+                              )),
+                        );
+                      },
+                      height: 30,
+                      width: 30,
+                      borderRadius: 8,
+                      borderColor: colorScheme(context).secondary,
+                      borderWidth: 2,
+                      child: Center(
+                          child: SvgPicture.asset(
+                        AppIcons.galleryIcon,
+                        height: 13,
+                      )),
+                      color: colorScheme(context).surface,
+                    )
+                  ],
+                ),
               ),
               SizedBox(
                 height: 8,
@@ -95,7 +173,7 @@ class SellerProfilePage extends StatelessWidget {
                 height: 10,
               ),
               CustomContainer(
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 borderRadius: 100,
                 color: colorScheme(context).secondary,
                 child: Text(

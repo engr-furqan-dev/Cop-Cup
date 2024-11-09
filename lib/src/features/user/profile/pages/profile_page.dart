@@ -1,14 +1,35 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
+
+import '../../../seller/setting/provider/seller_setting_provider.dart';
 
 class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final ImagePicker _picker = ImagePicker();
+    final ValueNotifier<File?> _profileImageNotifier =
+        ValueNotifier<File?>(null);
+
+    Future<void> _pickImage() async {
+      final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+      if (pickedFile != null) {
+        _profileImageNotifier.value = File(pickedFile.path);
+      }
+    }
+
     return Scaffold(
       appBar: CustomAppBar(
         title: "Profile",
@@ -35,33 +56,41 @@ class ProfilePage extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          CircleAvatar(
-                            radius: 50,
-                            backgroundImage: NetworkImage(
-                              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                            ),
+                          ValueListenableBuilder<File?>(
+                            valueListenable: _profileImageNotifier,
+                            builder: (context, profileImage, child) {
+                              return CircleAvatar(
+                                radius: 50,
+                                backgroundImage: profileImage != null
+                                    ? FileImage(profileImage) as ImageProvider
+                                    : NetworkImage(
+                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s'), // Default image URL
+                              );
+                            },
                           ),
                         ],
                       ),
                     ),
-                    // Positioned(
-                    //   bottom: 0,
-                    //   right: 0,
-                    //   child: GestureDetector(
-                    //     onTap: () {},
-                    //     child: Container(
-                    //       padding: EdgeInsets.all(6),
-                    //       decoration: BoxDecoration(
-                    //         border: Border.all(
-                    //             color: colorScheme(context).primary, width: 4),
-                    //         borderRadius: BorderRadius.circular(12),
-                    //         color: colorScheme(context).surface,
-                    //       ),
-                    //       child: Icon(Icons.photo_outlined,
-                    //           color: colorScheme(context).primary, size: 20),
-                    //     ),
-                    //   ),
-                    // ),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () {
+                          _pickImage();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                                color: colorScheme(context).primary, width: 4),
+                            borderRadius: BorderRadius.circular(12),
+                            color: colorScheme(context).surface,
+                          ),
+                          child: Icon(Icons.photo_outlined,
+                              color: colorScheme(context).primary, size: 20),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -129,13 +158,43 @@ class ProfilePage extends StatelessWidget {
                 onTap: () {
                   context.pushNamed(AppRoute.notificationsPage);
                 },
-                child: SettingsOption(
-                  imagesvg: AppIcons.notificationIcon,
-                  title: "Notifications",
-                  trailing: Icon(
-                    Icons.arrow_forward,
-                    color: colorScheme(context).primary,
-                    size: 18,
+                child: Consumer<SellerSettingProvider>(
+                  builder: (context, value, child) => CustomContainer(
+                    borderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    borderRadius: 12,
+                    height: 60,
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 10,
+                        ),
+                        CircleAvatar(
+                            backgroundColor:
+                                colorScheme(context).onSurface.withOpacity(0.2),
+                            radius: 20,
+                            child: Center(
+                                child: SvgPicture.asset(
+                              AppIcons.fillBellIcon,
+                              height: 15,
+                            ))),
+                        SizedBox(
+                          width: 15,
+                        ),
+                        Text('Notifications',
+                            style: textTheme(context).bodyMedium?.copyWith(
+                                color: AppColor.appGreyColor,
+                                fontWeight: FontWeight.w600)),
+                        Spacer(),
+                        CustomSwitch(
+                          activeTrackColor: colorScheme(context).primary,
+                          value: value.settingSwitch,
+                          onChanged: (val) {
+                            value.settingSwitchToggle();
+                          },
+                        )
+                      ],
+                    ),
                   ),
                 ),
               ),

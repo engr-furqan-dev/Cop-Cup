@@ -22,46 +22,44 @@ class SellerCategoryPage extends StatelessWidget {
         ),
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.0),
-          child: Expanded(
-            child: GridView.builder(
-              itemCount: categoryList.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4, childAspectRatio: 0.8),
-              itemBuilder: (context, index) => Column(
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Consumer<SellerHomeProvider>(
-                        builder: (context, value, child) => CustomContainer(
-                          height: 73,
-                          onTap: () {
-                            value.selectedCategory(index);
-                          },
-                          width: 75,
-                          borderRadius: 5,
-                          color: value.categoryIndex == index
-                              ? colorScheme(context).secondary
-                              : AppColor.categoryColor,
-                          child: Center(
-                            child: Image.asset(
-                              categoryList[index].image,
-                              height: 50,
-                            ),
+          child: GridView.builder(
+            itemCount: categoryList.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 4, childAspectRatio: 0.8),
+            itemBuilder: (context, index) => Column(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Consumer<SellerHomeProvider>(
+                      builder: (context, value, child) => CustomContainer(
+                        height: 73,
+                        onTap: () {
+                          value.selectedCategory(index);
+                        },
+                        width: 75,
+                        borderRadius: 5,
+                        color: value.categoryIndex == index
+                            ? colorScheme(context).secondary
+                            : AppColor.categoryColor,
+                        child: Center(
+                          child: Image.asset(
+                            categoryList[index].image,
+                            height: 50,
                           ),
                         ),
                       ),
-                      Text(
-                        categoryList[index].name,
-                        style: textTheme(context).labelLarge?.copyWith(
-                            letterSpacing: 0.2,
-                            fontSize: 12,
-                            color: colorScheme(context).onSurface),
-                      )
-                    ],
-                  )
-                ],
-              ),
+                    ),
+                    Text(
+                      categoryList[index].name,
+                      style: textTheme(context).labelLarge?.copyWith(
+                          letterSpacing: 0.2,
+                          fontSize: 12,
+                          color: colorScheme(context).onSurface),
+                    )
+                  ],
+                )
+              ],
             ),
           ),
         ));
