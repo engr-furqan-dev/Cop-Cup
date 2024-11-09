@@ -36,4 +36,11 @@ class AppColor {
   static const Color contentColorPink = Color(0xFFFF3AF2);
   static const Color contentColorRed = Color(0xFFE80054);
   static const Color contentColorCyan = Color(0xFF50E4FF);
+
+  //________________transferMoney Through bank color
+  static const Color mcbBankColor = Color(0xffeef0f8);
+  static const Color alfalaBankColor = Color(0xfff4fcfd);
+  static const Color jazzCashBankColor = Color(0xfffdeceb);
+  static const Color ublBankColor = Color(0xffe5f1f9);
+  static const Color easyPassaBankColor = Color(0xffe5f9ee);
 }
