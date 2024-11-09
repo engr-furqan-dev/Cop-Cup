@@ -44,6 +44,46 @@ class SellerSettingProvider with ChangeNotifier {
     _imageIndex = index;
   }
 
+//________________________seller Profile
+  File? _profilePmageFile;
+  File? get profilePmageFile => _profilePmageFile;
+
+  Future<void> pickImageFromGalleryProfile() async {
+    try {
+      final ImagePicker _picker = ImagePicker();
+      if (_profileImageIndex == 0) {
+        final XFile? image =
+            await _picker.pickImage(source: ImageSource.camera);
+        if (image != null) {
+          _profilePmageFile = File(image.path);
+          log('image Path: ${_profilePmageFile}');
+          // return File(image.path);
+        } else {
+          // return null; // No image selected
+        }
+      } else {
+        final XFile? image =
+            await _picker.pickImage(source: ImageSource.gallery);
+        if (image != null) {
+          _profilePmageFile = File(image.path);
+          log('image Path: ${_profilePmageFile}');
+          // return File(image.path);
+        } else {
+          // return null; // No image selected
+        }
+      }
+      notifyListeners();
+    } catch (e) {
+      log('image picker error: $e');
+    }
+  }
+
+  int _profileImageIndex = 0;
+  int get profileImageIndex => _profileImageIndex;
+  void selectProfileImageIndex(index) {
+    _profileImageIndex = index;
+  }
+
   bool _settingSwitch = true;
   bool get settingSwitch => _settingSwitch;
   void settingSwitchToggle() {
