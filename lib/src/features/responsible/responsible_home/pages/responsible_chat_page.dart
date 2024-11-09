@@ -198,7 +198,7 @@ void showRefundDialog(BuildContext context) {
               ),
               RefundSummary(),
               SizedBox(
-                height: 20,
+                height: 30,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -239,7 +239,10 @@ void showRefundDialog(BuildContext context) {
                     ),
                   ),
                   SizedBox(
-                    width: size.width * 0.4,
+                    width: 7,
+                  ),
+                  SizedBox(
+                    width: size.width * 0.37,
                     height: size.height * 0.08,
                     child: ElevatedButton(
                       onPressed: () {},

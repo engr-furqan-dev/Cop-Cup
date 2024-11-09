@@ -348,12 +348,15 @@ void showStockDialog(BuildContext context) {
                     ?.copyWith(fontWeight: FontWeight.w600, fontSize: 24),
               ),
               SizedBox(height: 10),
-              Text(
-                'You have successfully placed an order party with\n friends. Enjoy the event!',
-                textAlign: TextAlign.center,
-                style: textTheme(context).bodyLarge?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text(
+                  'You have successfully placed an order party with friends. Enjoy the event!',
+                  textAlign: TextAlign.center,
+                  style: textTheme(context).bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                ),
               ),
               SizedBox(height: 20),
               SizedBox(

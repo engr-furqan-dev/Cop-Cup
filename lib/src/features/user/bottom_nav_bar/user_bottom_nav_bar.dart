@@ -34,7 +34,7 @@ class UserBottomNavBar extends StatelessWidget {
     AppIcons.searchActiveIcon,
     AppIcons.qrIcon,
     AppIcons.calenderActiveIcon,
-    AppIcons.profileActiveIcon,
+    AppIcons.profileInActiveIcon,
   ];
 
   @override

@@ -74,7 +74,7 @@ class AppImages {
   static const String messageImage = 'assets/images/message.png';
   static String nikeSneakers = 'assets/images/nike_sneakers.png';
   static const String responsibleImage = 'assets/images/responsible.jpg';
-  // static String alcholImage = 'assets/images/alchole.png';
+  static const String moreImage = 'assets/images/more.png';
 }
 
 class AppIcons {

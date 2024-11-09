@@ -173,7 +173,7 @@ class SellerProfilePage extends StatelessWidget {
                 height: 10,
               ),
               CustomContainer(
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 borderRadius: 100,
                 color: colorScheme(context).secondary,
                 child: Text(

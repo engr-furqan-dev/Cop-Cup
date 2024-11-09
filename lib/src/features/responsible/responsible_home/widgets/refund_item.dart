@@ -27,7 +27,7 @@ class RefundItems extends StatelessWidget {
                 ],
               ),
               SizedBox(
-                width: 60,
+                width: 10,
               ),
               Row(
                 children: [
