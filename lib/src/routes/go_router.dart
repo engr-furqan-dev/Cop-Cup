@@ -84,7 +84,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.sellerCreatePin}',
+    initialLocation: '/${AppRoute.splashScreen}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
