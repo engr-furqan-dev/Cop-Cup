@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -41,7 +42,12 @@ class _SellerStockPageState extends State<ResponsibleStock> {
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: CustomAppBar(title: 'Stock'),
+      appBar: ResponsibleAppBar(
+        title: 'Stock',
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(
@@ -152,7 +158,9 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                 itemBuilder: (context, index) => Stack(
                       children: [
                         CustomContainer(
-                          onTap: () {},
+                          onTap: () {
+                            showStockDialog(context);
+                          },
                           height: 235,
                           color: colorScheme(context).surface,
                           boxShadow: [
@@ -220,9 +228,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
                                     GestureDetector(
-                                      onTap: () {
-                                        showStockDialog(context);
-                                      },
+                                      onTap: () {},
                                       child: Container(
                                         height: 20,
                                         width: 20,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,18 +54,16 @@ class ResponsibleSupportRequestPage extends StatelessWidget {
       time: '12:58',
       icon: AppImages.gPick,
     ),
-
-    // Add more items as needed
   ];
 
   @override
   Widget build(BuildContext context) {
     var size = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: CustomAppBar(
+      appBar: ResponsibleAppBar(
         title: 'Support Requests',
         onLeadingPressed: () {
-          Navigator.pop(context);
+          context.pop();
         },
       ),
       body: Padding(

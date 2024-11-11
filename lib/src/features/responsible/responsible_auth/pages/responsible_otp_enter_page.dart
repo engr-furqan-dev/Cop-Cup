@@ -1,17 +1,14 @@
+// ignore_for_file: must_be_immutable
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
-
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
-
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-
+import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
@@ -23,7 +20,7 @@ class ResponsibleOtpEnterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
+      appBar: ResponsibleAppBar(
         title: 'Create New Pin',
         onLeadingPressed: () {
           context.pop();
