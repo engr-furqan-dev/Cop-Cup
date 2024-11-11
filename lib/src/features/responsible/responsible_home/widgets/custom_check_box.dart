@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 
 class CustomCheckbox extends StatelessWidget {
   final int index;

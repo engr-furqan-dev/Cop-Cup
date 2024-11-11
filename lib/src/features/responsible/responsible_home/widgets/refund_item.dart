@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_chat_page.dart';
+
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/widgets/check_box.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/widgets/custom_check_box.dart';
 

@@ -332,116 +332,113 @@ void showStockDialog(BuildContext context) {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),
         ),
-        child: Container(
-          height: 450,
-          decoration: BoxDecoration(
-            shape: BoxShape.rectangle,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.network(
-                'https://img.freepik.com/free-vector/isolated-delicious-hamburger-cartoon_1308-134213.jpg?semt=ais_hybrid',
-                height: 150,
-                width: double.infinity,
-                fit: BoxFit.cover,
-              ),
-              SizedBox(height: 20),
-              Text(
-                'Drills',
-                style: textTheme(context)
-                    .titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w600, fontSize: 24),
-              ),
-              SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  'You have successfully placed an order party with friends. Enjoy the event!',
-                  textAlign: TextAlign.center,
-                  style: textTheme(context).bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(30), // Apply rounded corners
+          child: Container(
+            height: 450,
+            decoration: BoxDecoration(
+              color: Colors.white, // Set background color
+              borderRadius: BorderRadius.circular(30), // Apply same radius here
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Image.network(
+                  'https://img.freepik.com/free-vector/isolated-delicious-hamburger-cartoon_1308-134213.jpg?semt=ais_hybrid',
+                  height: 150,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                 ),
-              ),
-              SizedBox(height: 20),
-              SizedBox(
-                width: size.width * 0.6,
-                height: size.height * 0.08,
-                child: ElevatedButton(
-                  onPressed: () {
-                    context.pop();
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colorScheme(context).surface,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: colorScheme(context).secondary),
-                      borderRadius: BorderRadius.circular(30.0),
+                SizedBox(height: 20),
+                Text(
+                  'Drills',
+                  style: textTheme(context)
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w600, fontSize: 24),
+                ),
+                SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    'You have successfully placed an order party with friends. Enjoy the event!',
+                    textAlign: TextAlign.center,
+                    style: textTheme(context).bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
+                  ),
+                ),
+                SizedBox(height: 20),
+                SizedBox(
+                  width: size.width * 0.6,
+                  height: size.height * 0.08,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).surface,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).secondary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(width: 20),
+                        Text('Out Of Stock',
+                            style: textTheme(context).bodySmall?.copyWith(
+                                color: colorScheme(context).secondary,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).secondary,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).surface,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(
-                        width: 20,
-                      ),
-                      Text('Out Of Stock',
-                          style: textTheme(context).bodySmall?.copyWith(
-                              color: colorScheme(context).secondary,
-                              fontWeight: FontWeight.w600)),
-                      CircleAvatar(
-                        radius: 15,
-                        backgroundColor: colorScheme(context).secondary,
-                        child: Icon(
-                          Icons.arrow_forward,
-                          color: colorScheme(context).surface,
-                          size: 15.0,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              SizedBox(
-                width: size.width * 0.6,
-                height: size.height * 0.08,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colorScheme(context).secondary,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: colorScheme(context).secondary),
-                      borderRadius: BorderRadius.circular(30.0),
+                SizedBox(height: 20),
+                SizedBox(
+                  width: size.width * 0.6,
+                  height: size.height * 0.08,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).secondary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).secondary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(width: 20),
+                        Text('Bring Back To Stock',
+                            style: textTheme(context).bodySmall?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).primary,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(
-                        width: 20,
-                      ),
-                      Text('Bring Back To Stock',
-                          style: textTheme(context).bodySmall?.copyWith(
-                              color: colorScheme(context).surface,
-                              fontWeight: FontWeight.w600)),
-                      CircleAvatar(
-                        radius: 15,
-                        backgroundColor: colorScheme(context).surface,
-                        child: Icon(
-                          Icons.arrow_forward,
-                          color: colorScheme(context).primary,
-                          size: 15.0,
-                        ),
-                      ),
-                    ],
-                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );

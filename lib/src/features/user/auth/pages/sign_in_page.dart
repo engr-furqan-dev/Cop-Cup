@@ -85,49 +85,56 @@ class _SignInPageState extends State<SignInPage> {
               SizedBox(
                 height: 20,
               ),
-              CustomTextFormField(
-                obscureText: visibilityProvider.isObscured,
-                hint: 'Password',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                validationType: ValidationType.password,
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: password,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 60,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                prefixIcon: Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: SvgPicture.asset(
-                    AppIcons.lockIcon,
-                    height: 19,
-                  ),
-                ),
-                suffixIcon: Padding(
-                  padding: const EdgeInsets.all(15.0),
-                  child: GestureDetector(
-                    onTap: () {
-                      visibilityProvider.toggleVisibility();
-                    },
-                    child: visibilityProvider.isObscured
-                        ? Icon(
-                            Icons.visibility_off_outlined,
-                            color:
-                                colorScheme(context).onSurface.withOpacity(0.8),
-                          )
-                        : Icon(
-                            Icons.visibility_outlined,
-                            color:
-                                colorScheme(context).onSurface.withOpacity(0.8),
-                          ),
-                  ),
-                ),
-                isDense: true,
+              Consumer<PasswordVisibilityProvider>(
+                builder: (context, visibilityProvider, child) {
+                  return CustomTextFormField(
+                    obscureText: visibilityProvider.isPasswordObscured,
+                    hint: 'Password',
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    validationType: ValidationType.password,
+                    borderRadius: 12,
+                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                    controller: password,
+                    filled: true,
+                    fillColor: colorScheme(context).surface,
+                    borderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    height: 60,
+                    focusBorderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 10),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: SvgPicture.asset(
+                        AppIcons.lockIcon,
+                        height: 19,
+                      ),
+                    ),
+                    suffixIcon: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: GestureDetector(
+                        onTap: () {
+                          visibilityProvider.togglePasswordVisibility();
+                        },
+                        child: visibilityProvider.isPasswordObscured
+                            ? Icon(
+                                Icons.visibility_off_outlined,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                              )
+                            : Icon(
+                                Icons.visibility_outlined,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                              ),
+                      ),
+                    ),
+                    isDense: true,
+                  );
+                },
               ),
               SizedBox(
                 height: 30,

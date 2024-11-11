@@ -67,7 +67,7 @@ dev_dependencies:
 flutter_launcher_icons:
   android: true  
   ios: false     
-  image_path: "assets/images/stock_four.png"
+  image_path: "assets/images/purple_logo.png"
 
 
 
