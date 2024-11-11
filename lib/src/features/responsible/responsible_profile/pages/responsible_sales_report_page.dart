@@ -21,6 +21,8 @@ class _ResponsibleSalesReportPageState
     return value.isNaN || value.isInfinite ? 0 : value;
   }
 
+  final ValueNotifier<String> selectedValueNotifier =
+      ValueNotifier<String>('This Week');
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +33,7 @@ class _ResponsibleSalesReportPageState
           },
         ),
         body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(12.0),
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
@@ -92,19 +94,31 @@ class _ResponsibleSalesReportPageState
                                     ?.copyWith(
                                         color: colorScheme(context).onSurface,
                                         fontWeight: FontWeight.w700)),
-                            DropdownButton<String>(
-                              value: 'This month',
-                              items: <String>[
-                                'This month',
-                                'Last month',
-                                'This year'
-                              ].map((String value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              }).toList(),
-                              onChanged: (_) {},
+                            Container(
+                              height: 40,
+                              width: 130,
+                              decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.4))),
+                              child: Center(
+                                child: DropdownButton<String>(
+                                  underline: SizedBox.shrink(),
+                                  value: 'This month',
+                                  items: <String>[
+                                    'This month',
+                                    'Last month',
+                                    'This year'
+                                  ].map((String value) {
+                                    return DropdownMenuItem<String>(
+                                      value: value,
+                                      child: Text(value),
+                                    );
+                                  }).toList(),
+                                  onChanged: (_) {},
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -200,6 +214,7 @@ class _ResponsibleSalesReportPageState
                             ]),
                         SizedBox(height: 20),
                         Container(
+                          width: double.infinity,
                           padding: EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: Colors.white,
@@ -215,18 +230,70 @@ class _ResponsibleSalesReportPageState
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                "Seller's Activity",
-                                style: textTheme(context)
-                                    .headlineMedium
-                                    ?.copyWith(
-                                        color: colorScheme(context).onSurface,
-                                        fontWeight: FontWeight.w700),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    "Seller's Activity",
+                                    style: textTheme(context)
+                                        .headlineMedium
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w700),
+                                  ),
+                                  Container(
+                                    height: 40,
+                                    width: 120,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface
+                                            .withOpacity(0.4),
+                                      ),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: ValueListenableBuilder<String>(
+                                      valueListenable: selectedValueNotifier,
+                                      builder: (context, selectedValue, _) {
+                                        return Padding(
+                                          padding: const EdgeInsets.all(3.0),
+                                          child: DropdownButton<String>(
+                                            value: selectedValue,
+                                            isExpanded: true,
+                                            underline: SizedBox.shrink(),
+                                            icon: Icon(Icons.arrow_drop_down),
+                                            items: <String>[
+                                              'This Week',
+                                              'This Day',
+                                              'Last Month',
+                                              'This Year',
+                                            ].map((String value) {
+                                              return DropdownMenuItem<String>(
+                                                value: value,
+                                                child: Text(value),
+                                              );
+                                            }).toList(),
+                                            onChanged: (newValue) {
+                                              selectedValueNotifier.value =
+                                                  newValue!;
+                                            },
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
                               Row(
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
+                                  SizedBox(
+                                    height: 20,
+                                  ),
                                   Expanded(
                                     child: BarChartSample1(),
                                   ),
@@ -237,7 +304,7 @@ class _ResponsibleSalesReportPageState
                         ),
                         SizedBox(height: 20),
                         Container(
-                          padding: EdgeInsets.all(16),
+                          padding: EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -282,7 +349,7 @@ class _ResponsibleSalesReportPageState
                                   color: Colors.purple),
                               ProductProgress(
                                   index: '04',
-                                  title: 'Apple Smartwatches',
+                                  title: 'Smartwatch',
                                   percentage: 25,
                                   color: Colors.orange),
                             ],

@@ -46,48 +46,55 @@ class ChangePasswordPage extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
-            CustomTextFormField(
-              obscureText: visibilityProvider.isObscured,
-              hint: 'Password',
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              validationType: ValidationType.password,
-              borderRadius: 12,
-              hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-              controller: oldPassword,
-              filled: true,
-              fillColor: colorScheme(context).surface,
-              borderColor: colorScheme(context).onSurface.withOpacity(.10),
-              height: 60,
-              focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
-              contentPadding:
-                  const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: SvgPicture.asset(
-                  AppIcons.lockIcon,
-                  height: 19,
-                ),
-              ),
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: GestureDetector(
-                  onTap: () {
-                    visibilityProvider.toggleVisibility();
-                  },
-                  child: visibilityProvider.isObscured
-                      ? Icon(
-                          Icons.visibility_off_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        )
-                      : Icon(
-                          Icons.visibility_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        ),
-                ),
-              ),
-              isDense: true,
+            Consumer<PasswordVisibilityProvider>(
+              builder: (context, visibilityProvider, child) {
+                return CustomTextFormField(
+                  obscureText: visibilityProvider.isOldPasswordObscured,
+                  hint: 'Old Password',
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validationType: ValidationType.password,
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  controller: oldPassword,
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 60,
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: SvgPicture.asset(
+                      AppIcons.lockIcon,
+                      height: 19,
+                    ),
+                  ),
+                  suffixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        visibilityProvider.toggleOldPasswordVisibility();
+                      },
+                      child: visibilityProvider.isOldPasswordObscured
+                          ? Icon(
+                              Icons.visibility_off_outlined,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.8),
+                            )
+                          : Icon(
+                              Icons.visibility_outlined,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.8),
+                            ),
+                    ),
+                  ),
+                  isDense: true,
+                );
+              },
             ),
             const SizedBox(
               height: 30,
@@ -101,55 +108,61 @@ class ChangePasswordPage extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
-            CustomTextFormField(
-              obscureText: visibilityProvider.isObscured,
-              hint: 'Password',
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              validator: (value) =>
-                  Validation.fieldValidation(value, 'New Password'),
-              borderRadius: 12,
-              hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-              controller: newPassword,
-              filled: true,
-              fillColor: colorScheme(context).surface,
-              borderColor: colorScheme(context).onSurface.withOpacity(.10),
-              height: 60,
-              focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
-              contentPadding:
-                  const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: SvgPicture.asset(
-                  AppIcons.lockIcon,
-                  height: 19,
-                ),
-              ),
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: GestureDetector(
-                  onTap: () {
-                    visibilityProvider.toggleVisibility();
-                  },
-                  child: visibilityProvider.isObscured
-                      ? Icon(
-                          Icons.visibility_off_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        )
-                      : Icon(
-                          Icons.visibility_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        ),
-                ),
-              ),
-              isDense: true,
+            Consumer<PasswordVisibilityProvider>(
+              builder: (context, visibilityProvider, child) {
+                return CustomTextFormField(
+                  obscureText: visibilityProvider.isNewPasswordObscured,
+                  hint: 'New Password',
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validationType: ValidationType.password,
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  controller: newPassword,
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 60,
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: SvgPicture.asset(
+                      AppIcons.lockIcon,
+                      height: 19,
+                    ),
+                  ),
+                  suffixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        visibilityProvider.toggleNewPasswordVisibility();
+                      },
+                      child: visibilityProvider.isNewPasswordObscured
+                          ? Icon(
+                              Icons.visibility_off_outlined,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.8),
+                            )
+                          : Icon(
+                              Icons.visibility_outlined,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.8),
+                            ),
+                    ),
+                  ),
+                  isDense: true,
+                );
+              },
             ),
             const SizedBox(
               height: 30,
             ),
             Text(
-              "Re_enter Password",
+              "Re-enter Password",
               style: textTheme(context).titleSmall?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w500),
@@ -157,49 +170,55 @@ class ChangePasswordPage extends StatelessWidget {
             const SizedBox(
               height: 20,
             ),
-            CustomTextFormField(
-              obscureText: visibilityProvider.isObscured,
-              hint: 'Password',
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              validator: (value) =>
-                  Validation.fieldValidation(value, 'Confirm Password'),
-              borderRadius: 12,
-              hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-              controller: reEnterPassword,
-              filled: true,
-              fillColor: colorScheme(context).surface,
-              borderColor: colorScheme(context).onSurface.withOpacity(.10),
-              height: 60,
-              focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
-              contentPadding:
-                  const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: SvgPicture.asset(
-                  AppIcons.lockIcon,
-                  height: 19,
-                ),
-              ),
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: GestureDetector(
-                  onTap: () {
-                    visibilityProvider.toggleVisibility();
-                  },
-                  child: visibilityProvider.isObscured
-                      ? Icon(
-                          Icons.visibility_off_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        )
-                      : Icon(
-                          Icons.visibility_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        ),
-                ),
-              ),
-              isDense: true,
+            Consumer<PasswordVisibilityProvider>(
+              builder: (context, visibilityProvider, child) {
+                return CustomTextFormField(
+                  obscureText: visibilityProvider.isConfirmPasswordObscured,
+                  hint: 'Confirm Password',
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validationType: ValidationType.password,
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  controller: reEnterPassword,
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 60,
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding:
+                      const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: SvgPicture.asset(
+                      AppIcons.lockIcon,
+                      height: 19,
+                    ),
+                  ),
+                  suffixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        visibilityProvider.toggleConfirmPasswordVisibility();
+                      },
+                      child: visibilityProvider.isConfirmPasswordObscured
+                          ? Icon(
+                              Icons.visibility_off_outlined,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.8),
+                            )
+                          : Icon(
+                              Icons.visibility_outlined,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.8),
+                            ),
+                    ),
+                  ),
+                  isDense: true,
+                );
+              },
             ),
             const SizedBox(height: 100),
             CustomButton(

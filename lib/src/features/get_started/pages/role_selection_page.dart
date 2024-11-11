@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
@@ -12,15 +14,15 @@ class RoleSelectionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final roleProvider = Provider.of<RoleProvider>(context);
+
     return SafeArea(
       child: Scaffold(
         body: Padding(
           padding: const EdgeInsets.all(2),
           child: Column(
             children: [
-              SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               Center(
                 child: Image.asset(
                   AppImages.purpleLogo,
@@ -28,9 +30,7 @@ class RoleSelectionPage extends StatelessWidget {
                   width: size.width * 0.3,
                 ),
               ),
-              SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               Text(
                 "Let’s Get Started",
                 style: textTheme(context).headlineSmall?.copyWith(
@@ -38,9 +38,7 @@ class RoleSelectionPage extends StatelessWidget {
                     fontSize: 24,
                     fontWeight: FontWeight.w600),
               ),
-              SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               Center(
                 child: Text(
                   "Please Select Your Role!",
@@ -49,14 +47,11 @@ class RoleSelectionPage extends StatelessWidget {
                       fontWeight: FontWeight.w500),
                 ),
               ),
-              SizedBox(
-                height: 40,
-              ),
+              const SizedBox(height: 40),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   CustomUserCard(
-                    navigateTo: AppRoute.chooseLanguagePage,
                     height: size.height * 0.18,
                     width: size.width * 0.35,
                     imagePath: AppImages.userImage,
@@ -66,9 +61,11 @@ class RoleSelectionPage extends StatelessWidget {
                     onTapBackgroundColor: colorScheme(context).primary,
                     textColor: colorScheme(context).surface,
                     borderRadius: 12.0,
+                    ontap: () {
+                      roleProvider.selectRole("User");
+                    },
                   ),
                   CustomUserCard(
-                    navigateTo: AppRoute.sellerSignIn,
                     height: size.height * 0.18,
                     width: size.width * 0.35,
                     imagePath: AppImages.professionalImage,
@@ -78,12 +75,13 @@ class RoleSelectionPage extends StatelessWidget {
                     onTapBackgroundColor: colorScheme(context).primary,
                     textColor: colorScheme(context).surface,
                     borderRadius: 12.0,
+                    ontap: () {
+                      roleProvider.selectRole("Professional");
+                    },
                   ),
                 ],
               ),
-              SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -91,23 +89,23 @@ class RoleSelectionPage extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(left: 30),
                     child: CustomUserCard(
-                      navigateTo: AppRoute.responsiblesignInPage,
                       height: size.height * 0.18,
                       width: size.width * 0.35,
-                      imagePath: AppImages.professionalImage,
+                      imagePath: AppImages.sellerAvatar,
                       username: "Responsible",
                       defaultBackgroundColor:
                           colorScheme(context).onSurface.withOpacity(0.3),
                       onTapBackgroundColor: colorScheme(context).primary,
                       textColor: colorScheme(context).surface,
                       borderRadius: 12.0,
+                      ontap: () {
+                        roleProvider.selectRole("Responsible");
+                      },
                     ),
                   ),
                 ],
               ),
-              SizedBox(
-                height: 90,
-              ),
+              const SizedBox(height: 90),
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: CustomButton(
@@ -116,7 +114,24 @@ class RoleSelectionPage extends StatelessWidget {
                   text: 'Next',
                   backgroundColor: colorScheme(context).primary,
                   onPressed: () {
-                    context.pushNamed(AppRoute.chooseLanguagePage);
+                    final selectedRole = roleProvider.selectedRole;
+                    if (selectedRole == null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          backgroundColor: colorScheme(context).error,
+                          content: Text(
+                              "Please select your role before proceeding."),
+                        ),
+                      );
+                    } else {
+                      if (selectedRole == "User") {
+                        context.pushNamed(AppRoute.chooseLanguagePage);
+                      } else if (selectedRole == "Professional") {
+                        context.pushNamed(AppRoute.sellerSignIn);
+                      } else if (selectedRole == "Responsible") {
+                        context.pushNamed(AppRoute.responsiblesignInPage);
+                      }
+                    }
                   },
                 ),
               ),

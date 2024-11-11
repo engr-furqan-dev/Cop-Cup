@@ -1,12 +1,33 @@
 import 'package:flutter/material.dart';
 
 class PasswordVisibilityProvider extends ChangeNotifier {
-  bool _isObscured = true;
+  bool _isOldPasswordObscured = true;
+  bool _isNewPasswordObscured = true;
+  bool _isConfirmPasswordObscured = true;
+  bool _isPasswordObscured = true;
 
-  bool get isObscured => _isObscured;
+  bool get isPasswordObscured => _isPasswordObscured;
+  bool get isOldPasswordObscured => _isOldPasswordObscured;
+  bool get isNewPasswordObscured => _isNewPasswordObscured;
+  bool get isConfirmPasswordObscured => _isConfirmPasswordObscured;
 
-  void toggleVisibility() {
-    _isObscured = !_isObscured;
+  void togglePasswordVisibility() {
+    _isPasswordObscured = !_isPasswordObscured;
+    notifyListeners();
+  }
+
+  void toggleOldPasswordVisibility() {
+    _isOldPasswordObscured = !_isOldPasswordObscured;
+    notifyListeners();
+  }
+
+  void toggleNewPasswordVisibility() {
+    _isNewPasswordObscured = !_isNewPasswordObscured;
+    notifyListeners();
+  }
+
+  void toggleConfirmPasswordVisibility() {
+    _isConfirmPasswordObscured = !_isConfirmPasswordObscured;
     notifyListeners();
   }
 }

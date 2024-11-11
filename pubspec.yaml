@@ -65,9 +65,11 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter_launcher_icons:
-  android: "launcher_icon"
-  ios: true
-  image_path: "assets/images/app_logo.png"
+  android: true  
+  ios: false     
+  image_path: "assets/images/purple_logo.png"
+
+
 
 flutter:
   # The following line ensures that the Material Icons font is
