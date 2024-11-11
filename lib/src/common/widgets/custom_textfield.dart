@@ -148,14 +148,15 @@ class CustomTextFormField extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderSide: BorderSide(
-                color: focusBorderColor ?? Colors.transparent,
+                color: focusBorderColor ??
+                    colorScheme(context).onSurface.withOpacity(.10),
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(borderRadius ?? 6),
             ),
             errorBorder: OutlineInputBorder(
               borderSide: const BorderSide(
-                color: Colors.transparent,
+                color: Colors.red,
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(borderRadius ?? 6),

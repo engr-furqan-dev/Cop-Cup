@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 
 class SellerLogOutDialogue extends StatelessWidget {
   const SellerLogOutDialogue({super.key});
@@ -66,6 +69,7 @@ class SellerLogOutDialogue extends StatelessWidget {
               ),
               CustomContainer(
                 onTap: () {
+                  context.pushNamed(AppRoute.signInPage);
                   Navigator.pop(context);
                 },
                 height: 45,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
@@ -106,8 +107,16 @@ class ChangePaymentMethodPage extends StatelessWidget {
                 ),
                 CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
+
                   controller: stateController,
-                  validationType: ValidationType.none,
+                  validator: (val) {
+                    if (val!.isEmpty) {
+                      return 'please enter your state';
+                    } else {
+                      return null;
+                    }
+                  },
+
                   fillColor: colorScheme(context).surface,
                   borderRadius: 5,
                   focusBorderColor: AppColor.textFieldHintColor.withOpacity(
@@ -133,7 +142,15 @@ class ChangePaymentMethodPage extends StatelessWidget {
                   height: 10,
                 ),
                 CustomTextFormField(
-                  validationType: ValidationType.none,
+                  // validationType: ValidationType.none,
+                  validator: (val) {
+                    if (val!.isEmpty) {
+                      return 'please enter your city name';
+                    } else {
+                      return null;
+                    }
+                  },
+
                   controller: cityController,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   fillColor: colorScheme(context).surface,
@@ -162,7 +179,15 @@ class ChangePaymentMethodPage extends StatelessWidget {
                 ),
                 CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validationType: ValidationType.none,
+                  // validationType: ValidationType.none,
+                  validator: (val) {
+                    if (val!.isEmpty) {
+                      return 'please enter your postal code';
+                    } else {
+                      return null;
+                    }
+                  },
+
                   fillColor: colorScheme(context).surface,
                   borderRadius: 5,
                   focusBorderColor: AppColor.textFieldHintColor.withOpacity(
@@ -239,7 +264,9 @@ class ChangePaymentMethodPage extends StatelessWidget {
                     ),
                     CustomContainer(
                       onTap: () {
-                        context.pushNamed(AppRoute.addPaymentPage);
+                        if (_formKey.currentState!.validate()) {
+                          context.pushNamed(AppRoute.addPaymentPage);
+                        }
                       },
                       padding: EdgeInsets.symmetric(vertical: 10),
                       width: 140,

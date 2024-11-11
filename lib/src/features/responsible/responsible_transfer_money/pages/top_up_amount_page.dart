@@ -50,6 +50,7 @@ class TopUpAmountPage extends StatelessWidget {
                     }
                     // validatePhoneNumber(val);
                   },
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
                   decoration: InputDecoration(
                       hintText: 'Rs. 500.00',
                       hintStyle: textTheme(context).bodyMedium?.copyWith(

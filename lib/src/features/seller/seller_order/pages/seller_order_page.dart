@@ -51,8 +51,8 @@ class SellerOrderPage extends StatelessWidget {
                           index == 0
                               ? 'All Order'
                               : index == 1
-                                  ? 'Complected'
-                                  : 'Canceled',
+                                  ? 'completed'
+                                  : 'cancel',
                           style: textTheme(context).bodyLarge?.copyWith(
                               color: value.orderIndexs == index
                                   ? colorScheme(context).surface

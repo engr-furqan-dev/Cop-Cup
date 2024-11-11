@@ -214,6 +214,10 @@ class SellerSettingPage extends StatelessWidget {
                                   height: 10,
                                 ),
                                 SettingRowWidget(
+                                  ontap: () {
+                                    context
+                                        .pushNamed(AppRoute.chooseLanguagePage);
+                                  },
                                   iconImage: AppIcons.sellerLanguageIcon,
                                   settingName: 'Language',
                                   forwardIcon: Row(
