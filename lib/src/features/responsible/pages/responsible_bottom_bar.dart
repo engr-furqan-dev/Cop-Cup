@@ -19,15 +19,31 @@ class ResponsibleBottomBar extends StatelessWidget {
     final navigationProvider = Provider.of<ResponsibleHomeProvider>(context);
     bool isActive = navigationProvider.currentIndex == index;
 
-    return IconButton(
-      icon: SvgPicture.asset(
-        isActive ? activeIcons[index] : inactiveIcons[index],
-        width: 24,
-        height: 24,
-      ),
-      onPressed: () {
-        navigationProvider.setCurrentIndex(index);
-      },
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        GestureDetector(
+          onTap: () {
+            navigationProvider.setCurrentIndex(index);
+          },
+          child: SvgPicture.asset(
+            isActive ? activeIcons[index] : inactiveIcons[index],
+            width: 24,
+            height: 24,
+          ),
+        ),
+        SizedBox(
+          height: 4,
+        ),
+        Text(
+          bottomBarText[index],
+          style: textTheme(context).labelSmall?.copyWith(
+              fontSize: 8,
+              color: isActive
+                  ? colorScheme(context).surface
+                  : colorScheme(context).surface.withOpacity(0.2)),
+        ),
+      ],
     );
   }
 
@@ -46,6 +62,14 @@ class ResponsibleBottomBar extends StatelessWidget {
     AppIcons.sellerOrderOutline,
     AppIcons.sellerProfileOutline,
   ];
+  final List<String> bottomBarText = [
+    'Home',
+    'Stocks',
+    '',
+    'Orders',
+    'Profile',
+  ];
+
   final List<Widget> _pages = [
     ResponsibleHomePage(),
     ResponsibleStock(),

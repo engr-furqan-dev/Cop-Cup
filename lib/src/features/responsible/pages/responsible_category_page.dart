@@ -73,7 +73,7 @@ class ResponsibleCategoryPage extends StatelessWidget {
                 height: 55,
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
-                text: 'Add Item',
+                text: 'Add Category',
                 onPressed: () {
                   context.pushNamed(AppRoute.responsibleManageCategoryPage);
                 },

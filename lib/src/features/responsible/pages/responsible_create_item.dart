@@ -133,8 +133,9 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
-                  validator: (value) =>
-                      Validation.fieldValidation(value, 'Item Price'),
+                  validator: (value) => Validation.priceValidation(
+                    value,
+                  ),
                   hint: 'Item Price',
                 ),
               ),
@@ -185,8 +186,9 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                 ),
               ),
               CustomTextFormField(
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Timings'),
+                validator: (value) => Validation.timingValidation(
+                  value,
+                ),
                 hint: 'Timings',
               ),
               SizedBox(

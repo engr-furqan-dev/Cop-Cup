@@ -78,4 +78,26 @@ class Validation {
     }
     return null;
   }
+
+  static String? timingValidation(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter a timing';
+    }
+    RegExp regex = RegExp(r'^\d+$'); // Only allows digits of any length
+    if (!regex.hasMatch(value)) {
+      return 'Please enter a valid timing in numbers';
+    }
+    return null;
+  }
+
+  static String? priceValidation(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter item price';
+    }
+    RegExp regex = RegExp(r'^\d+$'); // Only allows digits of any length
+    if (!regex.hasMatch(value)) {
+      return 'Please enter a valid price in numbers';
+    }
+    return null;
+  }
 }

@@ -137,6 +137,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
             ),
             Expanded(
                 child: GridView.builder(
+                    padding: EdgeInsets.symmetric(vertical: 10),
                     itemCount: stockList.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
