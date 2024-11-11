@@ -55,39 +55,42 @@ class _MyCartPageState extends State<MyCartPage> {
           context.pop();
         },
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            Expanded(
-              child: ListView.builder(
-                itemCount: cartItems.length,
-                itemBuilder: (context, index) {
-                  return Dismissible(
-                    key: UniqueKey(),
-                    direction: DismissDirection.endToStart,
-                    background: Container(
-                      alignment: Alignment.centerRight,
-                      color: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Container(
-                        height: 109,
-                        width: 90,
-                        decoration: BoxDecoration(
-                          color: colorScheme(context).error,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          Icons.delete_outline,
-                          color: colorScheme(context).surface,
-                        ),
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: cartItems.length,
+              itemBuilder: (context, index) {
+                return Dismissible(
+                  key: UniqueKey(),
+                  direction: DismissDirection.endToStart,
+                  background: Container(
+                    alignment: Alignment.centerRight,
+                    color: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Container(
+                      height: 109,
+                      width: 90,
+                      decoration: BoxDecoration(
+                        color: colorScheme(context).error,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.delete_outline,
+                        color: colorScheme(context).surface,
                       ),
                     ),
-                    onDismissed: (direction) {},
-                    child: CartItemCard(cartItem: cartItems[index]),
-                  );
-                },
-              ),
+                  ),
+                  onDismissed: (direction) {},
+                  child: CartItemCard(cartItem: cartItems[index]),
+                );
+              },
+            ),
+            SizedBox(
+              height: 30,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -134,7 +137,7 @@ class _MyCartPageState extends State<MyCartPage> {
                         fontWeight: FontWeight.w500)),
               ],
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 60),
             CustomButton(
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,

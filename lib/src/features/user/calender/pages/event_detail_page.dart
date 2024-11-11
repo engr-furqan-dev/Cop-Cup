@@ -244,7 +244,7 @@ class EventDetailPage extends StatelessWidget {
                     style: textTheme(context).labelSmall?.copyWith(
                         fontSize: 7,
                         color: colorScheme(context).error,
-                        fontWeight: FontWeight.w600)),
+                        fontWeight: FontWeight.w700)),
               ),
               SizedBox(
                 height: 30,
@@ -270,7 +270,7 @@ class EventDetailPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(12),
                               color: Colors.white,
                             ),
-                            width: MediaQuery.of(context).size.width * 0.95,
+                            width: MediaQuery.of(context).size.width * 0.97,
                             height: MediaQuery.of(context).size.height * 0.3,
                             padding: EdgeInsets.all(20),
                             child: Column(children: [
@@ -301,6 +301,7 @@ class EventDetailPage extends StatelessWidget {
                                                 colorScheme(context).onSurface,
                                             fontWeight: FontWeight.w600)),
                               ),
+                              const SizedBox(height: 10),
                               Center(
                                 child: Text('Please confirm your age',
                                     style: textTheme(context)
@@ -316,7 +317,7 @@ class EventDetailPage extends StatelessWidget {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   SizedBox(
-                                    width: size.width * 0.43,
+                                    width: size.width * 0.42,
                                     height: size.height * 0.08,
                                     child: ElevatedButton(
                                       onPressed: () {
@@ -347,7 +348,7 @@ class EventDetailPage extends StatelessWidget {
                                                       fontWeight:
                                                           FontWeight.w600)),
                                           CircleAvatar(
-                                            radius: 15,
+                                            radius: 13,
                                             backgroundColor:
                                                 colorScheme(context).primary,
                                             child: Icon(
@@ -362,7 +363,7 @@ class EventDetailPage extends StatelessWidget {
                                     ),
                                   ),
                                   SizedBox(
-                                    width: size.width * 0.4,
+                                    width: size.width * 0.42,
                                     height: size.height * 0.08,
                                     child: ElevatedButton(
                                       onPressed: () {
@@ -383,6 +384,9 @@ class EventDetailPage extends StatelessWidget {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
+                                          SizedBox(
+                                            width: 5,
+                                          ),
                                           Text('I am 18 old',
                                               style: textTheme(context)
                                                   .bodySmall
@@ -393,7 +397,7 @@ class EventDetailPage extends StatelessWidget {
                                                       fontWeight:
                                                           FontWeight.w600)),
                                           CircleAvatar(
-                                            radius: 15,
+                                            radius: 13,
                                             backgroundColor:
                                                 colorScheme(context).surface,
                                             child: Icon(

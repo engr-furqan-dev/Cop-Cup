@@ -180,7 +180,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                   TextButton(
                     onPressed: () {
                       context.pushNamed(
-                          AppRoute.responsibleotpVerificationPhoneNoPage);
+                          AppRoute.responsibleotpVerificationPhonePage);
                     },
                     child: Text(
                       'Forgot Password?',

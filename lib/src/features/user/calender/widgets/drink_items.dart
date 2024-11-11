@@ -118,9 +118,7 @@ class DrinkItems extends StatelessWidget {
                       valueListenable: quantity,
                       builder: (context, value, _) {
                         return Text(
-                          value
-                              .toString()
-                              .padLeft(1, '0'), // Ensures "03" format
+                          value.toString().padLeft(1, '0'),
                           style: textTheme(context).bodyLarge?.copyWith(
                                 color: colorScheme(context).onSurface,
                                 fontWeight: FontWeight.w600,

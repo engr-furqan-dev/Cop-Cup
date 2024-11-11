@@ -1,12 +1,21 @@
 import 'package:flutter/material.dart';
 
+import 'package:flutter/material.dart';
+
 class PaymentMethodProvider extends ChangeNotifier {
-  String? _selectedPaymentMethod;
+  String _selectedPaymentMethod = '';
+  bool _receiveBillByEmail = false;
 
-  String? get selectedPaymentMethod => _selectedPaymentMethod;
+  String get selectedPaymentMethod => _selectedPaymentMethod;
+  bool get receiveBillByEmail => _receiveBillByEmail;
 
-  void selectPaymentMethod(String? paymentMethod) {
-    _selectedPaymentMethod = paymentMethod;
+  void selectPaymentMethod(String? method) {
+    _selectedPaymentMethod = method ?? '';
+    notifyListeners();
+  }
+
+  void toggleReceiveBillByEmail(bool value) {
+    _receiveBillByEmail = value;
     notifyListeners();
   }
 }

@@ -70,7 +70,7 @@ class AppImages {
   static String masterCardImage = 'assets/images/master_card.png';
   static String payPalImage = 'assets/images/pay_pal.png';
   static String googleImage = 'assets/images/google.png';
-  // static const String cardImage = 'assets/images/card.png';
+  static const String masterCardsImageWithText = 'assets/images/card.png';
   static const String messageImage = 'assets/images/message.png';
   static String nikeSneakers = 'assets/images/nike_sneakers.png';
   static const String responsibleImage = 'assets/images/responsible.jpg';

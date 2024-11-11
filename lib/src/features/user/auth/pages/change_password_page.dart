@@ -3,10 +3,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -20,6 +23,7 @@ class ChangePasswordPage extends StatelessWidget {
     final newPassword = TextEditingController();
     final reEnterPassword = TextEditingController();
     final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
+    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: CustomAppBar(
         title: "Change Password",
@@ -27,7 +31,9 @@ class ChangePasswordPage extends StatelessWidget {
           context.pop();
         },
       ),
-      body: Padding(
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(25),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -99,7 +105,8 @@ class ChangePasswordPage extends StatelessWidget {
               obscureText: visibilityProvider.isObscured,
               hint: 'Password',
               autoValidateMode: AutovalidateMode.onUserInteraction,
-              validationType: ValidationType.password,
+              validator: (value) =>
+                  Validation.fieldValidation(value, 'New Password'),
               borderRadius: 12,
               hintColor: colorScheme(context).onSurface.withOpacity(0.8),
               controller: newPassword,
@@ -154,7 +161,8 @@ class ChangePasswordPage extends StatelessWidget {
               obscureText: visibilityProvider.isObscured,
               hint: 'Password',
               autoValidateMode: AutovalidateMode.onUserInteraction,
-              validationType: ValidationType.password,
+              validator: (value) =>
+                  Validation.fieldValidation(value, 'Confirm Password'),
               borderRadius: 12,
               hintColor: colorScheme(context).onSurface.withOpacity(0.8),
               controller: reEnterPassword,
@@ -200,13 +208,14 @@ class ChangePasswordPage extends StatelessWidget {
               text: 'Change Password',
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
-                showDialog(
+                if (_formKey.currentState?.validate() ?? false) {
+                  showDialog(
                     context: context,
                     builder: (BuildContext context) {
                       return Dialog(
                         shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(20.0)), //this right here
+                          borderRadius: BorderRadius.circular(20.0),
+                        ),
                         child: Container(
                           height: 380,
                           width: 320,
@@ -224,31 +233,65 @@ class ChangePasswordPage extends StatelessWidget {
                               Text(
                                 "Congratulations",
                                 style: textTheme(context).titleLarge?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.8),
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w600),
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.8),
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                               ),
-                              SizedBox(
-                                height: 20,
+                              SizedBox(height: 20),
+                              Text(
+                                "Your Account is Ready to Use. You will be",
+                                style: textTheme(context).bodyMedium?.copyWith(
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.7),
+                                      fontWeight: FontWeight.w700,
+                                    ),
                               ),
                               Text(
-                                "Your Account is Ready to Use. You will be\n redirected to the Home Page in a Few\n Seconds.",
-                                style: textTheme(context).bodyLarge?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.8),
-                                    fontWeight: FontWeight.w700),
+                                "redirected to the Home Page in a Few",
+                                style: textTheme(context).bodyMedium?.copyWith(
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.7),
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                              ),
+                              Text(
+                                " Seconds.",
+                                style: textTheme(context).bodyMedium?.copyWith(
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.7),
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                              ),
+                              SizedBox(height: 20),
+                              SpinKitFadingCircle(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.6),
+                                size: 50.0,
                               ),
                             ],
                           ),
                         ),
                       );
-                    });
+                    },
+                  );
+
+                  Future.delayed(Duration(seconds: 4), () {
+                    context.pop(context);
+                    context.pushReplacementNamed(AppRoute.signInPage);
+                  });
+                }
               },
             ),
-          ])),
+          ]),
+        ),
+      ),
     );
   }
 }

@@ -25,201 +25,210 @@ class SignInPage extends StatefulWidget {
 class _SignInPageState extends State<SignInPage> {
   final email = TextEditingController();
   final password = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
     final checkboxProvider = Provider.of<CheckboxProvider>(context);
     return Scaffold(
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 35),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Let’s Sign In.!",
-              style: textTheme(context).headlineSmall?.copyWith(
-                  color: colorScheme(context).onSurface,
-                  fontSize: 24,
-                  fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              "Fill the information to login account!",
-              style: textTheme(context).bodyLarge?.copyWith(
-                  color: colorScheme(context).onSurface.withOpacity(0.8),
-                  fontWeight: FontWeight.w700),
-            ),
-            SizedBox(
-              height: 30,
-            ),
-            CustomTextFormField(
-              hint: 'Email',
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              validationType: ValidationType.email,
-              borderRadius: 12,
-              hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-              controller: email,
-              filled: true,
-              fillColor: colorScheme(context).surface,
-              borderColor: colorScheme(context).onSurface.withOpacity(.10),
-              height: 70,
-              focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: SvgPicture.asset(
-                  AppIcons.emailIcon,
-                  height: 15,
-                ),
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 35),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Let’s Sign In.!",
+                style: textTheme(context).headlineSmall?.copyWith(
+                    color: colorScheme(context).onSurface,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w600),
               ),
-              isDense: true,
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            CustomTextFormField(
-              obscureText: visibilityProvider.isObscured,
-              hint: 'Password',
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              validationType: ValidationType.password,
-              borderRadius: 12,
-              hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-              controller: password,
-              filled: true,
-              fillColor: colorScheme(context).surface,
-              borderColor: colorScheme(context).onSurface.withOpacity(.10),
-              height: 60,
-              focusBorderColor: colorScheme(context).onSurface.withOpacity(.10),
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-              prefixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: SvgPicture.asset(
-                  AppIcons.lockIcon,
-                  height: 19,
-                ),
+              const SizedBox(
+                height: 20,
               ),
-              suffixIcon: Padding(
-                padding: const EdgeInsets.all(15.0),
-                child: GestureDetector(
-                  onTap: () {
-                    visibilityProvider.toggleVisibility();
-                  },
-                  child: visibilityProvider.isObscured
-                      ? Icon(
-                          Icons.visibility_off_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        )
-                      : Icon(
-                          Icons.visibility_outlined,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.8),
-                        ),
-                ),
+              Text(
+                "Fill the information to login account!",
+                style: textTheme(context).bodyLarge?.copyWith(
+                    color: colorScheme(context).onSurface.withOpacity(0.8),
+                    fontWeight: FontWeight.w700),
               ),
-              isDense: true,
-            ),
-            SizedBox(
-              height: 30,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    checkboxProvider.toggleChecked();
-                  },
-                  child: Container(
-                    height: 19,
-                    width: 19,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppColor.appGreenColor,
-                        width: 1.5,
-                      ),
-                      borderRadius: BorderRadius.circular(4),
-                      color: checkboxProvider.isChecked
-                          ? AppColor.appGreenColor
-                          : Colors.transparent,
-                    ),
-                    child: checkboxProvider.isChecked
-                        ? const Icon(
-                            Icons.check,
-                            size: 15,
-                            color: Colors.white,
-                          )
-                        : null,
+              SizedBox(
+                height: 30,
+              ),
+              CustomTextFormField(
+                hint: 'Email',
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                validationType: ValidationType.email,
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: email,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(0.10),
+                height: 70,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(0.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: SvgPicture.asset(
+                    AppIcons.emailIcon,
+                    height: 15,
                   ),
                 ),
-                SizedBox(
-                  width: 10,
+                isDense: true,
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              CustomTextFormField(
+                obscureText: visibilityProvider.isObscured,
+                hint: 'Password',
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                validationType: ValidationType.password,
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                controller: password,
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 60,
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 20, horizontal: 10),
+                prefixIcon: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: SvgPicture.asset(
+                    AppIcons.lockIcon,
+                    height: 19,
+                  ),
                 ),
-                Text(
-                  'Remember Me',
-                  style: textTheme(context)
-                      .bodyLarge
-                      ?.copyWith(color: AppColor.appGreyColor),
+                suffixIcon: Padding(
+                  padding: const EdgeInsets.all(15.0),
+                  child: GestureDetector(
+                    onTap: () {
+                      visibilityProvider.toggleVisibility();
+                    },
+                    child: visibilityProvider.isObscured
+                        ? Icon(
+                            Icons.visibility_off_outlined,
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.8),
+                          )
+                        : Icon(
+                            Icons.visibility_outlined,
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.8),
+                          ),
+                  ),
                 ),
-                SizedBox(
-                  width: 50,
-                ),
-                TextButton(
-                  onPressed: () {
-                    context.pushNamed(AppRoute.forgotPasswordPage);
-                  },
-                  child: Text(
-                    'Forgot Password?',
+                isDense: true,
+              ),
+              SizedBox(
+                height: 30,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      checkboxProvider.toggleChecked();
+                    },
+                    child: Container(
+                      height: 19,
+                      width: 19,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AppColor.appGreenColor,
+                          width: 1.5,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                        color: checkboxProvider.isChecked
+                            ? AppColor.appGreenColor
+                            : Colors.transparent,
+                      ),
+                      child: checkboxProvider.isChecked
+                          ? const Icon(
+                              Icons.check,
+                              size: 15,
+                              color: Colors.white,
+                            )
+                          : null,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Text(
+                    'Remember Me',
                     style: textTheme(context)
                         .bodyLarge
                         ?.copyWith(color: AppColor.appGreyColor),
                   ),
-                )
-              ],
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            CustomButton(
-              iconColor: colorScheme(context).primary,
-              arrowCircleColor: colorScheme(context).surface,
-              text: 'Sign In',
-              backgroundColor: colorScheme(context).primary,
-              onPressed: () {
-                context.pushNamed(AppRoute.userBottomNavBar);
-              },
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Center(
-              child: Text(
-                'Or Continue With',
-                style: textTheme(context).bodyLarge?.copyWith(
-                    color: colorScheme(context).onSurface.withOpacity(0.7),
-                    fontWeight: FontWeight.w800),
+                  SizedBox(
+                    width: 50,
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context.pushNamed(AppRoute.forgotPasswordPage);
+                    },
+                    child: Text(
+                      'Forgot Password?',
+                      style: textTheme(context)
+                          .bodyLarge
+                          ?.copyWith(color: AppColor.appGreyColor),
+                    ),
+                  )
+                ],
               ),
-            ),
-            const SizedBox(
-              height: 25,
-            ),
-            CustomSigInButton(
-              svgIconPath: AppIcons.googleIcon,
-              text: 'Continue with Google',
-              onPressed: () {},
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            CustomSigInButton(
-              svgIconPath: AppIcons.appleIcon,
-              text: 'Continue with Apple',
-              onPressed: () {},
-            ),
-          ],
+              const SizedBox(
+                height: 20,
+              ),
+              CustomButton(
+                iconColor: colorScheme(context).primary,
+                arrowCircleColor: colorScheme(context).surface,
+                text: 'Sign In',
+                backgroundColor: colorScheme(context).primary,
+                onPressed: () {
+                  if (_formKey.currentState?.validate() ?? false) {
+                    context.pushNamed(AppRoute.userBottomNavBar);
+                  }
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Center(
+                child: Text(
+                  'Or Continue With',
+                  style: textTheme(context).bodyLarge?.copyWith(
+                      color: colorScheme(context).onSurface.withOpacity(0.7),
+                      fontWeight: FontWeight.w800),
+                ),
+              ),
+              const SizedBox(
+                height: 50,
+              ),
+              CustomSigInButton(
+                svgIconPath: AppIcons.googleIcon,
+                text: 'Continue with Google',
+                onPressed: () {},
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomSigInButton(
+                svgIconPath: AppIcons.appleIcon,
+                text: 'Continue with Apple',
+                onPressed: () {},
+              ),
+            ],
+          ),
         ),
       ),
     );

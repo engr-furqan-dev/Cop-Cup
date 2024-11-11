@@ -134,7 +134,7 @@ class NotificationTile extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: textTheme(context).bodyLarge?.copyWith(
+                  style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
                 ),

@@ -143,12 +143,12 @@ class MyAppRouter {
             context: context, state: state, child: OtpVerifyWithEmailPage()),
         path: '/${AppRoute.otpVerificationEmailPage}',
       ),
-      // GoRoute(
-      //   name: AppRoute.otpVerificationPhoneNoPage,
-      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
-      //       context: context, state: state, child: OtpVerifyWithPhonePage()),
-      //   path: '/${AppRoute.otpVerificationPhoneNoPage}',
-      // ),
+      GoRoute(
+        name: AppRoute.otpVerificationPhoneNoPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: OtpVerifyWithPhonePage()),
+        path: '/${AppRoute.otpVerificationPhoneNoPage}',
+      ),
       GoRoute(
         name: AppRoute.changePasswordPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -487,13 +487,13 @@ class MyAppRouter {
         path: '/${AppRoute.responsiblesignUpPage}',
       ),
       GoRoute(
-        name: AppRoute.responsibleotpVerificationPhoneNoPage,
+        name: AppRoute.responsibleotpVerificationPhonePage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
           state: state,
           child: ResponsibleOtpEnterPage(),
         ),
-        path: '/${AppRoute.responsibleotpVerificationPhoneNoPage}',
+        path: '/${AppRoute.responsibleotpVerificationPhonePage}',
       ),
       GoRoute(
         name: AppRoute.responsibleManageAccount,
@@ -722,8 +722,8 @@ class AppRoute {
 
   static const String responsiblesignInPage = 'responsiblesignInPage';
   static const String responsiblesignUpPage = 'responsiblesignUpPage';
-  static const String responsibleotpVerificationPhoneNoPage =
-      'otpVerificationPhoneNoPage';
+  static const String responsibleotpVerificationPhonePage =
+      'responsibleotpVerificationPhonePage';
 // responsible profile section
   static const responsibleProfilePage = 'responsibleProfilePage';
   static const responsibleManageAccount = 'responsibleManageAccount';

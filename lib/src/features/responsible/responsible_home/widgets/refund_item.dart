@@ -10,7 +10,7 @@ class RefundItems extends StatelessWidget {
     return Column(
       children: List.generate(4, (index) {
         return Padding(
-          padding: const EdgeInsets.all(8.0),
+          padding: const EdgeInsets.all(5.0),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
@@ -19,7 +19,7 @@ class RefundItems extends StatelessWidget {
                   CustomCheckbox(index: index),
                   SizedBox(width: 10),
                   Text(
-                    "Burger - \$25.00",
+                    "Burger - \$25.0",
                     style: textTheme(context).labelMedium?.copyWith(
                         color: colorScheme(context).onSurface,
                         fontWeight: FontWeight.w500),
@@ -34,7 +34,7 @@ class RefundItems extends StatelessWidget {
                   CheckWidget(selectedindex: index),
                   SizedBox(width: 10),
                   Text(
-                    "Burger - \$25.00",
+                    "Burger - \$25.0",
                     style: textTheme(context).labelMedium?.copyWith(
                         color: colorScheme(context).onSurface,
                         fontWeight: FontWeight.w500),
