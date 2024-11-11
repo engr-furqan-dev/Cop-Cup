@@ -1,18 +1,18 @@
-import 'dart:io';
+// ignore_for_file: unused_local_variable
 
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../common/constants/global_variable.dart';
 
 class EditSellerPage extends StatefulWidget {
@@ -44,7 +44,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
 
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
-      appBar: CustomAppBar(
+      appBar: ResponsibleAppBar(
         title: "Edit Seller",
         onLeadingPressed: () {
           context.pop();

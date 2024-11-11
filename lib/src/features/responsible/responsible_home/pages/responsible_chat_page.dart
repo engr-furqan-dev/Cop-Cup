@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/widgets/refund_item.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/widgets/refund_summary.dart';
-import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
-
 import '../../../../common/widgets/custom_app_bar.dart';
 
 class ResponsibleChatPage extends StatefulWidget {

@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:flutter_svg/svg.dart';
@@ -27,30 +28,11 @@ class _AddEventPageState extends State<AddEventPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(90),
-        child: AppBar(
-          forceMaterialTransparency: true,
-          automaticallyImplyLeading: false,
-          leading: IconButton(
-            onPressed: () {},
-            icon: IconButton(
-              onPressed: () {
-                context.pop();
-              },
-              icon: Icon(
-                Icons.arrow_back,
-                color: colorScheme(context).onSurface,
-              ),
-            ),
-          ),
-          title: Text(
-            "Add Event",
-            style: textTheme(context).headlineMedium?.copyWith(
-                color: colorScheme(context).onSurface,
-                fontWeight: FontWeight.w600),
-          ),
-        ),
+      appBar: ResponsibleAppBar(
+        title: "Add Event",
+        onLeadingPressed: () {
+          context.pop();
+        },
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),

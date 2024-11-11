@@ -1,10 +1,11 @@
+// ignore_for_file: must_be_immutable, override_on_non_overriding_member
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-
+import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -22,22 +23,11 @@ class ResponsibleSignInPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = Provider.of<SellerAuthProvider>(context);
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(90),
-        child: AppBar(
-          forceMaterialTransparency: true,
-          automaticallyImplyLeading: false,
-          leading: IconButton(
-              onPressed: () {},
-              icon: IconButton(
-                  onPressed: () {
-                    context.pop();
-                  },
-                  icon: Icon(
-                    Icons.arrow_back,
-                    color: colorScheme(context).onSurface,
-                  ))),
-        ),
+      appBar: ResponsibleAppBar(
+        title: '',
+        onLeadingPressed: () {
+          context.pop();
+        },
       ),
       resizeToAvoidBottomInset: false,
       body: Padding(

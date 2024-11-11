@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
@@ -6,8 +7,11 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/svg.dart';
 
 import 'package:go_router/go_router.dart';
+
+import '../../app_bar/app_bar.dart';
 
 class ResponsibleSignUpPage extends StatelessWidget {
   ResponsibleSignUpPage({super.key});
@@ -24,22 +28,11 @@ class ResponsibleSignUpPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(90),
-        child: AppBar(
-          forceMaterialTransparency: true,
-          automaticallyImplyLeading: false,
-          leading: IconButton(
-              onPressed: () {},
-              icon: IconButton(
-                  onPressed: () {
-                    context.pop();
-                  },
-                  icon: Icon(
-                    Icons.arrow_back,
-                    color: colorScheme(context).onSurface,
-                  ))),
-        ),
+      appBar: ResponsibleAppBar(
+        title: '',
+        onLeadingPressed: () {
+          context.pop();
+        },
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
