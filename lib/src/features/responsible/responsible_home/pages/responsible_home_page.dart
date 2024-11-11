@@ -6,7 +6,9 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -46,17 +48,24 @@ class ResponsibleHomePage extends StatelessWidget {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
-                                  Container(
-                                    height: 35,
-                                    width: 35,
-                                    child: Center(
-                                        child: SvgPicture.asset(
-                                            AppIcons.bellIcon)),
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                            color: colorScheme(context).surface,
-                                            width: 2)),
+                                  GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(
+                                          AppRoute.notificationsPage);
+                                    },
+                                    child: Container(
+                                      height: 35,
+                                      width: 35,
+                                      child: Center(
+                                          child: SvgPicture.asset(
+                                              AppIcons.bellIcon)),
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                              color:
+                                                  colorScheme(context).surface,
+                                              width: 2)),
+                                    ),
                                   ),
                                   SizedBox(width: 8),
                                   Container(
