@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -6,9 +8,12 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/seller_food_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class SellerHomePage extends StatelessWidget {
@@ -17,6 +22,7 @@ class SellerHomePage extends StatelessWidget {
   @override
   List<String> itemList = ['items', 'Quantity', 'price/Item', 'Total'];
   Widget build(BuildContext context) {
+    final provider = Provider.of<SellerHomeProvider>(context);
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: SingleChildScrollView(
@@ -48,29 +54,42 @@ class SellerHomePage extends StatelessWidget {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
-                                  Container(
-                                    height: 40,
-                                    width: 40,
-                                    child: Center(
-                                        child: SvgPicture.asset(
-                                            AppIcons.bellIcon)),
-                                    decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border.all(
-                                            color: colorScheme(context).surface,
-                                            width: 2)),
+                                  GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(
+                                          AppRoute.sellerNotificationPage);
+                                    },
+                                    child: Container(
+                                      height: 40,
+                                      width: 40,
+                                      child: Center(
+                                          child: SvgPicture.asset(
+                                              AppIcons.bellIcon)),
+                                      decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                              color:
+                                                  colorScheme(context).surface,
+                                              width: 2)),
+                                    ),
                                   ),
                                   SizedBox(
                                     width: 8,
                                   ),
-                                  Container(
-                                    height: 40,
-                                    width: 40,
-                                    child: Center(
-                                        child:
-                                            Image.asset(AppImages.sellerUser)),
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
+                                  GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(
+                                          AppRoute.sellerProfilePage);
+                                    },
+                                    child: Container(
+                                      height: 40,
+                                      width: 40,
+                                      child: Center(
+                                          child: Image.asset(
+                                              AppImages.sellerUser)),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                      ),
                                     ),
                                   )
                                 ],
@@ -376,234 +395,228 @@ class SellerHomePage extends StatelessWidget {
                         showDialog(
                           context: context,
                           builder: (context) => Center(
-                            child: CustomContainer(
-                              height: m.height * 0.75,
-                              width: m.width * 0.9,
-                              borderRadius: 24,
-                              color: colorScheme(context).surface,
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 15.0),
-                                child: Column(
-                                  children: [
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 15.0),
-                                      child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              'Customer',
-                                              style: textTheme(context)
-                                                  .bodyLarge
-                                                  ?.copyWith(
-                                                      fontWeight:
-                                                          FontWeight.w700),
-                                            ),
-                                            GestureDetector(
-                                              onTap: () {
-                                                Navigator.pop(context);
-                                              },
-                                              child: Image.asset(
-                                                AppImages.cancleImage,
-                                                height: 25,
-                                                color: colorScheme(context)
-                                                    .onSurface,
-                                              ),
-                                            )
-                                          ]),
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    Row(children: [
+                            child: Consumer<SellerHomeProvider>(
+                              builder: (context, value, child) =>
+                                  CustomContainer(
+                                height: value.finishOrder == true
+                                    ? m.height * 0.68
+                                    : value.acceptOrder == true
+                                        ? m.height * 0.6
+                                        : m.height * 0.68,
+                                width: m.width * 0.9,
+                                borderRadius: 24,
+                                color: colorScheme(context).surface,
+                                child: Padding(
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 15.0),
+                                  child: Column(
+                                    children: [
                                       SizedBox(
-                                        width: 8,
+                                        height: 10,
                                       ),
-                                      Container(
-                                        height: 45,
-                                        width: 43,
-                                        decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                            image: DecorationImage(
-                                                image: AssetImage(
-                                                    AppImages.customerImage))),
-                                      ),
-                                      SizedBox(
-                                        width: 8,
-                                      ),
-                                      Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            'john Doe',
-                                            style: textTheme(context)
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w700,
-                                                    color:
-                                                        AppColor.darkGreyColor),
-                                          ),
-                                          Text(
-                                            'contact: 123,123,123',
-                                            style: textTheme(context)
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                    letterSpacing: 0.0,
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppColor
-                                                        .darkGreyColor
-                                                        .withOpacity(.5)),
-                                          ),
-                                          Text(
-                                            'Address: 123Main street',
-                                            style: textTheme(context)
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                    fontSize: 10,
-                                                    letterSpacing: 0.0,
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppColor
-                                                        .darkGreyColor
-                                                        .withOpacity(.5)),
-                                          ),
-                                        ],
-                                      )
-                                    ]),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        SizedBox(
-                                          width: 15,
-                                        ),
-                                        CustomContainer(
-                                          height: 41,
-                                          width: 46,
-                                          borderRadius: 2,
-                                          image: DecorationImage(
-                                              image: AssetImage(
-                                                AppImages.burgerImage,
-                                              ),
-                                              fit: BoxFit.cover),
-                                        ),
-                                        SizedBox(
-                                          width: 10,
-                                        ),
-                                        Text(
-                                          'Burger',
-                                          style: textTheme(context)
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w600),
-                                        )
-                                      ],
-                                    ),
-                                    SizedBox(
-                                      height: 5,
-                                    ),
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Padding(
-                                        padding:
-                                            const EdgeInsets.only(left: 15.0),
-                                        child: Text(
-                                          'Items:',
-                                          style: textTheme(context)
-                                              .titleSmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface
-                                                      .withOpacity(.8),
-                                                  fontWeight: FontWeight.w600),
-                                        ),
-                                      ),
-                                    ),
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceAround,
-                                      children: List.generate(itemList.length,
-                                          (index) {
-                                        return SizedBox(
-                                          width: m.width / 6,
-                                          child: Center(
-                                            child: Text(
-                                              itemList[index],
-                                              textAlign: TextAlign.center,
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      letterSpacing: 0.1,
-                                                      fontWeight:
-                                                          FontWeight.w600),
-                                            ),
-                                          ),
-                                        );
-                                      }),
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 10.0,
-                                      ),
-                                      child: Column(
-                                          children: List.generate(
-                                              customerFoodList.length, (index) {
-                                        return Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              vertical: 5.0),
-                                          child: Row(
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 15.0),
+                                        child: Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              SizedBox(
-                                                width: m.width / 6,
-                                                child: Padding(
-                                                  padding: EdgeInsets.only(
-                                                      left: 10.0),
-                                                  child: Text(
-                                                    customerFoodList[index]
-                                                        .itmes,
-                                                    textAlign: TextAlign.start,
-                                                    style: textTheme(context)
-                                                        .bodySmall
-                                                        ?.copyWith(
-                                                            color: colorScheme(
-                                                                    context)
-                                                                .onSurface,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w300),
-                                                  ),
-                                                ),
+                                              Text(
+                                                'Customer',
+                                                style: textTheme(context)
+                                                    .bodyLarge
+                                                    ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w700),
                                               ),
-                                              SizedBox(
-                                                width: m.width / 6,
-                                                child: Padding(
-                                                  padding: EdgeInsets.only(
-                                                      right: 5.0),
-                                                  child: Center(
+                                              GestureDetector(
+                                                onTap: () {
+                                                  Navigator.pop(context);
+                                                },
+                                                child: Image.asset(
+                                                  AppImages.cancleImage,
+                                                  height: 25,
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                ),
+                                              )
+                                            ]),
+                                      ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      Row(children: [
+                                        SizedBox(
+                                          width: 8,
+                                        ),
+                                        Container(
+                                          height: 45,
+                                          width: 43,
+                                          decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                              image: DecorationImage(
+                                                  image: AssetImage(AppImages
+                                                      .customerImage))),
+                                        ),
+                                        SizedBox(
+                                          width: 8,
+                                        ),
+                                        Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'john Doe',
+                                              style: textTheme(context)
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      color: AppColor
+                                                          .darkGreyColor),
+                                            ),
+                                            Text(
+                                              'contact: 123,123,123',
+                                              style: textTheme(context)
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      letterSpacing: 0.0,
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: AppColor
+                                                          .darkGreyColor
+                                                          .withOpacity(.5)),
+                                            ),
+                                            Text(
+                                              'Address: 123Main street',
+                                              style: textTheme(context)
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      fontSize: 10,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: AppColor
+                                                          .darkGreyColor
+                                                          .withOpacity(.5)),
+                                            ),
+                                          ],
+                                        )
+                                      ]),
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          SizedBox(
+                                            width: 15,
+                                          ),
+                                          CustomContainer(
+                                            height: 41,
+                                            width: 46,
+                                            borderRadius: 2,
+                                            image: DecorationImage(
+                                                image: AssetImage(
+                                                  AppImages.burgerImage,
+                                                ),
+                                                fit: BoxFit.cover),
+                                          ),
+                                          SizedBox(
+                                            width: 10,
+                                          ),
+                                          Text(
+                                            'Burger',
+                                            style: textTheme(context)
+                                                .bodySmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .onSurface,
+                                                    fontSize: 16,
+                                                    fontWeight:
+                                                        FontWeight.w600),
+                                          )
+                                        ],
+                                      ),
+                                      SizedBox(
+                                        height: 5,
+                                      ),
+                                      Align(
+                                        alignment: Alignment.centerLeft,
+                                        child: Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 15.0),
+                                          child: Text(
+                                            'Items:',
+                                            style: textTheme(context)
+                                                .titleSmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .onSurface
+                                                        .withOpacity(.8),
+                                                    fontWeight:
+                                                        FontWeight.w600),
+                                          ),
+                                        ),
+                                      ),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceAround,
+                                        children: List.generate(itemList.length,
+                                            (index) {
+                                          return SizedBox(
+                                            width: m.width / 6,
+                                            child: Center(
+                                              child: Text(
+                                                itemList[index],
+                                                textAlign: TextAlign.center,
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                        letterSpacing: 0.1,
+                                                        fontWeight:
+                                                            FontWeight.w600),
+                                              ),
+                                            ),
+                                          );
+                                        }),
+                                      ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 10.0,
+                                        ),
+                                        child: Column(
+                                            children: List.generate(
+                                                customerFoodList.length,
+                                                (index) {
+                                          return Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 5.0),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                SizedBox(
+                                                  width: m.width / 6,
+                                                  child: Padding(
+                                                    padding: EdgeInsets.only(
+                                                        left: 10.0),
                                                     child: Text(
                                                       customerFoodList[index]
-                                                          .quantity,
+                                                          .itmes,
+                                                      textAlign:
+                                                          TextAlign.start,
                                                       style: textTheme(context)
                                                           .bodySmall
                                                           ?.copyWith(
@@ -616,108 +629,210 @@ class SellerHomePage extends StatelessWidget {
                                                     ),
                                                   ),
                                                 ),
-                                              ),
-                                              SizedBox(
-                                                width: m.width / 6,
-                                                child: Center(
-                                                  child: Text(
-                                                    '\$${customerFoodList[index].priceItem}',
-                                                    style: textTheme(context)
-                                                        .bodySmall
-                                                        ?.copyWith(
-                                                            color: colorScheme(
-                                                                    context)
-                                                                .onSurface,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w300),
+                                                SizedBox(
+                                                  width: m.width / 6,
+                                                  child: Padding(
+                                                    padding: EdgeInsets.only(
+                                                        right: 5.0),
+                                                    child: Center(
+                                                      child: Text(
+                                                        customerFoodList[index]
+                                                            .quantity,
+                                                        style: textTheme(
+                                                                context)
+                                                            .bodySmall
+                                                            ?.copyWith(
+                                                                color: colorScheme(
+                                                                        context)
+                                                                    .onSurface,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w300),
+                                                      ),
+                                                    ),
                                                   ),
                                                 ),
-                                              ),
-                                              SizedBox(
-                                                width: m.width / 6,
-                                                child: Center(
-                                                  child: Text(
-                                                    '\$${customerFoodList[index].total}',
-                                                    style: textTheme(context)
-                                                        .bodySmall
-                                                        ?.copyWith(
-                                                            color: colorScheme(
-                                                                    context)
-                                                                .onSurface,
-                                                            fontWeight:
-                                                                FontWeight
-                                                                    .w300),
+                                                SizedBox(
+                                                  width: m.width / 6,
+                                                  child: Center(
+                                                    child: Text(
+                                                      '\$${customerFoodList[index].priceItem}',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                              color: colorScheme(
+                                                                      context)
+                                                                  .onSurface,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w300),
+                                                    ),
                                                   ),
                                                 ),
-                                              )
-                                            ],
-                                          ),
-                                        );
-                                      })),
-                                    ),
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                          horizontal: 20.0, vertical: 15),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Total:',
-                                            style: textTheme(context)
-                                                .titleSmall
-                                                ?.copyWith(
-                                                    color: colorScheme(context)
-                                                        .onSurface),
-                                          ),
-                                          Text(
-                                            '\$18.90',
-                                            style: textTheme(context)
-                                                .titleSmall
-                                                ?.copyWith(
-                                                    color: AppColor.redColor,
-                                                    fontSize: 12,
-                                                    fontWeight:
-                                                        FontWeight.w300),
-                                          ),
-                                        ],
+                                                SizedBox(
+                                                  width: m.width / 6,
+                                                  child: Center(
+                                                    child: Text(
+                                                      '\$${customerFoodList[index].total}',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                              color: colorScheme(
+                                                                      context)
+                                                                  .onSurface,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w300),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          );
+                                        })),
                                       ),
-                                    ),
-                                    SizedBox(
-                                      height: 25,
-                                    ),
-                                    CustomButton(
-                                      text: 'Accept Order',
-                                      onPressed: () {},
-                                      textColor: colorScheme(context).surface,
-                                      backgroundColor:
-                                          colorScheme(context).secondary,
-                                      iconColor: colorScheme(context).secondary,
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    CustomButton(
-                                      boxShadow: [
-                                        BoxShadow(
-                                            color: colorScheme(context).surface)
-                                      ],
-                                      text: 'Decline Order',
-                                      onPressed: () {},
-                                      borderColor:
-                                          colorScheme(context).secondary,
-                                      textColor: colorScheme(context).secondary,
-                                      arrowCircleColor:
-                                          colorScheme(context).secondary,
-                                      backgroundColor:
-                                          colorScheme(context).surface,
-                                      iconColor: colorScheme(context).surface,
-                                    ),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                  ],
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 20.0, vertical: 15),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Total:',
+                                              style: textTheme(context)
+                                                  .titleSmall
+                                                  ?.copyWith(
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface),
+                                            ),
+                                            Text(
+                                              '\$18.90',
+                                              style: textTheme(context)
+                                                  .titleSmall
+                                                  ?.copyWith(
+                                                      color: AppColor.redColor,
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w300),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 25,
+                                      ),
+                                      value.finishOrder == true
+                                          ? CustomButton(
+                                              text: 'Order Ready',
+                                              onPressed: () {
+                                                Navigator.pop(context);
+                                              },
+                                              textColor:
+                                                  colorScheme(context).surface,
+                                              backgroundColor:
+                                                  colorScheme(context)
+                                                      .secondary,
+                                              iconColor: colorScheme(context)
+                                                  .secondary,
+                                            )
+                                          : provider.acceptOrder == true
+                                              ? CustomButton(
+                                                  text: 'Finish Order',
+                                                  onPressed: () {
+                                                    provider
+                                                        .finishOrderTrue(true);
+                                                  },
+                                                  textColor:
+                                                      colorScheme(context)
+                                                          .surface,
+                                                  backgroundColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                  iconColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                )
+                                              : CustomButton(
+                                                  text: 'Accept Order',
+                                                  onPressed: () {
+                                                    provider
+                                                        .acceptOrdertrue(true);
+                                                  },
+                                                  textColor:
+                                                      colorScheme(context)
+                                                          .surface,
+                                                  backgroundColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                  iconColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                ),
+                                      SizedBox(
+                                        height: 10,
+                                      ),
+                                      provider.finishOrder == true
+                                          ? CustomButton(
+                                              boxShadow: [
+                                                BoxShadow(
+                                                    color: colorScheme(context)
+                                                        .surface)
+                                              ],
+                                              text: 'Cancel the Order',
+                                              onPressed: () {
+                                                value.acceptOrdertrue(false);
+                                                value.finishOrderTrue(false);
+                                                Navigator.pop(context);
+                                                log('back');
+                                              },
+                                              borderColor: colorScheme(context)
+                                                  .secondary,
+                                              textColor: colorScheme(context)
+                                                  .secondary,
+                                              arrowCircleColor:
+                                                  colorScheme(context)
+                                                      .secondary,
+                                              backgroundColor:
+                                                  colorScheme(context).surface,
+                                              iconColor:
+                                                  colorScheme(context).surface,
+                                            )
+                                          : provider.acceptOrder == true
+                                              ? SizedBox()
+                                              : CustomButton(
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                        color:
+                                                            colorScheme(context)
+                                                                .surface)
+                                                  ],
+                                                  text: 'Decline Order',
+                                                  onPressed: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  borderColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                  textColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                  arrowCircleColor:
+                                                      colorScheme(context)
+                                                          .secondary,
+                                                  backgroundColor:
+                                                      colorScheme(context)
+                                                          .surface,
+                                                  iconColor:
+                                                      colorScheme(context)
+                                                          .surface,
+                                                ),
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -778,7 +893,7 @@ class SellerHomePage extends StatelessWidget {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       Text(
-                                        'Cancle',
+                                        'Cancel',
                                         style: textTheme(context)
                                             .bodyMedium
                                             ?.copyWith(

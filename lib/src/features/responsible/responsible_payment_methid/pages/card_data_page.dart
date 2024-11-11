@@ -36,8 +36,11 @@ class CardDataPage extends StatelessWidget {
     "November",
     "December"
   ];
+  bool monthtext = false;
+  final _formkey = GlobalKey<FormState>();
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
+    final provider = Provider.of<PaymentProvider>(context);
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: Size(double.infinity, 60),
@@ -45,234 +48,253 @@ class CardDataPage extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
-        child: Column(
-          children: [
-            CustomTextFormField(
-              validationType: ValidationType.name,
-              controller: cardNameContrller,
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              fillColor: colorScheme(context).surface,
-              borderRadius: 5,
-              focusBorderColor: AppColor.textFieldHintColor
-                  .withOpacity(.6), //AppColor.appGreyColor.withOpacity(.15),
-              borderColor: AppColor.appGreyColor.withOpacity(.15),
-              isDense: true,
-              hint: 'Name on Card',
-              hintColor: AppColor.textFieldHintColor,
-              hintSize: 13,
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-            ),
-            SizedBox(
-              height: 15,
-            ),
-            CustomTextFormField(
-              validationType: ValidationType.name,
-              controller: cardNumberController,
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              fillColor: colorScheme(context).surface,
-              borderRadius: 5,
-              focusBorderColor: AppColor.textFieldHintColor
-                  .withOpacity(.6), //AppColor.appGreyColor.withOpacity(.15),
-              borderColor: AppColor.appGreyColor.withOpacity(.15),
-              isDense: true,
-              hint: 'Name on Card',
-              hintColor: AppColor.textFieldHintColor,
-              hintSize: 13,
-              contentPadding:
-                  EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-            ),
-            SizedBox(
-              height: 15,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomContainer(
-                  width: m.width * .45,
-                  // padding: EdgeInsets.symmetric(horizontal: 20),
-                  color: colorScheme(context).surface,
-                  borderRadius: 5,
-                  borderColor: AppColor.textFieldHintColor,
-                  child: Consumer<PaymentProvider>(
-                    builder: (context, newValue, child) => Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(
-                          width: 10,
-                        ),
-                        Text(
-                          newValue.monthsText,
-                          style: textTheme(context).labelSmall?.copyWith(
-                              color: AppColor.appGreyColor.withOpacity(.75),
-                              fontSize: 14),
-                        ),
-                        Spacer(),
-                        SizedBox(
-                          height: 50,
-                          width: 50,
-                          child: PopupMenuButton<String>(
-                            icon: Center(
-                              child: Icon(
+        child: Form(
+          key: _formkey,
+          child: Column(
+            children: [
+              CustomTextFormField(
+                validationType: ValidationType.name,
+                controller: cardNameContrller,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                fillColor: colorScheme(context).surface,
+                borderRadius: 5,
+                focusBorderColor: AppColor.textFieldHintColor
+                    .withOpacity(.6), //AppColor.appGreyColor.withOpacity(.15),
+                borderColor: AppColor.appGreyColor.withOpacity(.15),
+                isDense: true,
+                hint: 'Name on Card',
+                hintColor: AppColor.textFieldHintColor,
+                hintSize: 13,
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              CustomTextFormField(
+                validationType: ValidationType.name,
+                controller: cardNumberController,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                fillColor: colorScheme(context).surface,
+                borderRadius: 5,
+                focusBorderColor: AppColor.textFieldHintColor
+                    .withOpacity(.6), //AppColor.appGreyColor.withOpacity(.15),
+                borderColor: AppColor.appGreyColor.withOpacity(.15),
+                isDense: true,
+                hint: 'Card Number',
+                hintColor: AppColor.textFieldHintColor,
+                hintSize: 13,
+                contentPadding:
+                    EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CustomContainer(
+                    width: m.width * .45,
+                    // padding: EdgeInsets.symmetric(horizontal: 20),
+                    color: colorScheme(context).surface,
+                    borderRadius: 5,
+                    borderColor: provider.monthsText.contains('Months')
+                        ? colorScheme(context).error
+                        : AppColor.textFieldHintColor,
+                    child: Consumer<PaymentProvider>(
+                      builder: (context, newValue, child) => Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(
+                            newValue.monthsText,
+                            style: textTheme(context).labelSmall?.copyWith(
+                                color: AppColor.appGreyColor.withOpacity(.75),
+                                fontSize: 14),
+                          ),
+                          Spacer(),
+                          SizedBox(
+                            height: 50,
+                            width: 50,
+                            child: PopupMenuButton<String>(
+                              icon: Center(
+                                child: Icon(
+                                  Icons.arrow_drop_down,
+                                  size: 25,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurface
+                                      .withOpacity(0.4),
+                                ),
+                              ),
+                              onSelected: (String value) {
+                                newValue.monthTextGet(value);
+                              },
+                              itemBuilder: (BuildContext context) {
+                                return months
+                                    .map<PopupMenuItem<String>>((String value) {
+                                  return PopupMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                }).toList();
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  CustomContainer(
+                    width: m.width * .45,
+                    // padding: EdgeInsets.symmetric(horizontal: 20),
+                    color: colorScheme(context).surface,
+                    borderRadius: 5,
+                    borderColor: provider.yearText.contains('Year')
+                        ? colorScheme(context).error
+                        : AppColor.textFieldHintColor,
+                    child: Consumer<PaymentProvider>(
+                      builder: (context, newValue, child) => Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Text(newValue.yearText,
+                              style: textTheme(context).labelSmall?.copyWith(
+                                  color: AppColor.appGreyColor.withOpacity(.75),
+                                  fontSize: 14)),
+                          Spacer(),
+                          SizedBox(
+                            height: 50,
+                            child: PopupMenuButton<String>(
+                              padding: EdgeInsets.all(0),
+                              menuPadding: EdgeInsets.all(0),
+                              icon: Icon(
                                 Icons.arrow_drop_down,
-                                size: 25,
                                 color: Theme.of(context)
                                     .colorScheme
                                     .onSurface
                                     .withOpacity(0.4),
                               ),
+                              onSelected: (String value) {
+                                newValue.yearTextGet(value);
+                                // Handle year selection here
+                              },
+                              itemBuilder: (BuildContext context) {
+                                return years
+                                    .map<PopupMenuItem<String>>((String value) {
+                                  return PopupMenuItem<String>(
+                                    value: value,
+                                    child: Text(value),
+                                  );
+                                }).toList();
+                              },
                             ),
-                            onSelected: (String value) {
-                              newValue.monthTextGet(value);
-                            },
-                            itemBuilder: (BuildContext context) {
-                              return months
-                                  .map<PopupMenuItem<String>>((String value) {
-                                return PopupMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              }).toList();
-                            },
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ),
-                CustomContainer(
-                  width: m.width * .45,
-                  // padding: EdgeInsets.symmetric(horizontal: 20),
-                  color: colorScheme(context).surface,
-                  borderRadius: 5,
-                  borderColor: AppColor.textFieldHintColor,
-                  child: Consumer<PaymentProvider>(
-                    builder: (context, newValue, child) => Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          width: 10,
-                        ),
-                        Text(newValue.yearText,
-                            style: textTheme(context).labelSmall?.copyWith(
-                                color: AppColor.appGreyColor.withOpacity(.75),
-                                fontSize: 14)),
-                        Spacer(),
-                        SizedBox(
-                          height: 50,
-                          child: PopupMenuButton<String>(
-                            padding: EdgeInsets.all(0),
-                            menuPadding: EdgeInsets.all(0),
-                            icon: Icon(
-                              Icons.arrow_drop_down,
-                              color: Theme.of(context)
-                                  .colorScheme
-                                  .onSurface
-                                  .withOpacity(0.4),
-                            ),
-                            onSelected: (String value) {
-                              newValue.yearTextGet(value);
-                              // Handle year selection here
-                            },
-                            itemBuilder: (BuildContext context) {
-                              return years
-                                  .map<PopupMenuItem<String>>((String value) {
-                                return PopupMenuItem<String>(
-                                  value: value,
-                                  child: Text(value),
-                                );
-                              }).toList();
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(height: 15),
-            Row(
-              children: [
-                SizedBox(
-                  width: m.width * 0.45,
-                  child: CustomTextFormField(
-                    validationType: ValidationType.none,
-                    controller: cvcController,
-                    autoValidateMode: AutovalidateMode.onUserInteraction,
-                    fillColor: colorScheme(context).surface,
-                    borderRadius: 5,
-                    focusBorderColor: AppColor.textFieldHintColor.withOpacity(
-                        .6), //AppColor.appGreyColor.withOpacity(.15),
-                    borderColor: AppColor.appGreyColor.withOpacity(.15),
-                    isDense: true,
-                    hint: 'CVC',
-                    hintColor: AppColor.textFieldHintColor,
-                    hintSize: 13,
-                    contentPadding:
-                        EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-                  ),
-                ),
-                SizedBox(
-                  width: 10,
-                ),
-                SizedBox(
-                  width: m.width * 0.4,
-                  child: Text(
-                    '3 or 4 digits usually found on the signature strip',
-                    style: textTheme(context).labelSmall?.copyWith(
-                        fontSize: 10,
-                        letterSpacing: 0,
-                        fontWeight: FontWeight.w400,
-                        color: AppColor.appGreyColor.withOpacity(.7)),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(
-              height: 15,
-            ),
-            Consumer<PaymentProvider>(
-              builder: (context, value, child) => Align(
-                alignment: Alignment.centerLeft,
-                child: Transform.scale(
-                    scaleY: 0.8,
-                    scaleX: 0.85,
-                    child: Switch(
-                      activeTrackColor: colorScheme(context).secondary,
-                      inactiveTrackColor: AppColor.appGreyColor.withOpacity(.5),
-                      value: value.addDataSwitch,
-                      onChanged: (val) {
-                        value.addDataSwitchSwitchToggle();
-                      },
-                      inactiveThumbColor: colorScheme(context).surface,
-                      trackOutlineColor:
-                          WidgetStatePropertyAll(Colors.transparent),
-                      thumbIcon: WidgetStatePropertyAll(Icon(
-                        Icons.circle,
-                        color: value.paymentSwitch == true
-                            ? AppColor.textFieldHintColor
-                            : colorScheme(context).surface,
-                        size: 30,
-                      )),
-                    )),
+                  )
+                ],
               ),
-            ),
-            SizedBox(
-              height: 100,
-            ),
-            CustomButton(
-              text: 'Add now',
-              onPressed: () {
-                context.pushNamed(AppRoute.cardPage);
-              },
-              height: 55,
-              arrowCircleRadius: 20,
-              iconColor: colorScheme(context).secondary,
-              backgroundColor: colorScheme(context).secondary,
-              arrowCircleColor: colorScheme(context).surface,
-            )
-          ],
+              SizedBox(height: 15),
+              Row(
+                children: [
+                  SizedBox(
+                    width: m.width * 0.45,
+                    child: CustomTextFormField(
+                      validator: (val) {
+                        if (val!.isEmpty) {
+                          return 'please enter your cvc';
+                        } else {
+                          return null;
+                        }
+                      },
+
+                      controller: cvcController,
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
+                      fillColor: colorScheme(context).surface,
+                      borderRadius: 5,
+                      focusBorderColor: AppColor.textFieldHintColor.withOpacity(
+                          .6), //AppColor.appGreyColor.withOpacity(.15),
+                      borderColor: AppColor.appGreyColor.withOpacity(.15),
+                      isDense: true,
+                      hint: 'CVC',
+                      hintColor: AppColor.textFieldHintColor,
+                      hintSize: 13,
+                      contentPadding:
+                          EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  SizedBox(
+                    width: m.width * 0.4,
+                    child: Text(
+                      '3 or 4 digits usually found on the signature strip',
+                      style: textTheme(context).labelSmall?.copyWith(
+                          fontSize: 10,
+                          letterSpacing: 0,
+                          fontWeight: FontWeight.w400,
+                          color: AppColor.appGreyColor.withOpacity(.7)),
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 15,
+              ),
+              Consumer<PaymentProvider>(
+                builder: (context, value, child) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: Transform.scale(
+                      scaleY: 0.8,
+                      scaleX: 0.85,
+                      child: Switch(
+                        activeTrackColor: colorScheme(context).secondary,
+                        inactiveTrackColor:
+                            AppColor.appGreyColor.withOpacity(.5),
+                        value: value.addDataSwitch,
+                        onChanged: (val) {
+                          value.addDataSwitchSwitchToggle();
+                        },
+                        inactiveThumbColor: colorScheme(context).surface,
+                        trackOutlineColor:
+                            WidgetStatePropertyAll(Colors.transparent),
+                        thumbIcon: WidgetStatePropertyAll(Icon(
+                          Icons.circle,
+                          color: value.paymentSwitch == true
+                              ? AppColor.textFieldHintColor
+                              : colorScheme(context).surface,
+                          size: 30,
+                        )),
+                      )),
+                ),
+              ),
+              SizedBox(
+                height: 100,
+              ),
+              CustomButton(
+                text: 'Add now',
+                onPressed: () {
+                  if (_formkey.currentState!.validate() &&
+                      provider.monthsText != 'Months' &&
+                      provider.yearText != 'Year') {
+                    context.pushNamed(AppRoute.cardPage);
+                  }
+                },
+                height: 55,
+                arrowCircleRadius: 20,
+                iconColor: colorScheme(context).secondary,
+                backgroundColor: colorScheme(context).secondary,
+                arrowCircleColor: colorScheme(context).surface,
+              )
+            ],
+          ),
         ),
       ),
     );
