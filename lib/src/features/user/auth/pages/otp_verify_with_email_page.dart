@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
+
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
@@ -19,6 +19,7 @@ class OtpVerifyWithEmailPage extends StatefulWidget {
 
 class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   OtpFieldController otpFieldController = OtpFieldController();
+  String otpCode = "";
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -28,7 +29,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
           context.pop();
         },
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +37,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
             Text(
               "We sent a reset link to your email, enter 4 digit code that mentioned in the email",
               style: textTheme(context).bodyLarge?.copyWith(
-                  color: colorScheme(context).onSurface.withOpacity(0.8),
+                  color: colorScheme(context).onSurface.withOpacity(0.6),
                   fontWeight: FontWeight.w700),
             ),
             SizedBox(
@@ -56,9 +57,11 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
               textFieldAlignment: MainAxisAlignment.spaceEvenly,
               fieldStyle: FieldStyle.box,
               onChanged: (pin) {
+                otpCode = pin;
                 log("Current PIN: $pin");
               },
               onCompleted: (pin) {
+                otpCode = pin;
                 log("Completed: $pin");
               },
             ),
@@ -69,7 +72,18 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
               text: 'Verify',
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
-                context.pushNamed(AppRoute.changePasswordPage);
+                if (otpCode.length == 4) {
+                  context.pushNamed(AppRoute.changePasswordPage);
+                } else {
+                  log("Invalid OTP: Please enter a 4-digit code.");
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Please enter a 4-digit OTP."),
+                      backgroundColor: colorScheme(context).error,
+                    ),
+                  );
+                }
               },
             ),
           ],

@@ -71,7 +71,7 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 onPressed: () {},
               ),
               const SizedBox(
-                height: 10,
+                height: 80,
               ),
               CustomButton(
                 iconColor: colorScheme(context).primary,

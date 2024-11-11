@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
@@ -72,8 +73,7 @@ class ResponsibleOtpEnterPage extends StatelessWidget {
                     builder: (BuildContext context) {
                       return Dialog(
                         shape: RoundedRectangleBorder(
-                            borderRadius:
-                                BorderRadius.circular(20.0)), //this right here
+                            borderRadius: BorderRadius.circular(20.0)),
                         child: Container(
                           height: 380,
                           width: 320,
@@ -108,11 +108,21 @@ class ResponsibleOtpEnterPage extends StatelessWidget {
                                         .withOpacity(0.5),
                                     fontWeight: FontWeight.w500),
                               ),
+                              SpinKitFadingCircle(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.6),
+                                size: 50.0,
+                              ),
                             ],
                           ),
                         ),
                       );
                     });
+                Future.delayed(Duration(seconds: 4), () {
+                  context.pop(context);
+                  context.pushReplacementNamed(AppRoute.responsibleBottomBar);
+                });
               },
               backgroundColor: colorScheme(context).secondary,
               iconColor: colorScheme(context).secondary,

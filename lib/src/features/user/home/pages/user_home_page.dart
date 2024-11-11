@@ -96,7 +96,7 @@ class UserHomePage extends StatelessWidget {
                   bottomRight: Radius.circular(30),
                 ),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
               child: Row(
                 children: [
                   Expanded(
@@ -106,7 +106,7 @@ class UserHomePage extends StatelessWidget {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(30),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 9),
                       child: Row(
                         children: [
                           SvgPicture.asset(
@@ -152,7 +152,7 @@ class UserHomePage extends StatelessWidget {
                             ),
                           ),
                           SizedBox(
-                            width: 5,
+                            width: 7,
                           ),
                           CircleAvatar(
                             radius: 20,

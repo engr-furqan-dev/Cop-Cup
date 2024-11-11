@@ -42,7 +42,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(title: 'Stock'),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,18 +85,21 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                 contentPadding: EdgeInsets.symmetric(vertical: 15),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              child: Text(
-                'Mange Category',
-                style: textTheme(context).labelLarge?.copyWith(
-                    letterSpacing: 0.2,
-                    fontSize: 16,
-                    color: colorScheme(context).onSurface),
-              ),
+            SizedBox(
+              height: 20,
+            ),
+            Text(
+              'Manage Category',
+              style: textTheme(context).labelLarge?.copyWith(
+                  letterSpacing: 0.2,
+                  fontSize: 16,
+                  color: colorScheme(context).onSurface),
+            ),
+            SizedBox(
+              height: 20,
             ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: List.generate(4, (index) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -137,166 +140,164 @@ class _SellerStockPageState extends State<ResponsibleStock> {
             SizedBox(
               height: 15,
             ),
-            Expanded(
-                child: GridView.builder(
-                    itemCount: stockList.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        mainAxisExtent: 155,
-                        mainAxisSpacing: 12,
-                        crossAxisSpacing: 10),
-                    itemBuilder: (context, index) => Stack(
-                          children: [
-                            CustomContainer(
-                              onTap: () {},
-                              height: 235,
-                              color: colorScheme(context).surface,
-                              boxShadow: [
-                                BoxShadow(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(.25),
-                                    offset: Offset(0, 1),
-                                    blurRadius: 2)
-                              ],
-                              width: 235,
-                              borderColor:
-                                  AppColor.appGreyColor.withOpacity(.02),
-                              borderRadius: 24,
-                              child: Column(
-                                children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(24)),
-                                    child: Image.asset(
-                                      stockList[index].image,
-                                      height: 100,
-                                      width: double.infinity,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  CustomContainer(
-                                    padding: EdgeInsets.symmetric(
-                                        vertical: 5, horizontal: 8),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              stockList[index].drills,
-                                              style: textTheme(context)
-                                                  .bodyMedium
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .onSurface,
-                                                      fontWeight:
-                                                          FontWeight.w600,
-                                                      fontSize: 12),
-                                            ),
-                                            Text(
-                                              '\$${stockList[index].price}',
-                                              style: textTheme(context)
-                                                  .bodyMedium
-                                                  ?.copyWith(
-                                                    color: colorScheme(context)
-                                                        .primary,
-                                                    fontSize: 12,
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 8.0),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            showStockDialog(context);
-                                          },
-                                          child: Container(
-                                            height: 20,
-                                            width: 20,
-                                            child: Center(
-                                                child: SvgPicture.asset(
-                                              AppIcons.editIcon,
-                                              height: 10,
-                                            )),
-                                            decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                                color: AppColor.kellyGreen),
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: 8,
-                                        ),
-                                        // GestureDetector(
-                                        //   onTap: () {
-                                        //     setState(() {
-                                        //       stockList.removeAt(index);
-                                        //     });
-                                        //   },
-                                        //   child: Container(
-                                        //     height: 20,
-                                        //     width: 20,
-                                        //     child: Center(
-                                        //         child: SvgPicture.asset(
-                                        //       AppIcons.deleteIcon,
-                                        //       height: 10,
-                                        //     )),
-                                        //     decoration: BoxDecoration(
-                                        //         shape: BoxShape.circle,
-                                        //         color: AppColor.redColor),
-                                        //   ),
-                                        // )
-                                      ],
-                                    ),
-                                  )
-                                ],
+            GridView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: stockList.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisExtent: 155,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 10),
+                itemBuilder: (context, index) => Stack(
+                      children: [
+                        CustomContainer(
+                          onTap: () {},
+                          height: 235,
+                          color: colorScheme(context).surface,
+                          boxShadow: [
+                            BoxShadow(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(.25),
+                                offset: Offset(0, 1),
+                                blurRadius: 2)
+                          ],
+                          width: 235,
+                          borderColor: AppColor.appGreyColor.withOpacity(.02),
+                          borderRadius: 24,
+                          child: Column(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(24)),
+                                child: Image.asset(
+                                  stockList[index].image,
+                                  height: 100,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
-                            ),
-                            index == 1
-                                ? Container(
-                                    color: colorScheme(context)
-                                        .surface
-                                        .withOpacity(.6),
-                                    child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.all(10.0),
-                                        child: CustomContainer(
-                                            color:
-                                                colorScheme(context).secondary,
-                                            borderRadius: 30,
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 5, vertical: 1),
-                                            child: Text(
-                                              'Out Of Stock',
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                    fontSize: 7,
-                                                    color: colorScheme(context)
-                                                        .surface,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                            )),
+                              CustomContainer(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 5, horizontal: 8),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          stockList[index].drills,
+                                          style: textTheme(context)
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 12),
+                                        ),
+                                        Text(
+                                          '\$${stockList[index].price}',
+                                          style: textTheme(context)
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .primary,
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 8.0),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        showStockDialog(context);
+                                      },
+                                      child: Container(
+                                        height: 20,
+                                        width: 20,
+                                        child: Center(
+                                            child: SvgPicture.asset(
+                                          AppIcons.editIcon,
+                                          height: 10,
+                                        )),
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: AppColor.kellyGreen),
                                       ),
                                     ),
-                                  )
-                                : SizedBox()
-                          ],
-                        ))),
+                                    SizedBox(
+                                      width: 8,
+                                    ),
+                                    // GestureDetector(
+                                    //   onTap: () {
+                                    //     setState(() {
+                                    //       stockList.removeAt(index);
+                                    //     });
+                                    //   },
+                                    //   child: Container(
+                                    //     height: 20,
+                                    //     width: 20,
+                                    //     child: Center(
+                                    //         child: SvgPicture.asset(
+                                    //       AppIcons.deleteIcon,
+                                    //       height: 10,
+                                    //     )),
+                                    //     decoration: BoxDecoration(
+                                    //         shape: BoxShape.circle,
+                                    //         color: AppColor.redColor),
+                                    //   ),
+                                    // )
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        index == 1
+                            ? Container(
+                                color: colorScheme(context)
+                                    .surface
+                                    .withOpacity(.6),
+                                child: Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(10.0),
+                                    child: CustomContainer(
+                                        color: colorScheme(context).secondary,
+                                        borderRadius: 30,
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 5, vertical: 1),
+                                        child: Text(
+                                          'Out Of Stock',
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                                fontSize: 7,
+                                                color: colorScheme(context)
+                                                    .surface,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                        )),
+                                  ),
+                                ),
+                              )
+                            : SizedBox()
+                      ],
+                    )),
+            SizedBox(
+              height: 40,
+            ),
             CustomButton(
               height: 55,
               iconColor: colorScheme(context).secondary,

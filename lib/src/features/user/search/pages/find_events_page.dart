@@ -155,7 +155,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
               SizedBox(height: 10),
               buildEventList(filteredEvents, context),
               SizedBox(height: 20),
-              SectionHeader(title: "Most poplar", sortOptions: true),
+              SectionHeader(title: "Most popular", sortOptions: true),
               SizedBox(height: 10),
               buildEventList(filteredEvents, context),
               SizedBox(height: 20),

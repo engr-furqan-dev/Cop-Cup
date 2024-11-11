@@ -184,7 +184,9 @@ void _showLogoutBottomSheet(BuildContext context) {
                   width: size.width * 0.4,
                   height: size.height * 0.07,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.pop();
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).surface,
                       shape: RoundedRectangleBorder(
@@ -219,7 +221,9 @@ void _showLogoutBottomSheet(BuildContext context) {
                   width: size.width * 0.48,
                   height: size.height * 0.07,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.pushNamed(AppRoute.signInPage);
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).primary,
                       shape: RoundedRectangleBorder(

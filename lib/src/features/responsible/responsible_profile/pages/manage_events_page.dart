@@ -9,6 +9,8 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../common/utils/validations.dart';
+
 class ManageEventsPage extends StatefulWidget {
   const ManageEventsPage({super.key});
 
@@ -33,6 +35,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
   final eventLocation = TextEditingController();
   final eventDays = TextEditingController();
   final eventDescriptiion = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -42,9 +45,10 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
           context.pop();
         },
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -87,6 +91,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               CustomTextFormField(
                 hint: 'Gourmet Bites',
                 autoValidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Event Name'),
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: eventTitle,
@@ -106,6 +112,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               CustomTextFormField(
                 hint: 'Music',
                 autoValidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Event Type'),
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: eventType,
@@ -125,6 +133,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               CustomTextFormField(
                 hint: '7 El Batrawy Street, Qalyub',
                 autoValidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Event Location'),
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: eventLocation,
@@ -142,6 +152,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                 height: 25,
               ),
               CustomTextFormField(
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Event Days'),
                 hint: 'Mon-Thu',
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 borderRadius: 12,
@@ -163,6 +175,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               CustomTextFormField(
                 hint:
                     'Join us for an unforgettable evening of music, magic, and memories at ....',
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Event Description'),
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
@@ -186,7 +200,11 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                 arrowCircleColor: colorScheme(context).surface,
                 text: 'Save Changes',
                 backgroundColor: colorScheme(context).secondary,
-                onPressed: () {},
+                onPressed: () {
+                  if (_formKey.currentState?.validate() ?? false) {
+                    context.pushNamed(AppRoute.responsibleBottomBar);
+                  }
+                },
               ),
             ],
           ),

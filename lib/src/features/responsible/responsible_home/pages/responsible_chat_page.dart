@@ -166,7 +166,7 @@ void showRefundDialog(BuildContext context) {
                 children: [
                   Text(
                     'What You Want to Refund?',
-                    style: textTheme(context).titleLarge?.copyWith(
+                    style: textTheme(context).titleMedium?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontWeight: FontWeight.w600,
                         ),
@@ -204,7 +204,7 @@ void showRefundDialog(BuildContext context) {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(
-                    width: size.width * 0.4,
+                    width: size.width * 0.35,
                     height: size.height * 0.08,
                     child: ElevatedButton(
                       onPressed: () {
@@ -239,10 +239,10 @@ void showRefundDialog(BuildContext context) {
                     ),
                   ),
                   SizedBox(
-                    width: 7,
+                    width: 5,
                   ),
                   SizedBox(
-                    width: size.width * 0.37,
+                    width: size.width * 0.4,
                     height: size.height * 0.08,
                     child: ElevatedButton(
                       onPressed: () {},
@@ -262,12 +262,12 @@ void showRefundDialog(BuildContext context) {
                                   color: colorScheme(context).surface,
                                   fontWeight: FontWeight.w600)),
                           CircleAvatar(
-                            radius: 15,
+                            radius: 13,
                             backgroundColor: colorScheme(context).surface,
                             child: Icon(
                               Icons.arrow_forward,
                               color: colorScheme(context).primary,
-                              size: 15.0,
+                              size: 14.0,
                             ),
                           ),
                         ],

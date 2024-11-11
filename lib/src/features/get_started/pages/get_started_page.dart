@@ -36,7 +36,7 @@ class GetStartedPage extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Colors.transparent,
+                            colorScheme(context).surface.withOpacity(0.1),
                             colorScheme(context).surface,
                           ],
                         ),
