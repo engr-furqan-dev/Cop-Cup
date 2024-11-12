@@ -16,10 +16,8 @@ class ResponsibleSalesReportPage extends StatefulWidget {
 
 class _ResponsibleSalesReportPageState
     extends State<ResponsibleSalesReportPage> {
-  // Helper function to ensure safe values
-  double safeValue(double value) {
-    return value.isNaN || value.isInfinite ? 0 : value;
-  }
+  final ValueNotifier<String> _selectedValue =
+      ValueNotifier<String>('This month');
 
   final ValueNotifier<String> selectedValueNotifier =
       ValueNotifier<String>('This Week');
@@ -98,25 +96,38 @@ class _ResponsibleSalesReportPageState
                               height: 40,
                               width: 130,
                               decoration: BoxDecoration(
-                                  border: Border.all(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.4))),
+                                border: Border.all(
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(0.4),
+                                ),
+                              ),
                               child: Center(
-                                child: DropdownButton<String>(
-                                  underline: SizedBox.shrink(),
-                                  value: 'This month',
-                                  items: <String>[
-                                    'This month',
-                                    'Last month',
-                                    'This year'
-                                  ].map((String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Text(value),
+                                child: ValueListenableBuilder<String>(
+                                  valueListenable:
+                                      _selectedValue, 
+                                  builder: (context, value, child) {
+                                    return DropdownButton<String>(
+                                      underline: SizedBox.shrink(),
+                                      value: value, 
+                                      items: <String>[
+                                        'This month',
+                                        'Last month',
+                                        'This year',
+                                      ].map((String value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: Text(value),
+                                        );
+                                      }).toList(),
+                                      onChanged: (String? newValue) {
+                                        if (newValue != null) {
+                                          _selectedValue.value =
+                                              newValue; 
+                                        }
+                                      },
                                     );
-                                  }).toList(),
-                                  onChanged: (_) {},
+                                  },
                                 ),
                               ),
                             ),

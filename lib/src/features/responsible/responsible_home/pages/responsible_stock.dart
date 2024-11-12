@@ -309,9 +309,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
               iconColor: colorScheme(context).secondary,
               backgroundColor: colorScheme(context).secondary,
               text: 'Add Item',
-              onPressed: () {
-                context.pushNamed(AppRoute.responsibleManageCategoryPage);
-              },
+              onPressed: () {},
             ),
             SizedBox(
               height: 25,

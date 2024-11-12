@@ -256,9 +256,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                                   width: size.width * 0.7,
                                   height: size.height * 0.07,
                                   child: ElevatedButton(
-                                    onPressed: () {
-                                      context.pushNamed(AppRoute.myCartPage);
-                                    },
+                                    onPressed: () {},
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor:
                                           colorScheme(context).secondary,

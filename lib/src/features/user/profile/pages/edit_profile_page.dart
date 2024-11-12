@@ -20,8 +20,9 @@ class EditProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final name = TextEditingController();
     final email = TextEditingController();
-    final password = TextEditingController();
-    final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
+
+    final visibilityProvider =
+        Provider.of<PasswordVisibilityProvider>(context, listen: false);
     final ImagePicker _picker = ImagePicker();
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     final ValueNotifier<File?> _profileImageNotifier =
@@ -159,7 +160,7 @@ class EditProfilePage extends StatelessWidget {
                     validationType: ValidationType.password,
                     borderRadius: 12,
                     hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                    controller: password,
+                    controller: visibilityProvider.password,
                     filled: true,
                     fillColor: colorScheme(context).surface,
                     borderColor:
