@@ -198,13 +198,18 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               ),
-              SettingsOption(
-                imagesvg: AppIcons.languageXaIcon,
-                title: "Language",
-                trailing: Icon(
-                  Icons.arrow_forward,
-                  color: colorScheme(context).primary,
-                  size: 18,
+              GestureDetector(
+                onTap: () {
+                  
+                },
+                child: SettingsOption(
+                  imagesvg: AppIcons.languageXaIcon,
+                  title: "Language",
+                  trailing: Icon(
+                    Icons.arrow_forward,
+                    color: colorScheme(context).primary,
+                    size: 18,
+                  ),
                 ),
               ),
               GestureDetector(

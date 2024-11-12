@@ -11,7 +11,7 @@ class CustomCheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<RefundProvider>(context);
-    bool isChecked = provider.selectedItems[index];
+    bool isChecked = provider.selectedItemIndex == index;
 
     return GestureDetector(
       onTap: () {

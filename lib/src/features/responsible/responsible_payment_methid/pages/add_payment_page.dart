@@ -18,18 +18,24 @@ class AddPaymentPage extends StatelessWidget {
       appBar: PreferredSize(
           preferredSize: Size(double.infinity, 60),
           child: PaymentAppBar(title: 'Add Payment method')),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 15.0),
-        child: Form(
+      body: Form(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 15.0),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.1,
+              ),
               Text('No Payment Found',
                   style: textTheme(context).bodyLarge?.copyWith(
                       fontWeight: FontWeight.w400,
                       letterSpacing: 0,
                       color: AppColor.appGreyColor.withOpacity(.6),
                       fontSize: 16)),
+              SizedBox(
+                height: 10,
+              ),
               Text('You can add and edit payments during checkout',
                   style: textTheme(context).bodyLarge?.copyWith(
                       fontWeight: FontWeight.w400,

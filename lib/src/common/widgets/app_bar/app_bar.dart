@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../common/constants/app_images.dart';
+import '../../constants/app_images.dart';
 
 class ResponsibleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;

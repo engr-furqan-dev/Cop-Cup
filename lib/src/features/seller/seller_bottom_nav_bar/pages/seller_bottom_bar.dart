@@ -8,11 +8,10 @@ import 'package:flutter_application_copcup/src/features/seller/home/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
-
-import '../../seller_order/pages/seller_order_page.dart';
 
 class SellerBottomBar extends StatelessWidget {
   SellerBottomBar({super.key});
@@ -76,7 +75,7 @@ class SellerBottomBar extends StatelessWidget {
     SellerHomePage(),
     SellerStockPage(),
     SellerQrPage(),
-    SellerOrderPage(),
+    SellerAllOrderPage(),
     SellerSettingPage(),
   ];
 

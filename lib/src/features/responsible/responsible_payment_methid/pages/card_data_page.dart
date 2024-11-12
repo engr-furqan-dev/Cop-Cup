@@ -46,10 +46,10 @@ class CardDataPage extends StatelessWidget {
         preferredSize: Size(double.infinity, 60),
         child: PaymentAppBar(title: 'Add Payment method'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15.0),
-        child: Form(
-          key: _formkey,
+      body: Form(
+        key: _formkey,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15.0),
           child: Column(
             children: [
               CustomTextFormField(

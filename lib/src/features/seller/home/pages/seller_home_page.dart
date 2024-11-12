@@ -1,3 +1,5 @@
+// ignore_for_file: must_be_immutable, override_on_non_overriding_member
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
@@ -8,7 +10,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+
 import 'package:flutter_application_copcup/src/features/seller/home/model/seller_food_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';

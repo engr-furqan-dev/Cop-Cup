@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/order_item.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../common/widgets/custom_buton.dart';
 
@@ -82,7 +83,121 @@ class _TrackOrderState extends State<TrackOrder> {
                     arrowCircleColor: colorScheme(context).surface,
                     text: 'Show QR Code',
                     backgroundColor: colorScheme(context).primary,
-                    onPressed: () {},
+                    onPressed: () {
+                      showGeneralDialog(
+                          context: context,
+                          barrierDismissible: true,
+                          barrierLabel: MaterialLocalizations.of(context)
+                              .modalBarrierDismissLabel,
+                          barrierColor: Colors.black45,
+                          transitionDuration: const Duration(milliseconds: 200),
+                          pageBuilder: (BuildContext buildContext,
+                              Animation animation,
+                              Animation secondaryAnimation) {
+                            return Center(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: Colors.white,
+                                ),
+                                width: MediaQuery.of(context).size.width * 0.9,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.5,
+                                padding: EdgeInsets.all(10),
+                                child: Column(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text("Scan QR",
+                                              style: textTheme(context)
+                                                  .headlineSmall
+                                                  ?.copyWith(
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface,
+                                                      fontWeight:
+                                                          FontWeight.w600)),
+                                          IconButton(
+                                            onPressed: () {},
+                                            icon: Icon(
+                                              Icons.close,
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              size: 25,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Center(
+                                        child: QrImageView(
+                                          data: '1234567890',
+                                          version: QrVersions.auto,
+                                          size: 130.0,
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 20,
+                                      ),
+                                      Center(
+                                        child: Text('HFKHF8458JFKSn',
+                                            style: textTheme(context)
+                                                .titleSmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .onSurface,
+                                                    fontWeight:
+                                                        FontWeight.w400)),
+                                      ),
+                                      const SizedBox(height: 10),
+                                      Center(
+                                        child: Text(
+                                            'Scan QR Code for withdraw order',
+                                            style: textTheme(context)
+                                                .titleMedium
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .onSurface,
+                                                    fontWeight:
+                                                        FontWeight.w700)),
+                                      ),
+                                      const SizedBox(height: 20),
+                                      Container(
+                                        height: 45,
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.2),
+                                            borderRadius:
+                                                BorderRadius.circular(8)),
+                                        child: Center(
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(8.0),
+                                            child: Text(
+                                              "The QR code is personal.do not share it anyone.sharing this code may resultin unauthorizes to your order",
+                                              style: textTheme(context)
+                                                  .labelSmall
+                                                  ?.copyWith(
+                                                    fontSize: 8,
+                                                    color: colorScheme(context)
+                                                        .error,
+                                                    fontWeight: FontWeight.w600,
+                                                  ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ]),
+                              ),
+                            );
+                          });
+                    },
                   ),
                 ],
               ),

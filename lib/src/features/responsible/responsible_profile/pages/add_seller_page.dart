@@ -5,9 +5,10 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import 'package:flutter_svg/svg.dart';
 
@@ -216,8 +217,66 @@ class _AddSellerPageState extends State<AddSellerPage> {
                 backgroundColor: colorScheme(context).secondary,
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {
-                    context.pushNamed(
-                        AppRoute.responsibleotpVerificationPhonePage);
+                    showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Dialog(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20.0)),
+                            child: Container(
+                              height: 380,
+                              width: 320,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Center(
+                                    child: Image.asset(
+                                      AppImages.successOtpImage,
+                                      height: 142,
+                                      width: 139,
+                                    ),
+                                  ),
+                                  Text(
+                                    "Congratulations",
+                                    style: textTheme(context)
+                                        .titleLarge
+                                        ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.8),
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.w600),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  Text(
+                                    "Seller account has been created",
+                                    style: textTheme(context)
+                                        .bodyLarge
+                                        ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.5),
+                                            fontWeight: FontWeight.w500),
+                                  ),
+                                  SpinKitFadingCircle(
+                                    color: colorScheme(context)
+                                        .onSurface
+                                        .withOpacity(0.6),
+                                    size: 50.0,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        });
+                    Future.delayed(Duration(seconds: 4), () {
+                      context.pop(context);
+                      context
+                          .pushReplacementNamed(AppRoute.responsibleBottomBar);
+                    });
                   }
                 },
               ),

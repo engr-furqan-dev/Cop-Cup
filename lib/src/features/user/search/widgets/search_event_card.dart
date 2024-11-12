@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/user/home/model/event_model.dart';
 
+import '../models/event.dart';
+
 class SearchEventCard extends StatelessWidget {
   final Event event;
 

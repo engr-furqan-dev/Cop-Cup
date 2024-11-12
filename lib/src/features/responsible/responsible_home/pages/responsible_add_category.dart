@@ -68,10 +68,10 @@ class _ResponsibleCreateItemPageState
           Navigator.pop(context);
         },
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: Form(
-          key: _formKey,
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Column(
             children: [
               GestureDetector(
@@ -123,75 +123,6 @@ class _ResponsibleCreateItemPageState
                 height: 15,
               ),
               CustomTextFormField(
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Item Name'),
-                hint: 'Item Name',
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 15),
-                child: CustomTextFormField(
-                  validator: (value) => Validation.priceValidation(
-                    value,
-                  ),
-                  hint: 'Item Price',
-                ),
-              ),
-              CustomTextFormField(
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Category'),
-                hint: 'Category',
-              ),
-              SizedBox(
-                height: 15,
-              ),
-              CustomTextFormField(
-                validator: (value) => Validation.fieldValidation(
-                    value, 'Type of Alcohol or not?'),
-                hint: 'Type of Alcohol or not?',
-                controller: _controller,
-                suffixIcon: PopupMenuButton<String>(
-                  icon: Icon(
-                    Icons.arrow_drop_down,
-                    color: Theme.of(context)
-                        .colorScheme
-                        .onSurface
-                        .withOpacity(0.4),
-                  ),
-                  onSelected: (String value) {
-                    setState(() {
-                      _controller.text = value;
-                    });
-                  },
-                  itemBuilder: (BuildContext context) {
-                    return alcoholTypes
-                        .map<PopupMenuItem<String>>((String value) {
-                      return PopupMenuItem<String>(
-                        value: value,
-                        child: Text(value),
-                      );
-                    }).toList();
-                  },
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 15),
-                child: CustomTextFormField(
-                  validator: (value) =>
-                      Validation.fieldValidation(value, 'Item Description'),
-                  maxline: 5,
-                  hint: 'Item Description',
-                ),
-              ),
-              CustomTextFormField(
-                validator: (value) => Validation.timingValidation(
-                  value,
-                ),
-                hint: 'Timings',
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 hint: 'Category Name',
                 borderRadius: 12,
@@ -209,7 +140,9 @@ class _ResponsibleCreateItemPageState
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Category Name'),
               ),
-              Spacer(),
+              SizedBox(
+                height: 280,
+              ),
               CustomButton(
                 height: 55,
                 iconColor: colorScheme(context).secondary,
@@ -217,13 +150,13 @@ class _ResponsibleCreateItemPageState
                 text: 'Add Category',
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.responsibleSupportRequestPage);
+                    context.pushReplacementNamed(AppRoute.responsibleBottomBar);
                   }
                 },
               ),
               SizedBox(
-                height: 15,
-              )
+                height: 30,
+              ),
             ],
           ),
         ),

@@ -160,6 +160,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         },
                       ),
                       buildMenuItem(
+                        AppIcons.masterCardIcon,
+                        'Transfer Money',
+                        () {
+                          context.pushNamed(AppRoute.moneyTransferPage);
+                        },
+                      ),
+                      buildMenuItem(
                         AppIcons.boxIcon,
                         'Orders',
                         () {
@@ -175,9 +182,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                       ),
                       SizedBox(height: 20),
                       GestureDetector(
-                        onTap: () {
-                          context.pushNamed(AppRoute.chooseLanguagePage);
-                        },
+                        onTap: () {},
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,

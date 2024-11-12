@@ -2,7 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/widgets/bar_chart_file.dart';
 import 'package:go_router/go_router.dart';
 

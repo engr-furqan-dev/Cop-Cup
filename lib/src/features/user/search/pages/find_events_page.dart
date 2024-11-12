@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/features/user/home/model/event_model.dart';
+import 'package:flutter_application_copcup/src/features/user/search/models/event_model.dart';
+
 import 'package:flutter_application_copcup/src/features/user/search/widgets/search_event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/section_header.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+
+import '../models/event.dart';
 
 class FindEventsPage extends StatefulWidget {
   @override
@@ -15,51 +18,69 @@ class FindEventsPage extends StatefulWidget {
 
 class _FindEventsPageState extends State<FindEventsPage> {
   final TextEditingController searchController = TextEditingController();
-  List<Event> allEvents = [];
-  List<Event> filteredEvents = [];
-  final List<Event> aroundMeEvents = [
-    Event(
-        title: 'Music Concert',
-        location: '1234 Market street',
-        imageurl:
-            'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg'),
-    Event(
-        title: 'Art Exhibition',
-        location: 'US 1234 Market street',
-        imageurl:
-            'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
-  ];
-  final List<Event> popularEvents = [
-    Event(
-        title: 'Music Concert',
-        location: '1234 Market street,san Francisco',
-        imageurl:
-            'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg'),
-    Event(
-        title: 'Art Exhibition',
-        location: 'US 1234 Market street,san Francisco,',
-        imageurl:
-            'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
-  ];
+  late EventsModel eventsModel;
 
-  final List<Event> lastOrders = [
-    Event(
-        title: 'Music Concert',
-        location: '1234 Market street,san Francisco',
-        imageurl:
-            'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg'),
-    Event(
-        title: 'Art Exhibition',
-        location: 'US 1234 Market street,san Francisco,',
-        imageurl:
-            'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
-  ];
+  final ValueNotifier<List<Event>> filteredAroundMe =
+      ValueNotifier<List<Event>>([]);
+  final ValueNotifier<List<Event>> filteredPopular =
+      ValueNotifier<List<Event>>([]);
+  final ValueNotifier<List<Event>> filteredLastOrders =
+      ValueNotifier<List<Event>>([]);
 
   @override
   void initState() {
     super.initState();
-    allEvents = aroundMeEvents + popularEvents + lastOrders;
-    filteredEvents = allEvents;
+    eventsModel = EventsModel(
+      aroundMeEvents: [
+        Event(
+          title: 'Music Concert',
+          location: '1234 Market Street',
+          imageurl:
+              'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg',
+        ),
+        Event(
+          title: 'Art Exhibition',
+          location: 'US 1234 Market Street',
+          imageurl:
+              'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg',
+        ),
+      ],
+      popularEvents: [
+        Event(
+          title: 'Taste of City',
+          location: '1234 Market Street, San Francisco',
+          imageurl:
+              'https://s3-media0.fl.yelpcdn.com/bphoto/sXOauFmJ7iEpJTFliZu2Aw/348s.jpg',
+        ),
+        Event(
+          title: 'City Marathon',
+          location: 'US 1234 Market Street, San Francisco',
+          imageurl:
+              'https://marathontours.com/wp-content/uploads/2023/03/UANYCH-Photo-4-scaled.jpg',
+        ),
+      ],
+      lastOrders: [
+        Event(
+          title: 'Concert',
+          location: '1234 Market Street, San Francisco',
+          imageurl:
+              'https://www.visitphilly.com/wp-content/uploads/2024/03/the-mann-center-concert-photo-by-snicole-for-the-mann-2200x1237px.jpg',
+        ),
+        Event(
+          title: 'Picnic Area',
+          location: 'US 1234 Market Street, San Francisco',
+          imageurl:
+              'https://tourld.com/wp-content/uploads/2023/01/ezgif.com-gif-maker-2023-01-07T121212.274-1024x576.webp',
+        ),
+      ],
+    );
+
+    // Initialize filtered lists with original data
+    filteredAroundMe.value = eventsModel.aroundMeEvents;
+    filteredPopular.value = eventsModel.popularEvents;
+    filteredLastOrders.value = eventsModel.lastOrders;
+
+    // Add search listener
     searchController.addListener(_filterEvents);
   }
 
@@ -67,18 +88,40 @@ class _FindEventsPageState extends State<FindEventsPage> {
   void dispose() {
     searchController.removeListener(_filterEvents);
     searchController.dispose();
+    filteredAroundMe.dispose();
+    filteredPopular.dispose();
+    filteredLastOrders.dispose();
     super.dispose();
   }
 
   void _filterEvents() {
     final query = searchController.text.toLowerCase();
-    setState(() {
-      filteredEvents = allEvents
+
+    if (query.isEmpty) {
+      // Show all items when search is empty
+      filteredAroundMe.value = eventsModel.aroundMeEvents;
+      filteredPopular.value = eventsModel.popularEvents;
+      filteredLastOrders.value = eventsModel.lastOrders;
+    } else {
+      // Filter each category based on the query
+      filteredAroundMe.value = eventsModel.aroundMeEvents
           .where((event) =>
               event.title.toLowerCase().contains(query) ||
               event.location.toLowerCase().contains(query))
           .toList();
-    });
+
+      filteredPopular.value = eventsModel.popularEvents
+          .where((event) =>
+              event.title.toLowerCase().contains(query) ||
+              event.location.toLowerCase().contains(query))
+          .toList();
+
+      filteredLastOrders.value = eventsModel.lastOrders
+          .where((event) =>
+              event.title.toLowerCase().contains(query) ||
+              event.location.toLowerCase().contains(query))
+          .toList();
+    }
   }
 
   @override
@@ -95,76 +138,97 @@ class _FindEventsPageState extends State<FindEventsPage> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                decoration: BoxDecoration(
-                  color: colorScheme(context).surface,
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.3),
-                      spreadRadius: 2,
-                      blurRadius: 5,
-                      offset: Offset(0, 3),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      AppIcons.searchBLackIcon,
-                      height: 15,
-                      width: 15,
-                      color: colorScheme(context).onSurface,
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: TextField(
-                        controller: searchController,
-                        decoration: InputDecoration(
-                          hintText: 'Search for...',
-                          hintStyle: textTheme(context).titleSmall?.copyWith(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.3),
-                              fontWeight: FontWeight.w700),
-                          border: InputBorder.none,
-                        ),
-                      ),
-                    ),
-                    Container(
-                      height: 40,
-                      width: 45,
-                      decoration: BoxDecoration(
-                        color: colorScheme(context).primary,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Center(
-                        child: SvgPicture.asset(
-                          AppIcons.filterIcon,
-                          height: 20,
-                          width: 20,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              _buildSearchBar(context),
+              SizedBox(height: 20),
+
+              // Around Me Section
+              SectionHeader(title: "Around Me"),
+              ValueListenableBuilder<List<Event>>(
+                valueListenable: filteredAroundMe,
+                builder: (context, events, _) {
+                  return buildEventList(events, context);
+                },
               ),
               SizedBox(height: 20),
-              SectionHeader(title: "Around Me", sortOptions: true),
-              SizedBox(height: 10),
-              buildEventList(filteredEvents, context),
+
+              // Most Popular Section
+              SectionHeader(title: "Most Popular"),
+              ValueListenableBuilder<List<Event>>(
+                valueListenable: filteredPopular,
+                builder: (context, events, _) {
+                  return buildEventList(events, context);
+                },
+              ),
               SizedBox(height: 20),
-              SectionHeader(title: "Most popular", sortOptions: true),
-              SizedBox(height: 10),
-              buildEventList(filteredEvents, context),
-              SizedBox(height: 20),
-              SectionHeader(title: "Last Orders", sortOptions: true),
-              SizedBox(height: 10),
-              buildEventList(filteredEvents, context),
+
+              // Last Orders Section
+              SectionHeader(title: "Last Orders"),
+              ValueListenableBuilder<List<Event>>(
+                valueListenable: filteredLastOrders,
+                builder: (context, events, _) {
+                  return buildEventList(events, context);
+                },
+              ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildSearchBar(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      decoration: BoxDecoration(
+        color: colorScheme(context).surface,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.3),
+            spreadRadius: 2,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          SvgPicture.asset(
+            AppIcons.searchBLackIcon,
+            height: 15,
+            width: 15,
+            color: colorScheme(context).onSurface,
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: TextField(
+              controller: searchController,
+              decoration: InputDecoration(
+                hintText: 'Search for...',
+                hintStyle: textTheme(context).titleSmall?.copyWith(
+                      color: colorScheme(context).onSurface.withOpacity(0.3),
+                      fontWeight: FontWeight.w700,
+                    ),
+                border: InputBorder.none,
+              ),
+            ),
+          ),
+          Container(
+            height: 40,
+            width: 45,
+            decoration: BoxDecoration(
+              color: colorScheme(context).primary,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Center(
+              child: SvgPicture.asset(
+                AppIcons.filterIcon,
+                height: 20,
+                width: 20,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

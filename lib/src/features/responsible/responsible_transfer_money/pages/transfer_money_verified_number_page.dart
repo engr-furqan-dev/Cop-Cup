@@ -125,7 +125,8 @@ class TransferMoneyVerifiedNumberPage extends StatelessWidget {
                   text: 'Verify',
                   onTap: () {
                     if (_formKey.currentState!.validate()) {
-                      context.pushNamed(AppRoute.responsibleBottomBar);
+                      context
+                          .pushReplacementNamed(AppRoute.responsibleBottomBar);
                     }
                   },
                 )

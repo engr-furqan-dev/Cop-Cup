@@ -286,9 +286,13 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                 height: 55,
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
-                text: 'Add Item',
+                text: 'Create Item',
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text("Item created successfully "),
+                      backgroundColor: colorScheme(context).secondary,
+                    ));
                     showGeneralDialog(
                         context: context,
                         barrierDismissible: true,
@@ -388,7 +392,6 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                             ),
                           );
                         });
-                
                   }
                 },
               ),

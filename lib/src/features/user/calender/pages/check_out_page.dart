@@ -186,7 +186,19 @@ class _CheckOutPageState extends State<CheckOutPage> {
                 ),
                 const SizedBox(width: 8),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          "Apply Coupon succesfully",
+                          style: textTheme(context)
+                              .bodyLarge
+                              ?.copyWith(color: colorScheme(context).surface),
+                        ),
+                        backgroundColor: colorScheme(context).primary,
+                      ),
+                    );
+                  },
                   child: Text(
                     'Apply',
                     style: textTheme(context).bodyLarge?.copyWith(

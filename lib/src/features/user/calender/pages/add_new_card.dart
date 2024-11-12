@@ -199,7 +199,7 @@ class _AddNewCardState extends State<AddNewCard> {
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {
-                    context.pushNamed(AppRoute.userBottomNavBar);
+                    context.pushReplacementNamed(AppRoute.userBottomNavBar);
                   }
                 },
               ),

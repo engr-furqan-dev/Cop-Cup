@@ -1,18 +1,20 @@
+// ignore_for_file: must_be_immutable
+
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';
-import 'package:otp_text_field/otp_field_style.dart';
+
 import 'package:otp_text_field/style.dart';
 
 class SellerCreatePinPage extends StatelessWidget {
@@ -20,6 +22,8 @@ class SellerCreatePinPage extends StatelessWidget {
   OtpFieldController otpFieldController = OtpFieldController();
   @override
   Widget build(BuildContext context) {
+    OtpFieldController otpFieldController = OtpFieldController();
+    String otpCode = "";
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Create New Pin',
@@ -54,9 +58,11 @@ class SellerCreatePinPage extends StatelessWidget {
               textFieldAlignment: MainAxisAlignment.spaceEvenly,
               fieldStyle: FieldStyle.box,
               onChanged: (pin) {
+                otpCode = pin;
                 log("Current PIN: $pin");
               },
               onCompleted: (pin) {
+                otpCode = pin;
                 log("Completed: $pin");
               },
             ),
@@ -66,7 +72,18 @@ class SellerCreatePinPage extends StatelessWidget {
             CustomButton(
               text: 'Continue',
               onPressed: () {
-                context.pushNamed(AppRoute.sellerCreatePassword);
+                if (otpCode.length == 4) {
+                  context.pushNamed(AppRoute.sellerCreatePassword);
+                } else {
+                  log("Invalid OTP: Please enter a 4-digit code.");
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Please enter a 4-digit OTP."),
+                      backgroundColor: colorScheme(context).error,
+                    ),
+                  );
+                }
               },
               backgroundColor: colorScheme(context).secondary,
               iconColor: colorScheme(context).secondary,

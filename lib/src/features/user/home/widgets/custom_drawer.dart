@@ -18,16 +18,21 @@ class CustomDrawer extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 90,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: colorScheme(context).primary),
-                    shape: BoxShape.circle,
-                  ),
-                  child: CircleAvatar(
-                    radius: 50,
-                    backgroundImage: NetworkImage(
-                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                GestureDetector(
+                  onTap: () {
+                    context.pushNamed(AppRoute.userProfilePage);
+                  },
+                  child: Container(
+                    height: 90,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: colorScheme(context).primary),
+                      shape: BoxShape.circle,
+                    ),
+                    child: CircleAvatar(
+                      radius: 50,
+                      backgroundImage: NetworkImage(
+                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                      ),
                     ),
                   ),
                 ),

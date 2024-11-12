@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/utils/validations.dart';
+
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
@@ -19,10 +19,8 @@ class ChangePasswordPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final oldPassword = TextEditingController();
-    final newPassword = TextEditingController();
-    final reEnterPassword = TextEditingController();
-    final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
+    final visibilityProvider =
+        Provider.of<PasswordVisibilityProvider>(context, listen: false);
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: CustomAppBar(
@@ -55,7 +53,7 @@ class ChangePasswordPage extends StatelessWidget {
                   validationType: ValidationType.password,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: oldPassword,
+                  controller: visibilityProvider.oldPassword,
                   filled: true,
                   fillColor: colorScheme(context).surface,
                   borderColor: colorScheme(context).onSurface.withOpacity(.10),
@@ -117,7 +115,7 @@ class ChangePasswordPage extends StatelessWidget {
                   validationType: ValidationType.password,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: newPassword,
+                  controller: visibilityProvider.newPassword,
                   filled: true,
                   fillColor: colorScheme(context).surface,
                   borderColor: colorScheme(context).onSurface.withOpacity(.10),
@@ -179,7 +177,7 @@ class ChangePasswordPage extends StatelessWidget {
                   validationType: ValidationType.password,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: reEnterPassword,
+                  controller: visibilityProvider.reEnterPassword,
                   filled: true,
                   fillColor: colorScheme(context).surface,
                   borderColor: colorScheme(context).onSurface.withOpacity(.10),

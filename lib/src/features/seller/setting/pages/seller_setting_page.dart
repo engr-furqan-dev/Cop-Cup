@@ -44,36 +44,30 @@ class SellerSettingPage extends StatelessWidget {
                             child: Column(
                               children: [
                                 SizedBox(
-                                  child: Column(
-                                    children: [
-                                      SizedBox(
-                                        height: 50,
-                                      ),
-                                      Text(
-                                        'James S. Hernandez',
-                                        style: textTheme(context)
-                                            .titleLarge
-                                            ?.copyWith(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.w600),
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Text(
-                                        'hernandex.redial@gmail.ac.in',
-                                        style: textTheme(context)
-                                            .titleLarge
-                                            ?.copyWith(
-                                                color: AppColor.appGreyColor,
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.w600),
-                                      ),
-                                    ],
-                                  ),
+                                  height: 60,
+                                ),
+                                Text(
+                                  'James S. Hernandez',
+                                  style: textTheme(context)
+                                      .titleLarge
+                                      ?.copyWith(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w600),
                                 ),
                                 SizedBox(
-                                  height: 15,
+                                  height: 5,
+                                ),
+                                Text(
+                                  'hernandex.redial@gmail.ac.in',
+                                  style: textTheme(context)
+                                      .titleLarge
+                                      ?.copyWith(
+                                          color: AppColor.appGreyColor,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600),
+                                ),
+                                SizedBox(
+                                  height: 29,
                                 ),
                                 Align(
                                   alignment: Alignment.centerLeft,
@@ -214,10 +208,7 @@ class SellerSettingPage extends StatelessWidget {
                                   height: 10,
                                 ),
                                 SettingRowWidget(
-                                  ontap: () {
-                                    context
-                                        .pushNamed(AppRoute.chooseLanguagePage);
-                                  },
+                                  ontap: () {},
                                   iconImage: AppIcons.sellerLanguageIcon,
                                   settingName: 'Language',
                                   forwardIcon: Row(
@@ -236,7 +227,7 @@ class SellerSettingPage extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 20,
+                                  height: 80,
                                 ),
                                 CustomButton(
                                   text: 'Logout',
