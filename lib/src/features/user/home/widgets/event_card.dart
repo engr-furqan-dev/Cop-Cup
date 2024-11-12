@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/user/home/model/event_model.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/search/models/event.dart';
 import 'package:provider/provider.dart';
 
 class EventCard extends StatelessWidget {

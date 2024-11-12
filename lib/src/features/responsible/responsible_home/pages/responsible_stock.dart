@@ -4,11 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -333,12 +333,12 @@ void showStockDialog(BuildContext context) {
           borderRadius: BorderRadius.circular(30),
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(30), // Apply rounded corners
+          borderRadius: BorderRadius.circular(30),
           child: Container(
             height: 450,
             decoration: BoxDecoration(
-              color: Colors.white, // Set background color
-              borderRadius: BorderRadius.circular(30), // Apply same radius here
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(30),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -373,7 +373,13 @@ void showStockDialog(BuildContext context) {
                   height: size.height * 0.08,
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.of(context).pop();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("This Product is out of stock "),
+                          backgroundColor: colorScheme(context).secondary,
+                        ),
+                      );
+                      context.pop();
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).surface,
@@ -408,7 +414,14 @@ void showStockDialog(BuildContext context) {
                   width: size.width * 0.6,
                   height: size.height * 0.08,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content:
+                            Text("Request for stock submitted succesfully"),
+                        backgroundColor: colorScheme(context).secondary,
+                      ));
+                      context.pop();
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).secondary,
                       shape: RoundedRectangleBorder(

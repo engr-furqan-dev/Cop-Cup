@@ -183,8 +183,8 @@ class _PayementMethodState extends State<PayementMethod> {
                                 height: size.height * 0.08,
                                 child: ElevatedButton(
                                   onPressed: () {
-                                    context
-                                        .pushNamed(AppRoute.userBottomNavBar);
+                                    context.pushReplacementNamed(
+                                        AppRoute.userBottomNavBar);
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor:

@@ -27,7 +27,8 @@ class _ResponsibleCreateItemPageState
   final catagoryName = TextEditingController();
   final ImagePicker _picker = ImagePicker();
   XFile? _selectedImage;
-
+  final TextEditingController _controller = TextEditingController();
+  final List<String> alcoholTypes = ['Beer', 'Wine', 'Whiskey', 'None'];
   final _formKey = GlobalKey<FormState>();
 
   Future<void> _showImagePickerDialog() async {
@@ -67,10 +68,10 @@ class _ResponsibleCreateItemPageState
           Navigator.pop(context);
         },
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15),
-        child: Form(
-          key: _formKey,
+      body: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 15),
           child: Column(
             children: [
               GestureDetector(
@@ -119,7 +120,7 @@ class _ResponsibleCreateItemPageState
                 ),
               ),
               SizedBox(
-                height: 20,
+                height: 15,
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -139,7 +140,9 @@ class _ResponsibleCreateItemPageState
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Category Name'),
               ),
-              Spacer(),
+              SizedBox(
+                height: 280,
+              ),
               CustomButton(
                 height: 55,
                 iconColor: colorScheme(context).secondary,
@@ -147,13 +150,13 @@ class _ResponsibleCreateItemPageState
                 text: 'Add Category',
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.responsibleSupportRequestPage);
+                    context.pushReplacementNamed(AppRoute.responsibleBottomBar);
                   }
                 },
               ),
               SizedBox(
-                height: 15,
-              )
+                height: 30,
+              ),
             ],
           ),
         ),

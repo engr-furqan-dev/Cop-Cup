@@ -5,7 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/responsible/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:flutter_svg/svg.dart';

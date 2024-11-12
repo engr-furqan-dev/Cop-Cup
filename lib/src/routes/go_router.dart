@@ -3,7 +3,7 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_order_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/add_payment_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_data_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_page.dart';
@@ -29,12 +29,14 @@ import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_order_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_all_order_page.dart';
+
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_faqs_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_maximum_order_page.dart';
@@ -64,6 +66,7 @@ import 'package:flutter_application_copcup/src/features/user/home/pages/search_p
 import 'package:flutter_application_copcup/src/features/user/profile/pages/contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/transaction_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
@@ -248,7 +251,7 @@ class MyAppRouter {
       GoRoute(
         name: AppRoute.sellerOrderPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SellerOrderPage()),
+            context: context, state: state, child: SellerAllOrderPage()),
         path: '/${AppRoute.sellerOrderPage}',
       ),
       GoRoute(
@@ -429,13 +432,14 @@ class MyAppRouter {
         path: '/${AppRoute.responsibleCategoryPage}',
       ),
       GoRoute(
-        name: AppRoute.responsibleManageCategoryPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context,
-            state: state,
-            child: ResponsibleManageCategoryPage()),
         path: '/${AppRoute.responsibleManageCategoryPage}',
+        name: AppRoute.responsibleManageCategoryPage,
+        builder: (context, state) {
+          final category = state.extra as CategoryModel;
+          return ResponsibleManageCategoryPage(category: category);
+        },
       ),
+
       GoRoute(
         name: AppRoute.responsibleCreateItemPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -554,7 +558,7 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
           state: state,
-          child: ResponsibleOrderPage(),
+          child: ResponsibleAllOrderPage(),
         ),
         path: '/${AppRoute.responsibleOrderPage}',
       ),
@@ -615,6 +619,15 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.transferMoneyVerifiedNumberPage}',
       ),
+      GoRoute(
+        name: AppRoute.userProfilePage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ProfilePage(),
+        ),
+        path: '/${AppRoute.userProfilePage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -650,6 +663,7 @@ class AppRoute {
 
   /// bottom Nav bar
   static const String userBottomNavBar = 'userBottomNavBar';
+  static const String userProfilePage = 'userProfilePage';
 
   ///home
   static const String allCatagoriesPage = 'allCatagoriesPage';

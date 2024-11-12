@@ -7,11 +7,10 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_support_request_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
+
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
-import '../../responsible_order/pages/responsible_order_page.dart';
 import '../provider/responsible_bottom_bar.dart';
 
 class ResponsibleBottomBar extends StatelessWidget {

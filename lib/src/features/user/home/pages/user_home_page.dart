@@ -3,7 +3,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 
 import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
-import 'package:flutter_application_copcup/src/features/user/home/model/event_model.dart';
+
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 
 import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
@@ -15,6 +15,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:provider/provider.dart';
+
+import '../../search/models/event.dart';
 
 class UserHomePage extends StatelessWidget {
   const UserHomePage({super.key});
@@ -73,12 +75,17 @@ class UserHomePage extends StatelessWidget {
             );
           },
         ),
-        actions: const [
+        actions: [
           Padding(
             padding: EdgeInsets.all(8.0),
-            child: CircleAvatar(
-              backgroundImage: NetworkImage(
-                  'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+            child: InkWell(
+              onTap: () {
+                context.pushNamed(AppRoute.userProfilePage);
+              },
+              child: CircleAvatar(
+                backgroundImage: NetworkImage(
+                    'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+              ),
             ),
           )
         ],

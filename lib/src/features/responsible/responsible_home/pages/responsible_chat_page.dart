@@ -150,7 +150,7 @@ void showRefundDialog(BuildContext context) {
             color: Colors.white,
           ),
           width: size.width * 0.9,
-          height: size.height * 0.7,
+          height: size.height * 0.6,
           padding: EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -240,7 +240,12 @@ void showRefundDialog(BuildContext context) {
                     width: size.width * 0.4,
                     height: size.height * 0.08,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text("Item will be refunded"),
+                          backgroundColor: colorScheme(context).secondary,
+                        ));
+                      },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorScheme(context).secondary,
                         shape: RoundedRectangleBorder(

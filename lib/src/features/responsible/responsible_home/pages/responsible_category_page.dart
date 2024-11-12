@@ -8,7 +8,6 @@ import 'package:flutter_application_copcup/src/features/seller/home/provider/sel
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../common/widgets/custom_buton.dart';
 
 class ResponsibleCategoryPage extends StatelessWidget {
@@ -73,9 +72,20 @@ class ResponsibleCategoryPage extends StatelessWidget {
                 height: 55,
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
-                text: 'Add Item',
+                text: 'Next',
                 onPressed: () {
-                  context.pushNamed(AppRoute.responsibleManageCategoryPage);
+                  final selectedCategoryIndex =
+                      context.read<SellerHomeProvider>().categoryIndex;
+                  if (selectedCategoryIndex != -1) {
+                    context.pushNamed(
+                      AppRoute.responsibleManageCategoryPage,
+                      extra: categoryList[selectedCategoryIndex],
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Please select a category first")),
+                    );
+                  }
                 },
               ),
               SizedBox(

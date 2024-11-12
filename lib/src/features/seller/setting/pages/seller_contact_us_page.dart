@@ -75,6 +75,7 @@ class SellerContactUsPage extends StatelessWidget {
                 CustomTextFormField(
                   fillColor: colorScheme(context).surface,
                   filled: true,
+                  focusBorderColor: AppColor.appGreyColor.withOpacity(.15),
                   controller: nameController,
                   validationType: ValidationType.name,
                   borderRadius: 12,
@@ -141,7 +142,7 @@ class SellerContactUsPage extends StatelessWidget {
                   focusBorderColor: AppColor.appGreyColor.withOpacity(.15),
                   borderColor: AppColor.appGreyColor.withOpacity(.15),
                   contentPadding:
-                      EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                      EdgeInsets.symmetric(vertical: 15, horizontal: 10),
                   hint: 'Enter here massage...',
                   hintSize: 12,
                   hintColor: AppColor.appGreyColor.withOpacity(.7),

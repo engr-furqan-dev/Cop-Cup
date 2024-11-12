@@ -39,15 +39,19 @@ class CardPage extends StatelessWidget {
     "December"
   ];
   @override
+  final _formkey = GlobalKey<FormState>();
   Widget build(BuildContext context) {
+    final provider = Provider.of<PaymentProvider>(context);
+
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: PreferredSize(
           preferredSize: Size(double.infinity, 60),
           child: PaymentAppBar(title: 'Add Payment method')),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
-        child: SingleChildScrollView(
+        child: Form(
+          key: _formkey,
           child: Column(
             children: [
               // Image.asset(
@@ -214,15 +218,16 @@ class CardPage extends StatelessWidget {
                 height: 15,
               ),
               CustomTextFormField(
-                validationType: ValidationType.name,
+                validationType: ValidationType.number,
                 controller: cardNumberController,
+                keyboardType: TextInputType.number,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 fillColor: colorScheme(context).surface,
                 borderRadius: 5,
                 focusBorderColor: AppColor.textFieldHintColor.withOpacity(.6),
                 borderColor: AppColor.appGreyColor.withOpacity(.15),
                 isDense: true,
-                hint: 'Name on Card',
+                hint: 'Card Number',
                 hintColor: AppColor.textFieldHintColor,
                 hintSize: 13,
                 contentPadding:
@@ -238,7 +243,9 @@ class CardPage extends StatelessWidget {
                     width: m.width * .45,
                     color: colorScheme(context).surface,
                     borderRadius: 5,
-                    borderColor: AppColor.textFieldHintColor,
+                    borderColor: provider.cardMonthsText.contains('Months')
+                        ? colorScheme(context).error
+                        : AppColor.textFieldHintColor,
                     child: Consumer<PaymentProvider>(
                       builder: (context, newValue, child) => Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -289,7 +296,9 @@ class CardPage extends StatelessWidget {
                     width: m.width * .45,
                     color: colorScheme(context).surface,
                     borderRadius: 5,
-                    borderColor: AppColor.textFieldHintColor,
+                    borderColor: provider.cardYearText.contains('Year')
+                        ? colorScheme(context).error
+                        : AppColor.textFieldHintColor,
                     child: Consumer<PaymentProvider>(
                       builder: (context, newValue, child) => Row(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -340,8 +349,16 @@ class CardPage extends StatelessWidget {
                   SizedBox(
                     width: m.width * 0.45,
                     child: CustomTextFormField(
-                      validationType: ValidationType.none,
+                      // validationType: ValidationType.none,
                       controller: cvcController,
+                      validator: (val) {
+                        if (val!.isEmpty) {
+                          return 'please enter your cvc';
+                        } else {
+                          return null;
+                        }
+                      },
+
                       autoValidateMode: AutovalidateMode.onUserInteraction,
                       fillColor: colorScheme(context).surface,
                       borderRadius: 5,
@@ -408,7 +425,11 @@ class CardPage extends StatelessWidget {
               CustomButton(
                 text: 'Add now',
                 onPressed: () {
-                  context.pushNamed(AppRoute.moneyTransferPage);
+                  if (_formkey.currentState!.validate() &&
+                      provider.cardMonthsText != 'Months' &&
+                      provider.cardYearText != 'Year') {
+                    context.pushReplacementNamed(AppRoute.responsibleBottomBar);
+                  }
                 },
                 height: 55,
                 arrowCircleRadius: 20,

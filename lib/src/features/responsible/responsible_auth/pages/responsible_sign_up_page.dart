@@ -11,7 +11,7 @@ import 'package:flutter_svg/svg.dart';
 
 import 'package:go_router/go_router.dart';
 
-import '../../app_bar/app_bar.dart';
+import '../../../../common/widgets/app_bar/app_bar.dart';
 
 class ResponsibleSignUpPage extends StatelessWidget {
   ResponsibleSignUpPage({super.key});

@@ -19,6 +19,7 @@ class OtpVerifyWithPhonePage extends StatefulWidget {
 
 class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
   OtpFieldController otpFieldController = OtpFieldController();
+  String otpCode = "";
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,9 +57,11 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
               textFieldAlignment: MainAxisAlignment.spaceEvenly,
               fieldStyle: FieldStyle.box,
               onChanged: (pin) {
+                otpCode = pin;
                 log("Current PIN: $pin");
               },
               onCompleted: (pin) {
+                otpCode = pin;
                 log("Completed: $pin");
               },
             ),
@@ -69,7 +72,18 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
               text: 'Verify',
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
-                context.pushNamed(AppRoute.changePasswordPage);
+                if (otpCode.length == 4) {
+                  context.pushNamed(AppRoute.changePasswordPage);
+                } else {
+                  log("Invalid OTP: Please enter a 4-digit code.");
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text("Please enter a 4-digit OTP."),
+                      backgroundColor: colorScheme(context).error,
+                    ),
+                  );
+                }
               },
             ),
           ],

@@ -6,9 +6,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart'; // Import CategoryModel
 
 class ResponsibleManageCategoryPage extends StatelessWidget {
-  const ResponsibleManageCategoryPage({super.key});
+  final CategoryModel category;
+
+  const ResponsibleManageCategoryPage({super.key, required this.category});
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +34,12 @@ class ResponsibleManageCategoryPage extends StatelessWidget {
                 color: colorScheme(context).secondary,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Image.asset(AppImages.convenienceImage),
+              child: Image.asset(category.image),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 15),
               child: Text(
-                'Convenience',
+                category.name,
                 style: textTheme(context).titleLarge,
               ),
             ),
@@ -77,8 +80,12 @@ class ResponsibleManageCategoryPage extends StatelessWidget {
               height: 55,
               iconColor: colorScheme(context).secondary,
               backgroundColor: colorScheme(context).secondary,
-              text: 'Add Item',
+              text: 'Delete Category',
               onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                  content: Text("Category deleted, add a new one."),
+                  backgroundColor: colorScheme(context).secondary,
+                ));
                 context.pushNamed(AppRoute.responsibleCreateItemPage);
               },
             ),
