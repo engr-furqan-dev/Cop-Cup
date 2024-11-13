@@ -1,12 +1,16 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
@@ -81,6 +85,7 @@ class SellerContactUsPage extends StatelessWidget {
                   borderRadius: 12,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   borderColor: AppColor.appGreyColor.withOpacity(.15),
+                  focusNode: FocusNode(),
                   contentPadding:
                       EdgeInsets.symmetric(vertical: 15, horizontal: 10),
                   hint: 'Enter here name',
@@ -122,7 +127,7 @@ class SellerContactUsPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Massage',
+                    'Message',
                     style: textTheme(context)
                         .titleSmall
                         ?.copyWith(color: colorScheme(context).onSurface),
@@ -137,13 +142,14 @@ class SellerContactUsPage extends StatelessWidget {
                   filled: true,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   controller: msgController,
-                  validationType: ValidationType.title,
+                  validator: (value) =>
+                      Validation.fieldValidation(value, 'Message'),
                   borderRadius: 12,
                   focusBorderColor: AppColor.appGreyColor.withOpacity(.15),
                   borderColor: AppColor.appGreyColor.withOpacity(.15),
                   contentPadding:
                       EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-                  hint: 'Enter here massage...',
+                  hint: 'Enter here message...',
                   hintSize: 12,
                   hintColor: AppColor.appGreyColor.withOpacity(.7),
                 ),
@@ -155,7 +161,20 @@ class SellerContactUsPage extends StatelessWidget {
                   arrowCircleRadius: 22,
                   text: 'Submit',
                   onPressed: () {
-                    if (_formkey.currentState!.validate()) {}
+                    if (_formkey.currentState!.validate()) {
+                      context.pushNamed(AppRoute.sellerBottomBar);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            " Message submitted succesfully",
+                            style: textTheme(context)
+                                .bodyLarge
+                                ?.copyWith(color: colorScheme(context).surface),
+                          ),
+                          backgroundColor: colorScheme(context).primary,
+                        ),
+                      );
+                    }
                   },
                   iconColor: colorScheme(context).secondary,
                   textColor: colorScheme(context).surface,

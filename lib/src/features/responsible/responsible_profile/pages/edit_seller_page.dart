@@ -29,7 +29,8 @@ class _EditSellerPageState extends State<EditSellerPage> {
     final email = TextEditingController();
     final password = TextEditingController();
     final attributedEvent = TextEditingController();
-    final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
+    final visibilityProvider =
+        Provider.of<PasswordVisibilityProvider>(context, listen: false);
     final ImagePicker _picker = ImagePicker();
     final ValueNotifier<File?> _profileImageNotifier =
         ValueNotifier<File?>(null);
@@ -45,7 +46,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Edit Seller",
+        title: "Edit Seller Profile",
         onLeadingPressed: () {
           context.pop();
         },
@@ -218,7 +219,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Attributed Event'),
-                controller: name,
+                controller: attributedEvent,
                 filled: true,
                 fillColor: colorScheme(context).surface,
                 borderColor: colorScheme(context).onSurface.withOpacity(.10),
@@ -240,6 +241,17 @@ class _EditSellerPageState extends State<EditSellerPage> {
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {
                     context.pushNamed(AppRoute.responsibleBottomBar);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          "Edit Seller Details succesfully",
+                          style: textTheme(context)
+                              .bodyLarge
+                              ?.copyWith(color: colorScheme(context).surface),
+                        ),
+                        backgroundColor: colorScheme(context).secondary,
+                      ),
+                    );
                   }
                 },
               ),

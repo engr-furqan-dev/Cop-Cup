@@ -8,6 +8,7 @@ class PasswordVisibilityProvider extends ChangeNotifier {
   final oldPassword = TextEditingController();
   final newPassword = TextEditingController();
   final reEnterPassword = TextEditingController();
+   final password = TextEditingController();
 
   bool get isPasswordObscured => _isPasswordObscured;
   bool get isOldPasswordObscured => _isOldPasswordObscured;

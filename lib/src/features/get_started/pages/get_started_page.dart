@@ -25,7 +25,7 @@ class GetStartedPage extends StatelessWidget {
                     fit: BoxFit.cover),
               ),
               child: Padding(
-                padding: const EdgeInsets.only(top: 366),
+                padding: const EdgeInsets.only(top: 356),
                 child: Column(
                   children: [
                     Container(
@@ -36,7 +36,16 @@ class GetStartedPage extends StatelessWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            colorScheme(context).surface.withOpacity(0.1),
+                            Colors.transparent,
+                            colorScheme(context).surface.withOpacity(0.2),
+                            colorScheme(context).surface.withOpacity(0.3),
+                            colorScheme(context).surface.withOpacity(0.4),
+                            colorScheme(context).surface.withOpacity(0.5),
+                            colorScheme(context).surface.withOpacity(0.6),
+                            colorScheme(context).surface.withOpacity(0.7),
+                            colorScheme(context).surface.withOpacity(0.8),
+                            colorScheme(context).surface.withOpacity(0.9),
+                            colorScheme(context).surface,
                             colorScheme(context).surface,
                           ],
                         ),

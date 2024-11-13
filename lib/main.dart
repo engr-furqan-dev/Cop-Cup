@@ -7,6 +7,8 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/provider/responsible_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_bottom_nav_bar/provider/responsible_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/resposible_transfer_provider/reposible_transfer_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/bank_select_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/sim_selction_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
@@ -85,6 +87,12 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (_) => RefundProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => BankSelectionProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => SimSelectionProvider(),
         ),
       ],
       child: MyApp(),

@@ -1,5 +1,6 @@
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
@@ -178,73 +179,69 @@ class SignUpPage extends StatelessWidget {
               SizedBox(
                 height: 20,
               ),
-              Container(
-                height: 60,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: colorScheme(context).onSurface.withOpacity(0.15),
-                  ),
-                  borderRadius: BorderRadius.circular(20),
+              CustomTextFormField(
+                controller: _controller,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Country'),
+                textStyle: textTheme(context).bodyLarge?.copyWith(
+                    color: colorScheme(context).onSurface.withOpacity(0.7),
+                    fontWeight: FontWeight.w700),
+                borderRadius: 12,
+                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                filled: true,
+                fillColor: colorScheme(context).surface,
+                borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                height: 70,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(10),
+                ],
+                focusBorderColor:
+                    colorScheme(context).onSurface.withOpacity(.10),
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 20.0,
+                  horizontal: 10.0,
                 ),
-                child: CustomTextFormField(
-                  controller: _controller,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) =>
-                      Validation.fieldValidation(value, 'Country'),
-                  textStyle: textTheme(context).bodyLarge?.copyWith(
-                      color: colorScheme(context).onSurface.withOpacity(0.7),
-                      fontWeight: FontWeight.w700),
-                  borderRadius: 12,
-                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  filled: true,
-                  fillColor: colorScheme(context).surface,
-                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                  height: 70,
-                  focusBorderColor:
-                      colorScheme(context).onSurface.withOpacity(.10),
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 20.0,
-                    horizontal: 10.0,
+                prefixIcon: GestureDetector(
+                  onTap: () {
+                    showCountryPicker(
+                      context: context,
+                      showPhoneCode: true,
+                      onSelect: (Country country) {
+                        countryPickerProvider.updateCountry(
+                          country.flagEmoji,
+                          '+${country.phoneCode}',
+                        );
+                        _controller.text = '+${country.phoneCode} ';
+                        _controller.selection = TextSelection.fromPosition(
+                          TextPosition(offset: _controller.text.length),
+                        );
+                      },
+                    );
+                  },
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(width: 10),
+                      Text(countryPickerProvider.selectedFlag),
+                      const SizedBox(width: 3),
+                      Icon(
+                        Icons.keyboard_arrow_down,
+                        color: colorScheme(context).onSurface,
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        countryPickerProvider.selectedPrefix,
+                        style: textTheme(context)
+                            .bodyLarge
+                            ?.copyWith(color: colorScheme(context).surface),
+                      ),
+                    ],
                   ),
-                  prefixIcon: GestureDetector(
-                    onTap: () {
-                      showCountryPicker(
-                        context: context,
-                        showPhoneCode: true,
-                        onSelect: (Country country) {
-                          countryPickerProvider.updateCountry(
-                            country.flagEmoji,
-                            '+${country.phoneCode}',
-                          );
-                          _controller.text = '+${country.phoneCode} ';
-                          _controller.selection = TextSelection.fromPosition(
-                            TextPosition(offset: _controller.text.length),
-                          );
-                        },
-                      );
-                    },
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const SizedBox(width: 10),
-                        Text(countryPickerProvider.selectedFlag),
-                        const SizedBox(width: 3),
-                        Icon(
-                          Icons.keyboard_arrow_down,
-                          color: colorScheme(context).onSurface,
-                        ),
-                        const SizedBox(width: 5),
-                        Text(
-                          countryPickerProvider.selectedPrefix,
-                          style: textTheme(context)
-                              .bodyLarge
-                              ?.copyWith(color: colorScheme(context).surface),
-                        ),
-                      ],
-                    ),
-                  ),
-                  hint: "(+1) 724-848-1225",
                 ),
+                hint: "(+1) 724-848-1225",
               ),
               const SizedBox(
                 height: 30,

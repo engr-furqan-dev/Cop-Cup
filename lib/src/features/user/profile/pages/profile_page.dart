@@ -33,9 +33,6 @@ class ProfilePage extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(
         title: "Profile",
-        onLeadingPressed: () {
-          context.pop();
-        },
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -161,7 +158,7 @@ class ProfilePage extends StatelessWidget {
                 child: Consumer<SellerSettingProvider>(
                   builder: (context, value, child) => CustomContainer(
                     borderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
+                        colorScheme(context).onSurface.withOpacity(0.15),
                     borderRadius: 12,
                     height: 60,
                     child: Row(
@@ -199,9 +196,7 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
               GestureDetector(
-                onTap: () {
-                  
-                },
+                onTap: () {},
                 child: SettingsOption(
                   imagesvg: AppIcons.languageXaIcon,
                   title: "Language",

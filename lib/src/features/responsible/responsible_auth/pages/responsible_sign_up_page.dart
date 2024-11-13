@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
@@ -7,7 +6,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_svg/svg.dart';
 
 import 'package:go_router/go_router.dart';
 
@@ -257,7 +255,8 @@ class ResponsibleSignUpPage extends StatelessWidget {
                                   height: size.height * 0.07,
                                   child: ElevatedButton(
                                     onPressed: () {
-                                      context.pushNamed(AppRoute.myCartPage);
+                                      context.pushNamed(
+                                          AppRoute.responsibleOtpCreateNewPin);
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor:

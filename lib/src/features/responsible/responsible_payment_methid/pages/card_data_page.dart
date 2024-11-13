@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
@@ -58,8 +60,7 @@ class CardDataPage extends StatelessWidget {
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 fillColor: colorScheme(context).surface,
                 borderRadius: 5,
-                focusBorderColor: AppColor.textFieldHintColor
-                    .withOpacity(.6), //AppColor.appGreyColor.withOpacity(.15),
+                focusBorderColor: AppColor.textFieldHintColor.withOpacity(.6),
                 borderColor: AppColor.appGreyColor.withOpacity(.15),
                 isDense: true,
                 hint: 'Name on Card',
@@ -72,18 +73,22 @@ class CardDataPage extends StatelessWidget {
                 height: 15,
               ),
               CustomTextFormField(
-                validationType: ValidationType.name,
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Card Number'),
                 controller: cardNumberController,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 fillColor: colorScheme(context).surface,
                 borderRadius: 5,
-                focusBorderColor: AppColor.textFieldHintColor
-                    .withOpacity(.6), //AppColor.appGreyColor.withOpacity(.15),
+                focusBorderColor: AppColor.textFieldHintColor.withOpacity(.6),
                 borderColor: AppColor.appGreyColor.withOpacity(.15),
                 isDense: true,
                 hint: 'Card Number',
                 hintColor: AppColor.textFieldHintColor,
                 hintSize: 13,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                ],
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 15, horizontal: 10),
               ),
@@ -206,20 +211,19 @@ class CardDataPage extends StatelessWidget {
                   SizedBox(
                     width: m.width * 0.45,
                     child: CustomTextFormField(
+                      controller: cvcController,
                       validator: (val) {
                         if (val!.isEmpty) {
-                          return 'please enter your cvc';
+                          return 'Please enter your CVC';
                         } else {
                           return null;
                         }
                       },
-
-                      controller: cvcController,
                       autoValidateMode: AutovalidateMode.onUserInteraction,
                       fillColor: colorScheme(context).surface,
                       borderRadius: 5,
-                      focusBorderColor: AppColor.textFieldHintColor.withOpacity(
-                          .6), //AppColor.appGreyColor.withOpacity(.15),
+                      focusBorderColor:
+                          AppColor.textFieldHintColor.withOpacity(.6),
                       borderColor: AppColor.appGreyColor.withOpacity(.15),
                       isDense: true,
                       hint: 'CVC',
@@ -227,6 +231,10 @@ class CardDataPage extends StatelessWidget {
                       hintSize: 13,
                       contentPadding:
                           EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
                     ),
                   ),
                   SizedBox(

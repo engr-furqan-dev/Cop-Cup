@@ -59,7 +59,7 @@ class UserHomePage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF6A1B9A),
+        backgroundColor: colorScheme(context).primary,
         elevation: 0,
         leading: Builder(
           builder: (context) {
@@ -96,8 +96,8 @@ class UserHomePage extends StatelessWidget {
           children: [
             Container(
               height: size.height * 0.2,
-              decoration: const BoxDecoration(
-                color: Color(0xFF6A1B9A),
+              decoration: BoxDecoration(
+                color: colorScheme(context).primary,
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(30),
                   bottomRight: Radius.circular(30),

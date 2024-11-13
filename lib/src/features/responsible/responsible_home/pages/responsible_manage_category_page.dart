@@ -86,7 +86,7 @@ class ResponsibleManageCategoryPage extends StatelessWidget {
                   content: Text("Category deleted, add a new one."),
                   backgroundColor: colorScheme(context).secondary,
                 ));
-                context.pushNamed(AppRoute.responsibleCreateItemPage);
+                context.pushNamed(AppRoute.responsibleAddCategoryPage);
               },
             ),
           ],

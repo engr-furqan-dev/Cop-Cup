@@ -40,9 +40,6 @@ class _SellerStockPageState extends State<SellerStockPage> {
     return Scaffold(
       appBar: CustomAppBar(
         title: "Stock",
-        onLeadingPressed: () {
-          context.pop();
-        },
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.0),

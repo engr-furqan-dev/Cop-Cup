@@ -17,13 +17,18 @@ import 'package:otp_text_field/otp_field.dart';
 
 import 'package:otp_text_field/style.dart';
 
-class SellerCreatePinPage extends StatelessWidget {
-  SellerCreatePinPage({super.key});
+class SellerCreatePinPage extends StatefulWidget {
+  const SellerCreatePinPage({super.key});
+
+  @override
+  State<SellerCreatePinPage> createState() => _SellerCreatePinPageState();
+}
+
+class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
   OtpFieldController otpFieldController = OtpFieldController();
+  String pinCode = "";
   @override
   Widget build(BuildContext context) {
-    OtpFieldController otpFieldController = OtpFieldController();
-    String otpCode = "";
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Create New Pin',
@@ -58,11 +63,11 @@ class SellerCreatePinPage extends StatelessWidget {
               textFieldAlignment: MainAxisAlignment.spaceEvenly,
               fieldStyle: FieldStyle.box,
               onChanged: (pin) {
-                otpCode = pin;
+                pinCode = pin;
                 log("Current PIN: $pin");
               },
               onCompleted: (pin) {
-                otpCode = pin;
+                pinCode = pin;
                 log("Completed: $pin");
               },
             ),
@@ -72,7 +77,7 @@ class SellerCreatePinPage extends StatelessWidget {
             CustomButton(
               text: 'Continue',
               onPressed: () {
-                if (otpCode.length == 4) {
+                if (pinCode.length == 4) {
                   context.pushNamed(AppRoute.sellerCreatePassword);
                 } else {
                   log("Invalid OTP: Please enter a 4-digit code.");

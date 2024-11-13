@@ -61,7 +61,7 @@ class _ResponsibleAllOrderPageState extends State<ResponsibleAllOrderPage>
                   labelColor: Colors.white,
                   indicatorSize: TabBarIndicatorSize.tab,
                   indicator: BoxDecoration(
-                    color: colorScheme(context).primary,
+                    color: colorScheme(context).secondary,
                     borderRadius: BorderRadius.circular(25),
                   ),
                   tabs: const [

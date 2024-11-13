@@ -16,8 +16,34 @@ class AddPaymentPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-          preferredSize: Size(double.infinity, 60),
-          child: PaymentAppBar(title: 'Add Payment method')),
+        preferredSize: Size(double.infinity, 60),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 15),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              InkWell(
+                  onTap: () {
+                    context.pop(context);
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 4.0),
+                    child: SvgPicture.asset(AppIcons.backIcon),
+                  )),
+              SizedBox(
+                width: 15,
+              ),
+              Text(
+                'Add Payment method',
+                style: textTheme(context).headlineMedium?.copyWith(
+                    color: AppColor.naviBlueColor,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
+        ),
+      ),
       body: Form(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 15.0),

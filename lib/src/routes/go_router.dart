@@ -3,13 +3,16 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_change_password_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_email_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_phone.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/add_payment_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_data_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/change_payment_method_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/payemt_cards_page.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_enter_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_create_new_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_sign_in_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
@@ -73,6 +76,7 @@ import 'package:flutter_application_copcup/src/features/user/search/pages/find_e
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/responsible/responsible_auth/pages/reponsible_otp_send_method.dart';
 import '../features/responsible/responsible_home/pages/responsible_add_category.dart';
 import '../features/responsible/responsible_bottom_nav_bar/pages/responsible_bottom_bar.dart';
 import '../features/responsible/responsible_home/pages/responsible_category_page.dart';
@@ -491,13 +495,13 @@ class MyAppRouter {
         path: '/${AppRoute.responsiblesignUpPage}',
       ),
       GoRoute(
-        name: AppRoute.responsibleotpVerificationPhonePage,
+        name: AppRoute.responsibleOtpCreateNewPin,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
           state: state,
-          child: ResponsibleOtpEnterPage(),
+          child: ResponsibleCreateNewPinPage(),
         ),
-        path: '/${AppRoute.responsibleotpVerificationPhonePage}',
+        path: '/${AppRoute.responsibleOtpCreateNewPin}',
       ),
       GoRoute(
         name: AppRoute.responsibleManageAccount,
@@ -628,6 +632,42 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.userProfilePage}',
       ),
+      GoRoute(
+        name: AppRoute.responsibleChangePasswordPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleChangePasswordPage(),
+        ),
+        path: '/${AppRoute.responsibleChangePasswordPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleotpVerificationEmailPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleOtpEmailPage(),
+        ),
+        path: '/${AppRoute.responsibleotpVerificationEmailPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsiblOtpWithPhone,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleOtpPhone(),
+        ),
+        path: '/${AppRoute.responsiblOtpWithPhone}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleforgotPasswordPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ReponsibleOtpSendMethod(),
+        ),
+        path: '/${AppRoute.responsibleforgotPasswordPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -736,8 +776,15 @@ class AppRoute {
 
   static const String responsiblesignInPage = 'responsiblesignInPage';
   static const String responsiblesignUpPage = 'responsiblesignUpPage';
-  static const String responsibleotpVerificationPhonePage =
-      'responsibleotpVerificationPhonePage';
+  static const String responsibleOtpCreateNewPin = 'responsibleOtpCreateNewPin';
+  static const String responsibleChangePasswordPage =
+      'responsibleChangePasswordPage';
+  static const String responsibleforgotPasswordPage =
+      'responsibleforgotPasswordPage';
+  static const String responsiblOtpWithPhone = 'responsiblOtpWithPhone';
+  static const String responsibleotpVerificationEmailPage =
+      'responsibleotpVerificationEmailPage';
+  static const String responsiblechangePasswordPage = 'changePasswordPage';
 // responsible profile section
   static const responsibleProfilePage = 'responsibleProfilePage';
   static const responsibleManageAccount = 'responsibleManageAccount';

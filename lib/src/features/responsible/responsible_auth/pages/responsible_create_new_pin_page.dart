@@ -5,14 +5,23 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
-class ResponsibleOtpEnterPage extends StatelessWidget {
-  ResponsibleOtpEnterPage({super.key});
+class ResponsibleCreateNewPinPage extends StatefulWidget {
+  const ResponsibleCreateNewPinPage({super.key});
 
+  @override
+  State<ResponsibleCreateNewPinPage> createState() =>
+      _ResponsibleCreateNewPinPageState();
+}
+
+class _ResponsibleCreateNewPinPageState
+    extends State<ResponsibleCreateNewPinPage> {
   OtpFieldController otpFieldController = OtpFieldController();
+  String otp = "";
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,9 +60,11 @@ class ResponsibleOtpEnterPage extends StatelessWidget {
                 textFieldAlignment: MainAxisAlignment.spaceEvenly,
                 fieldStyle: FieldStyle.box,
                 onChanged: (pin) {
+                  otp = pin;
                   log("Current PIN: $pin");
                 },
                 onCompleted: (pin) {
+                  otp = pin;
                   log("Completed: $pin");
                 },
               ),
@@ -62,7 +73,20 @@ class ResponsibleOtpEnterPage extends StatelessWidget {
               ),
               CustomButton(
                 text: 'Continue',
-                onPressed: () {},
+                onPressed: () {
+                  if (otp.length == 4) {
+                    context.pushNamed(AppRoute.responsibleBottomBar);
+                  } else {
+                    log("Invalid OTP: Please enter a 4-digit code.");
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text("Please enter a 4-digit OTP."),
+                        backgroundColor: colorScheme(context).error,
+                      ),
+                    );
+                  }
+                },
                 backgroundColor: colorScheme(context).secondary,
                 iconColor: colorScheme(context).secondary,
               ),
