@@ -68,14 +68,20 @@ class ResponsibleHomePage extends StatelessWidget {
                                     ),
                                   ),
                                   SizedBox(width: 8),
-                                  Container(
-                                    height: 35,
-                                    width: 35,
-                                    child: Center(
-                                        child:
-                                            Image.asset(AppImages.sellerUser)),
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
+                                  GestureDetector(
+                                    onTap: () {
+                                      context.pushNamed(
+                                          AppRoute.responsibleProfilePage);
+                                    },
+                                    child: Container(
+                                      height: 35,
+                                      width: 35,
+                                      child: Center(
+                                          child: Image.asset(
+                                              AppImages.sellerUser)),
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                      ),
                                     ),
                                   )
                                 ],
@@ -146,7 +152,7 @@ class ResponsibleHomePage extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 8.0),
                         child: Text(
-                          'Switch to Responsible Mode',
+                          'Switch to Seller Mode',
                           style: textTheme(context).bodySmall?.copyWith(
                               color: AppColor.appGreyColor.withOpacity(.8),
                               fontSize: 12,

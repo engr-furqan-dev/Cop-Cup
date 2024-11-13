@@ -1,7 +1,7 @@
-// ignore_for_file: use_super_parameters
-
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -22,21 +22,24 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: AppBar(
         forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
-        title: Text(
-          title,
-          style: textTheme(context).headlineSmall?.copyWith(
-                fontSize: 21,
-                color: colorScheme(context).onSurface,
-                fontWeight: FontWeight.w600,
-              ),
-        ),
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: colorScheme(context).onSurface,
+        title: Padding(
+          padding: EdgeInsets.only(left: onLeadingPressed != null ? 0 : 110),
+          child: Text(
+            title,
+            style: textTheme(context).headlineSmall?.copyWith(
+                  fontSize: 21,
+                  color: colorScheme(context).onSurface,
+                  fontWeight: FontWeight.w600,
+                ),
           ),
-          onPressed: onLeadingPressed,
         ),
+        leading: onLeadingPressed != null
+            ? IconButton(
+                icon: SvgPicture.asset(AppIcons.backIcon,
+                    height: 15, color: colorScheme(context).onSurface),
+                onPressed: onLeadingPressed,
+              )
+            : null, //
         actions: action != null ? [action!] : null,
       ),
     );

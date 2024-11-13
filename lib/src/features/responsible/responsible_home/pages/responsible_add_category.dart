@@ -150,6 +150,10 @@ class _ResponsibleCreateItemPageState
                 text: 'Add Category',
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      content: Text("Catagory added successfully "),
+                      backgroundColor: colorScheme(context).secondary,
+                    ));
                     context.pushReplacementNamed(AppRoute.responsibleBottomBar);
                   }
                 },

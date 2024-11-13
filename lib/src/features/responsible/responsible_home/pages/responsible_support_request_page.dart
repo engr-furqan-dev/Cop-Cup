@@ -62,9 +62,6 @@ class ResponsibleSupportRequestPage extends StatelessWidget {
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: 'Support Requests',
-        onLeadingPressed: () {
-          context.pop();
-        },
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),

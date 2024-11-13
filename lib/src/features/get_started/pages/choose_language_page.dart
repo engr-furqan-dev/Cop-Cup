@@ -1,5 +1,3 @@
-// ignore_for_file: use_key_in_widget_constructors
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -8,6 +6,8 @@ import 'package:flutter_application_copcup/src/features/get_started/provider/lan
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+
+import '../../../common/widgets/custom_buton.dart';
 
 class ChooseLanguagePage extends StatelessWidget {
   final List<Map<String, String>> languages = [
@@ -42,7 +42,6 @@ class ChooseLanguagePage extends StatelessWidget {
                   return GestureDetector(
                     onTap: () {
                       languageProvider.selectLanguage(language['name']!);
-                      context.pushNamed(AppRoute.sigInMethodSelectionPage);
                     },
                     child: Container(
                       margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -92,6 +91,26 @@ class ChooseLanguagePage extends StatelessWidget {
                   );
                 },
               ),
+            ),
+            CustomButton(
+              iconColor: colorScheme(context).primary,
+              arrowCircleColor: colorScheme(context).surface,
+              text: 'Done',
+              backgroundColor: colorScheme(context).secondary,
+              onPressed: () {
+                if (languageProvider.selectedLanguage != null &&
+                    languageProvider.selectedLanguage!.isNotEmpty) {
+                  context.pushNamed(AppRoute.sellerBottomBar);
+                } else {
+                  // Show error SnackBar
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Please select a language'),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              },
             ),
           ],
         ),

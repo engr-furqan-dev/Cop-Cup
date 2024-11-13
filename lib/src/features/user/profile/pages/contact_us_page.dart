@@ -142,10 +142,10 @@ class ContactUsPage extends StatelessWidget {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Enter here massage...',
+                  hint: 'Enter here message...',
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) =>
-                      Validation.fieldValidation(value, 'Messagee'),
+                      Validation.fieldValidation(value, 'Message'),
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                   controller: message,
@@ -179,7 +179,7 @@ class ContactUsPage extends StatelessWidget {
                                 .bodyLarge
                                 ?.copyWith(color: colorScheme(context).surface),
                           ),
-                          backgroundColor: colorScheme(context).primary,
+                          backgroundColor: colorScheme(context).secondary,
                         ),
                       );
                     }

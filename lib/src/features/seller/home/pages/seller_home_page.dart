@@ -725,11 +725,11 @@ class SellerHomePage extends StatelessWidget {
                                       SizedBox(
                                         height: 25,
                                       ),
-                                      value.finishOrder == true
+                                      provider.acceptOrder == true
                                           ? CustomButton(
-                                              text: 'Order Ready',
+                                              text: 'Finish Order',
                                               onPressed: () {
-                                                Navigator.pop(context);
+                                                provider.finishOrderTrue(true);
                                               },
                                               textColor:
                                                   colorScheme(context).surface,
@@ -739,39 +739,19 @@ class SellerHomePage extends StatelessWidget {
                                               iconColor: colorScheme(context)
                                                   .secondary,
                                             )
-                                          : provider.acceptOrder == true
-                                              ? CustomButton(
-                                                  text: 'Finish Order',
-                                                  onPressed: () {
-                                                    provider
-                                                        .finishOrderTrue(true);
-                                                  },
-                                                  textColor:
-                                                      colorScheme(context)
-                                                          .surface,
-                                                  backgroundColor:
-                                                      colorScheme(context)
-                                                          .secondary,
-                                                  iconColor:
-                                                      colorScheme(context)
-                                                          .secondary,
-                                                )
-                                              : CustomButton(
-                                                  text: 'Accept Order',
-                                                  onPressed: () {
-                                                    provider
-                                                        .acceptOrdertrue(true);
-                                                  },
-                                                  textColor:
-                                                      colorScheme(context)
-                                                          .surface,
-                                                  backgroundColor:
-                                                      colorScheme(context)
-                                                          .secondary,
-                                                  iconColor:
-                                                      colorScheme(context)
-                                                          .secondary,
-                                                ),
+                                          : CustomButton(
+                                              text: 'Accept Order',
+                                              onPressed: () {
+                                                provider.acceptOrdertrue(true);
+                                              },
+                                              textColor:
+                                                  colorScheme(context).surface,
+                                              backgroundColor:
+                                                  colorScheme(context)
+                                                      .secondary,
+                                              iconColor: colorScheme(context)
+                                                  .secondary,
+                                            ),
                                       SizedBox(
                                         height: 10,
                                       ),

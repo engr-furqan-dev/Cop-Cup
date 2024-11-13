@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
 
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
@@ -208,19 +209,26 @@ class SellerSettingPage extends StatelessWidget {
                                   height: 10,
                                 ),
                                 SettingRowWidget(
-                                  ontap: () {},
+                                  ontap: () {
+                                    context
+                                        .pushNamed(AppRoute.chooseLanguagePage);
+                                  },
                                   iconImage: AppIcons.sellerLanguageIcon,
                                   settingName: 'Language',
                                   forwardIcon: Row(
                                     children: [
                                       Text(
-                                        'English (US)',
+                                        context
+                                                .watch<LanguageProvider>()
+                                                .selectedLanguage ??
+                                            'Select Language',
                                         style: textTheme(context)
                                             .bodyMedium
                                             ?.copyWith(
-                                                fontWeight: FontWeight.w700,
-                                                color: colorScheme(context)
-                                                    .secondary),
+                                              fontWeight: FontWeight.w700,
+                                              color: colorScheme(context)
+                                                  .secondary,
+                                            ),
                                       ),
                                       Icon(Icons.arrow_forward_ios_outlined)
                                     ],

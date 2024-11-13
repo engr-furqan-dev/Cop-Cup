@@ -19,7 +19,6 @@ class FindEventsPage extends StatefulWidget {
 class _FindEventsPageState extends State<FindEventsPage> {
   final TextEditingController searchController = TextEditingController();
   late EventsModel eventsModel;
-
   final ValueNotifier<List<Event>> filteredAroundMe =
       ValueNotifier<List<Event>>([]);
   final ValueNotifier<List<Event>> filteredPopular =
@@ -75,12 +74,10 @@ class _FindEventsPageState extends State<FindEventsPage> {
       ],
     );
 
-    // Initialize filtered lists with original data
     filteredAroundMe.value = eventsModel.aroundMeEvents;
     filteredPopular.value = eventsModel.popularEvents;
     filteredLastOrders.value = eventsModel.lastOrders;
 
-    // Add search listener
     searchController.addListener(_filterEvents);
   }
 
@@ -98,12 +95,10 @@ class _FindEventsPageState extends State<FindEventsPage> {
     final query = searchController.text.toLowerCase();
 
     if (query.isEmpty) {
-      // Show all items when search is empty
       filteredAroundMe.value = eventsModel.aroundMeEvents;
       filteredPopular.value = eventsModel.popularEvents;
       filteredLastOrders.value = eventsModel.lastOrders;
     } else {
-      // Filter each category based on the query
       filteredAroundMe.value = eventsModel.aroundMeEvents
           .where((event) =>
               event.title.toLowerCase().contains(query) ||
@@ -124,14 +119,12 @@ class _FindEventsPageState extends State<FindEventsPage> {
     }
   }
 
+  final ValueNotifier<int> selectedKg = ValueNotifier<int>(1);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
         title: "Find Events",
-        onLeadingPressed: () {
-          context.pop();
-        },
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -140,9 +133,79 @@ class _FindEventsPageState extends State<FindEventsPage> {
             children: [
               _buildSearchBar(context),
               SizedBox(height: 20),
-
-              // Around Me Section
-              SectionHeader(title: "Around Me"),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SectionHeader(
+                    title: "Around Me",
+                  ),
+                  Container(
+                    height: 37,
+                    width: 115,
+                    decoration: BoxDecoration(
+                      color: colorScheme(context).surface,
+                      borderRadius: BorderRadius.circular(19),
+                      border: Border.all(
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withOpacity(0.3),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Text(
+                            "Sort by:",
+                            style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(0.5),
+                                ),
+                          ),
+                        ),
+                        ValueListenableBuilder<int>(
+                          valueListenable: selectedKg,
+                          builder: (context, value, _) {
+                            return Row(
+                              children: [
+                                DropdownButton<int>(
+                                  value: value,
+                                  icon: Icon(Icons.expand_more, size: 16),
+                                  underline: SizedBox(),
+                                  onChanged: (int? newValue) {
+                                    if (newValue != null) {
+                                      selectedKg.value = newValue;
+                                    }
+                                  },
+                                  items: List.generate(5, (index) => index + 1)
+                                      .map<DropdownMenuItem<int>>((int value) {
+                                    return DropdownMenuItem<int>(
+                                      value: value,
+                                      child: Text(
+                                        "$value kg",
+                                        style: textTheme(context)
+                                            .bodySmall
+                                            ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface
+                                                  .withOpacity(0.5),
+                                            ),
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10),
               ValueListenableBuilder<List<Event>>(
                 valueListenable: filteredAroundMe,
                 builder: (context, events, _) {
@@ -150,19 +213,16 @@ class _FindEventsPageState extends State<FindEventsPage> {
                 },
               ),
               SizedBox(height: 20),
-
-              // Most Popular Section
-              SectionHeader(title: "Most Popular"),
-              ValueListenableBuilder<List<Event>>(
-                valueListenable: filteredPopular,
-                builder: (context, events, _) {
-                  return buildEventList(events, context);
-                },
+              SectionHeader(
+                title: "Most popular",
               ),
+              SizedBox(height: 10),
+              buildEventList(eventsModel.popularEvents, context),
               SizedBox(height: 20),
-
-              // Last Orders Section
-              SectionHeader(title: "Last Orders"),
+              SectionHeader(
+                title: "Last Orders",
+              ),
+              SizedBox(height: 10),
               ValueListenableBuilder<List<Event>>(
                 valueListenable: filteredLastOrders,
                 builder: (context, events, _) {

@@ -44,9 +44,6 @@ class _SellerStockPageState extends State<ResponsibleStock> {
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: 'Stock',
-        onLeadingPressed: () {
-          context.pop();
-        },
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -309,7 +306,9 @@ class _SellerStockPageState extends State<ResponsibleStock> {
               iconColor: colorScheme(context).secondary,
               backgroundColor: colorScheme(context).secondary,
               text: 'Add Item',
-              onPressed: () {},
+              onPressed: () {
+                context.pushNamed(AppRoute.responsibleCreateItemPage);
+              },
             ),
             SizedBox(
               height: 25,

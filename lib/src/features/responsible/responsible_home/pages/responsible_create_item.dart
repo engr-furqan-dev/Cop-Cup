@@ -1,11 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
@@ -31,7 +33,7 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
   final itemCatagory = TextEditingController();
 
   final itemDescription = TextEditingController();
-  final itemTiming = TextEditingController();
+  final TextEditingController itemTiming = TextEditingController();
   final List<String> alcoholTypes = [
     'Beer',
     'Wine',
@@ -68,12 +70,28 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
     );
   }
 
+  Future<void> _pickTime(BuildContext context) async {
+    TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (pickedTime != null) {
+      final now = DateTime.now();
+      final formattedTime = DateFormat.jm().format(
+        DateTime(
+            now.year, now.month, now.day, pickedTime.hour, pickedTime.minute),
+      );
+      itemTiming.text = formattedTime;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Manage Category',
+        title: 'Create Item',
         onLeadingPressed: () {
           Navigator.pop(context);
         },
@@ -170,6 +188,10 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                   contentPadding:
                       EdgeInsets.symmetric(vertical: 16, horizontal: 10),
                   isDense: true,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Item Price'),
                 ),
@@ -276,8 +298,18 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 16, horizontal: 10),
                 isDense: true,
+                readOnly: true,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Timings'),
+                suffixIcon: GestureDetector(
+                  onTap: () async {
+                    await _pickTime(context);
+                  },
+                  child: Icon(
+                    Icons.access_time,
+                    color: colorScheme(context).onSurface.withOpacity(0.6),
+                  ),
+                ),
               ),
               SizedBox(
                 height: 20,
@@ -348,7 +380,7 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                                   child: ElevatedButton(
                                     onPressed: () {
                                       context.pushNamed(
-                                          AppRoute.responsibleAddCategoryPage);
+                                          AppRoute.responsibleBottomBar);
                                     },
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor:

@@ -1,9 +1,11 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
@@ -218,9 +220,9 @@ class CardPage extends StatelessWidget {
                 height: 15,
               ),
               CustomTextFormField(
-                validationType: ValidationType.number,
                 controller: cardNumberController,
-                keyboardType: TextInputType.number,
+                validator: (value) =>
+                    Validation.fieldValidation(value, 'Card Number'),
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 fillColor: colorScheme(context).surface,
                 borderRadius: 5,
@@ -229,6 +231,10 @@ class CardPage extends StatelessWidget {
                 isDense: true,
                 hint: 'Card Number',
                 hintColor: AppColor.textFieldHintColor,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                ],
                 hintSize: 13,
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 15, horizontal: 10),
@@ -349,16 +355,14 @@ class CardPage extends StatelessWidget {
                   SizedBox(
                     width: m.width * 0.45,
                     child: CustomTextFormField(
-                      // validationType: ValidationType.none,
                       controller: cvcController,
                       validator: (val) {
                         if (val!.isEmpty) {
-                          return 'please enter your cvc';
+                          return 'Please enter your CVC';
                         } else {
                           return null;
                         }
                       },
-
                       autoValidateMode: AutovalidateMode.onUserInteraction,
                       fillColor: colorScheme(context).surface,
                       borderRadius: 5,
@@ -371,6 +375,10 @@ class CardPage extends StatelessWidget {
                       hintSize: 13,
                       contentPadding:
                           EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                      ],
                     ),
                   ),
                   SizedBox(
@@ -436,7 +444,10 @@ class CardPage extends StatelessWidget {
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
                 arrowCircleColor: colorScheme(context).surface,
-              )
+              ),
+              SizedBox(
+                height: 20,
+              ),
             ],
           ),
         ),

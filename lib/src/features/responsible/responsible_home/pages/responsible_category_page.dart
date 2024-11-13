@@ -72,7 +72,7 @@ class ResponsibleCategoryPage extends StatelessWidget {
                 height: 55,
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
-                text: 'Next',
+                text: 'Add Category',
                 onPressed: () {
                   final selectedCategoryIndex =
                       context.read<SellerHomeProvider>().categoryIndex;
@@ -83,7 +83,9 @@ class ResponsibleCategoryPage extends StatelessWidget {
                     );
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Please select a category first")),
+                      SnackBar(
+                          backgroundColor: colorScheme(context).error,
+                          content: Text("Please select a category first")),
                     );
                   }
                 },

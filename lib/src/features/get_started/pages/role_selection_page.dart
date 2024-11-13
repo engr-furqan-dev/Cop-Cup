@@ -125,7 +125,7 @@ class RoleSelectionPage extends StatelessWidget {
                       );
                     } else {
                       if (selectedRole == "User") {
-                        context.pushNamed(AppRoute.chooseLanguagePage);
+                        context.pushNamed(AppRoute.sigInMethodSelectionPage);
                       } else if (selectedRole == "Professional") {
                         context.pushNamed(AppRoute.sellerSignIn);
                       } else if (selectedRole == "Responsible") {
