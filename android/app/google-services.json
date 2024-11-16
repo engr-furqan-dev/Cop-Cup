@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "452185459849",
+    "project_id": "cop-cup",
+    "storage_bucket": "cop-cup.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:452185459849:android:b37b6500021e9d0e198a58",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_copcup"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAq4UF4_j6dOVU7uyHZiiMF58v76aO9RBI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

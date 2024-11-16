@@ -26,14 +26,8 @@ class ResponsibleSignUpPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
-      appBar: ResponsibleAppBar(
-        title: '',
-        onLeadingPressed: () {
-          context.pop();
-        },
-      ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
         child: Form(
           key: _formKey,
           child: Column(
@@ -47,7 +41,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                     fontWeight: FontWeight.w600),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Text(
                 "Ask information to manage professional account",
@@ -56,7 +50,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                     fontWeight: FontWeight.w700),
               ),
               const SizedBox(
-                height: 20,
+                height: 15,
               ),
               CustomTextFormField(
                 hint: 'Manager Name',
@@ -77,7 +71,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Email',
@@ -97,7 +91,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Company Name',
@@ -118,7 +112,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Business Type',
@@ -139,7 +133,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Phone Number',
@@ -159,7 +153,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Address',
@@ -179,7 +173,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'KBIS',
@@ -199,7 +193,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 20,
+                height: 15,
               ),
               CustomButton(
                 iconColor: colorScheme(context).secondary,
@@ -302,9 +296,6 @@ class ResponsibleSignUpPage extends StatelessWidget {
                         });
                   }
                 },
-              ),
-              SizedBox(
-                height: 20,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,

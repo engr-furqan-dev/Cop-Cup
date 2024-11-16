@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../common/utils/validations.dart';
 import '../../../../common/widgets/custom_textfield.dart';
@@ -116,6 +118,11 @@ class _AddNewCardState extends State<AddNewCard> {
                 fillColor: colorScheme(context).surface,
                 borderColor: colorScheme(context).onSurface.withOpacity(.10),
                 height: 70,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(13),
+                ],
                 focusBorderColor:
                     colorScheme(context).onSurface.withOpacity(.10),
                 contentPadding:
@@ -145,25 +152,44 @@ class _AddNewCardState extends State<AddNewCard> {
               Row(
                 children: [
                   Expanded(
-                    child: CustomTextFormField(
-                      hint: 'Expiry Date',
-                      autoValidateMode: AutovalidateMode.onUserInteraction,
-                      validator: (value) =>
-                          Validation.fieldValidation(value, 'Expiry Date'),
-                      borderRadius: 12,
-                      hintColor:
-                          colorScheme(context).onSurface.withOpacity(0.8),
-                      controller: expiryDate,
-                      filled: true,
-                      fillColor: colorScheme(context).surface,
-                      borderColor:
-                          colorScheme(context).onSurface.withOpacity(.10),
-                      height: 70,
-                      focusBorderColor:
-                          colorScheme(context).onSurface.withOpacity(.10),
-                      contentPadding:
-                          EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                      isDense: true,
+                    child: GestureDetector(
+                      onTap: () async {
+                        DateTime? pickedDate = await showDatePicker(
+                          context: context,
+                          initialDate: DateTime.now(),
+                          firstDate: DateTime(2000),
+                          lastDate: DateTime(2101),
+                        );
+
+                        if (pickedDate != null) {
+                          String formattedDate =
+                              DateFormat('MM/dd/yyyy').format(pickedDate);
+                          expiryDate.text =
+                              formattedDate; 
+                        }
+                      },
+                      child: AbsorbPointer(
+                        child: CustomTextFormField(
+                          hint: 'Expiry Date',
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          validator: (value) =>
+                              Validation.fieldValidation(value, 'Expiry Date'),
+                          borderRadius: 12,
+                          hintColor:
+                              colorScheme(context).onSurface.withOpacity(0.8),
+                          controller: expiryDate,
+                          filled: true,
+                          fillColor: colorScheme(context).surface,
+                          borderColor:
+                              colorScheme(context).onSurface.withOpacity(.10),
+                          height: 70,
+                          focusBorderColor:
+                              colorScheme(context).onSurface.withOpacity(.10),
+                          contentPadding: EdgeInsets.symmetric(
+                              vertical: 20, horizontal: 10),
+                          isDense: true,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -177,6 +203,11 @@ class _AddNewCardState extends State<AddNewCard> {
                       hintColor:
                           colorScheme(context).onSurface.withOpacity(0.8),
                       controller: cvv,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(5),
+                      ],
                       filled: true,
                       fillColor: colorScheme(context).surface,
                       borderColor:
