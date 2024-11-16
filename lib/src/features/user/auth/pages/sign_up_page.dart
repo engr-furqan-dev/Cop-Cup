@@ -32,7 +32,7 @@ class SignUpPage extends StatelessWidget {
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 70),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
         child: Form(
           key: _formKey,
           child: Column(
@@ -46,7 +46,7 @@ class SignUpPage extends StatelessWidget {
                     fontWeight: FontWeight.w600),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Text(
                 "Fill the information to Create account!",
@@ -55,7 +55,7 @@ class SignUpPage extends StatelessWidget {
                     fontWeight: FontWeight.w700),
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Name',
@@ -75,7 +75,7 @@ class SignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Sur Name',
@@ -96,7 +96,7 @@ class SignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 hint: 'Email',
@@ -123,7 +123,7 @@ class SignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Consumer<PasswordVisibilityProvider>(
                 builder: (context, visibilityProvider, child) {
@@ -177,7 +177,7 @@ class SignUpPage extends StatelessWidget {
                 },
               ),
               SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomTextFormField(
                 controller: _controller,
@@ -258,7 +258,7 @@ class SignUpPage extends StatelessWidget {
                 },
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               Center(
                 child: Text(
@@ -269,7 +269,7 @@ class SignUpPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(
-                height: 50,
+                height: 10,
               ),
               CustomSigInButton(
                 svgIconPath: AppIcons.googleIcon,
@@ -277,7 +277,7 @@ class SignUpPage extends StatelessWidget {
                 onPressed: () {},
               ),
               const SizedBox(
-                height: 20,
+                height: 10,
               ),
               CustomSigInButton(
                 svgIconPath: AppIcons.appleIcon,

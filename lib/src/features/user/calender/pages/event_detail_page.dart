@@ -417,6 +417,8 @@ class EventDetailPage extends StatelessWidget {
                           ),
                         );
                       });
+               
+               
                 },
               ),
               SizedBox(
