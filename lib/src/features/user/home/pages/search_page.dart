@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -57,7 +58,7 @@ class _SearchPageState extends State<SearchPage> {
     final search = TextEditingController();
     return Scaffold(
         appBar: CustomAppBar(
-          title: "Search here",
+          title: AppLocalizations.of(context)!.searchHere,
           onLeadingPressed: () {
             context.pop();
           },
@@ -93,7 +94,8 @@ class _SearchPageState extends State<SearchPage> {
                         child: TextField(
                           controller: searchController,
                           decoration: InputDecoration(
-                            hintText: 'Search for...',
+                            hintText:
+                                AppLocalizations.of(context)!.searchBarHint,
                             hintStyle: textTheme(context).titleSmall?.copyWith(
                                 color: colorScheme(context)
                                     .onSurface
@@ -131,7 +133,7 @@ class _SearchPageState extends State<SearchPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Recents Search',
+                      AppLocalizations.of(context)!.recentsSearch,
                       style: textTheme(context).titleSmall?.copyWith(
                           fontWeight: FontWeight.w600,
                           color: colorScheme(context).onSurface),
@@ -142,7 +144,7 @@ class _SearchPageState extends State<SearchPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            'SEE ALL',
+                            AppLocalizations.of(context)!.seeAllButton,
                             style: textTheme(context).labelMedium?.copyWith(
                                 color: colorScheme(context).primary,
                                 fontWeight: FontWeight.w800),

@@ -9,9 +9,11 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OtpVerifyWithEmailPage extends StatefulWidget {
-  const OtpVerifyWithEmailPage({super.key});
+  final String? userEmail;
+  const OtpVerifyWithEmailPage({super.key, this.userEmail});
 
   @override
   State<OtpVerifyWithEmailPage> createState() => _OtpVerifyWithEmailPageState();
@@ -24,7 +26,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "OTP Verification",
+        title: AppLocalizations.of(context)!.otpVerificationTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -35,7 +37,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "We sent a reset link to your email, enter 4 digit code that mentioned in the email",
+              AppLocalizations.of(context)!.otpVerificationInstruction,
               style: textTheme(context).bodyLarge?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.6),
                   fontWeight: FontWeight.w700),
@@ -69,7 +71,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
             CustomButton(
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,
-              text: 'Verify',
+              text: AppLocalizations.of(context)!.verifyButtonText,
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
                 if (otpCode.length == 4) {

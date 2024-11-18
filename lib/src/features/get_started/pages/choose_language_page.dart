@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -11,14 +11,14 @@ import '../../../common/widgets/custom_buton.dart';
 
 class ChooseLanguagePage extends StatelessWidget {
   final List<Map<String, String>> languages = [
-    {'code': 'US', 'name': 'English (US)', 'flag': AppImages.usFlag},
-    {'code': 'FR', 'name': 'France (FR)', 'flag': AppImages.franceFlag},
+    {'code': 'en', 'name': 'English (US)', 'flag': AppImages.usFlag},
+    {'code': 'fr', 'name': 'French (FR)', 'flag': AppImages.franceFlag},
   ];
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final languageProvider = Provider.of<LanguageProvider>(context);
+    final appLanguageNotifier = Provider.of<AppLanguageNotifier>(context);
 
     return Scaffold(
       appBar: CustomAppBar(
@@ -36,12 +36,14 @@ class ChooseLanguagePage extends StatelessWidget {
                 itemCount: languages.length,
                 itemBuilder: (context, index) {
                   final language = languages[index];
-                  final isSelected =
-                      languageProvider.selectedLanguage == language['name'];
+                  final isSelected = appLanguageNotifier.locale.languageCode ==
+                      language['code'];
 
                   return GestureDetector(
                     onTap: () {
-                      languageProvider.selectLanguage(language['name']!);
+                      appLanguageNotifier.changeLanguage(
+                        Locale(language['code']!),
+                      );
                     },
                     child: Container(
                       margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -98,14 +100,12 @@ class ChooseLanguagePage extends StatelessWidget {
               text: 'Done',
               backgroundColor: colorScheme(context).secondary,
               onPressed: () {
-                if (languageProvider.selectedLanguage != null &&
-                    languageProvider.selectedLanguage!.isNotEmpty) {
-                  context.pushNamed(AppRoute.sellerBottomBar);
+                if (appLanguageNotifier.locale.languageCode.isNotEmpty) {
+                  context.pushNamed(AppRoute.userBottomNavBar);
                 } else {
-                  // Show error SnackBar
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Please select a language'),
+                      content: const Text('Please select a language'),
                       backgroundColor: Colors.red,
                     ),
                   );

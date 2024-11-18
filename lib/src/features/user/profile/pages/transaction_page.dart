@@ -3,6 +3,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/model/transaction_model.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TransactionPage extends StatelessWidget {
   const TransactionPage({super.key});
@@ -42,7 +43,7 @@ class TransactionPage extends StatelessWidget {
 
     return Scaffold(
         appBar: CustomAppBar(
-          title: "Transaction",
+          title: AppLocalizations.of(context)!.transactionOption,
           onLeadingPressed: () {
             context.pop();
           },
@@ -53,7 +54,7 @@ class TransactionPage extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Recent Payments",
+                  AppLocalizations.of(context)!.recentPaymentsTitle,
                   style: textTheme(context).titleMedium?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w600),

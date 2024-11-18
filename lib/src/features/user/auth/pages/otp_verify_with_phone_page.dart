@@ -9,9 +9,11 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OtpVerifyWithPhonePage extends StatefulWidget {
-  const OtpVerifyWithPhonePage({super.key});
+  final String? phoneNo;
+  const OtpVerifyWithPhonePage({super.key, this.phoneNo});
 
   @override
   State<OtpVerifyWithPhonePage> createState() => _OtpVerifyWithPhonePageState();
@@ -24,7 +26,7 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "OTP Verification",
+        title: AppLocalizations.of(context)!.otpVerificationTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -35,7 +37,7 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "We sent a reset link to your phone number, enter 4 digit code that mentioned in the SMS.",
+              AppLocalizations.of(context)!.otpVerificationInstruction,
               style: textTheme(context).bodyLarge?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.8),
                   fontWeight: FontWeight.w700),
@@ -69,7 +71,7 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
             CustomButton(
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,
-              text: 'Verify',
+              text: AppLocalizations.of(context)!.verifyButtonText,
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
                 if (otpCode.length == 4) {

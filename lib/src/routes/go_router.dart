@@ -30,7 +30,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_get_started_page.dart';
+
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
@@ -114,12 +114,12 @@ class MyAppRouter {
             context: context, state: state, child: const GetStartedPage()),
         path: '/${AppRoute.getStartedPage}',
       ),
-      GoRoute(
-        name: AppRoute.roleSelectionPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: const RoleSelectionPage()),
-        path: '/${AppRoute.roleSelectionPage}',
-      ),
+      // GoRoute(
+      //   name: AppRoute.roleSelectionPage,
+      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
+      //       context: context, state: state, child: const RoleSelectionPage()),
+      //   path: '/${AppRoute.roleSelectionPage}',
+      // ),
       GoRoute(
         name: AppRoute.chooseLanguagePage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -174,12 +174,7 @@ class MyAppRouter {
             context: context, state: state, child: UserBottomNavBar()),
         path: '/${AppRoute.userBottomNavBar}',
       ),
-      GoRoute(
-        name: AppRoute.sellerGetStarted,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SellerGetStartedPage()),
-        path: '/${AppRoute.sellerGetStarted}',
-      ),
+
       GoRoute(
         name: AppRoute.sellerSignIn,
         pageBuilder: (context, state) => buildPageWithFadeTransition(

@@ -24,25 +24,33 @@ class CustomSigInButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20.0),
           shape: RoundedRectangleBorder(
             side: BorderSide(
-                color: colorScheme(context).onSurface.withOpacity(0.6)),
+              color: colorScheme(context).onSurface.withOpacity(0.6),
+            ),
             borderRadius: BorderRadius.circular(30),
           ),
           backgroundColor: colorScheme(context).surface,
         ),
         onPressed: onPressed,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             SvgPicture.asset(
               svgIconPath,
               width: 23,
               height: 23,
             ),
-            const SizedBox(width: 60),
-            Text(text,
-                style: textTheme(context).titleSmall?.copyWith(
-                    color: colorScheme(context).onSurface.withOpacity(0.7),
-                    fontWeight: FontWeight.w800)),
+            Expanded(
+              child: Center(
+                child: Text(
+                  text,
+                  style: textTheme(context).titleSmall?.copyWith(
+                        color: colorScheme(context).onSurface.withOpacity(0.7),
+                        fontWeight: FontWeight.w800,
+                      ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 23), // Placeholder to balance spacing
           ],
         ),
       ),

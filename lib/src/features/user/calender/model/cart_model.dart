@@ -1,10 +1,12 @@
+import 'package:flutter/material.dart';
+
 class CartItem {
   final String title;
   final String subtitle;
   final String imageUrl;
   final String price;
   final String itemCode;
-  final int quantity;
+  final ValueNotifier<int> quantity;  
 
   CartItem({
     required this.title,

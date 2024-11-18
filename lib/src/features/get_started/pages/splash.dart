@@ -1,5 +1,4 @@
 // ignore_for_file: use_build_context_synchronously
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -31,26 +30,14 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: colorScheme(context).primary,
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            height: size.height * 0.9,
-            width: size.width,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                  image: AssetImage(AppImages.splashImage), fit: BoxFit.cover),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Center(
-                  child: Image.asset(
-                    AppImages.appLogo,
-                    height: size.height * 0.1,
-                    width: size.width * 0.3,
-                  ),
-                ),
-              ],
+          Center(
+            child: Image.asset(
+              AppImages.appLogo,
+              height: size.height * 0.4,
+              width: size.width * 0.6,
             ),
           ),
         ],

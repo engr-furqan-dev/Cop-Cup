@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TermsConditionPage extends StatelessWidget {
   const TermsConditionPage({super.key});
@@ -10,7 +11,7 @@ class TermsConditionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Terms & Condition",
+        title: AppLocalizations.of(context)!.termsConditionOption,
         onLeadingPressed: () {
           context.pop();
         },
@@ -22,7 +23,7 @@ class TermsConditionPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "User Responsibilities",
+                AppLocalizations.of(context)!.userResponsibilitiesTitle,
                 style: textTheme(context).titleMedium?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w600),
@@ -34,7 +35,7 @@ class TermsConditionPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Users are expected to engage with the app in a respectful and responsible manner. This includes maintaining the confidentiality of account credentials, reporting any suspicious activity, and adhering to community guidelines. Users must not engage in any behavior that disrupts the experience for others or violates any applicable laws",
+                AppLocalizations.of(context)!.userResponsibilitiesContent,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.3),
                     fontWeight: FontWeight.w400),
@@ -46,7 +47,7 @@ class TermsConditionPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Data Privacy",
+                AppLocalizations.of(context)!.dataPrivacyTitle,
                 style: textTheme(context).titleMedium?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w600),
@@ -58,7 +59,7 @@ class TermsConditionPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "We prioritize your privacy and are committed to protecting your personal information. Our app collects data in accordance with our Privacy Policy, which details how we gather, use, and safeguard your information. By using the app, you consent to our data practices, including the use of cookies and tracking technologies to enhance your user experience.",
+                AppLocalizations.of(context)!.dataPrivacyContent,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.3),
                     fontWeight: FontWeight.w400),
@@ -70,7 +71,7 @@ class TermsConditionPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Conditions",
+                AppLocalizations.of(context)!.conditionsTitle,
                 style: textTheme(context).titleMedium?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w600),
@@ -82,7 +83,7 @@ class TermsConditionPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                "Users are expected to engage with the app in a respectful and responsible manner. This includes maintaining the confidentiality of account credentials, reporting any suspicious activity, and adhering to community guidelines. Users must not engage in any behavior that disrupts the experience for others or violates any applicable laws",
+                AppLocalizations.of(context)!.conditionsContent,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.3),
                     fontWeight: FontWeight.w400),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+
 import 'package:flutter_application_copcup/src/features/user/calender/model/cart_model.dart';
 
 class CartItemCard extends StatelessWidget {
@@ -9,7 +9,6 @@ class CartItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ValueNotifier<int> quantity = ValueNotifier<int>(0);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),
@@ -72,67 +71,61 @@ class CartItemCard extends StatelessWidget {
                     fontWeight: FontWeight.w400),
               ),
               const SizedBox(height: 5),
-              Row(
-                children: [
-                  const SizedBox(width: 4),
-                  Container(
-                    height: 26,
-                    width: 28,
-                    decoration: BoxDecoration(
-                      color: colorScheme(context).onSurface.withOpacity(0.3),
-                      borderRadius: BorderRadius.circular(9),
-                    ),
-                    child: Center(
-                      child: GestureDetector(
-                        onTap: () {
-                          if (quantity.value > 1) {
-                            quantity.value -= 1;
-                          }
-                        },
-                        child: Icon(
-                          Icons.remove,
-                          color: colorScheme(context).primary,
-                          size: 15,
+              ValueListenableBuilder<int>(
+                valueListenable: cartItem.quantity,
+                builder: (context, value, _) {
+                  return Row(children: [
+                    GestureDetector(
+                      onTap: () {
+                        if (cartItem.quantity.value > 1) {
+                          cartItem.quantity.value -= 1;
+                        }
+                      },
+                      child: Container(
+                        height: 26,
+                        width: 28,
+                        decoration: BoxDecoration(
+                          color: Colors.grey.withOpacity(0.3),
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.remove,
+                            color: Colors.red,
+                            size: 15,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  SizedBox(width: 5),
-                  ValueListenableBuilder<int>(
-                    valueListenable: quantity,
-                    builder: (context, value, _) {
-                      return Text(
-                        value.toString().padLeft(1, '0'), // Ensures "03" format
-                        style: textTheme(context).bodyLarge?.copyWith(
-                              color: colorScheme(context).onSurface,
-                              fontWeight: FontWeight.w600,
-                            ),
-                      );
-                    },
-                  ),
-                  SizedBox(width: 7),
-                  Container(
-                    height: 26,
-                    width: 28,
-                    decoration: BoxDecoration(
-                      color: colorScheme(context).primary,
-                      borderRadius: BorderRadius.circular(9),
+                    SizedBox(width: 5),
+                    Text(
+                      value.toString().padLeft(1, '0'),
+                      style: TextStyle(fontWeight: FontWeight.w600),
                     ),
-                    child: Center(
-                      child: GestureDetector(
-                        onTap: () {
-                          quantity.value += 1;
-                        },
-                        child: Icon(
-                          Icons.add,
-                          color: colorScheme(context).surface,
-                          size: 15,
+                    SizedBox(width: 5),
+                    GestureDetector(
+                      onTap: () {
+                        cartItem.quantity.value += 1;
+                      },
+                      child: Container(
+                        height: 26,
+                        width: 28,
+                        decoration: BoxDecoration(
+                          color: Colors.green,
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.add,
+                            color: Colors.white,
+                            size: 15,
+                          ),
                         ),
                       ),
                     ),
-                  )
-                ],
-              ),
+                  ]);
+                },
+              )
             ],
           ),
         ],
