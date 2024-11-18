@@ -8,7 +8,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -40,7 +39,7 @@ class _SignInPageState extends State<SignInPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Let’s Sign In.!",
+                'Let’s Sign In.!',
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
@@ -50,7 +49,7 @@ class _SignInPageState extends State<SignInPage> {
                 height: 20,
               ),
               Text(
-                "Fill the information to login account!",
+                'Fill the information to login account!',
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),

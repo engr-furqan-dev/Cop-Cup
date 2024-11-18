@@ -13,7 +13,6 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../common/constants/app_images.dart';
 
 class SignUpPage extends StatelessWidget {
@@ -39,7 +38,7 @@ class SignUpPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Let’s Sign Up.!",
+                'Let’s Sign Up.!',
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
@@ -49,7 +48,7 @@ class SignUpPage extends StatelessWidget {
                 height: 10,
               ),
               Text(
-                "Fill the information to Create account!",
+                'Fill the information to Create account!',
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),
@@ -78,7 +77,7 @@ class SignUpPage extends StatelessWidget {
                 height: 10,
               ),
               CustomTextFormField(
-                hint: 'Sur Name',
+                hint: 'Sur name',
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Sur Name'),

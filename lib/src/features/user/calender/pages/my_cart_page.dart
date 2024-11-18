@@ -24,7 +24,7 @@ class _MyCartPageState extends State<MyCartPage> {
           'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
       price: '\$12.99',
       itemCode: 'UK9',
-      quantity: 3,
+      quantity: ValueNotifier<int>(3),
     ),
     CartItem(
       title: 'BBQ Chicken',
@@ -33,7 +33,7 @@ class _MyCartPageState extends State<MyCartPage> {
           'https://www.skinnytaste.com/wp-content/uploads/2023/07/BBQ-Chicken-8.jpg',
       price: '\$15.50',
       itemCode: 'UK10',
-      quantity: 2,
+      quantity: ValueNotifier<int>(4),
     ),
     CartItem(
       title: 'Chicken Wings',
@@ -42,7 +42,7 @@ class _MyCartPageState extends State<MyCartPage> {
           'https://bakerbynature.com/wp-content/uploads/2015/02/Sweet-and-Spicy-Sriracha-Chicken-Wings-0-6.jpg',
       price: '\$8.99',
       itemCode: 'UK11',
-      quantity: 5,
+      quantity: ValueNotifier<int>(6),
     ),
   ];
 

@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/features/seller/home/provider/sel
 
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerQrPage extends StatelessWidget {
   const SellerQrPage({super.key});
@@ -28,14 +29,14 @@ class SellerQrPage extends StatelessWidget {
             height: 90,
           ),
           Text(
-            'Scan QR Code',
+            AppLocalizations.of(context)!.scanQrTitle,
             style: textTheme(context).headlineSmall?.copyWith(
                 color: colorScheme(context).onSurface,
                 fontWeight: FontWeight.w600),
           ),
           SizedBox(height: 8),
           Text(
-            'The QR code will be automatically detected \nwhen you position it between the guide lines',
+            AppLocalizations.of(context)!.scanQrSubtitle,
             textAlign: TextAlign.center,
             style: textTheme(context).headlineSmall?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(.5),

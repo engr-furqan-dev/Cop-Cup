@@ -1,17 +1,23 @@
+// ignore_for_file: unused_local_variable
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/image_cropper.dart';
+import 'package:flutter_application_copcup/src/common/utils/image_picker.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/widgets/image_picker_dialogue.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditProfilePage extends StatelessWidget {
   const EditProfilePage({super.key});
@@ -23,22 +29,32 @@ class EditProfilePage extends StatelessWidget {
 
     final visibilityProvider =
         Provider.of<PasswordVisibilityProvider>(context, listen: false);
-    final ImagePicker _picker = ImagePicker();
+
+    final ImagePickerService _imagePickerService = ImagePickerService();
+    final ImageCropperService _imageCropperService = ImageCropperService();
+    File? _imageFile;
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     final ValueNotifier<File?> _profileImageNotifier =
         ValueNotifier<File?>(null);
 
-    Future<void> _pickImage() async {
-      final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    Future<void> pickImage(ImageSource source, BuildContext context) async {
+      File? pickedFile = await _imagePickerService.pickImage(source);
 
       if (pickedFile != null) {
-        _profileImageNotifier.value = File(pickedFile.path);
+        File? croppedFile = await _imageCropperService.cropImage(
+          context: context,
+          imageFile: pickedFile,
+        );
+
+        if (croppedFile != null) {
+          _imageFile = croppedFile;
+        }
       }
     }
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Edit Profile",
+        title: AppLocalizations.of(context)!.editProfileTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -83,7 +99,16 @@ class EditProfilePage extends StatelessWidget {
                       right: 0,
                       child: GestureDetector(
                         onTap: () {
-                          _pickImage();
+                          showModalBottomSheet(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return ImageSourceActionSheet(
+                                onImageSourceSelected: (ImageSource source) {
+                                  pickImage(source, context);
+                                },
+                              );
+                            },
+                          );
                         },
                         child: Container(
                           padding: EdgeInsets.all(6),
@@ -105,7 +130,7 @@ class EditProfilePage extends StatelessWidget {
                 height: 50,
               ),
               CustomTextFormField(
-                hint: 'James',
+                hint: AppLocalizations.of(context)!.nameHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.name,
                 borderRadius: 12,
@@ -125,7 +150,7 @@ class EditProfilePage extends StatelessWidget {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Email',
+                hint: AppLocalizations.of(context)!.emailHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.email,
                 borderRadius: 12,
@@ -155,7 +180,7 @@ class EditProfilePage extends StatelessWidget {
                 builder: (context, visibilityProvider, child) {
                   return CustomTextFormField(
                     obscureText: visibilityProvider.isPasswordObscured,
-                    hint: 'Password',
+                    hint: AppLocalizations.of(context)!.passwordHint,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
                     validationType: ValidationType.password,
                     borderRadius: 12,
@@ -208,7 +233,7 @@ class EditProfilePage extends StatelessWidget {
               CustomButton(
                 iconColor: colorScheme(context).primary,
                 arrowCircleColor: colorScheme(context).surface,
-                text: 'Edit Profile',
+                text: AppLocalizations.of(context)!.editProfileButton,
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {

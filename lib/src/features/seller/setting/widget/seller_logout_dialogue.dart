@@ -69,7 +69,7 @@ class SellerLogOutDialogue extends StatelessWidget {
               ),
               CustomContainer(
                 onTap: () {
-                  context.pushNamed(AppRoute.sellerSignIn);
+                  context.pushReplacementNamed(AppRoute.sellerSignIn);
                   Navigator.pop(context);
                 },
                 height: 45,

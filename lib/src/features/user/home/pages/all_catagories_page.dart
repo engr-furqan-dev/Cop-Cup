@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
-import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AllCategoriesPage extends StatelessWidget {
   const AllCategoriesPage({super.key});
@@ -31,7 +32,7 @@ class AllCategoriesPage extends StatelessWidget {
       create: (context) => CategoryProvider(),
       child: Scaffold(
         appBar: CustomAppBar(
-          title: "All Categories",
+          title: AppLocalizations.of(context)!.allCategoriesTitle,
           onLeadingPressed: () {
             context.pop();
           },

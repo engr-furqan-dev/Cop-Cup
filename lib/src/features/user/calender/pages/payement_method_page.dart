@@ -72,7 +72,7 @@ class _PayementMethodState extends State<PayementMethod> {
               ],
             ),
             SizedBox(
-              height: 90,
+              height: 60,
             ),
             CustomButton(
               iconColor: colorScheme(context).primary,
@@ -231,7 +231,7 @@ class _PayementMethodState extends State<PayementMethod> {
               },
             ),
             SizedBox(
-              height: 20,
+              height: 10,
             ),
             SizedBox(
                 width: double.infinity,

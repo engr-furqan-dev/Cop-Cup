@@ -13,62 +13,55 @@ class SigInMethodSelectionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+
     return Scaffold(
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
               child: Text(
-                "Let’s Get Started",
+                'Let’s Get Started',
+                textAlign: TextAlign.center,
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
-                    fontSize: 24,
+                    fontSize: size.width * 0.06,
                     fontWeight: FontWeight.w600),
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             Center(
               child: Text(
-                "Let’s dive into your account!",
+                'Let’s dive into your account!',
+                textAlign: TextAlign.center,
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w500),
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 20),
             Center(
               child: Image.asset(
                 AppImages.vectorImage,
-                height: size.height * 0.4,
+                height: size.height * 0.3,
                 width: size.width * 0.6,
+                fit: BoxFit.contain,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 20),
             CustomSigInButton(
               svgIconPath: AppIcons.googleIcon,
               text: 'Continue with Google',
               onPressed: () {},
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             CustomSigInButton(
               svgIconPath: AppIcons.appleIcon,
               text: 'Continue with Apple',
               onPressed: () {},
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
             CustomButton(
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,
@@ -78,9 +71,7 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 context.pushNamed(AppRoute.signUpPage);
               },
             ),
-            SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               height: size.height * 0.08,
@@ -98,13 +89,13 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const SizedBox(
-                      width: 40,
+                    const SizedBox(width: 40),
+                    Text(
+                      'Login',
+                      style: textTheme(context).titleMedium?.copyWith(
+                          color: colorScheme(context).primary,
+                          fontWeight: FontWeight.w600),
                     ),
-                    Text('Login',
-                        style: textTheme(context).titleMedium?.copyWith(
-                            color: colorScheme(context).primary,
-                            fontWeight: FontWeight.w600)),
                     CircleAvatar(
                       radius: 22,
                       backgroundColor: colorScheme(context).primary,
@@ -118,9 +109,7 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
           ],
         ),
       ),
