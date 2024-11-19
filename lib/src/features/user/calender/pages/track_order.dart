@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/order_item.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../../common/widgets/custom_buton.dart';
@@ -114,6 +116,9 @@ class _TrackOrderState extends State<TrackOrder> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
+                                          SizedBox(
+                                            width: 30,
+                                          ),
                                           Text("Scan QR",
                                               style: textTheme(context)
                                                   .headlineSmall
@@ -134,12 +139,10 @@ class _TrackOrderState extends State<TrackOrder> {
                                           ),
                                         ],
                                       ),
-                                      Center(
-                                        child: QrImageView(
-                                          data: '1234567890',
-                                          version: QrVersions.auto,
-                                          size: 100.0,
-                                        ),
+                                      Lottie.asset(
+                                        AppLottieImage.scanLottie,
+                                        height: 190,
+                                        width: 190,
                                       ),
                                       SizedBox(
                                         height: 10,
@@ -166,33 +169,6 @@ class _TrackOrderState extends State<TrackOrder> {
                                                     fontSize: 16,
                                                     fontWeight:
                                                         FontWeight.w700)),
-                                      ),
-                                      Container(
-                                        height: 45,
-                                        width: double.infinity,
-                                        decoration: BoxDecoration(
-                                            color: colorScheme(context)
-                                                .onSurface
-                                                .withOpacity(0.2),
-                                            borderRadius:
-                                                BorderRadius.circular(8)),
-                                        child: Center(
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Text(
-                                              "The QR code is personal.do not share it anyone.sharing this code may resultin unauthorizes to your order",
-                                              textAlign: TextAlign.center,
-                                              style: textTheme(context)
-                                                  .labelSmall
-                                                  ?.copyWith(
-                                                    fontSize: 8,
-                                                    color: colorScheme(context)
-                                                        .error,
-                                                    fontWeight: FontWeight.w600,
-                                                  ),
-                                            ),
-                                          ),
-                                        ),
                                       ),
                                       SizedBox(
                                         height: 5,

@@ -25,7 +25,8 @@ class EventDetailPage extends StatelessWidget {
     eventTime: DateTime(2024, 3, 24, 18, 30),
     eventDate: DateTime(2024, 3, 24),
     address: "5/7 Koljwa, 01_Warsaw",
-    description: "Lorem Ipsum ek placeholder text hai",
+    description:
+        "Lorem Ipsum ek placeholder text hai jo printing aur web design mein istemal hota hai. Yeh text Latin se liya gaya hai aur iska asal maksad yeh hai ke design ya layout dikhane ke liye text ki jagah koi bhi meaningful content na ho",
     foodList: [
       FoodItem(
         title: 'Cream Chicken',

@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/features/seller/home/pages/seller
 import 'package:flutter_application_copcup/src/features/user/calender/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/user_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -19,7 +20,7 @@ class UserBottomNavBar extends StatelessWidget {
   final List<Widget> _pages = [
     UserHomePage(),
     FindEventsPage(),
-    SellerQrPage(),
+    UserQrPage(),
     EventDetailPage(),
     ProfilePage(),
   ];
