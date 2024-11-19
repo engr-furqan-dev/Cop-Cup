@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_review_bottomSheet.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -482,10 +483,16 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                 ),
                               ),
                             );
+
+                            // showModalBottomSheet(
+                            //   context: context,
+                            //   builder: (context) => ReviewBottomSheet(),
+                            // );
                           },
                           child: Container(
                             margin: const EdgeInsets.only(bottom: 20),
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 8),
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(12),
@@ -500,236 +507,402 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                             ),
                             child: Row(
                               children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Image.network(
-                                    'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-                                    width: 80,
-                                    height: 75,
-                                    fit: BoxFit.cover,
+                                CustomContainer(
+                                  borderRadius: 8,
+                                  margin: EdgeInsets.only(top: 5),
+                                  width: 90,
+                                  height: 90,
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Image.network(
+                                      'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
+
                                 const SizedBox(width: 5),
-                                Expanded(
-                                  child: Column(
-                                    children: [
-                                      Row(
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Text(
+                                          'Nike Sneakers',
+                                          style: textTheme(context)
+                                              .titleMedium
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 14,
+                                                  letterSpacing: 0.0),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 8.0, horizontal: 3),
+                                          child: Icon(
+                                            Icons.star,
+                                            size: 12,
+                                            color: AppColor.appYellow,
+                                          ),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 4.0),
+                                          child: Text(
+                                            '4.8',
+                                            style: textTheme(context)
+                                                .labelSmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .onSurface,
+                                                    fontWeight:
+                                                        FontWeight.w500),
+                                          ),
+                                        ),
+                                        SizedBox(
+                                          width: index == 0 ? 12 : 8,
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 2.0,
+                                          ),
+                                          child: CustomContainer(
+                                              borderRadius: 100,
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 8, vertical: 4),
+                                              color: AppColor.appGreenColor
+                                                  .withOpacity(.15),
+                                              // color: colorScheme(context)
+                                              //     .onSurface
+                                              //     .withOpacity(.22),
+                                              child: Text(
+                                                  index == 0
+                                                      ? 'Waiting'
+                                                      : 'In progress',
+                                                  style: textTheme(context)
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                          color: index == 0
+                                                              ? colorScheme(
+                                                                      context)
+                                                                  .onSurface
+                                                              : AppColor
+                                                                  .appGreenColor,
+                                                          fontSize: index == 0
+                                                              ? 10
+                                                              : 8))),
+                                        ),
+                                      ],
+                                    ),
+                                    CustomContainer(
+                                      borderRadius: 100,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 10, vertical: 2),
+                                      color:
+                                          AppColor.purpleShade.withOpacity(.60),
+                                      child: Text(
+                                        "Variations: Spicy",
+                                        style: textTheme(context)
+                                            .bodySmall
+                                            ?.copyWith(
+                                                fontSize: 9,
+                                                color: colorScheme(context)
+                                                    .secondary
+                                                    .withOpacity(0.5),
+                                                fontWeight: FontWeight.w500),
+                                      ),
+                                    ),
+                                    Text(
+                                      "Seller: M.Arslan",
+                                      style: textTheme(context)
+                                          .bodySmall
+                                          ?.copyWith(
+                                              fontSize: 10,
+                                              color: colorScheme(context)
+                                                  .onSurface
+                                                  .withOpacity(0.5),
+                                              fontWeight: FontWeight.w400),
+                                    ),
+                                    Container(
+                                      width: MediaQuery.of(context).size.width *
+                                          0.6,
+                                      child: Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           Text(
-                                            'Nike Sneakers',
+                                            '\$34.00',
                                             style: textTheme(context)
-                                                .titleMedium
+                                                .labelSmall
                                                 ?.copyWith(
+                                                    fontSize: 14,
                                                     color: colorScheme(context)
                                                         .onSurface,
-                                                    fontWeight: FontWeight.w600,
-                                                    fontSize: 16,
-                                                    letterSpacing: 0.0),
-                                          ),
-                                          CustomContainer(
-                                              borderRadius: 100,
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: 8, vertical: 4),
-                                              color: AppColor.greenish
-                                                  .withOpacity(.22),
-                                              child: Text('In-Progress',
-                                                  style: textTheme(context)
-                                                      .bodySmall
-                                                      ?.copyWith(
-                                                          color:
-                                                              AppColor.greenish,
-                                                          fontSize: 10))),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            "Variations: Spicy",
-                                            style: textTheme(context)
-                                                .bodySmall
-                                                ?.copyWith(
-                                                    color: colorScheme(context)
-                                                        .onSurface
-                                                        .withOpacity(0.5),
                                                     fontWeight:
-                                                        FontWeight.w400),
+                                                        FontWeight.w500),
                                           ),
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 3,
-                                      ),
-                                      Row(
-                                        children: [
                                           Text(
-                                            "Seller: M.Arslan",
+                                            '29 Nov, 01:20 pm ',
                                             style: textTheme(context)
-                                                .bodySmall
+                                                .labelSmall
                                                 ?.copyWith(
+                                                    fontSize: 9,
                                                     color: colorScheme(context)
-                                                        .onSurface
-                                                        .withOpacity(0.5),
+                                                        .onSurface,
                                                     fontWeight:
-                                                        FontWeight.w400),
-                                          ),
+                                                        FontWeight.w600),
+                                          )
                                         ],
                                       ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                      Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Column(
-                                              children: [
-                                                Row(
-                                                  children: [
-                                                    Row(
-                                                      children: [
-                                                        Text(
-                                                          '4.8',
-                                                          style: textTheme(
-                                                                  context)
-                                                              .labelSmall
-                                                              ?.copyWith(
-                                                                  color: colorScheme(
-                                                                          context)
-                                                                      .onSurface,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500),
-                                                        ),
-                                                        Row(
-                                                          children: [
-                                                            Icon(
-                                                              Icons.star,
-                                                              size: 7,
-                                                              color: AppColor
-                                                                  .appYellow,
-                                                            ),
-                                                            Icon(
-                                                              Icons.star,
-                                                              size: 7,
-                                                              color: AppColor
-                                                                  .appYellow,
-                                                            ),
-                                                            Icon(
-                                                              Icons.star,
-                                                              size: 7,
-                                                              color: AppColor
-                                                                  .appYellow,
-                                                            ),
-                                                            Icon(
-                                                              Icons.star,
-                                                              size: 7,
-                                                              color: AppColor
-                                                                  .appYellow,
-                                                            ),
-                                                            Icon(
-                                                              Icons.star,
-                                                              size: 7,
-                                                              color: AppColor
-                                                                  .appYellow,
-                                                            ),
-                                                            Icon(
-                                                              Icons.star,
-                                                              size: 7,
-                                                              color: AppColor
-                                                                  .appGreyColor
-                                                                  .withOpacity(
-                                                                      0.2),
-                                                            ),
-                                                          ],
-                                                        )
-                                                      ],
-                                                    ),
-                                                    SizedBox(
-                                                      width: 10,
-                                                    ),
-                                                    Text(
-                                                      'Upto 33% off',
-                                                      style: textTheme(context)
-                                                          .labelSmall
-                                                          ?.copyWith(
-                                                              fontSize: 5,
-                                                              color: colorScheme(
-                                                                      context)
-                                                                  .error,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w400),
-                                                    ),
-                                                  ],
-                                                ),
-                                                Row(
-                                                  children: [
-                                                    Text(
-                                                      '\$ 34.00',
-                                                      style: textTheme(context)
-                                                          .labelSmall
-                                                          ?.copyWith(
-                                                              color: colorScheme(
-                                                                      context)
-                                                                  .onSurface,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 20,
-                                                    ),
-                                                    Text(
-                                                      '\$ 64.00',
-                                                      style: textTheme(context)
-                                                          .labelSmall
-                                                          ?.copyWith(
-                                                              color: colorScheme(
-                                                                      context)
-                                                                  .onSurface
-                                                                  .withOpacity(
-                                                                      0.5),
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ],
-                                            ),
-                                            Column(
-                                              children: [
-                                                Text(
-                                                  '29 Nov,01:20',
-                                                  style: textTheme(context)
-                                                      .labelSmall
-                                                      ?.copyWith(
-                                                          color: colorScheme(
-                                                                  context)
-                                                              .onSurface,
-                                                          fontWeight:
-                                                              FontWeight.w500),
-                                                ),
-                                                Text(
-                                                  'OrderID:3132436',
-                                                  style: textTheme(context)
-                                                      .labelSmall
-                                                      ?.copyWith(
-                                                          fontSize: 9,
-                                                          color: colorScheme(
-                                                                  context)
-                                                              .onSurface,
-                                                          fontWeight:
-                                                              FontWeight.w600),
-                                                ),
-                                              ],
-                                            )
-                                          ]),
-                                    ],
-                                  ),
-                                )
+                                    ),
+                                    Text(
+                                      '\$ 40.00',
+                                      style: textTheme(context)
+                                          .bodySmall
+                                          ?.copyWith(
+                                              decorationColor:
+                                                  colorScheme(context)
+                                                      .onSurface
+                                                      .withOpacity(.5),
+                                              decorationThickness: 1,
+                                              decoration: TextDecoration
+                                                  .lineThrough,
+                                              decorationStyle:
+                                                  TextDecorationStyle.solid,
+                                              fontSize: 9,
+                                              color: colorScheme(context)
+                                                  .onSurface
+                                                  .withOpacity(.50),
+                                              fontWeight: FontWeight.w500),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  width: 5,
+                                ),
+
+                                // Expanded(
+                                //   child: Column(
+                                //     children: [
+                                //       Row(
+                                //         mainAxisAlignment:
+                                //             MainAxisAlignment.spaceBetween,
+                                //         children: [
+                                //           Text(
+                                //             'Nike Sneakers',
+                                //             style: textTheme(context)
+                                //                 .titleMedium
+                                //                 ?.copyWith(
+                                //                     color: colorScheme(context)
+                                //                         .onSurface,
+                                //                     fontWeight: FontWeight.w600,
+                                //                     fontSize: 16,
+                                //                     letterSpacing: 0.0),
+                                //           ),
+                                //           CustomContainer(
+                                //               borderRadius: 100,
+                                //               padding: EdgeInsets.symmetric(
+                                //                   horizontal: 8, vertical: 4),
+                                //               color: AppColor.greenish
+                                //                   .withOpacity(.22),
+                                //               child: Text('In-Progress',
+                                //                   style: textTheme(context)
+                                //                       .bodySmall
+                                //                       ?.copyWith(
+                                //                           color:
+                                //                               AppColor.greenish,
+                                //                           fontSize: 10))),
+                                //         ],
+                                //       ),
+                                //       Row(
+                                //         children: [
+                                //           Text(
+                                //             "Variations: Spicy",
+                                //             style: textTheme(context)
+                                //                 .bodySmall
+                                //                 ?.copyWith(
+                                //                     color: colorScheme(context)
+                                //                         .onSurface
+                                //                         .withOpacity(0.5),
+                                //                     fontWeight:
+                                //                         FontWeight.w400),
+                                //           ),
+                                //         ],
+                                //       ),
+                                //       SizedBox(
+                                //         height: 3,
+                                //       ),
+                                //       Row(
+                                //         children: [
+                                //           Text(
+                                //             "Seller: M.Arslan",
+                                //             style: textTheme(context)
+                                //                 .bodySmall
+                                //                 ?.copyWith(
+                                //                     color: colorScheme(context)
+                                //                         .onSurface
+                                //                         .withOpacity(0.5),
+                                //                     fontWeight:
+                                //                         FontWeight.w400),
+                                //           ),
+                                //         ],
+                                //       ),
+                                //       SizedBox(
+                                //         height: 10,
+                                //       ),
+                                //       Row(
+                                //           mainAxisAlignment:
+                                //               MainAxisAlignment.spaceBetween,
+                                //           children: [
+                                //             Column(
+                                //               children: [
+                                //                 Row(
+                                //                   children: [
+                                //                     Row(
+                                //                       children: [
+                                //                         Text(
+                                //                           '4.8',
+                                //                           style: textTheme(
+                                //                                   context)
+                                //                               .labelSmall
+                                //                               ?.copyWith(
+                                //                                   color: colorScheme(
+                                //                                           context)
+                                //                                       .onSurface,
+                                //                                   fontWeight:
+                                //                                       FontWeight
+                                //                                           .w500),
+                                //                         ),
+                                //                         Row(
+                                //                           children: [
+                                //                             Icon(
+                                //                               Icons.star,
+                                //                               size: 7,
+                                //                               color: AppColor
+                                //                                   .appYellow,
+                                //                             ),
+                                //                             Icon(
+                                //                               Icons.star,
+                                //                               size: 7,
+                                //                               color: AppColor
+                                //                                   .appYellow,
+                                //                             ),
+                                //                             Icon(
+                                //                               Icons.star,
+                                //                               size: 7,
+                                //                               color: AppColor
+                                //                                   .appYellow,
+                                //                             ),
+                                //                             Icon(
+                                //                               Icons.star,
+                                //                               size: 7,
+                                //                               color: AppColor
+                                //                                   .appYellow,
+                                //                             ),
+                                //                             Icon(
+                                //                               Icons.star,
+                                //                               size: 7,
+                                //                               color: AppColor
+                                //                                   .appYellow,
+                                //                             ),
+                                //                             Icon(
+                                //                               Icons.star,
+                                //                               size: 7,
+                                //                               color: AppColor
+                                //                                   .appGreyColor
+                                //                                   .withOpacity(
+                                //                                       0.2),
+                                //                             ),
+                                //                           ],
+                                //                         )
+                                //                       ],
+                                //                     ),
+                                //                     SizedBox(
+                                //                       width: 10,
+                                //                     ),
+                                //                     Text(
+                                //                       'Upto 33% off',
+                                //                       style: textTheme(context)
+                                //                           .labelSmall
+                                //                           ?.copyWith(
+                                //                               fontSize: 5,
+                                //                               color: colorScheme(
+                                //                                       context)
+                                //                                   .error,
+                                //                               fontWeight:
+                                //                                   FontWeight
+                                //                                       .w400),
+                                //                     ),
+                                //                   ],
+                                //                 ),
+                                //                 Row(
+                                //                   children: [
+                                //                     Text(
+                                //                       '\$ 34.00',
+                                //                       style: textTheme(context)
+                                //                           .labelSmall
+                                //                           ?.copyWith(
+                                //                               color: colorScheme(
+                                //                                       context)
+                                //                                   .onSurface,
+                                //                               fontWeight:
+                                //                                   FontWeight
+                                //                                       .w500),
+                                //                     ),
+                                //                     SizedBox(
+                                //                       width: 20,
+                                //                     ),
+                                //                     Text(
+                                //                       '\$ 64.00',
+                                //                       style: textTheme(context)
+                                //                           .labelSmall
+                                //                           ?.copyWith(
+                                //                               color: colorScheme(
+                                //                                       context)
+                                //                                   .onSurface
+                                //                                   .withOpacity(
+                                //                                       0.5),
+                                //                               fontWeight:
+                                //                                   FontWeight
+                                //                                       .w500),
+                                //                     ),
+                                //                   ],
+                                //                 ),
+                                //               ],
+                                //             ),
+                                //             Column(
+                                //               children: [
+                                //                 Text(
+                                //                   '29 Nov,01:20',
+                                //                   style: textTheme(context)
+                                //                       .labelSmall
+                                //                       ?.copyWith(
+                                //                           color: colorScheme(
+                                //                                   context)
+                                //                               .onSurface,
+                                //                           fontWeight:
+                                //                               FontWeight.w500),
+                                //                 ),
+                                //                 Text(
+                                //                   'OrderID:3132436',
+                                //                   style: textTheme(context)
+                                //                       .labelSmall
+                                //                       ?.copyWith(
+                                //                           fontSize: 9,
+                                //                           color: colorScheme(
+                                //                                   context)
+                                //                               .onSurface,
+                                //                           fontWeight:
+                                //                               FontWeight.w600),
+                                //                 ),
+                                //               ],
+                                //             )
+                                //           ]),
+                                //     ],
+                                //   ),
+                                // )
                               ],
                             ),
                           ),
@@ -740,7 +913,8 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                       itemBuilder: (context, index) {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 20),
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 5),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -754,14 +928,18 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                             ],
                           ),
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-                                  width: 80,
-                                  height: 75,
-                                  fit: BoxFit.cover,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
+                                    'https://mudgeerabaspices.com.au/wp-content/uploads/kashmiri-almond-korma-recipe.png',
+                                    width: 85,
+                                    height: 75,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -773,7 +951,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          'Nike Sneakers',
+                                          'Chicken Qorma',
                                           style: textTheme(context)
                                               .titleSmall
                                               ?.copyWith(
@@ -786,8 +964,9 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                         Text(
                                           '29 Nov, 01:20 pm ',
                                           style: textTheme(context)
-                                              .bodySmall
+                                              .labelSmall
                                               ?.copyWith(
+                                                  fontSize: 9,
                                                   color: colorScheme(context)
                                                       .onSurface,
                                                   fontWeight: FontWeight.w500,
@@ -796,53 +975,9 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                       ],
                                     ),
                                     Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Container(
-                                              height: 12,
-                                              width: 12,
-                                              child: Icon(
-                                                Icons.check,
-                                                size: 10,
-                                                color: AppColor.lightOrange,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  border: Border.all(
-                                                      color: AppColor
-                                                          .lightOrange)),
-                                            ),
-                                            SizedBox(
-                                              width: 5,
-                                            ),
-                                            Text(
-                                              'Order delivered',
-                                              style: textTheme(context)
-                                                  .bodyLarge
-                                                  ?.copyWith(
-                                                    color: AppColor.lightOrange,
-                                                    fontWeight: FontWeight.w300,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                        Row(children: [
-                                          Text('2 items',
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .primary,
-                                                      fontSize: 8.5,
-                                                      fontWeight:
-                                                          FontWeight.w500)),
-                                          SizedBox(
-                                            height: 5,
-                                          ),
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
                                           Text(
                                             '\$50.00',
                                             style: textTheme(context)
@@ -852,31 +987,49 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                                       .error,
                                                 ),
                                           ),
+                                          Row(
+                                            children: [
+                                              Container(
+                                                height: 10,
+                                                width: 10,
+                                                child: Icon(
+                                                  Icons.check,
+                                                  size: 7,
+                                                  color: AppColor.lightOrange,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    border: Border.all(
+                                                        color: AppColor
+                                                            .lightOrange)),
+                                              ),
+                                              SizedBox(
+                                                width: 4,
+                                              ),
+                                              Text(
+                                                'Order deliverd',
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                      color:
+                                                          AppColor.lightOrange,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
                                         ]),
-                                      ],
-                                    ),
                                     Row(
                                       children: [
                                         Text(
-                                          'Order ID:',
+                                          '2 Items',
                                           style: textTheme(context)
                                               .bodySmall
                                               ?.copyWith(
                                                   color: colorScheme(context)
                                                       .onSurface,
-                                                  fontWeight: FontWeight.w600),
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          '3132456767',
-                                          style: textTheme(context)
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface,
-                                                  fontWeight: FontWeight.w600),
+                                                  fontWeight: FontWeight.w400),
                                         ),
                                       ],
                                     ),
@@ -888,50 +1041,69 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           CustomContainer(
-                                            onTap: () {},
+                                            onTap: () {
+                                              showModalBottomSheet(
+                                                context: context,
+                                                builder: (context) =>
+                                                    SellerReviewBottomSheet(),
+                                              );
+                                            },
                                             height: 26,
-                                            width: 90,
-                                            color:
-                                                colorScheme(context).secondary,
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 5),
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.1),
                                             borderRadius: 100,
-                                            child: Center(
-                                                child: Text(
-                                              'Leave a review',
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .surface,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 11),
-                                            )),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.spaceEvenly,
+                                              children: [
+                                                SizedBox(
+                                                  width: 5,
+                                                ),
+                                                Text(
+                                                  'Write a review',
+                                                  style: textTheme(context)
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .onSurface
+                                                              .withOpacity(0.6),
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          fontSize: 10),
+                                                ),
+                                                Icon(
+                                                  Icons.keyboard_arrow_down,
+                                                  color: colorScheme(context)
+                                                      .onSurface
+                                                      .withOpacity(0.3),
+                                                )
+                                              ],
+                                            ),
                                           ),
                                           CustomContainer(
-                                            onTap: () {},
-                                            height: 26,
-                                            width: 90,
                                             color: colorScheme(context).surface,
+                                            borderRadius: 100,
+                                            height: 23,
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 5),
                                             borderColor:
                                                 colorScheme(context).secondary,
-                                            borderRadius: 100,
                                             child: Center(
-                                                child: Text(
-                                              'Order Again',
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .secondary,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 11),
-                                            )),
-                                          ),
-                                          SizedBox(
-                                            width: 3,
+                                              child: Text(
+                                                'Order Again',
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                        fontSize: 8,
+                                                        color:
+                                                            colorScheme(context)
+                                                                .secondary),
+                                              ),
+                                            ),
                                           ),
                                           Column(
                                             children: [
@@ -961,8 +1133,9 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                       itemCount: 3,
                       itemBuilder: (context, index) {
                         return Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.all(12),
+                          margin: const EdgeInsets.only(bottom: 20),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 5),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -976,26 +1149,30 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                             ],
                           ),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-                                  width: 90,
-                                  height: 75,
-                                  fit: BoxFit.cover,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
+                                    'https://mudgeerabaspices.com.au/wp-content/uploads/kashmiri-almond-korma-recipe.png',
+                                    width: 85,
+                                    height: 75,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
                                   children: [
                                     Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          'Nike Sneakers',
+                                          'Chicken Qorma',
                                           style: textTheme(context)
                                               .titleSmall
                                               ?.copyWith(
@@ -1006,10 +1183,11 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                                   letterSpacing: 0.0),
                                         ),
                                         Text(
-                                          '29 Nov,01:20 pm ',
+                                          '29 Nov, 01:20 pm ',
                                           style: textTheme(context)
-                                              .bodySmall
+                                              .labelSmall
                                               ?.copyWith(
+                                                  fontSize: 9,
                                                   color: colorScheme(context)
                                                       .onSurface,
                                                   fontWeight: FontWeight.w500,
@@ -1018,50 +1196,9 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                       ],
                                     ),
                                     Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Container(
-                                              height: 12,
-                                              width: 12,
-                                              child: Icon(
-                                                Icons.check,
-                                                size: 10,
-                                                color: AppColor.lightOrange,
-                                              ),
-                                              decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  border: Border.all(
-                                                      color: AppColor
-                                                          .lightOrange)),
-                                            ),
-                                            SizedBox(
-                                              width: 3,
-                                            ),
-                                            Text(
-                                              'Order Cancel',
-                                              style: textTheme(context)
-                                                  .bodyLarge
-                                                  ?.copyWith(
-                                                    color: AppColor.lightOrange,
-                                                    fontWeight: FontWeight.w300,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                        Row(children: [
-                                          Text('2 items',
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .primary,
-                                                      fontSize: 8.5,
-                                                      fontWeight:
-                                                          FontWeight.w500)),
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
                                           Text(
                                             '\$50.00',
                                             style: textTheme(context)
@@ -1071,8 +1208,54 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                                                       .error,
                                                 ),
                                           ),
+                                          Row(
+                                            children: [
+                                              Container(
+                                                height: 10,
+                                                width: 10,
+                                                child: Icon(
+                                                  Icons.check,
+                                                  size: 7,
+                                                  color: AppColor.lightOrange,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                    shape: BoxShape.circle,
+                                                    border: Border.all(
+                                                        color: AppColor
+                                                            .lightOrange)),
+                                              ),
+                                              SizedBox(
+                                                width: 4,
+                                              ),
+                                              Text(
+                                                'Order deliverd',
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                      color:
+                                                          AppColor.lightOrange,
+                                                      fontWeight:
+                                                          FontWeight.w300,
+                                                    ),
+                                              ),
+                                            ],
+                                          ),
                                         ]),
+                                    Row(
+                                      children: [
+                                        Text(
+                                          '2 Items',
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                  fontWeight: FontWeight.w400),
+                                        ),
                                       ],
+                                    ),
+                                    SizedBox(
+                                      height: 10,
                                     ),
                                   ],
                                 ),

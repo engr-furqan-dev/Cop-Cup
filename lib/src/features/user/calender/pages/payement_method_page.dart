@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/provider/r
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/payement_option.dart';
@@ -94,8 +95,8 @@ class _PayementMethodState extends State<PayementMethod> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Center(
-                                child: Image.asset(
-                                  AppImages.successOtpImage,
+                                child: Lottie.asset(
+                                  AppLottieImage.lottieCongrats,
                                   height: 142,
                                   width: 139,
                                 ),

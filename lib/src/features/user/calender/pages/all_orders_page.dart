@@ -6,7 +6,6 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 
-
 import 'package:go_router/go_router.dart';
 
 class AllOrdersPage extends StatefulWidget {
@@ -82,7 +81,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                       itemBuilder: (context, index) {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 20),
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -96,14 +95,18 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                             ],
                           ),
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-                                  width: 80,
-                                  height: 75,
-                                  fit: BoxFit.cover,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
+                                    'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
+                                    width: 90,
+                                    height: 75,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 5),
@@ -348,14 +351,18 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                             ],
                           ),
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-                                  width: 80,
-                                  height: 75,
-                                  fit: BoxFit.cover,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
+                                    'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
+                                    width: 80,
+                                    height: 75,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -571,13 +578,16 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: Image.network(
-                                  'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-                                  width: 90,
-                                  height: 75,
-                                  fit: BoxFit.cover,
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.network(
+                                    'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
+                                    width: 90,
+                                    height: 75,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
                               ),
                               Expanded(

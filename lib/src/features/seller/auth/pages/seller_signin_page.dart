@@ -13,12 +13,19 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SellerSigninPage extends StatelessWidget {
   SellerSigninPage({super.key});
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  Future<void> saveSellerLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', 'Seller');
+    await prefs.setBool('isLoggedIn', true);
+  }
+
   @override
   final _formkey = GlobalKey<FormState>();
   Widget build(BuildContext context) {
@@ -32,9 +39,6 @@ class SellerSigninPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 30,
-              ),
               SizedBox(
                 height: 10,
               ),
@@ -183,6 +187,7 @@ class SellerSigninPage extends StatelessWidget {
                 height: 55,
                 onPressed: () {
                   if (_formkey.currentState!.validate()) {
+                    saveSellerLoginState();
                     context.pushNamed(AppRoute.sellerBottomBar);
                   }
                 },

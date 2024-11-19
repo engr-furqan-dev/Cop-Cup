@@ -8,6 +8,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:lottie/lottie.dart';
 
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
@@ -345,8 +346,8 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                               padding: EdgeInsets.all(20),
                               child: Column(children: [
                                 Center(
-                                  child: Image.asset(
-                                    AppImages.successOtpImage,
+                                  child: Lottie.asset(
+                                    AppLottieImage.lottieCongrats,
                                     height: 142,
                                     width: 139,
                                   ),

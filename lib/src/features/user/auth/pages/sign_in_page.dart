@@ -1,4 +1,4 @@
-// ignore_for_file: override_on_non_overriding_member
+// ignore_for_file: override_on_non_overriding_member, unused_local_variable
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -11,6 +11,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../common/widgets/custom_textfield.dart';
 
@@ -25,11 +26,17 @@ class _SignInPageState extends State<SignInPage> {
   final email = TextEditingController();
   final password = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  Future<void> saveLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', "User");
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   @override
   Widget build(BuildContext context) {
     final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
     final checkboxProvider = Provider.of<CheckboxProvider>(context);
+
     return Scaffold(
       body: Form(
         key: _formKey,
@@ -200,8 +207,9 @@ class _SignInPageState extends State<SignInPage> {
                 arrowCircleColor: colorScheme(context).surface,
                 text: 'Sign In',
                 backgroundColor: colorScheme(context).primary,
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState?.validate() ?? false) {
+                    saveLoginState();
                     context.pushNamed(AppRoute.userBottomNavBar);
                   }
                 },

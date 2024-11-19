@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/features/get_started/pages/choose
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CustomDrawer extends StatelessWidget {
   @override
@@ -164,6 +165,12 @@ class DrawerItem extends StatelessWidget {
 }
 
 void _showLogoutBottomSheet(BuildContext context) {
+  Future<void> logoutUser(BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    context.goNamed(AppRoute.signInPage);
+  }
+
   final size = MediaQuery.of(context).size;
   showModalBottomSheet(
     context: context,
@@ -227,7 +234,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.signInPage);
+                      logoutUser(context);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).primary,

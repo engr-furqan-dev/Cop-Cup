@@ -4,9 +4,15 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class SellerLogOutDialogue extends StatelessWidget {
   const SellerLogOutDialogue({super.key});
+  Future<void> logoutSeller(BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    context.pushNamed(AppRoute.sellerSignIn);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +75,7 @@ class SellerLogOutDialogue extends StatelessWidget {
               ),
               CustomContainer(
                 onTap: () {
-                  context.pushReplacementNamed(AppRoute.sellerSignIn);
+                  logoutSeller(context);
                   Navigator.pop(context);
                 },
                 height: 45,
