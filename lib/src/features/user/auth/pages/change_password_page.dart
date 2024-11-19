@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -242,8 +243,8 @@ class ChangePasswordPage extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Center(
-                                child: Image.asset(
-                                  AppImages.successOtpImage,
+                                child: Lottie.asset(
+                                  AppLottieImage.lottieCongrats,
                                   height: 142,
                                   width: 139,
                                 ),
@@ -302,7 +303,7 @@ class ChangePasswordPage extends StatelessWidget {
                     },
                   );
 
-                  Future.delayed(Duration(seconds: 4), () {
+                  Future.delayed(Duration(seconds: 6), () {
                     context.pop(context);
                     context.pushReplacementNamed(AppRoute.signInPage);
                   });

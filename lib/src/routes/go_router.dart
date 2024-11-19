@@ -62,6 +62,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/pages/chec
 import 'package:flutter_application_copcup/src/features/user/calender/pages/my_cart_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/my_order_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/payement_method_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/product_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/favourite_event_page.dart';
@@ -114,12 +115,25 @@ class MyAppRouter {
             context: context, state: state, child: const GetStartedPage()),
         path: '/${AppRoute.getStartedPage}',
       ),
-      // GoRoute(
-      //   name: AppRoute.roleSelectionPage,
-      //   pageBuilder: (context, state) => buildPageWithFadeTransition(
-      //       context: context, state: state, child: const RoleSelectionPage()),
-      //   path: '/${AppRoute.roleSelectionPage}',
-      // ),
+      GoRoute(
+        name: AppRoute.productDetailPage,
+        path: '/${AppRoute.productDetailPage}',
+        pageBuilder: (context, state) {
+          final Map<String, dynamic> args = state.extra as Map<String, dynamic>;
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: FoodDetailPage(
+              title: args['title'],
+              imageUrl: args['imageUrl'],
+              duration: args['duration'],
+              rating: args['rating'],
+              price: args['price'],
+            ),
+          );
+        },
+      ),
+
       GoRoute(
         name: AppRoute.chooseLanguagePage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -751,7 +765,7 @@ class AppRoute {
   static const String cardPage = 'cardPage';
   static const String moneyTransferPage = 'moneyTransferPage';
   static const String selectCardPage = 'selectCardPage';
-
+  static const String productDetailPage = 'productDetailPage';
   //Responsible
   static const String responsibleHomePage = 'responsible-home-page';
   static const String responsibleStock = 'responsible-stock';

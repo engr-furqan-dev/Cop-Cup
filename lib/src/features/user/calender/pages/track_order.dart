@@ -102,7 +102,7 @@ class _TrackOrderState extends State<TrackOrder> {
                                 ),
                                 width: MediaQuery.of(context).size.width * 0.9,
                                 height:
-                                    MediaQuery.of(context).size.height * 0.6,
+                                    MediaQuery.of(context).size.height * 0.45,
                                 padding: EdgeInsets.all(10),
                                 child: Column(
                                     mainAxisAlignment:
@@ -138,11 +138,11 @@ class _TrackOrderState extends State<TrackOrder> {
                                         child: QrImageView(
                                           data: '1234567890',
                                           version: QrVersions.auto,
-                                          size: 130.0,
+                                          size: 100.0,
                                         ),
                                       ),
                                       SizedBox(
-                                        height: 20,
+                                        height: 10,
                                       ),
                                       Center(
                                         child: Text('HFKHF8458JFKSn',
@@ -150,11 +150,11 @@ class _TrackOrderState extends State<TrackOrder> {
                                                 .titleSmall
                                                 ?.copyWith(
                                                     color: colorScheme(context)
-                                                        .onSurface,
+                                                        .onSurface
+                                                        .withOpacity(.5),
                                                     fontWeight:
                                                         FontWeight.w400)),
                                       ),
-                                      const SizedBox(height: 10),
                                       Center(
                                         child: Text(
                                             'Scan QR Code for withdraw order',
@@ -163,10 +163,10 @@ class _TrackOrderState extends State<TrackOrder> {
                                                 ?.copyWith(
                                                     color: colorScheme(context)
                                                         .onSurface,
+                                                    fontSize: 16,
                                                     fontWeight:
                                                         FontWeight.w700)),
                                       ),
-                                      const SizedBox(height: 20),
                                       Container(
                                         height: 45,
                                         width: double.infinity,
@@ -181,6 +181,7 @@ class _TrackOrderState extends State<TrackOrder> {
                                             padding: const EdgeInsets.all(8.0),
                                             child: Text(
                                               "The QR code is personal.do not share it anyone.sharing this code may resultin unauthorizes to your order",
+                                              textAlign: TextAlign.center,
                                               style: textTheme(context)
                                                   .labelSmall
                                                   ?.copyWith(
@@ -193,6 +194,9 @@ class _TrackOrderState extends State<TrackOrder> {
                                           ),
                                         ),
                                       ),
+                                      SizedBox(
+                                        height: 5,
+                                      )
                                     ]),
                               ),
                             );

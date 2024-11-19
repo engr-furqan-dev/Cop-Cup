@@ -13,6 +13,7 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
 class AddSellerPage extends StatefulWidget {
@@ -231,8 +232,8 @@ class _AddSellerPageState extends State<AddSellerPage> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Center(
-                                    child: Image.asset(
-                                      AppImages.successOtpImage,
+                                    child: Lottie.asset(
+                                      AppLottieImage.lottieCongrats,
                                       height: 142,
                                       width: 139,
                                     ),

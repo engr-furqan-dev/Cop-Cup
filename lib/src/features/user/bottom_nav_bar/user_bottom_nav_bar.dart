@@ -42,8 +42,7 @@ class UserBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cartProvider = Provider.of<CartProvider>(
-        context); // Assuming CartProvider is where cart data is managed
+    final cartProvider = Provider.of<CartProvider>(context);
     final cartItemCount = cartProvider.cartItems
         .fold<int>(0, (sum, item) => sum + item.quantity.value);
 
@@ -147,7 +146,7 @@ class UserBottomNavBar extends StatelessWidget {
 
     return badges.Badge(
       badgeContent: Text(
-        '$cartItemCount',
+        '3',
         style: TextStyle(color: Colors.white, fontSize: 12),
       ),
       position: BadgePosition.topEnd(top: 0, end: 3),
