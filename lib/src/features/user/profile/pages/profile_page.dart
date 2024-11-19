@@ -7,12 +7,14 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/widgets/settings_option.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../seller/setting/provider/seller_setting_provider.dart';
 
 class ProfilePage extends StatelessWidget {
@@ -30,9 +32,15 @@ class ProfilePage extends StatelessWidget {
       }
     }
 
+    Future<void> logoutUser(BuildContext context) async {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      await prefs.clear();
+      context.goNamed(AppRoute.signInPage);
+    }
+
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Profile",
+        title: AppLocalizations.of(context)!.profilePageTitle,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -58,34 +66,12 @@ class ProfilePage extends StatelessWidget {
                             builder: (context, profileImage, child) {
                               return CircleAvatar(
                                 radius: 50,
-                                backgroundImage: profileImage != null
-                                    ? FileImage(profileImage) as ImageProvider
-                                    : NetworkImage(
-                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s'), // Default image URL
+                                backgroundImage: NetworkImage(
+                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s'), // Default image URL
                               );
                             },
                           ),
                         ],
-                      ),
-                    ),
-                    Positioned(
-                      bottom: 0,
-                      right: 0,
-                      child: GestureDetector(
-                        onTap: () {
-                          _pickImage();
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(6),
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                                color: colorScheme(context).primary, width: 4),
-                            borderRadius: BorderRadius.circular(12),
-                            color: colorScheme(context).surface,
-                          ),
-                          child: Icon(Icons.photo_outlined,
-                              color: colorScheme(context).primary, size: 20),
-                        ),
                       ),
                     ),
                   ],
@@ -119,7 +105,7 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  "Edit Profile",
+                  AppLocalizations.of(context)!.editProfileTitle,
                   style: textTheme(context).labelSmall?.copyWith(
                       color: colorScheme(context).surface,
                       fontWeight: FontWeight.w400),
@@ -129,7 +115,7 @@ class ProfilePage extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "General information",
+                  AppLocalizations.of(context)!.generalInformationTitle,
                   style: textTheme(context).headlineSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -142,7 +128,7 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: SettingsOption(
                   imagesvg: AppIcons.profileInActiveIcon,
-                  title: "Edit Profile",
+                  title: AppLocalizations.of(context)!.editProfileTitle,
                   trailing: Icon(
                     Icons.arrow_forward,
                     color: colorScheme(context).primary,
@@ -178,7 +164,7 @@ class ProfilePage extends StatelessWidget {
                         SizedBox(
                           width: 15,
                         ),
-                        Text('Notifications',
+                        Text(AppLocalizations.of(context)!.notificationTitle,
                             style: textTheme(context).bodyMedium?.copyWith(
                                 color: AppColor.appGreyColor,
                                 fontWeight: FontWeight.w600)),
@@ -195,25 +181,27 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
               ),
-              GestureDetector(
-                onTap: () {},
-                child: SettingsOption(
-                  imagesvg: AppIcons.languageXaIcon,
-                  title: "Language",
-                  trailing: Icon(
-                    Icons.arrow_forward,
-                    color: colorScheme(context).primary,
-                    size: 18,
-                  ),
-                ),
-              ),
+              // GestureDetector(
+              //   onTap: () {
+              //     context.pushNamed(AppRoute.chooseLanguagePage);
+              //   },
+              //   child: SettingsOption(
+              //     imagesvg: AppIcons.languageXaIcon,
+              //     title: AppLocalizations.of(context)!.languageOption,
+              //     trailing: Icon(
+              //       Icons.arrow_forward,
+              //       color: colorScheme(context).primary,
+              //       size: 18,
+              //     ),
+              //   ),
+              // ),
               GestureDetector(
                 onTap: () {
                   context.pushNamed(AppRoute.changePasswordPage);
                 },
                 child: SettingsOption(
                   imagesvg: AppIcons.lockIcon,
-                  title: "Change Password",
+                  title: AppLocalizations.of(context)!.changePasswordTitle,
                   trailing: Icon(
                     Icons.arrow_forward,
                     color: colorScheme(context).primary,
@@ -227,7 +215,7 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: SettingsOption(
                   imagesvg: AppIcons.deleteIcon1,
-                  title: "Delete Account",
+                  title: AppLocalizations.of(context)!.deleteAccountOption,
                   trailing: Icon(
                     Icons.arrow_forward,
                     color: colorScheme(context).primary,
@@ -241,7 +229,7 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: SettingsOption(
                   imagesvg: AppIcons.profileInActiveIcon,
-                  title: "Transaction",
+                  title: AppLocalizations.of(context)!.transactionOption,
                   trailing: Icon(
                     Icons.arrow_forward,
                     color: colorScheme(context).primary,
@@ -255,7 +243,7 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: SettingsOption(
                   imagesvg: AppIcons.termsConditionIcon,
-                  title: "Terms & Condition",
+                  title: AppLocalizations.of(context)!.termsConditionOption,
                   trailing: Icon(
                     Icons.arrow_forward,
                     color: colorScheme(context).primary,
@@ -269,7 +257,7 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: SettingsOption(
                   imagesvg: AppIcons.logOutIcon,
-                  title: "Log Out",
+                  title: AppLocalizations.of(context)!.logoutOption,
                   trailing: Icon(
                     Icons.arrow_forward,
                     color: colorScheme(context).primary,
@@ -296,8 +284,8 @@ void _showDeleteBottomSheet(BuildContext context) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Are you sure to delete?',
+            Text(
+              AppLocalizations.of(context)!.deleteConfirmation,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -324,7 +312,7 @@ void _showDeleteBottomSheet(BuildContext context) {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Cancel',
+                        Text(AppLocalizations.of(context)!.cancelButton,
                             style: textTheme(context).titleSmall?.copyWith(
                                 color: colorScheme(context).primary,
                                 fontWeight: FontWeight.w600)),
@@ -359,7 +347,7 @@ void _showDeleteBottomSheet(BuildContext context) {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Yes ',
+                        Text(AppLocalizations.of(context)!.yesButton,
                             style: textTheme(context).titleSmall?.copyWith(
                                 color: colorScheme(context).surface,
                                 fontWeight: FontWeight.w600)),
@@ -386,6 +374,12 @@ void _showDeleteBottomSheet(BuildContext context) {
 }
 
 void _showLogoutBottomSheet(BuildContext context) {
+  Future<void> logoutUser(BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    context.goNamed(AppRoute.signInPage);
+  }
+
   final size = MediaQuery.of(context).size;
   showModalBottomSheet(
     context: context,
@@ -396,8 +390,8 @@ void _showLogoutBottomSheet(BuildContext context) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Are you sure to logout?',
+            Text(
+              AppLocalizations.of(context)!.logoutConfirmation,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -424,7 +418,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Cancel',
+                        Text(AppLocalizations.of(context)!.cancelButton,
                             style: textTheme(context).titleSmall?.copyWith(
                                 color: colorScheme(context).primary,
                                 fontWeight: FontWeight.w600)),
@@ -449,7 +443,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.signInPage);
+                      logoutUser(context);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colorScheme(context).primary,
@@ -461,7 +455,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Yes Logout ',
+                        Text(AppLocalizations.of(context)!.yesLogoutButton,
                             style: textTheme(context).titleSmall?.copyWith(
                                 color: colorScheme(context).surface,
                                 fontWeight: FontWeight.w600)),
@@ -485,64 +479,4 @@ void _showLogoutBottomSheet(BuildContext context) {
       );
     },
   );
-}
-
-class SettingsOption extends StatelessWidget {
-  final String imagesvg;
-  final String title;
-  final Widget trailing;
-
-  const SettingsOption({
-    required this.imagesvg,
-    required this.title,
-    required this.trailing,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10.0),
-      child: Container(
-        height: 60,
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(horizontal: 10.0),
-        decoration: BoxDecoration(
-          color: colorScheme(context).surface,
-          border: Border.all(
-              color: colorScheme(context).onSurface.withOpacity(0.15)),
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: colorScheme(context).onSurface.withOpacity(0.2),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SvgPicture.asset(
-                    imagesvg,
-                    height: 14,
-                    width: 14,
-                    color: colorScheme(context).onSurface,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: 15),
-            Expanded(
-              child: Text(
-                title,
-                style: textTheme(context).bodyLarge?.copyWith(
-                    color: colorScheme(context).onSurface.withOpacity(0.7),
-                    fontWeight: FontWeight.w700),
-              ),
-            ),
-            trailing,
-          ],
-        ),
-      ),
-    );
-  }
 }

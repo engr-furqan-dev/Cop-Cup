@@ -11,12 +11,19 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ResponsibleSignInPage extends StatelessWidget {
   ResponsibleSignInPage({super.key});
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+
+  Future<void> saveResponsibleLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', 'Responsible');
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -188,6 +195,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                 height: 55,
                 onPressed: () {
                   if (_formkey.currentState!.validate()) {
+                    saveResponsibleLoginState();
                     context.pushNamed(AppRoute.responsibleBottomBar);
                   }
                 },

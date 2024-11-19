@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ContactUsPage extends StatelessWidget {
   const ContactUsPage({super.key});
@@ -21,7 +21,7 @@ class ContactUsPage extends StatelessWidget {
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
         appBar: CustomAppBar(
-          title: "Contact Us",
+          title: AppLocalizations.of(context)!.contactUsTitle,
           onLeadingPressed: () {
             context.pop();
           },
@@ -78,7 +78,7 @@ class ContactUsPage extends StatelessWidget {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Enter here name',
+                  hint: AppLocalizations.of(context)!.nameHint,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.name,
                   borderRadius: 12,
@@ -100,7 +100,7 @@ class ContactUsPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    "Email",
+                    AppLocalizations.of(context)!.emailHint,
                     style: textTheme(context).titleSmall?.copyWith(
                         color: colorScheme(context).onSurface,
                         fontWeight: FontWeight.w500),
@@ -110,7 +110,7 @@ class ContactUsPage extends StatelessWidget {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Enter here email',
+                  hint: AppLocalizations.of(context)!.emailHint,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.email,
                   borderRadius: 12,
@@ -132,7 +132,7 @@ class ContactUsPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    "Message",
+                    AppLocalizations.of(context)!.messageFieldLabel,
                     style: textTheme(context).titleSmall?.copyWith(
                         color: colorScheme(context).onSurface,
                         fontWeight: FontWeight.w500),
@@ -142,7 +142,7 @@ class ContactUsPage extends StatelessWidget {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Enter here message...',
+                  hint: AppLocalizations.of(context)!.enter_message_hint,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Message'),
@@ -166,7 +166,7 @@ class ContactUsPage extends StatelessWidget {
                 CustomButton(
                   iconColor: colorScheme(context).primary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Submit',
+                  text: AppLocalizations.of(context)!.submitButton,
                   backgroundColor: colorScheme(context).primary,
                   onPressed: () {
                     if (_formKey.currentState?.validate() ?? false) {

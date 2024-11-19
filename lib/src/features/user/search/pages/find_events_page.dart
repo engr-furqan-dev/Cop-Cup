@@ -7,8 +7,8 @@ import 'package:flutter_application_copcup/src/features/user/search/models/event
 import 'package:flutter_application_copcup/src/features/user/search/widgets/search_event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/section_header.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../models/event.dart';
 
 class FindEventsPage extends StatefulWidget {
@@ -124,7 +124,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Find Events",
+        title: AppLocalizations.of(context)!.findEventsTitle,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -137,7 +137,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SectionHeader(
-                    title: "Around Me",
+                    title: AppLocalizations.of(context)!.aroundMeSectionTitle,
                   ),
                   Container(
                     height: 37,
@@ -214,13 +214,13 @@ class _FindEventsPageState extends State<FindEventsPage> {
               ),
               SizedBox(height: 20),
               SectionHeader(
-                title: "Most popular",
+                title: AppLocalizations.of(context)!.mostPopularSectionTitle,
               ),
               SizedBox(height: 10),
               buildEventList(eventsModel.popularEvents, context),
               SizedBox(height: 20),
               SectionHeader(
-                title: "Last Orders",
+                title: AppLocalizations.of(context)!.lastOrdersSectionTitle,
               ),
               SizedBox(height: 10),
               ValueListenableBuilder<List<Event>>(
@@ -264,7 +264,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
             child: TextField(
               controller: searchController,
               decoration: InputDecoration(
-                hintText: 'Search for...',
+                hintText:AppLocalizations.of(context)!.searchBarHint,
                 hintStyle: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface.withOpacity(0.3),
                       fontWeight: FontWeight.w700,
@@ -297,7 +297,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
     if (events.isEmpty) {
       return Center(
         child: Text(
-          'No events found.',
+          AppLocalizations.of(context)!.noEventsFoundMessage,
           style: textTheme(context).bodyLarge?.copyWith(
                 color: colorScheme(context).onSurface.withOpacity(0.6),
               ),

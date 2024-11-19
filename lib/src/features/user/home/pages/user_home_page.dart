@@ -10,12 +10,11 @@ import 'package:flutter_application_copcup/src/features/user/home/widgets/catago
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-
+import 'package:flutter_launcher_icons/xml_templates.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
-
 import '../../search/models/event.dart';
 
 class UserHomePage extends StatelessWidget {
@@ -182,7 +181,7 @@ class UserHomePage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Events Categories',
+                  Text(AppLocalizations.of(context)!.eventsCategoriesTitle,
                       style: textTheme(context).titleMedium?.copyWith(
                           color:
                               colorScheme(context).onSurface.withOpacity(0.9),
@@ -198,7 +197,7 @@ class UserHomePage extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'SEE ALL',
+                          AppLocalizations.of(context)!.seeAllButton,
                           style: textTheme(context).labelMedium?.copyWith(
                               color: colorScheme(context).primary,
                               fontWeight: FontWeight.w800),
@@ -237,7 +236,7 @@ class UserHomePage extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Events for you',
+                  Text(AppLocalizations.of(context)!.eventsForYouTitle,
                       style: textTheme(context).titleMedium?.copyWith(
                           color:
                               colorScheme(context).onSurface.withOpacity(0.9),
@@ -251,7 +250,7 @@ class UserHomePage extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'SEE ALL',
+                          AppLocalizations.of(context)!.seeAllButton,
                           style: textTheme(context).labelMedium?.copyWith(
                               color: colorScheme(context).primary,
                               fontWeight: FontWeight.w800),

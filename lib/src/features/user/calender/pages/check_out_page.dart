@@ -36,7 +36,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
           'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
       price: '\$12.99',
       itemCode: 'UK9',
-      quantity: 3,
+      quantity: ValueNotifier<int>(3),
     ),
     CartItem(
       title: 'BBQ Chicken',
@@ -45,7 +45,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
           'https://www.skinnytaste.com/wp-content/uploads/2023/07/BBQ-Chicken-8.jpg',
       price: '\$15.50',
       itemCode: 'UK10',
-      quantity: 2,
+      quantity: ValueNotifier<int>(2),
     ),
   ];
   @override

@@ -4,13 +4,14 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Notification",
+        title: AppLocalizations.of(context)!.notificationTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -23,7 +24,7 @@ class NotificationPage extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Today",
+                  AppLocalizations.of(context)!.todayLabel,
                   style: textTheme(context).headlineSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -51,7 +52,7 @@ class NotificationPage extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  "Yesterday",
+                  AppLocalizations.of(context)!.yesterdayLabel,
                   style: textTheme(context).headlineSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),

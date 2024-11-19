@@ -4,13 +4,14 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FavoritesEventsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Favorites Events",
+        title: AppLocalizations.of(context)!.favoritesEventsTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -22,7 +23,7 @@ class FavoritesEventsPage extends StatelessWidget {
           children: [
             const SizedBox(height: 16),
             Text(
-              "It's time to buy your favorite dish.",
+              AppLocalizations.of(context)!.favoriteEventsSubtitle,
               style: textTheme(context).headlineSmall?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.4),
                   fontWeight: FontWeight.w500),

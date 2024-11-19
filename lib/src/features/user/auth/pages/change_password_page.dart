@@ -12,7 +12,9 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ChangePasswordPage extends StatelessWidget {
   const ChangePasswordPage({super.key});
@@ -24,7 +26,7 @@ class ChangePasswordPage extends StatelessWidget {
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Change Password",
+        title: AppLocalizations.of(context)!.changePasswordTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -36,7 +38,7 @@ class ChangePasswordPage extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              "Old Password",
+              AppLocalizations.of(context)!.oldPasswordLabel,
               style: textTheme(context).titleSmall?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w500),
@@ -48,7 +50,7 @@ class ChangePasswordPage extends StatelessWidget {
               builder: (context, visibilityProvider, child) {
                 return CustomTextFormField(
                   obscureText: visibilityProvider.isOldPasswordObscured,
-                  hint: 'Old Password',
+                  hint: AppLocalizations.of(context)!.oldPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.password,
                   borderRadius: 12,
@@ -98,7 +100,7 @@ class ChangePasswordPage extends StatelessWidget {
               height: 30,
             ),
             Text(
-              "New Password",
+              AppLocalizations.of(context)!.newPasswordLabel,
               style: textTheme(context).titleSmall?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w500),
@@ -110,7 +112,7 @@ class ChangePasswordPage extends StatelessWidget {
               builder: (context, visibilityProvider, child) {
                 return CustomTextFormField(
                   obscureText: visibilityProvider.isNewPasswordObscured,
-                  hint: 'New Password',
+                  hint: AppLocalizations.of(context)!.newPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.password,
                   borderRadius: 12,
@@ -160,7 +162,7 @@ class ChangePasswordPage extends StatelessWidget {
               height: 30,
             ),
             Text(
-              "Re-enter Password",
+              AppLocalizations.of(context)!.confirmPasswordLabel,
               style: textTheme(context).titleSmall?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w500),
@@ -172,7 +174,7 @@ class ChangePasswordPage extends StatelessWidget {
               builder: (context, visibilityProvider, child) {
                 return CustomTextFormField(
                   obscureText: visibilityProvider.isConfirmPasswordObscured,
-                  hint: 'Confirm Password',
+                  hint: AppLocalizations.of(context)!.confirmPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.password,
                   borderRadius: 12,
@@ -222,7 +224,7 @@ class ChangePasswordPage extends StatelessWidget {
             CustomButton(
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,
-              text: 'Change Password',
+              text: AppLocalizations.of(context)!.changePasswordButton,
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
                 if (_formKey.currentState?.validate() ?? false) {
@@ -241,14 +243,15 @@ class ChangePasswordPage extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Center(
-                                child: Image.asset(
-                                  AppImages.successOtpImage,
+                                child: Lottie.asset(
+                                  AppLottieImage.lottieCongrats,
                                   height: 142,
                                   width: 139,
                                 ),
                               ),
                               Text(
-                                "Congratulations",
+                                AppLocalizations.of(context)!
+                                    .congratulationsText,
                                 style: textTheme(context).titleLarge?.copyWith(
                                       color: colorScheme(context)
                                           .onSurface
@@ -259,7 +262,8 @@ class ChangePasswordPage extends StatelessWidget {
                               ),
                               SizedBox(height: 20),
                               Text(
-                                "Your Account is Ready to Use. You will be",
+                                AppLocalizations.of(context)!
+                                    .accountReadyMessage,
                                 style: textTheme(context).bodyMedium?.copyWith(
                                       color: colorScheme(context)
                                           .onSurface
@@ -268,7 +272,7 @@ class ChangePasswordPage extends StatelessWidget {
                                     ),
                               ),
                               Text(
-                                "redirected to the Home Page in a Few",
+                                AppLocalizations.of(context)!.redirectedText,
                                 style: textTheme(context).bodyMedium?.copyWith(
                                       color: colorScheme(context)
                                           .onSurface
@@ -277,7 +281,7 @@ class ChangePasswordPage extends StatelessWidget {
                                     ),
                               ),
                               Text(
-                                " Seconds.",
+                                AppLocalizations.of(context)!.secondsText,
                                 style: textTheme(context).bodyMedium?.copyWith(
                                       color: colorScheme(context)
                                           .onSurface
@@ -299,7 +303,7 @@ class ChangePasswordPage extends StatelessWidget {
                     },
                   );
 
-                  Future.delayed(Duration(seconds: 4), () {
+                  Future.delayed(Duration(seconds: 6), () {
                     context.pop(context);
                     context.pushReplacementNamed(AppRoute.signInPage);
                   });

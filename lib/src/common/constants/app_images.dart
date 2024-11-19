@@ -76,6 +76,7 @@ class AppImages {
   static const String responsibleImage = 'assets/images/responsible.jpg';
   static const String moreImage = 'assets/images/more.png';
   static const String sellerAvatar = 'assets/images/seller_bg.png';
+  static const String appLogoImageLargen = 'assets/images/app_logo_largen.png';
 }
 
 class AppIcons {
@@ -180,8 +181,9 @@ class AppIcons {
   static const String circleQuestionIcon =
       'assets/icons/circle_question_icon.svg';
   static const String boxIcon = 'assets/icons/box_icon.svg';
+  static const String shoppingCartIcon = 'assets/icons/shopping_cart_icon.svg';
+}
 
-  //
-
-  // static String  french = 'assets/icons/french.svg';
+class AppLottieImage {
+  static const String lottieCongrats = 'assets/lottie/congrats.json';
 }

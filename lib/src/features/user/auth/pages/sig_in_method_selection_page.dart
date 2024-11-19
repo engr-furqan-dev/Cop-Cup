@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 
@@ -13,62 +14,55 @@ class SigInMethodSelectionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+
     return Scaffold(
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
               child: Text(
-                "Let’s Get Started",
+                'Let’s Get Started',
+                textAlign: TextAlign.center,
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
-                    fontSize: 24,
+                    fontSize: size.width * 0.06,
                     fontWeight: FontWeight.w600),
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             Center(
               child: Text(
-                "Let’s dive into your account!",
+                'Let’s dive into your account!',
+                textAlign: TextAlign.center,
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w500),
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 20),
             Center(
               child: Image.asset(
                 AppImages.vectorImage,
-                height: size.height * 0.4,
+                height: size.height * 0.3,
                 width: size.width * 0.6,
+                fit: BoxFit.contain,
               ),
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 20),
             CustomSigInButton(
               svgIconPath: AppIcons.googleIcon,
               text: 'Continue with Google',
               onPressed: () {},
             ),
-            const SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             CustomSigInButton(
               svgIconPath: AppIcons.appleIcon,
               text: 'Continue with Apple',
               onPressed: () {},
             ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
             CustomButton(
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,
@@ -78,15 +72,71 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 context.pushNamed(AppRoute.signUpPage);
               },
             ),
-            SizedBox(
-              height: 10,
-            ),
+            const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               height: size.height * 0.08,
               child: ElevatedButton(
                 onPressed: () {
-                  context.pushNamed(AppRoute.signInPage);
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (context) => Container(
+                      height: MediaQuery.of(context).size.height * 0.5,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                          color: colorScheme(context).surface,
+                          borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(30))),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              'Choose Account Type',
+                              style:
+                                  textTheme(context).headlineMedium?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                            ),
+                            SizedBox(
+                              height: 20,
+                            ),
+                            selectedRoleBottomSheet(
+                                context: context,
+                                text: 'User',
+                                onTap: () {
+                                  context.pushNamed(AppRoute.signInPage);
+                                }),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            selectedRoleBottomSheet(
+                                context: context,
+                                text: 'Seller',
+                                onTap: () {
+                                  context.pushNamed(AppRoute.sellerSignIn);
+                                }),
+                            SizedBox(
+                              height: 15,
+                            ),
+                            selectedRoleBottomSheet(
+                                context: context,
+                                text: 'Responsible',
+                                onTap: () {
+                                  context.pushNamed(
+                                      AppRoute.responsiblesignInPage);
+                                }),
+                            SizedBox(
+                              height: 15,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: colorScheme(context).surface,
@@ -98,13 +148,13 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const SizedBox(
-                      width: 40,
+                    const SizedBox(width: 40),
+                    Text(
+                      'Login',
+                      style: textTheme(context).titleMedium?.copyWith(
+                          color: colorScheme(context).primary,
+                          fontWeight: FontWeight.w600),
                     ),
-                    Text('Login',
-                        style: textTheme(context).titleMedium?.copyWith(
-                            color: colorScheme(context).primary,
-                            fontWeight: FontWeight.w600)),
                     CircleAvatar(
                       radius: 22,
                       backgroundColor: colorScheme(context).primary,
@@ -118,9 +168,44 @@ class SigInMethodSelectionPage extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(
-              height: 20,
+            const SizedBox(height: 20),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget selectedRoleBottomSheet(
+      {required BuildContext context,
+      required String text,
+      required void Function()? onTap}) {
+    return CustomContainer(
+      onTap: onTap,
+      borderRadius: 15,
+      padding: EdgeInsets.symmetric(vertical: 10),
+      color: colorScheme(context).surface,
+      boxShadow: [
+        BoxShadow(
+            offset: Offset(0, 4),
+            blurRadius: 25,
+            color: colorScheme(context).onSurface.withOpacity(.10))
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        child: Row(
+          children: [
+            Text(
+              text,
+              style: textTheme(context)
+                  .headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
             ),
+            Spacer(),
+            Icon(
+              Icons.arrow_forward_ios_outlined,
+              color: colorScheme(context).onSurface.withOpacity(.4),
+              size: 20,
+            )
           ],
         ),
       ),

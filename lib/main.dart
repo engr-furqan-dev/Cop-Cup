@@ -1,8 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/firebase_options.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
@@ -17,8 +19,10 @@ import 'package:flutter_application_copcup/src/features/seller/home/provider/sel
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/provider/forgot_password_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
@@ -26,6 +30,8 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -35,77 +41,84 @@ Future<void> main() async {
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => RoleProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => LanguageProvider(),
-        ),
-        ChangeNotifierProvider(create: (_) => SellerAuthProvider()),
-        ChangeNotifierProvider(
-          create: (_) => PasswordVisibilityProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => CheckboxProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => CountryPickerProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => NavigationProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => CategoryProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => SellerHomeProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => FavoritesProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => SellerOrderProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => ResponsibleTransferProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => PaymentMethodProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => SellerSettingProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => PaymentProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => SellerOrderProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => ResponsibleOrderProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => FavoritesProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => ResponsibleHomeProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => RefundProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => BankSelectionProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (_) => SimSelectionProvider(),
-        ),
-      ],
-      child: MyApp(),
-    ),
-  );
+  runApp(MultiProvider(
+    providers: [
+      ChangeNotifierProvider(
+        create: (_) => RoleProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => LanguageProvider(),
+      ),
+      ChangeNotifierProvider(create: (_) => SellerAuthProvider()),
+      ChangeNotifierProvider(
+        create: (_) => PasswordVisibilityProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CheckboxProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CountryPickerProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => NavigationProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CategoryProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SellerHomeProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => FavoritesProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SellerOrderProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ResponsibleTransferProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => PaymentMethodProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SellerSettingProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => PaymentProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SellerOrderProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ResponsibleOrderProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => FavoritesProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ResponsibleHomeProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => RefundProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => BankSelectionProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SimSelectionProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => AppLanguageNotifier(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ForgotPasswordProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CartProvider(),
+      ),
+    ],
+    child: MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -113,6 +126,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final appLocale = Provider.of<AppLanguageNotifier>(context).locale;
     return GlobalLoaderOverlay(
       child: SafeArea(
         child: MaterialApp.router(
@@ -123,6 +137,21 @@ class MyApp extends StatelessWidget {
           routerDelegate: MyAppRouter.router.routerDelegate,
           routeInformationParser: MyAppRouter.router.routeInformationParser,
           routeInformationProvider: MyAppRouter.router.routeInformationProvider,
+          locale: appLocale,
+          supportedLocales: const [
+            Locale(
+              'en',
+            ),
+            Locale(
+              'fr',
+            ),
+          ],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
         ),
       ),
     );
