@@ -6,7 +6,6 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/review_bottom_sheet.dart';
-
 import 'package:go_router/go_router.dart';
 
 class AllOrdersPage extends StatefulWidget {
@@ -105,12 +104,12 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                   child: Image.network(
                                     'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
                                     width: 95,
-                                    height: 75,
+                                    height: 89,
                                     fit: BoxFit.cover,
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 5),
+                              const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
                                   children: [
@@ -146,21 +145,13 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                     ),
                                     Row(
                                       children: [
-                                        CustomContainer(
-                                            borderRadius: 100,
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 8, vertical: 4),
-                                            color: colorScheme(context)
-                                                .primary
-                                                .withOpacity(0.3),
-                                            child: Text('Variations: Spicy',
-                                                style: textTheme(context)
-                                                    .bodySmall
-                                                    ?.copyWith(
-                                                        color:
-                                                            colorScheme(context)
-                                                                .primary,
-                                                        fontSize: 10))),
+                                        Text('Variations: Spicy',
+                                            style: textTheme(context)
+                                                .bodySmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .primary,
+                                                    fontSize: 10)),
                                       ],
                                     ),
                                     SizedBox(
@@ -413,6 +404,27 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                                               ],
                                             ),
                                           ),
+                                          CustomContainer(
+                                            color: colorScheme(context).surface,
+                                            borderRadius: 100,
+                                            height: 23,
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 5),
+                                            borderColor:
+                                                colorScheme(context).secondary,
+                                            child: Center(
+                                              child: Text(
+                                                'Order Again',
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                        fontSize: 8,
+                                                        color:
+                                                            colorScheme(context)
+                                                                .secondary),
+                                              ),
+                                            ),
+                                          ),
                                           Column(
                                             children: [
                                               Image.asset(
@@ -442,7 +454,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                       itemBuilder: (context, index) {
                         return Container(
                           margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.all(12),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),

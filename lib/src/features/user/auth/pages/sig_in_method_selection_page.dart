@@ -182,13 +182,13 @@ class SigInMethodSelectionPage extends StatelessWidget {
     return CustomContainer(
       onTap: onTap,
       borderRadius: 15,
-      padding: EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: 20),
       color: colorScheme(context).surface,
       boxShadow: [
         BoxShadow(
             offset: Offset(0, 4),
             blurRadius: 25,
-            color: colorScheme(context).onSurface.withOpacity(.10))
+            color: colorScheme(context).onSurface.withOpacity(0.1))
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
