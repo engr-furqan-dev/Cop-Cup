@@ -13,6 +13,7 @@ class AppColor {
   static Color settingIconColor = const Color(0xffe7e7e7);
   static Color textFieldHintColor = const Color(0xffE4E4E4);
   static Color greenish = const Color(0xff10B981);
+  static Color purpleShade = const Color(0xffc7bfe1);
 
   static Color orderBarColor = const Color(0xfff4f4f4);
   static Color lightOrange = const Color(0xffE95322);

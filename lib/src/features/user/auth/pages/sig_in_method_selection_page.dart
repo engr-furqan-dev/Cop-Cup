@@ -3,6 +3,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 
@@ -108,7 +109,11 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'User',
                                 onTap: () {
-                                  context.pushNamed(AppRoute.signInPage);
+                                  final userProfile = UserProfile;
+                                  context.pushNamed(
+                                    AppRoute.signInPage,
+                                    
+                                  );
                                 }),
                             SizedBox(
                               height: 15,
@@ -182,13 +187,13 @@ class SigInMethodSelectionPage extends StatelessWidget {
     return CustomContainer(
       onTap: onTap,
       borderRadius: 15,
-      padding: EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: 20),
       color: colorScheme(context).surface,
       boxShadow: [
         BoxShadow(
             offset: Offset(0, 4),
             blurRadius: 25,
-            color: colorScheme(context).onSurface.withOpacity(.10))
+            color: colorScheme(context).onSurface.withOpacity(0.1))
       ],
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),

@@ -1,0 +1,207 @@
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/models/user_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
+import 'package:otp_text_field/otp_field.dart';
+import 'package:otp_text_field/style.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+class OtpVerifyWithEmailPage extends StatefulWidget {
+  final String email;
+  final UserProfile userProfile;
+
+  const OtpVerifyWithEmailPage({
+    required this.userProfile,
+    Key? key,
+    required this.email,
+  }) : super(key: key);
+
+  @override
+  State<OtpVerifyWithEmailPage> createState() => _OtpVerifyWithEmailPageState();
+}
+
+class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
+  final OtpFieldController otpFieldController = OtpFieldController();
+  final SignUpController signupController = SignUpController();
+  String otpCode = "";
+  @override
+  void initState() {
+    log("${widget.email}");
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(
+        title: AppLocalizations.of(context)!.otpVerificationTitle,
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.otpVerificationInstruction,
+              style: textTheme(context).bodyLarge?.copyWith(
+                  color: colorScheme(context).onSurface.withOpacity(0.6),
+                  fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 100),
+            OTPTextField(
+              controller: otpFieldController,
+              length: 6,
+              width: MediaQuery.of(context).size.width,
+              fieldWidth: 45,
+              outlineBorderRadius: 12,
+              spaceBetween: 6,
+              contentPadding: const EdgeInsets.symmetric(vertical: 13),
+              style: const TextStyle(fontSize: 17),
+              textFieldAlignment: MainAxisAlignment.spaceEvenly,
+              fieldStyle: FieldStyle.box,
+              obscureText: false,
+              onChanged: (pin) {
+                otpCode = pin;
+                log("Current PIN: $pin");
+              },
+              onCompleted: (pin) {
+                otpCode = pin;
+                log("OTP Entered: $pin");
+              },
+            ),
+            const SizedBox(height: 120),
+            CustomButton(
+              iconColor: colorScheme(context).primary,
+              arrowCircleColor: colorScheme(context).surface,
+              text: AppLocalizations.of(context)!.verifyButtonText,
+              backgroundColor: colorScheme(context).primary,
+              onPressed: () {
+                if (otpCode.length == 6) {
+                  signupController.verifyOtp(
+                      password: 'Zargul@123',
+                      user: widget.userProfile,
+                      email: widget.email,
+                      onSuccess: (message) {
+                        log("Sucess$message");
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return Dialog(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20.0),
+                              ),
+                              child: Container(
+                                height: 380,
+                                width: 320,
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Center(
+                                      child: Lottie.asset(
+                                        AppLottieImage.lottieCongrats,
+                                        height: 142,
+                                        width: 139,
+                                      ),
+                                    ),
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .congratulationsText,
+                                      style: textTheme(context)
+                                          .titleLarge
+                                          ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.8),
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                    SizedBox(height: 20),
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .accountReadyMessage,
+                                      style: textTheme(context)
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.7),
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
+                                    Text(
+                                      AppLocalizations.of(context)!
+                                          .redirectedText,
+                                      style: textTheme(context)
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.7),
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
+                                    Text(
+                                      AppLocalizations.of(context)!.secondsText,
+                                      style: textTheme(context)
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.7),
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                    ),
+                                    SizedBox(height: 20),
+                                    SpinKitFadingCircle(
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.6),
+                                      size: 50.0,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        );
+
+                        Future.delayed(Duration(seconds: 6), () {
+                          context.pop(context);
+                          context
+                              .pushReplacementNamed(AppRoute.userBottomNavBar);
+                        });
+                      },
+                      onError: (error) {
+                        log("Error$error");
+                      },
+                      context: context,
+                      otpCode: otpCode);
+                } else {
+                  log("Invalid OTP: Please enter a valid 6-digit OTP.");
+                  showSnackbar(
+                      message: "Please enter a valid 6-digit OTP.",
+                      isError: true);
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

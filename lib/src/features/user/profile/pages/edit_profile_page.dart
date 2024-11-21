@@ -3,15 +3,15 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/utils/image_picker_dialog.dart';
+
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/pages/image_crop_page.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/widgets/image_crop_sheet.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
@@ -28,34 +28,72 @@ class _EditProfilePageState extends State<EditProfilePage> {
   final name = TextEditingController();
   final email = TextEditingController();
   final ImagePicker _picker = ImagePicker();
-  XFile? _selectedImage;
+  File? _selectedImage;
+
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   Future<void> _showImagePickerDialog() async {
     showDialog(
       context: context,
-      builder: (context) => ImagePickerDialog(
-        onCameraTap: () async {
-          final pickedFile =
-              await _picker.pickImage(source: ImageSource.camera);
-          if (pickedFile != null) {
-            setState(() {
-              _selectedImage = pickedFile;
-            });
-          }
-          Navigator.pop(context);
-        },
-        onGalleryTap: () async {
-          final pickedFile =
-              await _picker.pickImage(source: ImageSource.gallery);
-          if (pickedFile != null) {
-            setState(() {
-              _selectedImage = pickedFile;
-            });
-          }
-          Navigator.pop(context);
-        },
+      builder: (context) => AlertDialog(
+        title: const Text("Select Image"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text("Take Photo"),
+              onTap: () async {
+                final pickedFile = await _picker.pickImage(
+                  source: ImageSource.camera,
+                );
+                if (pickedFile != null) {
+                  await _cropImage(File(pickedFile.path));
+                }
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo),
+              title: const Text("Choose from Gallery"),
+              onTap: () async {
+                final pickedFile = await _picker.pickImage(
+                  source: ImageSource.gallery,
+                );
+                if (pickedFile != null) {
+                  await _cropImage(File(pickedFile.path));
+                }
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
       ),
     );
+  }
+
+  Future<void> _cropImage(File imageFile) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imageFile.path,
+      compressFormat: ImageCompressFormat.jpg,
+      compressQuality: 100,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Theme.of(context).primaryColor,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.square,
+          lockAspectRatio: true,
+        ),
+        IOSUiSettings(
+          title: 'Crop Image',
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      setState(() {
+        _selectedImage = File(croppedFile.path);
+      });
+    }
   }
 
   @override
@@ -95,7 +133,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   ? NetworkImage(
                                       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
                                     )
-                                  : FileImage(File(_selectedImage!.path)),
+                                  : FileImage(_selectedImage!) as ImageProvider,
                             ),
                           ],
                         ),
@@ -105,7 +143,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                         right: 0,
                         child: GestureDetector(
                           onTap: () {
-                            ImageCropperBottomSheet(context).showBottomSheet();
+                            _showImagePickerDialog();
                           },
                           child: Container(
                             padding: EdgeInsets.all(6),

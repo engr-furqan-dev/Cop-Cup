@@ -36,7 +36,7 @@ class _ChatScreenState extends State<ResponsibleChatPage> {
             },
             child: Container(
               decoration: BoxDecoration(
-                  color: colorScheme(context).primary,
+                  color: colorScheme(context).secondary,
                   borderRadius: BorderRadius.circular(20)),
               child: Padding(
                 padding: const EdgeInsets.all(8.0),

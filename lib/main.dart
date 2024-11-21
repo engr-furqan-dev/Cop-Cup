@@ -1,9 +1,10 @@
 import 'package:firebase_core/firebase_core.dart';
-
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/firebase_options.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
@@ -21,6 +22,7 @@ import 'package:flutter_application_copcup/src/features/seller/setting/provider/
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/forgot_password_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
@@ -40,7 +42,9 @@ Future<void> main() async {
   );
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
+  LocalNotificationService.initialize();
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(
@@ -52,6 +56,9 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (_) => SellerAuthProvider()),
       ChangeNotifierProvider(
         create: (_) => PasswordVisibilityProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SignUpController(),
       ),
       ChangeNotifierProvider(
         create: (_) => CheckboxProvider(),
@@ -119,6 +126,11 @@ Future<void> main() async {
     ],
     child: MyApp(),
   ));
+}
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  print("Handling a background message: ${message.messageId}");
 }
 
 class MyApp extends StatelessWidget {

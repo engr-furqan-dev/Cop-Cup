@@ -186,4 +186,5 @@ class AppIcons {
 
 class AppLottieImage {
   static const String lottieCongrats = 'assets/lottie/congrats.json';
+  static const String scanLottie = 'assets/lottie/scan.json';
 }

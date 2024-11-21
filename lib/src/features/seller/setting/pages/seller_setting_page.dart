@@ -35,7 +35,6 @@ class SellerSettingPage extends StatelessWidget {
                     children: [
                       CustomContainer(
                         height: m.height * 0.75,
-                        // padding: EdgeInsets.symmetric(vertical: 5.0),
                         width: m.width * 0.9,
                         borderRadius: 16,
                         borderColor: colorScheme(context).secondary,
