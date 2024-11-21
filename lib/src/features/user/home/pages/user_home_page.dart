@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
 
 import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
 
@@ -17,8 +18,24 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../search/models/event.dart';
 
-class UserHomePage extends StatelessWidget {
+class UserHomePage extends StatefulWidget {
   const UserHomePage({super.key});
+
+  @override
+  State<UserHomePage> createState() => _UserHomePageState();
+}
+
+class _UserHomePageState extends State<UserHomePage> {
+  getEventsCategory() async {
+    final provider = Provider.of<EventCategoryController>(context);
+    await provider.getCategoryList();
+  }
+
+  @override
+  void initState() {
+    getEventsCategory();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -210,25 +227,77 @@ class UserHomePage extends StatelessWidget {
                 ],
               ),
             ),
-            Container(
-              height: 110,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                itemCount: categories.length,
-                itemBuilder: (context, index) {
-                  final category = categories[index];
-                  final isSelected =
-                      categoryProvider.selectedCategory == category.label;
-
-                  return CategoryItem(
-                    category: category,
-                    isSelected: isSelected,
-                    onTap: () {
-                      categoryProvider.selectCategory(category.label);
-                    },
-                  );
-                },
+            Consumer<EventCategoryController>(
+              builder: (context, provider, child) => Container(
+                height: 110,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  itemCount: provider.eventCategoryList.length,
+                  itemBuilder: (context, index) {
+                    print(provider.eventCategoryList);
+                    // final category = categories[index];
+                    // final isSelected =
+                    //     categoryProvider.selectedCategory == category.label;
+                    final category = provider.eventCategoryList[index];
+                    final isSelected = categoryProvider.selectedCategory ==
+                        category.categoryName;
+                    // return CategoryItem(
+                    //   category: category,
+                    //   isSelected: isSelected,
+                    //   onTap: () {
+                    //     categoryProvider.selectCategory(category.categoryName!);
+                    //   },
+                    // );
+                    return GestureDetector(
+                      onTap: () {
+                        categoryProvider.selectCategory(category.categoryName!);
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        child: Column(
+                          children: [
+                            Container(
+                              height: 60,
+                              width: 70,
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? Theme.of(context).colorScheme.primary
+                                    : Theme.of(context).colorScheme.surface,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: isSelected
+                                      ? Theme.of(context).colorScheme.primary
+                                      : Theme.of(context)
+                                          .colorScheme
+                                          .onSurface
+                                          .withOpacity(0.5),
+                                ),
+                              ),
+                              child: Center(
+                                child: Image.asset(
+                                  category.image!,
+                                  height: 26,
+                                  width: 26,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              category.categoryName!,
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
               ),
             ),
             Padding(

@@ -57,6 +57,8 @@ class SignUpRepositary {
         'email': userprofile.email,
         'userprofile': userprofile,
         'name': userprofile.name,
+        'sur_name': userprofile.name,
+        'contact_number': userprofile.phonenumber,
       };
 
       final response = await _apiHelper.postRequest(
