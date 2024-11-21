@@ -3,16 +3,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lottie/lottie.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -21,6 +19,7 @@ class ChangePasswordPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final signupcontroller = SignUpController();
     final visibilityProvider =
         Provider.of<PasswordVisibilityProvider>(context, listen: false);
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
@@ -228,85 +227,8 @@ class ChangePasswordPage extends StatelessWidget {
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
                 if (_formKey.currentState?.validate() ?? false) {
-                  showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return Dialog(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                        ),
-                        child: Container(
-                          height: 380,
-                          width: 320,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Center(
-                                child: Lottie.asset(
-                                  AppLottieImage.lottieCongrats,
-                                  height: 142,
-                                  width: 139,
-                                ),
-                              ),
-                              Text(
-                                AppLocalizations.of(context)!
-                                    .congratulationsText,
-                                style: textTheme(context).titleLarge?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.8),
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
-                              SizedBox(height: 20),
-                              Text(
-                                AppLocalizations.of(context)!
-                                    .accountReadyMessage,
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              Text(
-                                AppLocalizations.of(context)!.redirectedText,
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              Text(
-                                AppLocalizations.of(context)!.secondsText,
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              SizedBox(height: 20),
-                              SpinKitFadingCircle(
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.6),
-                                size: 50.0,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  );
-
-                  Future.delayed(Duration(seconds: 6), () {
-                    context.pop(context);
-                    context.pushReplacementNamed(AppRoute.signInPage);
-                  });
+                  final overlay = context.loaderOverlay;
+                  overlay.show();
                 }
               },
             ),

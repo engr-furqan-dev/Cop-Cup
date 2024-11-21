@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
+
 import 'package:image_picker/image_picker.dart';
 
 class SignUpController extends ChangeNotifier {
@@ -81,8 +82,54 @@ class SignUpController extends ChangeNotifier {
     }
   }
 
+  Future<void> getFCMToken() async {
+    _fcmToken = await FirebaseMessaging.instance.getToken();
+  }
+
+  bool _rememberMe = false;
+
+  bool get rememberMe => _rememberMe;
+
+  void toggleRememberMe() {
+    _rememberMe = !_rememberMe;
+    notifyListeners();
+  }
+
+  Future<void> loginUser({
+    required String email,
+    required String password,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+  }) async {
+    try {
+      _isLoading = true;
+      notifyListeners();
+      getFCMToken();
+      log('Logging in user: $email');
+
+      bool isLogin = await _repository.loginUser(
+        email: email,
+        password: password,
+        fcmToken: _fcmToken ?? '',
+      );
+
+      if (isLogin) {
+        onSuccess('Login Successful!');
+      } else {
+        onError(
+            'Failed to login. Please check your credentials and try again.');
+      }
+    } catch (e) {
+      log('Error during login: $e');
+      onError('An error occurred: ${e.toString()}');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   Future<void> registerUser(
-      {required UserProfile user,
+      {required String email,
       required String password,
       required Function(String message) onSuccess,
       required Function(String error) onError,
@@ -93,7 +140,8 @@ class SignUpController extends ChangeNotifier {
       notifyListeners();
       await getFCMToken();
       bool isRegister = await _repository.registerUser(
-          user,
+          email,
+          otpCode,
           password,
           _fcmToken ??
               "cSkTRshzS9Gxz2ngVVHir6:APA91bGKFIjKgOOv--P3semoiC-miX1ugmI125sd70oo_iHobBNUP3J-u0FaJMvpttLYOaUFjrWkGjKOapkOoFTtW6dHusiRozoClmTgjMmnP_8IgPsmFR8");
@@ -110,39 +158,44 @@ class SignUpController extends ChangeNotifier {
     }
   }
 
-  Future<void> getFCMToken() async {
-    _fcmToken = await FirebaseMessaging.instance.getToken();
-  }
-
-  Future<void> loginUser({
+  Future<void> sendOtptoforgetPassword({
     required String email,
-    required String password,
-   
     required Function(String message) onSuccess,
     required Function(String error) onError,
+    required BuildContext context,
   }) async {
     try {
-      _isLoading = true;
-      notifyListeners();
-      log('Logging in user: $email');
-
-      bool isLogin = await _repository.loginUser(
-        
+      OtpResponse isOtpSent = await _repository.sendOtptoforgetPassword(
         email: email,
-        password: password,
       );
-
-      if (isLogin) {
-        onSuccess('Login Successful!');
+      if (isOtpSent.success) {
+        onSuccess('OTP sent successfully to ${email}');
       } else {
-        onError(
-            'Failed to login. Please check your credentials and try again.');
+        onError('${isOtpSent.mesage}');
       }
     } catch (e) {
-      log('Error during login: $e');
-      onError('An error occurred: ${e.toString()}');
+      onError(e.toString());
     } finally {
-      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> verifyOtpforgotPassword(
+      {required Function(String message) onSuccess,
+      required Function(String error) onError,
+      required BuildContext context,
+      required String otpCode}) async {
+    try {
+      bool isOtpVerified =
+          await _repository.verifyOtpforResetPassword(otpCode: otpCode);
+      if (isOtpVerified) {
+        onSuccess('OTP has been verified');
+      } else {
+        onError('Invalid OTP, Please try again.');
+      }
+    } catch (e) {
+      onError(e.toString());
+    } finally {
       notifyListeners();
     }
   }

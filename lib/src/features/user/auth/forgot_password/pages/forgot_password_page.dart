@@ -1,11 +1,15 @@
 // ignore_for_file: deprecated_member_use
+import 'dart:developer';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/forgot_password_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +24,7 @@ class ForgotPasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<ForgotPasswordProvider>(context);
-
+    final signupcongtroller = SignUpController();
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.forgotPasswordTitle,
@@ -68,14 +72,25 @@ class ForgotPasswordPage extends StatelessWidget {
                 arrowCircleColor: colorScheme(context).surface,
                 text: AppLocalizations.of(context)!.continueButton,
                 backgroundColor: colorScheme(context).primary,
-                onPressed: () {
+                onPressed: () async {
                   if (provider.validateInput(context)) {
-                    provider.emailController.clear();
-                    provider.phoneController.clear();
                     if (provider.selectedOption == 'email') {
-                      context.pushNamed(AppRoute.otpVerificationEmailPage);
+                      
+                      await signupcongtroller.sendOtptoforgetPassword(
+                        email: provider.emailController.text,
+                        context: context,
+                        onError: (error) {
+                          log("Error$error");
+                        },
+                        onSuccess: (message) {
+                          log("Success$message");
+                        },
+                      );
+                     
+              
+                      context.pushNamed(AppRoute.otpWithEmailPage );
                     } else {
-                      context.pushNamed(AppRoute.otpVerificationPhoneNoPage);
+                      log("Error$errorTextConfiguration");
                     }
                   }
                 },
@@ -99,7 +114,7 @@ class ForgotPasswordPage extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 130,
+        height: 140,
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
