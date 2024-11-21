@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/role_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_change_password_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_email_page.dart';
@@ -49,10 +48,11 @@ import 'package:flutter_application_copcup/src/features/seller/setting/pages/sel
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_term_and_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/money_transfer_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/select_card_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/forgot_password_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/forgot_password/pages/forgot_password_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/forgot_password/pages/reset_password_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/otp_verify_with_email_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/sig_in_method_selection_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/forgot_password/pages/otp_with_email_page.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/sig_in_method_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sig_in/pages/sign_in_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
@@ -88,7 +88,7 @@ import '../features/responsible/responsible_home/pages/responsible_create_item.d
 import '../features/responsible/responsible_home/pages/responsible_manage_category_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
-import '../features/user/auth/sign_up/pages/change_password_page.dart';
+import '../features/user/profile/pages/change_password_page.dart';
 import 'error_route.dart';
 
 class MyAppRouter {
@@ -110,7 +110,9 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
           context: context,
           state: state,
-          child: const SignInPage(),
+          child: SignInPage(
+            role: state.extra as String,
+          ),
         ),
       ),
 
@@ -164,8 +166,14 @@ class MyAppRouter {
         path: '/${AppRoute.forgotPasswordPage}',
       ),
       GoRoute(
+        name: AppRoute.resetPasswordPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context, state: state, child: ResetPasswordPage()),
+        path: '/${AppRoute.resetPasswordPage}',
+      ),
+      GoRoute(
         path: '/${AppRoute.otpVerificationEmailPage}',
-        name: AppRoute.otpVerificationEmailPage, // Define a name for the route
+        name: AppRoute.otpVerificationEmailPage,
         builder: (context, state) {
           final email = state.uri.queryParameters['email'] ?? '';
           final userProfile = state.extra as UserProfile;
@@ -177,10 +185,14 @@ class MyAppRouter {
       ),
 
       GoRoute(
-        name: AppRoute.otpVerificationPhoneNoPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: OtpVerifyWithPhonePage()),
-        path: '/${AppRoute.otpVerificationPhoneNoPage}',
+        name: AppRoute.otpWithEmailPage,
+        path: '/${AppRoute.otpWithEmailPage}',
+        builder: (context, state) {
+          final email = state.uri.queryParameters['email'] ?? '';
+          return OtpWithEmailPage(
+            email: email,
+          );
+        },
       ),
       GoRoute(
         name: AppRoute.changePasswordPage,
@@ -718,9 +730,9 @@ class AppRoute {
   static const String signInPage = 'signin-page';
   static const String signUpPage = 'signUpPage';
   static const String forgotPasswordPage = 'forgotPasswordPage';
-  static const String otpVerificationPhoneNoPage = 'otpVerificationPhoneNoPage';
+  static const String otpWithEmailPage = 'otpWithEmailPage';
   static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
-  static const String changePasswordPage = 'changePasswordPage';
+  static const String resetPasswordPage = 'resetPasswordPage';
 
   /// bottom Nav bar
   static const String userBottomNavBar = 'userBottomNavBar';
@@ -748,6 +760,7 @@ class AppRoute {
   static const String contactUsPage = 'contactUsPage';
   static const String editProfilePage = 'editProfilePage';
   static const String transactionPage = 'transactionPage';
+  static const String changePasswordPage = 'changePasswordPage';
 //seller
 
   static const String sellerQrPage = 'sellerQrPage';

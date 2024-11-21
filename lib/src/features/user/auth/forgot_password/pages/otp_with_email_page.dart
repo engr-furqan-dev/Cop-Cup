@@ -5,21 +5,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class OtpVerifyWithPhonePage extends StatefulWidget {
-  final String? phoneNo;
-  const OtpVerifyWithPhonePage({super.key, this.phoneNo});
+class OtpWithEmailPage extends StatefulWidget {
+  final String email;
+  const OtpWithEmailPage({
+    super.key,
+    required this.email,
+  });
 
   @override
-  State<OtpVerifyWithPhonePage> createState() => _OtpVerifyWithPhonePageState();
+  State<OtpWithEmailPage> createState() => _OtpWithEmailPageState();
 }
 
-class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
+class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
+  final signupcongtroller = SignUpController();
   OtpFieldController otpFieldController = OtpFieldController();
   String otpCode = "";
   @override
@@ -48,9 +54,9 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
             OTPTextField(
               obscureText: true,
               controller: otpFieldController,
-              length: 4,
+              length: 6,
               width: MediaQuery.of(context).size.width,
-              fieldWidth: 75,
+              fieldWidth: 45,
               isDense: false,
               outlineBorderRadius: 12,
               spaceBetween: 6,
@@ -73,9 +79,19 @@ class _OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
               arrowCircleColor: colorScheme(context).surface,
               text: AppLocalizations.of(context)!.verifyButtonText,
               backgroundColor: colorScheme(context).primary,
-              onPressed: () {
-                if (otpCode.length == 4) {
-                  context.pushNamed(AppRoute.changePasswordPage);
+              onPressed: () async {
+                if (otpCode.length == 6) {
+                  await signupcongtroller.verifyOtpforgotPassword(
+                    otpCode: otpCode,
+                    context: context,
+                    onError: (error) {
+                      log("Error$error");
+                    },
+                    onSuccess: (message) {
+                      log("Success$message");
+                    },
+                  );
+                  context.pushNamed(AppRoute.resetPasswordPage);
                 } else {
                   log("Invalid OTP: Please enter a 4-digit code.");
 

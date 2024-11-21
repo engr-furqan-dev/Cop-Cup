@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
-
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:http/http.dart' as http;
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
@@ -18,7 +18,7 @@ class SignUpRepositary {
     try {
       final data = {
         'email': user.email,
-        'name': user.name,
+        'name': user.name + user.surname,
         'password': password,
         'phoneNumber': user.phonenumber,
       };
@@ -77,33 +77,70 @@ class SignUpRepositary {
     }
   }
 
-  Future<bool> registerUser(
-      UserProfile userprofile, String password, String fcmToken) async {
+  Future<bool> loginUser({
+    required String email,
+    required String password,
+    required String fcmToken,
+  }) async {
     try {
       final data = {
-        'surname': userprofile.name,
-        'name': userprofile.name,
-        'email': userprofile.email,
-        'password': '322324324',
-        // 'otp': ,
+        'email': email,
+        'password': password,
+        'fcm_token': fcmToken,
+      };
+      log(data.toString());
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.login,
+        data: data,
+      );
+      log(data.toString());
+
+      if (response.statusCode == 200) {
+        log('Login successful for $email');
+        log('Login $password');
+
+        final responseBody = jsonDecode(response.body);
+        String accessToken = responseBody['access_token'];
+
+        await SharedPrefHelper.saveAccessToken(accessToken);
+        await SharedPrefHelper.saveBool('isLoggedIn', true);
+
+        return true;
+      } else {
+        log('Login $password');
+        log('Login failed: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Login error: $e');
+      return false;
+    }
+  }
+
+  Future<bool> registerUser(
+      String email, num otpCode, String password, String fcmToken) async {
+    try {
+      final data = {
+        'name': 'zargul',
+        'email': email,
+        'password': password,
+        'otp': otpCode,
         'fcm_token': fcmToken
       };
-      // log(fcmToken);
+      log(fcmToken);
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.register,
         data: data,
       );
 
       if (response.statusCode == 302) {
-        var data = json.decode(response.body);
-        userProfile = UserProfile.fromJson(data);
         log('Redirecting to: ${response.headers['location']}');
         log('Response: ${response.body}');
         return false;
       }
 
       if (response.statusCode == 200) {
-        log('verified ${userprofile.email}');
+        log('verified $email');
         final responseBody = jsonDecode(response.body);
 
         String accessToken = responseBody['access_token'];
@@ -124,36 +161,58 @@ class SignUpRepositary {
     }
   }
 
-  Future<bool> loginUser({
+  Future<OtpResponse> sendOtptoforgetPassword({
     required String email,
-    required String password,
   }) async {
     try {
       final data = {
         'email': email,
-        'password': password,
       };
 
       final response = await _apiHelper.postRequest(
-        endpoint: ApiEndpoints.login,
+        endpoint: ApiEndpoints.forgotPassword,
         data: data,
       );
 
       if (response.statusCode == 200) {
-        log('Login successful for $email');
         final responseBody = jsonDecode(response.body);
-        String accessToken = responseBody['access_token'];
+        final message = responseBody["message"] ?? "OTP sent successfully";
+        log('OTP sent successfully to $email');
+        return OtpResponse(success: true, mesage: message);
+      } else {
+        final message = response.body ?? "Failed to send OTP";
+        log('Failed to send OTP: $message');
+        return OtpResponse(success: false, mesage: message);
+      }
+    } catch (e) {
+      log('Error sending OTP: $e');
+      return OtpResponse(
+          success: false, mesage: "An error occurred while sending OTP");
+    }
+  }
 
-        await SharedPrefHelper.saveAccessToken(accessToken);
-        await SharedPrefHelper.saveBool('isLoggedIn', true);
+  Future<bool> verifyOtpforResetPassword({
+    required String otpCode,
+  }) async {
+    try {
+      final data = {
+        'otp': otpCode,
+      };
 
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.verifyResetOtp,
+        data: data,
+      );
+
+      if (response.statusCode == 200) {
+        log('OTP verified successfully for $otpCode');
         return true;
       } else {
-        log('Login failed: ${response.body}');
+        log('Failed to verify OTP: ${response.body}');
         return false;
       }
     } catch (e) {
-      log('Login error: $e');
+      log('Error verifying OTP: $e');
       return false;
     }
   }

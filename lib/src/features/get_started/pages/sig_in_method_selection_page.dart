@@ -3,11 +3,10 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 
-import '../widgets/custom_sigi_in_button.dart';
+import '../../user/auth/widgets/custom_sigi_in_button.dart';
 
 class SigInMethodSelectionPage extends StatelessWidget {
   const SigInMethodSelectionPage({super.key});
@@ -109,9 +108,9 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'User',
                                 onTap: () {
-                                  final userProfile = UserProfile;
                                   context.pushNamed(
                                     AppRoute.signInPage,
+                                    extra: 'role',
                                     
                                   );
                                 }),
