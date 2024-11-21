@@ -14,7 +14,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -33,7 +33,7 @@ class SignUpPage extends StatelessWidget {
   final name = TextEditingController();
   final surName = TextEditingController();
   final TextEditingController _controller = TextEditingController();
-  final signupcontroller = SignUpController();
+  final authcontroller = AuthController();
   http.Response? response;
   sendNotifcation(
     String token,
@@ -75,7 +75,7 @@ class SignUpPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 20),
         child: Form(
           key: _formKey,
-          child: Consumer<SignUpController>(
+          child: Consumer<AuthController>(
             builder: (context, value, child) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -303,19 +303,19 @@ class SignUpPage extends StatelessWidget {
                       if (_formKey.currentState?.validate() ?? false) {
                         UserProfile userProfile = UserProfile(
                           email: email.text,
-                          phonenumber:_controller.text,
+                          phonenumber: _controller.text,
                           id: 0,
                           role: '',
-                          name:  name.text + surName.text,
+                          name: name.text + surName.text,
                           profileImage: '',
                           surname: surName.text,
                         );
                         final overlay = context.loaderOverlay;
 
                         overlay.show();
-                        await signupcontroller.sendotp(
+                        await authcontroller.sendotp(
                           context: context,
-                user:         userProfile,
+                          user: userProfile,
                           password: password.text,
                           onSuccess: (message) {
                             context.pushNamed(

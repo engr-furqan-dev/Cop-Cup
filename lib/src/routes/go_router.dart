@@ -183,17 +183,29 @@ class MyAppRouter {
           );
         },
       ),
-
       GoRoute(
-        name: AppRoute.otpWithEmailPage,
         path: '/${AppRoute.otpWithEmailPage}',
+        name: AppRoute.otpWithEmailPage,
         builder: (context, state) {
-          final email = state.uri.queryParameters['email'] ?? '';
+          final userProfile = state.extra as UserProfile;
+
           return OtpWithEmailPage(
-            email: email,
+            email: userProfile.email,
+            user: userProfile,
           );
         },
       ),
+
+      // GoRoute(
+      //   name: AppRoute.otpWithEmailPage,
+      //   path: '/${AppRoute.otpWithEmailPage}',
+      //   builder: (context, state) {
+      //     final email = state.uri.queryParameters['email'] ?? '';
+      //     return OtpWithEmailPage(
+      //       email: email,
+      //     );
+      //   },
+      // ),
       GoRoute(
         name: AppRoute.changePasswordPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
