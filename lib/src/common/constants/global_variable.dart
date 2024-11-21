@@ -7,8 +7,8 @@ TextTheme textTheme(context) => Theme.of(context).textTheme;
 final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
 const String isFirstTimeText = 'isFirstTime';
-const String isClientText = 'isClient';
+const String isSellerText = 'isSeller';
 const String isLoggedInText = 'isLoggedIn';
 const String emailText = 'email';
-const String isGuestText = 'isGuest';
+const String isUserText = 'isUserText';
 const String passwordText = 'password';

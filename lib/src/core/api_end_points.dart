@@ -11,4 +11,5 @@ class ApiEndpoints {
   static const String login = '$baseUrl/login';
   static const String forgotPassword = '$baseUrl/forgot-password';
   static const String passwordReset = '$baseUrl/password/reset';
+  
 }

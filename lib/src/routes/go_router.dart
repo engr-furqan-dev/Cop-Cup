@@ -49,12 +49,12 @@ import 'package:flutter_application_copcup/src/features/seller/setting/pages/sel
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_term_and_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/money_transfer_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/select_card_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/forgot_password_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_email_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/forgot_password_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/otp_verify_with_phone_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/pages/sig_in_method_selection_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_in_page.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/pages/sign_up_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sig_in/pages/sign_in_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/add_new_card.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
@@ -74,6 +74,7 @@ import 'package:flutter_application_copcup/src/features/user/profile/pages/profi
 import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/transaction_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
+import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 
@@ -87,7 +88,7 @@ import '../features/responsible/responsible_home/pages/responsible_create_item.d
 import '../features/responsible/responsible_home/pages/responsible_manage_category_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
-import '../features/user/auth/pages/change_password_page.dart';
+import '../features/user/auth/sign_up/pages/change_password_page.dart';
 import 'error_route.dart';
 
 class MyAppRouter {
@@ -105,10 +106,14 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.signInPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: const SignInPage()),
         path: '/${AppRoute.signInPage}',
+        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
+          context: context,
+          state: state,
+          child: const SignInPage(),
+        ),
       ),
+
       GoRoute(
         name: AppRoute.getStartedPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -159,11 +164,18 @@ class MyAppRouter {
         path: '/${AppRoute.forgotPasswordPage}',
       ),
       GoRoute(
-        name: AppRoute.otpVerificationEmailPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: OtpVerifyWithEmailPage()),
         path: '/${AppRoute.otpVerificationEmailPage}',
+        name: AppRoute.otpVerificationEmailPage, // Define a name for the route
+        builder: (context, state) {
+          final email = state.uri.queryParameters['email'] ?? '';
+          final userProfile = state.extra as UserProfile;
+          return OtpVerifyWithEmailPage(
+            email: email,
+            userProfile: userProfile,
+          );
+        },
       ),
+
       GoRoute(
         name: AppRoute.otpVerificationPhoneNoPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(

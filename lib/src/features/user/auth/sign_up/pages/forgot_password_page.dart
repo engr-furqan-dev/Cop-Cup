@@ -10,8 +10,8 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import '../../../../common/widgets/custom_app_bar.dart';
-import '../../../../common/widgets/custom_buton.dart';
+import '../../../../../common/widgets/custom_app_bar.dart';
+import '../../../../../common/widgets/custom_buton.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ForgotPasswordPage extends StatelessWidget {

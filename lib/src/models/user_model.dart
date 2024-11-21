@@ -4,8 +4,11 @@ class UserProfile {
   String name;
   String profileImage;
   String role;
-
+  String email;
+  String phonenumber;
   UserProfile({
+    required this.email,
+    required this.phonenumber,
     required this.id,
     required this.role,
     required this.name,
@@ -17,6 +20,8 @@ class UserProfile {
     return UserProfile(
       id: json['id'] ?? 0,
       name: json['name'] ?? '',
+      phonenumber: json['phonenumber'] ?? '',
+      email: json['email'] ?? '',
       profileImage: json['profile_image'] ??
           'https://upload.wikimedia.org/wikipedia/en/3/3c/User_default_picture.jpg',
       surname: json['surname'] ?? '',
@@ -31,6 +36,8 @@ class UserProfile {
       'name': name,
       'profile_image': profileImage,
       'role': role,
+      'email': email,
+      'phonenumber': phonenumber,
     };
   }
 }
