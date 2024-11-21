@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/models/user_model.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
@@ -15,8 +16,10 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OtpWithEmailPage extends StatefulWidget {
   final String email;
+  final UserProfile user;
   const OtpWithEmailPage({
     super.key,
+    required this.user,
     required this.email,
   });
 
@@ -25,9 +28,9 @@ class OtpWithEmailPage extends StatefulWidget {
 }
 
 class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
-  final signupcongtroller = SignUpController();
+  final authcontroller = AuthController();
   OtpFieldController otpFieldController = OtpFieldController();
-  String otpCode = "";
+  String otpPin = "";
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,11 +68,11 @@ class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
               textFieldAlignment: MainAxisAlignment.spaceEvenly,
               fieldStyle: FieldStyle.box,
               onChanged: (pin) {
-                otpCode = pin;
+                otpPin = pin;
                 log("Current PIN: $pin");
               },
               onCompleted: (pin) {
-                otpCode = pin;
+                otpPin = pin;
                 log("Completed: $pin");
               },
             ),
@@ -80,26 +83,30 @@ class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
               text: AppLocalizations.of(context)!.verifyButtonText,
               backgroundColor: colorScheme(context).primary,
               onPressed: () async {
-                if (otpCode.length == 6) {
-                  await signupcongtroller.verifyOtpforgotPassword(
-                    otpCode: otpCode,
+                if (otpPin.length == 6) {
+                  await authcontroller.verifyOtpforgotPassword(
+                    email: widget.email,
+                    token: otpPin,
                     context: context,
                     onError: (error) {
-                      log("Error$error");
+                      log("OTP Verification Failed: $error");
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("Invalid OTP: Please try again."),
+                          backgroundColor: colorScheme(context).error,
+                        ),
+                      );
                     },
                     onSuccess: (message) {
-                      log("Success$message");
+                      log("OTP Verification Success: $message");
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(message),
+                          backgroundColor: colorScheme(context).primary,
+                        ),
+                      );
+                      context.pushNamed(AppRoute.resetPasswordPage);
                     },
-                  );
-                  context.pushNamed(AppRoute.resetPasswordPage);
-                } else {
-                  log("Invalid OTP: Please enter a 4-digit code.");
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text("Please enter a 4-digit OTP."),
-                      backgroundColor: colorScheme(context).error,
-                    ),
                   );
                 }
               },

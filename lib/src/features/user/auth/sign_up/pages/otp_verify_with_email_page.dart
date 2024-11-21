@@ -5,7 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -31,7 +31,7 @@ class OtpVerifyWithEmailPage extends StatefulWidget {
 
 class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   final OtpFieldController otpFieldController = OtpFieldController();
-  final SignUpController signupController = SignUpController();
+  final authcontroller = AuthController();
   String otpCode = "";
   @override
   void initState() {
@@ -89,7 +89,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
                 if (otpCode.length == 6) {
-                  signupController.verifyOtp(
+                  authcontroller.verifyOtp(
                       password: 'Zargul@123',
                       user: widget.userProfile,
                       email: widget.email,

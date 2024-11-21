@@ -8,7 +8,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/forgot_password_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -24,7 +24,7 @@ class ForgotPasswordPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<ForgotPasswordProvider>(context);
-    final signupcongtroller = SignUpController();
+    final authcontroller = AuthController();
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.forgotPasswordTitle,
@@ -75,8 +75,7 @@ class ForgotPasswordPage extends StatelessWidget {
                 onPressed: () async {
                   if (provider.validateInput(context)) {
                     if (provider.selectedOption == 'email') {
-                      
-                      await signupcongtroller.sendOtptoforgetPassword(
+                      await authcontroller.sendOtptoforgetPassword(
                         email: provider.emailController.text,
                         context: context,
                         onError: (error) {
@@ -86,9 +85,18 @@ class ForgotPasswordPage extends StatelessWidget {
                           log("Success$message");
                         },
                       );
-                     
-              
-                      context.pushNamed(AppRoute.otpWithEmailPage );
+
+                      context.pushNamed(
+                        AppRoute.otpWithEmailPage,
+                        extra: UserProfile(
+                            email: provider.emailController.text,
+                            id: 2,
+                            name: 'zargul',
+                            phonenumber: '03186881674',
+                            profileImage: '',
+                            role: 'User',
+                            surname: 'Zaree'),
+                      );
                     } else {
                       log("Error$errorTextConfiguration");
                     }

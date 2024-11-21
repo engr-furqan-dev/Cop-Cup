@@ -23,7 +23,7 @@ import 'package:flutter_application_copcup/src/features/seller/setting/provider/
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/forgot_password_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
@@ -60,7 +60,7 @@ Future<void> main() async {
         create: (_) => PasswordVisibilityProvider(),
       ),
       ChangeNotifierProvider(
-        create: (_) => SignUpController(),
+        create: (_) => AuthController(),
       ),
       ChangeNotifierProvider(
         create: (_) => CheckboxProvider(),
