@@ -10,19 +10,18 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
-import 'package:flutter_application_copcup/src/features/user/user_data/controller/user_controller.dart';
-import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 import '../../../../../common/widgets/custom_textfield.dart';
 
 class SignInPage extends StatefulWidget {
+  final String role;
   const SignInPage({
+    required this.role,
     super.key,
   });
 
@@ -220,18 +219,15 @@ class _SignInPageState extends State<SignInPage> {
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
                   if (_formKey.currentState!.validate()) {
-                    overlay.show();
-                    // signupcontroller.
-                    //     ? TextInput.finishAutofillContext()
-                    //     : null;
+                    signupcontroller.rememberMe
+                        ? TextInput.finishAutofillContext()
+                        : null;
                     signupcontroller.loginUser(
-                      
                       email: email.text,
                       password: password.text,
                       onSuccess: (message) async {
-                        final userController =
-                            Provider.of<UserController>(context, listen: false);
-                        await userController.fetchUserData();
+                        showSnackbar(message: 'Sucess$message');
+
                         overlay.hide();
                         if (context.mounted) {
                           context.pushNamed(
@@ -245,10 +241,6 @@ class _SignInPageState extends State<SignInPage> {
                       },
                     );
                   }
-                  // if (_formKey.currentState?.validate() ?? false) {
-                  //   saveLoginState();
-                  //   context.pushNamed(AppRoute.userBottomNavBar);
-                  // }
                 },
               ),
               const SizedBox(

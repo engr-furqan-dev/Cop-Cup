@@ -1,3 +1,5 @@
+// ignore_for_file: unused_element
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -35,7 +37,7 @@ class ProfilePage extends StatelessWidget {
     Future<void> logoutUser(BuildContext context) async {
       SharedPreferences prefs = await SharedPreferences.getInstance();
       await prefs.clear();
-      context.goNamed(AppRoute.signInPage);
+      context.pushNamed(AppRoute.signInPage, extra: 'User');
     }
 
     return Scaffold(
@@ -377,7 +379,7 @@ void _showLogoutBottomSheet(BuildContext context) {
   Future<void> logoutUser(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.clear();
-    context.goNamed(AppRoute.signInPage);
+    context.pushNamed(AppRoute.signInPage, extra: 'User');
   }
 
   final size = MediaQuery.of(context).size;

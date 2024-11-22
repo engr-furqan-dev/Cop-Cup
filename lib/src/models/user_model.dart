@@ -40,4 +40,6 @@ class UserProfile {
       'phonenumber': phonenumber,
     };
   }
+
+  static fromMap(Map<String, dynamic> userProfile) {}
 }
