@@ -9,7 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -35,7 +35,7 @@ class _SignInPageState extends State<SignInPage> {
 
   final password = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final signupcontroller = SignUpController();
+  final authcontroller = AuthController();
   Future<void> saveLoginState() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString('userRole', "User");
@@ -220,10 +220,10 @@ class _SignInPageState extends State<SignInPage> {
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
                   if (_formKey.currentState!.validate()) {
-                    signupcontroller.rememberMe
+                    authcontroller.rememberMe
                         ? TextInput.finishAutofillContext()
                         : null;
-                    signupcontroller.loginUser(
+                    authcontroller.loginUser(
                       email: email.text,
                       password: password.text,
                       onSuccess: (message) async {

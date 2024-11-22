@@ -3,13 +3,13 @@ import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/sign_up/repository/auth_repository.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 
 import 'package:image_picker/image_picker.dart';
 
-class SignUpController extends ChangeNotifier {
-  final SignUpRepositary _repository = SignUpRepositary();
+class AuthController extends ChangeNotifier {
+  final AuthRepositary _repository = AuthRepositary();
 
   String? _fcmToken;
   List<UserProfile> _userProfiles = [];
@@ -180,21 +180,51 @@ class SignUpController extends ChangeNotifier {
     }
   }
 
-  Future<void> verifyOtpforgotPassword(
-      {required Function(String message) onSuccess,
-      required Function(String error) onError,
-      required BuildContext context,
-      required String otpCode}) async {
+  Future<void> verifyOtpforgotPassword({
+    required Function(String message) onSuccess,
+    required String email,
+    required Function(String error) onError,
+    required BuildContext context,
+    required String token,
+  }) async {
     try {
-      bool isOtpVerified =
-          await _repository.verifyOtpforResetPassword(otpCode: otpCode);
+      bool isOtpVerified = await _repository.verifyOtpforResetPassword(
+        token: token,
+        email: email,
+      );
       if (isOtpVerified) {
         onSuccess('OTP has been verified');
       } else {
         onError('Invalid OTP, Please try again.');
       }
     } catch (e) {
-      onError(e.toString());
+      onError('Error: ${e.toString()}');
+    }
+  }
+
+  Future<void> resetPassword({
+    required String email,
+    required String token,
+    required String newPassword,
+    required BuildContext context,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+  }) async {
+    try {
+      final isSuccess = await _repository.resetPassword(
+        email: email,
+        token: token,
+        newPassword: newPassword,
+      );
+
+      if (isSuccess) {
+        onSuccess('Password reset successful!');
+      } else {
+        onError('Failed to reset password. Please try again.');
+      }
+    } catch (e) {
+      log('Error during password reset: $e');
+      onError('An unexpected error occurred. Please try again.');
     } finally {
       notifyListeners();
     }

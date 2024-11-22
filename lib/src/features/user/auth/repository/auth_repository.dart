@@ -1,14 +1,14 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
-import 'package:http/http.dart' as http;
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 
-class SignUpRepositary {
+class AuthRepositary {
   final ApiHelper _apiHelper = ApiHelper();
 
   Future<OtpResponse> sendOtp({
@@ -105,7 +105,7 @@ class SignUpRepositary {
         String accessToken = responseBody['access_token'];
 
         await SharedPrefHelper.saveAccessToken(accessToken);
-        await SharedPrefHelper.saveBool('isLoggedIn', true);
+        await SharedPrefHelper.saveBool(isLoggedInText, true);
 
         return true;
       } else {
@@ -194,27 +194,68 @@ class SignUpRepositary {
   }
 
   Future<bool> verifyOtpforResetPassword({
-    required String otpCode,
+    required String token,
+    required String email,
   }) async {
     try {
       final data = {
-        'otp': otpCode,
+        'token': token,
+        'email': email,
       };
 
+      log('Verifying OTP for Reset Password with data: $data');
+
       final response = await _apiHelper.postRequest(
-        endpoint: ApiEndpoints.verifyResetOtp,
+        endpoint: ApiEndpoints.verifyOtpforResetPassword,
         data: data,
       );
 
       if (response.statusCode == 200) {
-        log('OTP verified successfully for $otpCode');
+        log('OTP Verified Successfully');
         return true;
       } else {
-        log('Failed to verify OTP: ${response.body}');
+        log('Server Error: ${response.statusCode}, Body: ${response.body}');
         return false;
       }
     } catch (e) {
-      log('Error verifying OTP: $e');
+      log('Exception: $e', error: e);
+      log('API Endpoint: ${ApiEndpoints.verifyOtpforResetPassword}');
+      return false;
+    }
+  }
+
+  Future<bool> resetPassword({
+    required String email,
+    required String token,
+    required String newPassword,
+  }) async {
+    try {
+      final data = {
+        'email': email,
+        'token': token,
+        'password': newPassword,
+      };
+
+      log('Reset Password Payload: $data');
+
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.passwordReset,
+        data: data,
+      );
+
+      log('Response Status: ${response.statusCode}');
+      log('Response Body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final jsonResponse = jsonDecode(response.body);
+        log('Password Reset Successful: ${jsonResponse['message']}');
+        return true;
+      } else {
+        log('Password Reset Failed: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Exception during password reset: $e');
       return false;
     }
   }
