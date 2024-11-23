@@ -44,7 +44,7 @@ class UserQrPage extends StatelessWidget {
                 width: 350,
               ),
               SizedBox(
-                height: 40,
+                height: 20,
               ),
               Text(
                 'Scan QR Code',

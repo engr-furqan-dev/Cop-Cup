@@ -16,11 +16,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OtpWithEmailPage extends StatefulWidget {
   final String email;
-  final UserProfile user;
+  final String role;
   const OtpWithEmailPage({
     super.key,
-    required this.user,
     required this.email,
+    required this.role,
   });
 
   @override
@@ -105,7 +105,11 @@ class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
                           backgroundColor: colorScheme(context).primary,
                         ),
                       );
-                      context.pushNamed(AppRoute.resetPasswordPage);
+                      context.pushNamed(AppRoute.resetPasswordPage, extra: {
+                        'email': widget.email,
+                        'token': otpPin,
+                        'role': widget.role
+                      });
                     },
                   );
                 }

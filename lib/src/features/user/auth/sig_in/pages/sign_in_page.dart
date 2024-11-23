@@ -20,6 +20,7 @@ import '../../../../../common/widgets/custom_textfield.dart';
 
 class SignInPage extends StatefulWidget {
   final String role;
+
   const SignInPage({
     required this.role,
     super.key,
@@ -37,8 +38,11 @@ class _SignInPageState extends State<SignInPage> {
   final authcontroller = AuthController();
   Future<void> saveLoginState() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
+    print('Saving login state...');
     await prefs.setString('userRole', "User");
     await prefs.setBool('isLoggedIn', true);
+    print('Login state saved!');
+    context.pushNamed(AppRoute.userBottomNavBar);
   }
 
   @override
@@ -197,7 +201,13 @@ class _SignInPageState extends State<SignInPage> {
                   ),
                   TextButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.forgotPasswordPage);
+                      context.pushNamed(
+                        AppRoute.forgotPasswordPage,
+                        extra: {
+                          'email': email.text,
+                          'role': widget.role,
+                        },
+                      );
                     },
                     child: Text(
                       'Forgot Password?',
@@ -219,6 +229,7 @@ class _SignInPageState extends State<SignInPage> {
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
                   if (_formKey.currentState!.validate()) {
+                    context.pushNamed(AppRoute.userBottomNavBar);
                     authcontroller.rememberMe
                         ? TextInput.finishAutofillContext()
                         : null;
@@ -230,9 +241,10 @@ class _SignInPageState extends State<SignInPage> {
 
                         overlay.hide();
                         if (context.mounted) {
-                          context.pushNamed(
-                            AppRoute.userBottomNavBar,
-                          );
+                          saveLoginState();
+                          // context.pushNamed(
+                          //   AppRoute.userBottomNavBar,
+                          // );
                         }
                       },
                       onError: (error) {

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_local_variable, must_be_immutable
 
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,6 @@ import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../../common/constants/app_images.dart';
 import 'package:http/http.dart' as http;
@@ -301,39 +301,33 @@ class SignUpPage extends StatelessWidget {
                     backgroundColor: colorScheme(context).primary,
                     onPressed: () async {
                       if (_formKey.currentState?.validate() ?? false) {
-                        UserProfile userProfile = UserProfile(
-                          email: email.text,
-                          phonenumber: _controller.text,
-                          id: 0,
-                          role: '',
-                          name: name.text + surName.text,
-                          profileImage: '',
-                          surname: surName.text,
-                        );
-                        final overlay = context.loaderOverlay;
+                        final user = UserProfile(
+                            name: name.text,
+                            surname: surName.text,
+                            email: email.text,
+                            phonenumber: _controller.text,
+                            id: 1,
+                            profileImage: '',
+                            role: 'user');
+                        // final overlay = context.loaderOverlay;
 
-                        overlay.show();
-                        await authcontroller.sendotp(
-                          context: context,
-                          user: userProfile,
-                          password: password.text,
-                          onSuccess: (message) {
-                            context.pushNamed(
-                              AppRoute.otpVerificationEmailPage,
-                              extra: userProfile,
-                            );
-                            sendNotifcation(
-                              'Zargul',
-                              "Accepted",
-                              "Otp send succesfully",
-                            );
-                            overlay.hide();
-                            showSnackbar(message: message, isError: false);
-                          },
+                        // overlay.show();
+                        await authcontroller.registerUser(
                           onError: (error) {
-                            overlay.hide();
                             showSnackbar(message: error, isError: true);
                           },
+                          onSuccess: (message) {
+                            // overlay.hide();
+                            context.pushNamed(
+                              AppRoute.selectSignUpMethod,
+                              extra: {'user': user, 'password': password.text},
+                            );
+                          },
+                          name: name.text,
+                          surname: surName.text,
+                          email: email.text,
+                          password: password.text,
+                          contactNumber: _controller.text,
                         );
                       }
                     },
