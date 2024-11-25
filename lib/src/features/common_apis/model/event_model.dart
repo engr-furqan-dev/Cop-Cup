@@ -1,41 +1,57 @@
-class EventCategoryModel {
-  final int? id;
-  final String? image;
-  final String? categoryName;
-  final DateTime? createdAt;
-  final DateTime? updatedAt;
+import 'dart:convert';
 
-  EventCategoryModel({
-    this.id,
-    this.image,
-    this.categoryName,
-    this.createdAt,
-    this.updatedAt,
+class EventModel {
+  final int id;
+  final String image;
+  final String eventName;
+  final int eventCategoryId;
+  final String address;
+  final List<String> days;
+  final String description;
+  final String createdAt;
+  final String updatedAt;
+
+  // Constructor
+  EventModel({
+    required this.id,
+    required this.image,
+    required this.eventName,
+    required this.eventCategoryId,
+    required this.address,
+    required this.days,
+    required this.description,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
-  // Factory constructor to parse JSON into an EventCategory object with null checks
-  factory EventCategoryModel.fromJson(Map<String, dynamic> json) {
-    return EventCategoryModel(
-      id: json['id'] as int?,
-      image: json['image'] as String?,
-      categoryName: json['category_name'] as String?,
-      createdAt: json['created_at'] != null
-          ? DateTime.parse(json['created_at'])
-          : null,
-      updatedAt: json['updated_at'] != null
-          ? DateTime.parse(json['updated_at'])
-          : null,
+  // Factory method to create an Event object from JSON
+  factory EventModel.fromJson(Map<String, dynamic> json) {
+    return EventModel(
+      id: json['id'],
+      image: json['image'],
+      eventName: json['event_name'],
+      eventCategoryId: json['event_category_id'],
+      address: json['address'],
+      days: List<String>.from(
+          jsonDecode(json['days'])), // Decode the JSON array stored as a string
+      description: json['description'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
     );
   }
 
-  // Method to convert an EventCategory object into JSON
+  // Method to convert an Event object to JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'image': image,
-      'category_name': categoryName,
-      'created_at': createdAt?.toIso8601String(),
-      'updated_at': updatedAt?.toIso8601String(),
+      'event_name': eventName,
+      'event_category_id': eventCategoryId,
+      'address': address,
+      'days': jsonEncode(days), // Encode the List<String> to JSON format
+      'description': description,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
     };
   }
 }

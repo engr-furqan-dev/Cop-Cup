@@ -37,6 +37,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
   ];
 
   Widget build(BuildContext context) {
+    print("acb");
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(title: 'Stock'),

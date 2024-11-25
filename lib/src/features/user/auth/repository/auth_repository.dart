@@ -104,6 +104,8 @@ class AuthRepositary {
         final responseBody = jsonDecode(response.body);
         String accessToken = responseBody['access_token'];
 
+        StaticData.isLoggedIn = true;
+        StaticData.accessToken = accessToken;
         await SharedPrefHelper.saveAccessToken(accessToken);
         await SharedPrefHelper.saveBool(isLoggedInText, true);
 

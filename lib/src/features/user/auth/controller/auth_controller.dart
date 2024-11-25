@@ -2,6 +2,9 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
@@ -72,6 +75,8 @@ class AuthController extends ChangeNotifier {
           userprofile: user, password: '12345678', otpCode: otpCode);
       if (isOtpVerified) {
         onSuccess('OTP has been verified');
+        StaticData.isLoggedIn;
+        SharedPrefHelper.saveBool(isLoggedInText, true);
       } else {
         onError('Invalid OTP, Please try again.');
       }

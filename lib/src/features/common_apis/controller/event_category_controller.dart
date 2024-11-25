@@ -1,15 +1,102 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/features/common_apis/model/event_model.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/model/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/common_apis/repository/event_category_repository.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class EventCategoryController with ChangeNotifier {
   EventCategoryRepository _eventCategoryRepository = EventCategoryRepository();
 
+  bool _isEventCategoryLoading = false;
+  bool get isEventCategoryLoading => _isEventCategoryLoading;
+
+  //! Get All Event Category
   List<EventCategoryModel> _eventCategoryList = [];
   List<EventCategoryModel> get eventCategoryList => _eventCategoryList;
 
   Future<void> getCategoryList() async {
-    _eventCategoryList = await _eventCategoryRepository.getAllEventCategory();
+    _isEventCategoryLoading = true;
     notifyListeners();
+    _eventCategoryList = await _eventCategoryRepository.getAllEventCategory();
+    _isEventCategoryLoading = false;
+    notifyListeners();
+    print(_eventCategoryList);
+  }
+
+  //! Selected Category
+  String? _selectedCategory;
+  String? get selectedCategory => _selectedCategory;
+
+  void selectCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  }
+
+  //! Add Event Category
+
+  Future<void> addEventCategory(
+      {required BuildContext context,
+      required String name,
+      required File image}) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _eventCategoryRepository.addEventCategory(
+        name: name, image: image);
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category added successfully");
+      notifyListeners();
+      getCategoryList();
+      context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
+  }
+
+  //! Update Event Category
+  Future<void> updateEventCategory(
+      {required BuildContext context,
+      required String name,
+      required File image,
+      required String id}) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _eventCategoryRepository.updateEventCategory(
+      name: name,
+      image: image,
+      id: id,
+    );
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category updated successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
+  }
+
+  //! Delete Event Category
+
+  Future<void> deleteEventCategory(
+      {required BuildContext context, required String id}) async {
+    context.loaderOverlay.show();
+
+    final bool result =
+        await _eventCategoryRepository.deleteEventCategory(id: id);
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category deleted successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
   }
 }

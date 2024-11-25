@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
@@ -143,20 +145,29 @@ class _ResponsibleCreateItemPageState
               SizedBox(
                 height: 280,
               ),
-              CustomButton(
-                height: 55,
-                iconColor: colorScheme(context).secondary,
-                backgroundColor: colorScheme(context).secondary,
-                text: 'Add Category',
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                      content: Text("Catagory added successfully "),
-                      backgroundColor: colorScheme(context).secondary,
-                    ));
-                    context.pushReplacementNamed(AppRoute.responsibleBottomBar);
-                  }
-                },
+              Consumer<EventCategoryController>(
+                builder: (context, provider, child) => CustomButton(
+                  height: 55,
+                  iconColor: colorScheme(context).secondary,
+                  backgroundColor: colorScheme(context).secondary,
+                  text: 'Add Category',
+                  onPressed: () {
+                    if (_formKey.currentState!.validate() &&
+                        _selectedImage != null) {
+                      final String name = catagoryName.text.trim();
+                      provider.addEventCategory(
+                        context: context,
+                        name: name,
+                        image: File(_selectedImage!.path),
+                      );
+                      // ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      //   content: Text("Catagory added successfully "),
+                      //   backgroundColor: colorScheme(context).secondary,
+                      // ));
+                      // context.pushReplacementNamed(AppRoute.responsibleBottomBar);
+                    }
+                  },
+                ),
               ),
               SizedBox(
                 height: 30,

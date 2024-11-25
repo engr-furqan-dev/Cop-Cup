@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/model/event_category_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart'; // Import CategoryModel
 
 class ResponsibleManageCategoryPage extends StatelessWidget {
-  final CategoryModel category;
+  final EventCategoryModel category;
 
   const ResponsibleManageCategoryPage({super.key, required this.category});
 
@@ -21,6 +22,13 @@ class ResponsibleManageCategoryPage extends StatelessWidget {
         onLeadingPressed: () {
           Navigator.pop(context);
         },
+        action: IconButton(
+          onPressed: () {
+            context.pushNamed(AppRoute.responsibleUpdateCategoryPage,
+                extra: category);
+          },
+          icon: Icon(Icons.edit),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
@@ -34,12 +42,12 @@ class ResponsibleManageCategoryPage extends StatelessWidget {
                 color: colorScheme(context).secondary,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Image.asset(category.image),
+              child: Image.network(category.image!),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 15),
               child: Text(
-                category.name,
+                category.categoryName!,
                 style: textTheme(context).titleLarge,
               ),
             ),
@@ -76,18 +84,17 @@ class ResponsibleManageCategoryPage extends StatelessWidget {
             SizedBox(
               height: 60,
             ),
-            CustomButton(
-              height: 55,
-              iconColor: colorScheme(context).secondary,
-              backgroundColor: colorScheme(context).secondary,
-              text: 'Delete Category',
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                  content: Text("Category deleted, add a new one."),
-                  backgroundColor: colorScheme(context).secondary,
-                ));
-                context.pushNamed(AppRoute.responsibleAddCategoryPage);
-              },
+            Consumer<EventCategoryController>(
+              builder: (context, provider, child) => CustomButton(
+                height: 55,
+                iconColor: colorScheme(context).secondary,
+                backgroundColor: colorScheme(context).secondary,
+                text: 'Delete Category',
+                onPressed: () => provider.deleteEventCategory(
+                  context: context,
+                  id: category.id!.toString(),
+                ),
+              ),
             ),
           ],
         ),

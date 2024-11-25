@@ -12,7 +12,17 @@ class ApiEndpoints {
   static const String forgotPassword = '$baseUrl/forgot-password';
   static const String passwordReset = '$baseUrl/password/reset';
   static const String verifyResetOtp = '$baseUrl//verify-reset-otp';
+  static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
+
+  /// ############################# [Event Categories] #############################
+  static const String allEventsCategory = '$baseUrl/all-event-categories';
+  static const String deleteEventCategory = '$baseUrl/delete-event-category';
+  static const String addEventCategory = '$baseUrl/create-event-category';
+  static const String updateEventCategory = '$baseUrl/update-event-category';
 
   /// ############################# [Event] #############################
-  static const String allEventsCategory = '$baseUrl/all-event-categories';
+  static const String allEvents = '$baseUrl/allEvents';
+  static const String addEvent = '$baseUrl/createEvent';
+  static const String updateEvent = '$baseUrl/updateEvent';
+  static const String deleteEvent = '$baseUrl/deleteEvent';
 }

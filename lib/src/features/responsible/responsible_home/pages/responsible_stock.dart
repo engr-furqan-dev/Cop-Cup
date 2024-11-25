@@ -1,5 +1,6 @@
 // ignore_for_file: override_on_non_overriding_member
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -9,10 +10,14 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ResponsibleStock extends StatefulWidget {
   ResponsibleStock({super.key});
@@ -32,15 +37,28 @@ class _SellerStockPageState extends State<ResponsibleStock> {
     AppImages.petSuppliesImage,
   ];
 
-  List<String> categoryListName = [
-    'Convenience',
-    'Alcohol',
-    'Pet Supplies',
-    'More'
-  ];
+  // List<String> categoryListName = [
+  //   'Convenience',
+  //   'Alcohol',
+  //   'Pet Supplies',
+  //   'More'
+  // ];
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEventsCategory();
+    });
+    super.initState();
+  }
+
+  getEventsCategory() async {
+    final provider =
+        Provider.of<EventCategoryController>(context, listen: false);
+    await provider.getCategoryList();
+  }
 
   Widget build(BuildContext context) {
-    var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: 'Stock',
@@ -101,44 +119,117 @@ class _SellerStockPageState extends State<ResponsibleStock> {
             SizedBox(
               height: 20,
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(4, (index) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    CustomContainer(
-                      onTap: () {
-                        if (index == 3) {
-                          context.pushNamed(AppRoute.responsibleCategoryPage);
-                        }
-                      },
-                      height: 55,
-                      width: 60,
-                      borderRadius: 5,
-                      color: AppColor.categoryColor,
-                      child: Center(
-                        child: index == 3
-                            ? Icon(
-                                Icons.more_horiz_outlined,
-                                size: 35,
-                              )
-                            : Image.asset(
-                                categoryListImage[index],
-                                height: 45,
-                              ),
+            SizedBox(
+              height: 75,
+              width: double.infinity,
+              child: Consumer<EventCategoryController>(
+                builder: (context, provider, child) {
+                  int length = provider.eventCategoryList.length;
+                  if (provider.isEventCategoryLoading) {
+                    return Shimmer.fromColors(
+                      baseColor: Colors.grey[300]!,
+                      highlightColor: Colors.grey[100]!,
+                      child: Container(
+                        color: Colors.grey[300],
                       ),
-                    ),
-                    Text(
-                      categoryListName[index],
-                      style: textTheme(context).labelLarge?.copyWith(
-                          letterSpacing: 0.2,
-                          fontSize: 12,
-                          color: colorScheme(context).onSurface),
-                    )
-                  ],
-                );
-              }),
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: length > 3 ? 3 : length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            crossAxisSpacing: 10,
+                            mainAxisSpacing: 10,
+                          ),
+                          itemBuilder: (context, index) {
+                            final category = provider.eventCategoryList[index];
+                            if (provider.eventCategoryList.isEmpty) {
+                              return Center(
+                                child: Text("No Category Found"),
+                              );
+                            }
+
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Expanded(
+                                  child: CustomContainer(
+                                    onTap: () {},
+                                    borderRadius: 5,
+                                    color: AppColor.categoryColor,
+                                    child: CachedNetworkImage(
+                                      imageUrl:
+                                          "${ApiEndpoints.baseImageUrl}/${category.image}",
+                                      width: double.infinity,
+                                      placeholder: (context, url) =>
+                                          Shimmer.fromColors(
+                                        baseColor: Colors.grey[300]!,
+                                        highlightColor: Colors.grey[100]!,
+                                        child: Container(
+                                          color: Colors.grey[300],
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  category.categoryName!,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme(context)
+                                      .labelLarge
+                                      ?.copyWith(
+                                          letterSpacing: 0.2,
+                                          fontSize: 12,
+                                          color:
+                                              colorScheme(context).onSurface),
+                                )
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                      if (!provider.isEventCategoryLoading)
+                        CustomContainer(
+                          width: 75,
+                          onTap: () {
+                            context.pushNamed(AppRoute.responsibleCategoryPage);
+                          },
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: Icon(
+                                  Icons.more_horiz_outlined,
+                                  size: 35,
+                                ),
+                              ),
+                              Text(
+                                "More",
+                                textAlign: TextAlign.center,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme(context).labelLarge?.copyWith(
+                                    letterSpacing: 0.2,
+                                    fontSize: 12,
+                                    color: colorScheme(context).onSurface),
+                              )
+                            ],
+                          ),
+                        )
+                    ],
+                  );
+                },
+                // child: ,
+              ),
             ),
             SizedBox(
               height: 15,

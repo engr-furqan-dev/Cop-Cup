@@ -1,6 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
 
 import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
@@ -16,6 +18,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../search/models/event.dart';
 
 class UserHomePage extends StatefulWidget {
@@ -26,15 +29,18 @@ class UserHomePage extends StatefulWidget {
 }
 
 class _UserHomePageState extends State<UserHomePage> {
-  getEventsCategory() async {
-    final provider = Provider.of<EventCategoryController>(context);
-    await provider.getCategoryList();
-  }
-
   @override
   void initState() {
-    getEventsCategory();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEventsCategory();
+    });
     super.initState();
+  }
+
+  getEventsCategory() async {
+    final provider =
+        Provider.of<EventCategoryController>(context, listen: false);
+    await provider.getCategoryList();
   }
 
   @override
@@ -92,6 +98,15 @@ class _UserHomePageState extends State<UserHomePage> {
           },
         ),
         actions: [
+          IconButton(
+            onPressed: () {
+              context.pushNamed(AppRoute.demoPage);
+            },
+            icon: Icon(
+              Icons.api,
+              color: Colors.white,
+            ),
+          ),
           Padding(
             padding: EdgeInsets.all(8.0),
             child: InkWell(
@@ -107,241 +122,265 @@ class _UserHomePageState extends State<UserHomePage> {
         ],
       ),
       drawer: CustomDrawer(),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Container(
-              height: size.height * 0.2,
-              decoration: BoxDecoration(
-                color: colorScheme(context).primary,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(30),
-                  bottomRight: Radius.circular(30),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          // Call your refresh function here
+          await getEventsCategory(); // Make sure it returns a Future
+        },
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                height: size.height * 0.2,
+                decoration: BoxDecoration(
+                  color: colorScheme(context).primary,
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(30),
+                    bottomRight: Radius.circular(30),
+                  ),
                 ),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      height: 68,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30),
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 9),
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(
-                            AppIcons.searchGreyIcon,
-                            height: 15,
-                            width: 15,
-                          ),
-                          Flexible(
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: TextField(
-                                decoration: InputDecoration(
-                                  hintText: 'What are you looking for?',
-                                  hintStyle: textTheme(context)
-                                      .labelSmall
-                                      ?.copyWith(
-                                          color: colorScheme(context)
-                                              .onSurface
-                                              .withOpacity(0.3),
-                                          fontWeight: FontWeight.w400),
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                right: 10, top: 10, bottom: 10),
-                            child: VerticalDivider(
-                              color: Colors.grey.shade400,
-                              thickness: 1,
-                            ),
-                          ),
-                          const Icon(Icons.location_on, color: Colors.grey),
-                          Flexible(
-                            child: Text(
-                              "New York, NYC",
-                              style: textTheme(context).labelSmall?.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.3),
-                                  fontWeight: FontWeight.w400),
-                            ),
-                          ),
-                          SizedBox(
-                            width: 7,
-                          ),
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundColor: colorScheme(context).primary,
-                            child: SvgPicture.asset(
-                              AppIcons.filterIcon,
-                              height: 14,
-                              width: 14,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(AppLocalizations.of(context)!.eventsCategoriesTitle,
-                      style: textTheme(context).titleMedium?.copyWith(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.9),
-                          fontWeight: FontWeight.w600)),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      context.pushNamed(AppRoute.allCatagoriesPage);
-                    },
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.seeAllButton,
-                          style: textTheme(context).labelMedium?.copyWith(
-                              color: colorScheme(context).primary,
-                              fontWeight: FontWeight.w800),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        height: 68,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(30),
                         ),
-                        const SizedBox(width: 5),
-                        const Icon(Icons.arrow_forward_ios, size: 15),
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            ),
-            Consumer<EventCategoryController>(
-              builder: (context, provider, child) => Container(
-                height: 110,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  itemCount: provider.eventCategoryList.length,
-                  itemBuilder: (context, index) {
-                    print(provider.eventCategoryList);
-                    // final category = categories[index];
-                    // final isSelected =
-                    //     categoryProvider.selectedCategory == category.label;
-                    final category = provider.eventCategoryList[index];
-                    final isSelected = categoryProvider.selectedCategory ==
-                        category.categoryName;
-                    // return CategoryItem(
-                    //   category: category,
-                    //   isSelected: isSelected,
-                    //   onTap: () {
-                    //     categoryProvider.selectCategory(category.categoryName!);
-                    //   },
-                    // );
-                    return GestureDetector(
-                      onTap: () {
-                        categoryProvider.selectCategory(category.categoryName!);
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        child: Column(
+                        padding: const EdgeInsets.symmetric(horizontal: 9),
+                        child: Row(
                           children: [
-                            Container(
-                              height: 60,
-                              width: 70,
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? Theme.of(context).colorScheme.primary
-                                    : Theme.of(context).colorScheme.surface,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: isSelected
-                                      ? Theme.of(context).colorScheme.primary
-                                      : Theme.of(context)
-                                          .colorScheme
-                                          .onSurface
-                                          .withOpacity(0.5),
-                                ),
-                              ),
-                              child: Center(
-                                child: Image.asset(
-                                  category.image!,
-                                  height: 26,
-                                  width: 26,
+                            SvgPicture.asset(
+                              AppIcons.searchGreyIcon,
+                              height: 15,
+                              width: 15,
+                            ),
+                            Flexible(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: TextField(
+                                  decoration: InputDecoration(
+                                    hintText: 'What are you looking for?',
+                                    hintStyle: textTheme(context)
+                                        .labelSmall
+                                        ?.copyWith(
+                                            color: colorScheme(context)
+                                                .onSurface
+                                                .withOpacity(0.3),
+                                            fontWeight: FontWeight.w400),
+                                    border: InputBorder.none,
+                                  ),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 5),
-                            Text(
-                              category.categoryName!,
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                  right: 10, top: 10, bottom: 10),
+                              child: VerticalDivider(
+                                color: Colors.grey.shade400,
+                                thickness: 1,
+                              ),
+                            ),
+                            const Icon(Icons.location_on, color: Colors.grey),
+                            Flexible(
+                              child: Text(
+                                "New York, NYC",
+                                style: textTheme(context).labelSmall?.copyWith(
+                                    color: colorScheme(context)
+                                        .onSurface
+                                        .withOpacity(0.3),
+                                    fontWeight: FontWeight.w400),
+                              ),
+                            ),
+                            SizedBox(
+                              width: 7,
+                            ),
+                            CircleAvatar(
+                              radius: 20,
+                              backgroundColor: colorScheme(context).primary,
+                              child: SvgPicture.asset(
+                                AppIcons.filterIcon,
+                                height: 14,
+                                width: 14,
                               ),
                             ),
                           ],
                         ),
                       ),
-                    );
-                  },
+                    ),
+                  ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(AppLocalizations.of(context)!.eventsForYouTitle,
-                      style: textTheme(context).titleMedium?.copyWith(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.9),
-                          fontWeight: FontWeight.w600)),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  TextButton(
-                    onPressed: () {},
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.seeAllButton,
-                          style: textTheme(context).labelMedium?.copyWith(
-                              color: colorScheme(context).primary,
-                              fontWeight: FontWeight.w800),
-                        ),
-                        const SizedBox(width: 5),
-                        const Icon(Icons.arrow_forward_ios, size: 15),
-                      ],
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(AppLocalizations.of(context)!.eventsCategoriesTitle,
+                        style: textTheme(context).titleMedium?.copyWith(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.9),
+                            fontWeight: FontWeight.w600)),
+                    SizedBox(
+                      width: 10,
                     ),
-                  ),
-                ],
+                    TextButton(
+                      onPressed: () {
+                        context.pushNamed(AppRoute.allCatagoriesPage);
+                      },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            AppLocalizations.of(context)!.seeAllButton,
+                            style: textTheme(context).labelMedium?.copyWith(
+                                color: colorScheme(context).primary,
+                                fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(width: 5),
+                          const Icon(Icons.arrow_forward_ios, size: 15),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
-            ),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              itemCount: events.length,
-              itemBuilder: (context, index) {
-                return EventCard(event: events[index]);
-              },
-            ),
-          ],
+              Consumer<EventCategoryController>(
+                builder: (context, provider, child) {
+                  if (provider.isEventCategoryLoading) {
+                    return Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                  return Container(
+                    height: 110,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      itemCount: provider.eventCategoryList.length,
+                      itemBuilder: (context, index) {
+                        print(provider.eventCategoryList);
+
+                        final category = provider.eventCategoryList[index];
+                        final isSelected = categoryProvider.selectedCategory ==
+                            category.categoryName;
+
+                        return GestureDetector(
+                          onTap: () {
+                            categoryProvider
+                                .selectCategory(category.categoryName!);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: Column(
+                              children: [
+                                Container(
+                                  height: 60,
+                                  width: 70,
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(context).colorScheme.surface,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: isSelected
+                                          ? Theme.of(context)
+                                              .colorScheme
+                                              .primary
+                                          : Theme.of(context)
+                                              .colorScheme
+                                              .onSurface
+                                              .withOpacity(0.5),
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: CachedNetworkImage(
+                                      imageUrl:
+                                          "${ApiEndpoints.baseImageUrl}/${category.image}",
+                                      height: 26,
+                                      width: 26,
+                                      placeholder: (context, url) =>
+                                          Shimmer.fromColors(
+                                        baseColor: Colors.grey[300]!,
+                                        highlightColor: Colors.grey[100]!,
+                                        child: Container(
+                                          height: 26,
+                                          width: 26,
+                                          color: Colors.grey[300],
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 5),
+                                Text(
+                                  category.categoryName!,
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: isSelected
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(AppLocalizations.of(context)!.eventsForYouTitle,
+                        style: textTheme(context).titleMedium?.copyWith(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.9),
+                            fontWeight: FontWeight.w600)),
+                    SizedBox(
+                      width: 10,
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            AppLocalizations.of(context)!.seeAllButton,
+                            style: textTheme(context).labelMedium?.copyWith(
+                                color: colorScheme(context).primary,
+                                fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(width: 5),
+                          const Icon(Icons.arrow_forward_ios, size: 15),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                itemCount: events.length,
+                itemBuilder: (context, index) {
+                  return EventCard(event: events[index]);
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
