@@ -54,6 +54,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/
 import 'package:flutter_application_copcup/src/features/user/auth/forgot_password/pages/otp_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/sig_in_method_selection_page.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sig_in/pages/sign_in_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/select_sign_up_method.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/add_new_card.dart';
@@ -79,11 +80,11 @@ import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/responsible/responsible_auth/pages/reponsible_otp_send_method.dart';
-import '../features/responsible/responsible_home/pages/responsible_add_category.dart';
+import '../features/responsible/add_food_catagory/responsible_add_category.dart';
 import '../features/responsible/responsible_bottom_nav_bar/pages/responsible_bottom_bar.dart';
 import '../features/responsible/responsible_home/pages/responsible_category_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_chat_page.dart';
-import '../features/responsible/responsible_home/pages/responsible_create_item.dart';
+import '../features/responsible/add_food_item/pages/responsible_create_item.dart';
 
 import '../features/responsible/responsible_home/pages/responsible_manage_category_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
@@ -107,13 +108,12 @@ class MyAppRouter {
       GoRoute(
         name: AppRoute.signInPage,
         path: '/${AppRoute.signInPage}',
-        pageBuilder: (context, state) => buildPageWithFadeTransition<void>(
-          context: context,
-          state: state,
-          child: SignInPage(
-            role: state.extra as String,
-          ),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return SignInPage(
+            role: data['role'] as String,
+          );
+        },
       ),
 
       GoRoute(
@@ -121,6 +121,18 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: const GetStartedPage()),
         path: '/${AppRoute.getStartedPage}',
+      ),
+      GoRoute(
+        name: AppRoute.selectSignUpMethod,
+        path: '/${AppRoute.selectSignUpMethod}',
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return SelectSignUpMethod(
+            password: data['password'] as String,
+            user: data['user'] as UserProfile,
+          );
+        },
       ),
       GoRoute(
         name: AppRoute.productDetailPage,
@@ -161,51 +173,55 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.forgotPasswordPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: ForgotPasswordPage()),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ForgotPasswordPage(
+            email: data['email'] as String,
+            role: data['role'] as String,
+          );
+        },
         path: '/${AppRoute.forgotPasswordPage}',
       ),
       GoRoute(
         name: AppRoute.resetPasswordPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: ResetPasswordPage()),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ResetPasswordPage(
+            role: data['role'] as String,
+            email: data['email'] as String,
+            token: data['token'] as String,
+          );
+        },
         path: '/${AppRoute.resetPasswordPage}',
       ),
       GoRoute(
-        path: '/${AppRoute.otpVerificationEmailPage}',
         name: AppRoute.otpVerificationEmailPage,
+        path: '/${AppRoute.otpVerificationEmailPage}',
         builder: (context, state) {
-          final email = state.uri.queryParameters['email'] ?? '';
-          final userProfile = state.extra as UserProfile;
+          var data = state.extra as Map<String, dynamic>;
           return OtpVerifyWithEmailPage(
-            email: email,
-            userProfile: userProfile,
+            email: data['email'] as String,
+            userProfile: data['userProfile'] as UserProfile,
+            password: data['password'] as String,
           );
         },
       ),
+
       GoRoute(
-        path: '/${AppRoute.otpWithEmailPage}',
         name: AppRoute.otpWithEmailPage,
+        path: '/${AppRoute.otpWithEmailPage}',
         builder: (context, state) {
-          final userProfile = state.extra as UserProfile;
+          var data = state.extra as Map<String, dynamic>;
 
           return OtpWithEmailPage(
-            email: userProfile.email,
-            user: userProfile,
+            role: data['role'] as String,
+            email: data['email'] as String,
           );
         },
       ),
 
-      // GoRoute(
-      //   name: AppRoute.otpWithEmailPage,
-      //   path: '/${AppRoute.otpWithEmailPage}',
-      //   builder: (context, state) {
-      //     final email = state.uri.queryParameters['email'] ?? '';
-      //     return OtpWithEmailPage(
-      //       email: email,
-      //     );
-      //   },
-      // ),
       GoRoute(
         name: AppRoute.changePasswordPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -745,6 +761,7 @@ class AppRoute {
   static const String otpWithEmailPage = 'otpWithEmailPage';
   static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
   static const String resetPasswordPage = 'resetPasswordPage';
+  static const String selectSignUpMethod = 'selectSignUpMethod';
 
   /// bottom Nav bar
   static const String userBottomNavBar = 'userBottomNavBar';

@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/provider/payment_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/provider/responsible_order_provider.dart';
@@ -61,6 +62,9 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => AuthController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => FoodCategoryProvider(),
       ),
       ChangeNotifierProvider(
         create: (_) => CheckboxProvider(),

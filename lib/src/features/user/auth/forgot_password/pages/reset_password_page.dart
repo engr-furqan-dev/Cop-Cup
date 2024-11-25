@@ -16,7 +16,14 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResetPasswordPage extends StatefulWidget {
-  const ResetPasswordPage({super.key});
+  final String email;
+  final String token;
+  final String role;
+  const ResetPasswordPage(
+      {super.key,
+      required this.email,
+      required this.token,
+      required this.role});
 
   @override
   State<ResetPasswordPage> createState() => _ResetPasswordPageState();
@@ -189,11 +196,12 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
 
                     final overlay = context.loaderOverlay;
                     overlay.show();
-
+                    context.pushNamed(AppRoute.signInPage,
+                        extra: {'role': widget.role});
                     try {
                       await authcontroller.resetPassword(
-                        email: "zargulkhan123@gmail.com",
-                        token: '466825',
+                        email: widget.email,
+                        token: widget.token,
                         newPassword: Visibility.newPassword.text,
                         context: context,
                         onSuccess: (message) {
@@ -201,7 +209,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(message)),
                           );
-                          context.pushNamed(AppRoute.signInPage);
+                          context.pushNamed(AppRoute.signInPage, extra: {});
                         },
                         onError: (error) {
                           overlay.hide();

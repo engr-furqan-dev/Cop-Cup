@@ -36,6 +36,8 @@ class FoodItem {
     required this.rating,
     required this.price,
   });
+
+  Object? toJson() {}
 }
 
 class DrinkItem {

@@ -150,7 +150,7 @@ void showRefundDialog(BuildContext context) {
             color: Colors.white,
           ),
           width: size.width * 0.9,
-          height: size.height * 0.6,
+          height: size.height * 0.65,
           padding: EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.start,

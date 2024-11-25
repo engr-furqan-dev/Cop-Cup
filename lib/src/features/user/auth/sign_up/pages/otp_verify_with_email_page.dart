@@ -9,20 +9,23 @@ import 'package:flutter_application_copcup/src/features/user/auth/controller/aut
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
+
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OtpVerifyWithEmailPage extends StatefulWidget {
+  final String password;
   final String email;
-  final UserProfile userProfile;
-
+  final UserProfile? userProfile;
   const OtpVerifyWithEmailPage({
-    required this.userProfile,
     Key? key,
     required this.email,
+    required this.password,
+    required this.userProfile,
   }) : super(key: key);
 
   @override
@@ -36,6 +39,12 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   @override
   void initState() {
     log("${widget.email}");
+    @override
+    void initState() {
+      super.initState();
+      log("User Data in OTP Page: ${widget.userProfile!.toJson()}");
+    }
+
     super.initState();
   }
 
@@ -43,7 +52,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.otpVerificationTitle,
+        title: 'OTP Verification',
         onLeadingPressed: () {
           context.pop();
         },
@@ -54,7 +63,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              AppLocalizations.of(context)!.otpVerificationInstruction,
+              'We sent a reset link to your email, enter 4 digit code that mentioned in the email',
               style: textTheme(context).bodyLarge?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.6),
                   fontWeight: FontWeight.w700),
@@ -90,11 +99,15 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
               onPressed: () {
                 if (otpCode.length == 6) {
                   authcontroller.verifyOtp(
-                      password: 'Zargul@123',
-                      user: widget.userProfile,
-                      email: widget.email,
+                      role: 'user',
+                      name: widget.userProfile!.name,
+                      password: widget.password,
+                      email: widget.userProfile!.email,
+                      surName: widget.userProfile!.surname,
+                      contactNumber: widget.userProfile!.phonenumber,
                       onSuccess: (message) {
                         log("Sucess$message");
+                        log("Sent OTP: $otpCode");
                         showDialog(
                           context: context,
                           builder: (BuildContext context) {
@@ -187,6 +200,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
                       },
                       onError: (error) {
                         log("Error$error");
+                        log("Sent OTP: $otpCode");
                       },
                       context: context,
                       otpCode: otpCode);

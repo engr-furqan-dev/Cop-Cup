@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/repository/aut
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();
@@ -36,19 +38,17 @@ class AuthController extends ChangeNotifier {
   }
 
   Future<void> sendotp({
-    required UserProfile user,
-    required String password,
+    required String email,
     required Function(String message) onSuccess,
     required Function(String error) onError,
     required BuildContext context,
   }) async {
     try {
       OtpResponse isOtpSent = await _repository.sendOtp(
-        password: '2423243',
-        user: user,
+        email: email,
       );
       if (isOtpSent.success) {
-        onSuccess('OTP sent successfully to ${user.email}');
+        onSuccess('OTP sent successfully to ${email}');
       } else {
         onError('${isOtpSent.mesage}');
       }
@@ -59,26 +59,39 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-  Future<void> verifyOtp(
-      {required UserProfile user,
-      required String email,
-      required String password,
-      required Function(String message) onSuccess,
-      required Function(String error) onError,
-      required BuildContext context,
-      required String otpCode}) async {
+  Future<void> verifyOtp({
+    required String email,
+    required String name,
+    required String password,
+    required String role,
+    required String surName,
+    required String contactNumber,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+    required BuildContext context,
+    required String otpCode,
+  }) async {
     try {
+      log('Starting OTP verification for $otpCode');
+
       bool isOtpVerified = await _repository.verifyOtp(
-          userprofile: user, password: '12345678', otpCode: otpCode);
+        name: name,
+        role: role,
+        email: email,
+        fcmToken: _fcmToken ?? '',
+        password: password,
+        otpCode: otpCode,
+        surName: surName,
+        contactNumber: contactNumber,
+      );
+
       if (isOtpVerified) {
         onSuccess('OTP has been verified');
       } else {
         onError('Invalid OTP, Please try again.');
       }
     } catch (e) {
-      onError(e.toString());
-    } finally {
-      notifyListeners();
+      onError('Error: ${e.toString()}');
     }
   }
 
@@ -105,7 +118,9 @@ class AuthController extends ChangeNotifier {
       _isLoading = true;
       notifyListeners();
       getFCMToken();
+
       log('Logging in user: $email');
+      log('FCM Token: $_fcmToken');
 
       bool isLogin = await _repository.loginUser(
         email: email,
@@ -122,36 +137,6 @@ class AuthController extends ChangeNotifier {
     } catch (e) {
       log('Error during login: $e');
       onError('An error occurred: ${e.toString()}');
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
-  Future<void> registerUser(
-      {required String email,
-      required String password,
-      required Function(String message) onSuccess,
-      required Function(String error) onError,
-      required BuildContext context,
-      required num otpCode}) async {
-    try {
-      _isLoading = true;
-      notifyListeners();
-      await getFCMToken();
-      bool isRegister = await _repository.registerUser(
-          email,
-          otpCode,
-          password,
-          _fcmToken ??
-              "cSkTRshzS9Gxz2ngVVHir6:APA91bGKFIjKgOOv--P3semoiC-miX1ugmI125sd70oo_iHobBNUP3J-u0FaJMvpttLYOaUFjrWkGjKOapkOoFTtW6dHusiRozoClmTgjMmnP_8IgPsmFR8");
-      if (isRegister) {
-        onSuccess('Account Created Successfully');
-      } else {
-        onError('Error while account creation, Please try again.');
-      }
-    } catch (e) {
-      onError(e.toString());
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -227,6 +212,38 @@ class AuthController extends ChangeNotifier {
       onError('An unexpected error occurred. Please try again.');
     } finally {
       notifyListeners();
+    }
+  }
+
+  Future<void> registerUser({
+    required String email,
+    required String password,
+    required String contactNumber,
+    required String name,
+    required String surname,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+  }) async {
+    try {
+      log('Starting registration for: $email');
+
+      final bool isRegistered = await _repository.registerUser(
+        email,
+        password,
+        contactNumber,
+        _fcmToken ?? '',
+        name,
+        surname,
+      );
+
+      if (isRegistered) {
+        onSuccess('Registration successful for $email');
+      } else {
+        onError('Registration failed for $email');
+      }
+    } catch (e) {
+      log('Error in AuthController: $e');
+      onError('An unexpected error occurred: $e');
     }
   }
 }

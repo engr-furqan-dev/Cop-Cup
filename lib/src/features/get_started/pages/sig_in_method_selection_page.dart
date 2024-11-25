@@ -110,8 +110,9 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 onTap: () {
                                   context.pushNamed(
                                     AppRoute.signInPage,
-                                    extra: 'role',
-                                    
+                                    extra: {
+                                      "role": "user",
+                                    },
                                   );
                                 }),
                             SizedBox(

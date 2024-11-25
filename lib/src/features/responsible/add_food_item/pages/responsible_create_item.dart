@@ -4,6 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_item/repository/food_item_repository.dart';
+import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -43,30 +47,42 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
   ];
   final _formKey = GlobalKey<FormState>();
 
+  final FoodItemController controller = FoodItemController(
+      FoodItemRepository(ApiEndpoints.createFoodCatagory)); // Replace URL
+
   Future<void> _showImagePickerDialog() async {
     showDialog(
       context: context,
-      builder: (context) => ImagePickerDialog(
-        onCameraTap: () async {
-          final pickedFile =
-              await _picker.pickImage(source: ImageSource.camera);
-          if (pickedFile != null) {
-            setState(() {
-              _selectedImage = pickedFile;
-            });
-          }
-          Navigator.pop(context);
-        },
-        onGalleryTap: () async {
-          final pickedFile =
-              await _picker.pickImage(source: ImageSource.gallery);
-          if (pickedFile != null) {
-            setState(() {
-              _selectedImage = pickedFile;
-            });
-          }
-          Navigator.pop(context);
-        },
+      builder: (context) => AlertDialog(
+        title: const Text('Select Image Source'),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              final pickedFile =
+                  await _picker.pickImage(source: ImageSource.camera);
+              if (pickedFile != null) {
+                setState(() {
+                  _selectedImage = pickedFile;
+                });
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('Camera'),
+          ),
+          TextButton(
+            onPressed: () async {
+              final pickedFile =
+                  await _picker.pickImage(source: ImageSource.gallery);
+              if (pickedFile != null) {
+                setState(() {
+                  _selectedImage = pickedFile;
+                });
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('Gallery'),
+          ),
+        ],
       ),
     );
   }
@@ -81,9 +97,52 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
       final now = DateTime.now();
       final formattedTime = DateFormat.jm().format(
         DateTime(
-            now.year, now.month, now.day, pickedTime.hour, pickedTime.minute),
+          now.year,
+          now.month,
+          now.day,
+          pickedTime.hour,
+          pickedTime.minute,
+        ),
       );
       itemTiming.text = formattedTime;
+    }
+  }
+
+  Future<void> _submitItem() async {
+    if (_formKey.currentState!.validate() && _selectedImage != null) {
+      // Create FoodItem instance
+      final newItem = FoodItem(
+        name: itemName.text,
+        image: _selectedImage!.path,
+        foodCategoryId: int.parse(itemCatagory.text),
+        eventId: 101, // Replace with actual event ID if required
+        price: double.parse(itemPrice.text),
+        isAlcoholic: itemType.text != 'Non-Alcoholic',
+        description: itemDescription.text,
+        startTime: DateTime.now(),
+        endTime: DateTime.now().add(const Duration(hours: 2)),
+      );
+
+      // Send data using the controller
+      final success = await controller.addItem(newItem);
+
+      if (success) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Item created successfully'),
+          backgroundColor: Colors.green,
+        ));
+        Navigator.pop(context);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Failed to create item'),
+          backgroundColor: Colors.red,
+        ));
+      }
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+        content: Text('Please fill all fields and upload an image.'),
+        backgroundColor: Colors.orange,
+      ));
     }
   }
 
@@ -380,6 +439,7 @@ class _ResponsibleCreateItemPageState extends State<ResponsibleCreateItemPage> {
                                   height: size.height * 0.07,
                                   child: ElevatedButton(
                                     onPressed: () {
+                                      // _submitItem();
                                       context.pushNamed(
                                           AppRoute.responsibleBottomBar);
                                     },

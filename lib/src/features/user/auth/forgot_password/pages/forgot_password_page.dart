@@ -19,7 +19,10 @@ import '../../../../../common/widgets/custom_buton.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ForgotPasswordPage extends StatelessWidget {
-  const ForgotPasswordPage({super.key});
+  final String role;
+  final String email;
+  const ForgotPasswordPage(
+      {super.key, required this.email, required this.role});
 
   @override
   Widget build(BuildContext context) {
@@ -88,14 +91,10 @@ class ForgotPasswordPage extends StatelessWidget {
 
                       context.pushNamed(
                         AppRoute.otpWithEmailPage,
-                        extra: UserProfile(
-                            email: provider.emailController.text,
-                            id: 2,
-                            name: 'zargul',
-                            phonenumber: '03186881674',
-                            profileImage: '',
-                            role: 'User',
-                            surname: 'Zaree'),
+                        extra: {
+                          'email': provider.emailController.text,
+                          'role': role,
+                        },
                       );
                     } else {
                       log("Error$errorTextConfiguration");

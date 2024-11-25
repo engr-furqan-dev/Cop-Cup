@@ -12,4 +12,7 @@ class ApiEndpoints {
   static const String forgotPassword = '$baseUrl/forgot-password';
   static const String passwordReset = '$baseUrl/password/reset';
   static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
+
+  /// ############################# [food catgory] #############################
+  static const String createFoodCatagory = '$baseUrl/create-food-category';
 }
