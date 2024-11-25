@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/model/event_category_model.dart';
+import 'package:flutter_application_copcup/src/features/demo_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_change_password_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_email_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_phone.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_update_category_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/add_payment_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_data_page.dart';
@@ -500,7 +503,7 @@ class MyAppRouter {
         path: '/${AppRoute.responsibleManageCategoryPage}',
         name: AppRoute.responsibleManageCategoryPage,
         builder: (context, state) {
-          final category = state.extra as CategoryModel;
+          final category = state.extra as EventCategoryModel;
           return ResponsibleManageCategoryPage(category: category);
         },
       ),
@@ -729,6 +732,26 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.responsibleforgotPasswordPage}',
       ),
+      GoRoute(
+        name: AppRoute.responsibleUpdateCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleUpdateCategoryPage(
+              category: state.extra as EventCategoryModel),
+        ),
+        path: '/${AppRoute.responsibleUpdateCategoryPage}',
+      ),
+      //! Only demo -- delete it
+      GoRoute(
+        name: AppRoute.demoPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: DemoPage(),
+        ),
+        path: '/${AppRoute.demoPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -831,6 +854,8 @@ class AppRoute {
       'responsible-create-item-page';
   static const String responsibleAddCategoryPage =
       'responsible-add-category_page';
+  static const String responsibleUpdateCategoryPage =
+      'responsible-update-category_page';
   static const String responsibleSupportRequestPage =
       'responsible-support-request-page';
   static const String responsibleChatPage = 'responsible-chat_page';
@@ -862,4 +887,6 @@ class AppRoute {
   static const selectSimCardServicPage = 'selectSimCardServicPage';
   static const transferMoneyVerifiedNumberPage =
       'transferMoneyVerifiedNumberPage';
+
+  static const demoPage = 'demo-page';
 }

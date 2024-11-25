@@ -7,6 +7,9 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/common_apis/model/event_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
@@ -128,6 +131,12 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => CartProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => EventCategoryController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => EventController(),
       ),
     ],
     child: MyApp(),

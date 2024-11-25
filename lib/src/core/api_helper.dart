@@ -44,30 +44,70 @@ class ApiHelper {
   }) async {
     Map<String, String> headers = {
       'Authorization': 'Bearer $authToken',
-      'Content-Type': 'multipart/form-data',
     };
 
-    log('REQUEST TO : $endpoint');
-    log('Headers: ${StaticData.accessToken}');
+    log('REQUEST TO: $endpoint');
     log('Headers: $headers');
 
     try {
-      final request = MultipartRequest(
-        'POST',
-        Uri.parse(endpoint),
-      );
+      final request = MultipartRequest('POST', Uri.parse(endpoint));
+
+      // Add fields
       if (data != null) {
         request.fields.addEntries(data.entries);
       }
-      request.headers.addEntries(headers.entries);
+      log('Request Fields: ${request.fields}');
+
+      // Add file
       request.files.add(await MultipartFile.fromPath(key, file.path));
+
+      // Add headers
+      request.headers.addEntries(headers.entries);
+
+      // Send the request
       final response = await request.send();
+      log('Response Status Code: ${response.statusCode}');
+
       return response;
     } catch (e, stackTrace) {
       log('Error during POST request: $e', stackTrace: stackTrace);
       rethrow;
     }
   }
+
+  // Future<StreamedResponse> postFileRequest({
+  //   required String endpoint,
+  //   required String key,
+  //   required File file,
+  //   Map<String, String>? data,
+  //   required String authToken,
+  // }) async {
+  //   Map<String, String> headers = {
+  //     'Authorization': 'Bearer $authToken',
+  //     'Content-Type': 'multipart/form-data',
+  //   };
+
+  //   log('REQUEST TO : $endpoint');
+  //   log('Headers: ${StaticData.accessToken}');
+  //   log('Headers: $headers');
+
+  //   try {
+  //     final request = MultipartRequest(
+  //       'POST',
+  //       Uri.parse(endpoint),
+  //     );
+  //     if (data != null) {
+  //       request.fields.addEntries(data.entries);
+  //     }
+  //     request.headers.addEntries(headers.entries);
+  //     request.files.add(await MultipartFile.fromPath(key, file.path));
+  //     final response = await request.send();
+  //     return response;
+  //   } catch (e, stackTrace) {
+  //     log('Error during POST request: $e', stackTrace: stackTrace);
+  //     rethrow;
+  //   }
+  // }
 
   Future<StreamedResponse> postFilesWithDataRequest({
     required String endpoint,
@@ -150,6 +190,28 @@ class ApiHelper {
       return response;
     } catch (e, stackTrace) {
       log('Error during PATCH request: $e', stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  Future<Response> deleteRequest({
+    required String endpoint,
+    String? authToken,
+  }) async {
+    Map<String, String> headers = {
+      'Authorization': 'Bearer ${authToken ?? StaticData.accessToken}',
+      'Content-Type': 'application/json',
+    };
+
+    log('REQUEST TO : $endpoint');
+    log('Headers: $headers');
+    try {
+      final Response response =
+          await delete(Uri.parse(endpoint), headers: headers)
+              .timeout(_timeoutDuration);
+      return response;
+    } catch (e, stackTrace) {
+      log('Error while delete request: $e', stackTrace: stackTrace);
       rethrow;
     }
   }

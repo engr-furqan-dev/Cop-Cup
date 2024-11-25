@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
@@ -117,6 +118,8 @@ class AuthRepositary {
         final responseBody = jsonDecode(response.body);
         String accessToken = responseBody['access_token'];
 
+        StaticData.isLoggedIn = true;
+        StaticData.accessToken = accessToken;
         await SharedPrefHelper.saveAccessToken(accessToken);
         await SharedPrefHelper.saveBool(isLoggedInText, true);
 

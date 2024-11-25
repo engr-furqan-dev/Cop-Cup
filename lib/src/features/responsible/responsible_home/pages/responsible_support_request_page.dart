@@ -5,7 +5,6 @@ import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.da
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../common/widgets/custom_app_bar.dart';
 import '../../models/support_request_model.dart';
 
 class ResponsibleSupportRequestPage extends StatelessWidget {
