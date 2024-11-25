@@ -5,7 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 class FoodCategoryProvider extends ChangeNotifier {
   File? selectedImage;
-  final TextEditingController categoryNameController = TextEditingController();
+  final categoryNameController = TextEditingController();
   final ImagePicker _picker = ImagePicker();
 
   Future<void> pickImage(ImageSource source) async {

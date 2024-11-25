@@ -1,9 +1,9 @@
 import 'dart:io';
-import 'package:flutter/material.dart';
-import '../repository/add_food_catagory_repository.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/repository/add_food_catagory_repository.dart';
 
 class FoodCategoryController {
-  final FoodCategoryRepository _foodrepository = FoodCategoryRepository();
+  final FoodCategoryRepository foodCategoryRepository =
+      FoodCategoryRepository();
 
   Future<void> addFoodCategory({
     required String categoryName,
@@ -11,33 +11,32 @@ class FoodCategoryController {
     required Function(String) onSuccess,
     required Function(String) onError,
   }) async {
-    // Validate category name
-    if (categoryName.trim().isEmpty) {
-      onError('Category name cannot be empty.');
-      return;
-    }
-
-    // Validate image
-    if (image == null) {
-      onError('Please provide an image.');
-      return;
-    }
-
     try {
-      // Upload the image and get the URL
-      final imageUrl = await _foodrepository.uploadImage(image);
+      // Validate inputs
+      if (categoryName.trim().isEmpty) {
+        onError('Category name cannot be empty.');
+        return;
+      }
 
-      // Add the category using the repository
-      await _foodrepository.addCategory(
-        categoryName: categoryName,
-        imageUrl: imageUrl,
+      if (image == null || !image.existsSync()) {
+        onError('Please provide a valid image.');
+        return;
+      }
+
+      final imageUrl = await foodCategoryRepository.uploadImage(image);
+
+      final isCategoryAdded = await FoodCategoryRepository.uploadFoodItem(
+        name: categoryName,
+        imagePath: imageUrl,
       );
 
-      // Invoke success callback
-      onSuccess('Category added successfully!');
+      if (isCategoryAdded) {
+        onSuccess('Category added successfully!');
+      } else {
+        onError('Failed to add category.');
+      }
     } catch (e) {
-      // Handle errors and invoke error callback
-      onError('Failed to add category: $e');
+      onError('Error occurred: $e');
     }
   }
 }

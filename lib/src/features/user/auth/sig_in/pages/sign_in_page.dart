@@ -242,9 +242,6 @@ class _SignInPageState extends State<SignInPage> {
                         overlay.hide();
                         if (context.mounted) {
                           saveLoginState();
-                          // context.pushNamed(
-                          //   AppRoute.userBottomNavBar,
-                          // );
                         }
                       },
                       onError: (error) {

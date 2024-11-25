@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:http/http.dart' as http;
@@ -16,7 +17,10 @@ class FoodCategoryRepository {
       if (response.statusCode == 200) {
         var responseData = await response.stream.bytesToString();
         var json = jsonDecode(responseData);
-        return json['imageUrl'];
+        if (!json.containsKey('image')) {
+          throw Exception('Image URL not returned by the server.');
+        }
+        return json['image'];
       } else {
         throw Exception(
             'Image upload failed with status: ${response.statusCode}');
@@ -26,28 +30,49 @@ class FoodCategoryRepository {
     }
   }
 
-  Future<void> addCategory({
-    required String categoryName,
-    required String imageUrl,
+  static Future<bool> uploadFoodItem({
+    required String imagePath,
+    required String name,
   }) async {
-    try {
-      final response = await http.post(
-        Uri.parse(ApiEndpoints.createFoodCatagory),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
-          'category_name': categoryName,
-          'image': imageUrl,
-        }),
-      );
+    File? file = File(imagePath);
 
-      if (response.statusCode != 200) {
-        throw Exception(
-            'Failed to add category. Status: ${response.statusCode}');
+    try {
+      var stream = http.ByteStream(file.openRead());
+      stream.cast();
+      var length = await file.length();
+
+      var foodItemPostUrl = Uri.parse(
+          '${ApiEndpoints.baseUrl}${ApiEndpoints.createFoodCatagory}');
+
+      var request = http.MultipartRequest('POST', foodItemPostUrl);
+
+      request.fields['category_name'] = name;
+
+      var multiports = http.MultipartFile('image', stream, length,
+          filename: file.path.split('/').last);
+      request.files.add(multiports);
+
+      request.headers['Authorization'] = 'Bearer YOUR_API_TOKEN'; // Optional
+      log('Uploading food item with file size: ${await file.length()} bytes');
+
+      var response = await request.send();
+
+      if (response.statusCode >= 200 && response.statusCode < 300) {
+        log('Food item uploaded successfully');
+        return true;
+      } else {
+        log('Failed to upload food item. Status code: ${response.statusCode}');
+        return false;
       }
+    } on http.ClientException catch (e) {
+      log('ClientException: $e');
+      return false;
+    } on SocketException catch (e) {
+      log('SocketException: $e');
+      return false;
     } catch (e) {
-      throw Exception('Failed to add category: $e');
+      log('Unexpected error: $e');
+      return false;
     }
   }
 }
