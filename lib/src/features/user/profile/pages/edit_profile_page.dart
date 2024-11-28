@@ -6,7 +6,9 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
+import 'package:flutter_application_copcup/src/models/user_model.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -18,15 +20,19 @@ import '../../../../common/widgets/custom_app_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditProfilePage extends StatefulWidget {
-  const EditProfilePage({super.key});
+  const EditProfilePage({
+    super.key,
+  });
 
   @override
   _EditProfilePageState createState() => _EditProfilePageState();
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
+  
   final name = TextEditingController();
   final email = TextEditingController();
+  final phoneNumber = TextEditingController();
   final ImagePicker _picker = ImagePicker();
   File? _selectedImage;
 
@@ -96,6 +102,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
+  final AuthController authController = AuthController();
+  final PasswordVisibilityProvider _provider = PasswordVisibilityProvider();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -167,13 +175,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
                 const SizedBox(height: 50),
                 CustomTextFormField(
-                  // prefixIcon: Padding(
-                  //   padding: const EdgeInsets.all(15.0),
-                  //   child: SvgPicture.asset(
-                  //     AppIcons.profileInActiveIcon,
-                  //     color: colorScheme(context).onSurface,
-                  //   ),
-                  // ),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: SvgPicture.asset(
+                      AppIcons.profileInActiveIcon,
+                      color: colorScheme(context).onSurface,
+                    ),
+                  ),
                   hint: AppLocalizations.of(context)!.nameHint,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.name,
@@ -265,8 +273,18 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 CustomButton(
                   text: AppLocalizations.of(context)!.editProfileButton,
                   backgroundColor: colorScheme(context).primary,
-                  onPressed: () {
+                  onPressed: () async {
                     if (_formKey.currentState?.validate() ?? false) {
+                      // await authController.updateProfile(
+                      //   context: context,
+                      //   profileimage: _selectedImage!,
+                      //   name: name.text,
+                      //   email: email.text,
+                      //   password: _provider.password.text,
+                      //   contact_number: phoneNumber.text,
+                      //   // id: widget.userProfile.id,
+                      // );
+
                       context.pushNamed(AppRoute.userBottomNavBar);
                     }
                   },

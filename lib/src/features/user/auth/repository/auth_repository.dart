@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
@@ -268,18 +269,77 @@ class AuthRepositary {
     }
   }
 
-  Future<void> updateUserProfile(UserProfile user) async {
+
+
+  Future<bool> updateProfile({
+    required File profileImage,
+    required int id,
+    required String name,
+    required String email,
+    required String password,
+    required String contact_number,
+  }) async {
     try {
-      final response = await http.put(
-        Uri.parse('${ApiEndpoints.baseUrl}${user.id}'),
-        body: user.toJson(),
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final data = {
+        'name': name,
+        'email': email,
+        'password': password,
+        'contact_number': contact_number,
+      };
+
+      final response = await _apiHelper.postFileRequest(
+        authToken: token,
+        data: data,
+        endpoint: "${ApiEndpoints.updateProfile}/$id",
+        file: profileImage,
+        key: 'image',
       );
+
+      final responseBody = await response.stream.bytesToString();
+      log('Response Status Code: ${response.statusCode}');
+      log('Response Body: $responseBody');
+
       if (response.statusCode == 200) {
+        return true;
       } else {
-        throw Exception('Failed to update user profile');
+        log('Failed to update profile. Status Code: ${response.statusCode}');
+        return false;
       }
     } catch (e) {
-      throw Exception('Error: ${e.toString()}');
+      log('Error updating profile: $e');
+      return false;
+    }
+  }
+
+  Future<List<UserProfile>> getAllUsers() async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.allFoodCategory,
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['data'];
+
+        return data.map((e) => UserProfile.fromJson(e)).toList();
+      } else {
+        log('Failed to get user: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching user list: $e');
+      return [];
     }
   }
 }

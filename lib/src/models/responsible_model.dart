@@ -1,22 +1,26 @@
 class ResponsibleModel {
-  final int id;
-  final int? userid;
-  final String compnayName;
+  int id;
+  int? userId;
+  final String? managerName;
+  final String? email;
+  final String companyName;
   final String businessType;
   final String phoneNo;
   final String address;
-  final String KbisNumber;
+  final String kbisNumber;
   final String? createdAt;
   final String? updatedAt;
 
   ResponsibleModel({
     required this.id,
-    this.userid,
-    required this.compnayName,
+    this.userId,
+    this.managerName,
+    this.email,
+    required this.companyName,
     required this.businessType,
     required this.phoneNo,
     required this.address,
-    required this.KbisNumber,
+    required this.kbisNumber,
     this.createdAt,
     this.updatedAt,
   });
@@ -24,12 +28,14 @@ class ResponsibleModel {
   factory ResponsibleModel.fromJson(Map<String, dynamic> json) {
     return ResponsibleModel(
       id: json['id'] ?? 0,
-      userid: json['userid'],
-      compnayName: json['compnayName'] ?? '',
+      userId: json['userId'],
+      companyName: json['companyName'] ?? '',
       businessType: json['businessType'] ?? '',
       phoneNo: json['phoneNo'] ?? '',
       address: json['address'] ?? '',
-      KbisNumber: json['KbisNumber'] ?? '',
+      kbisNumber: json['kbisNumber'] ?? '',
+      managerName: json['managerName'],
+      email: json['email'],
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
     );
@@ -38,12 +44,14 @@ class ResponsibleModel {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'userid': userid,
-      'compnayName': compnayName,
+      'userId': userId,
+      'companyName': companyName,
       'businessType': businessType,
       'phoneNo': phoneNo,
       'address': address,
-      'KbisNumber': KbisNumber,
+      'kbisNumber': kbisNumber,
+      'managerName': managerName,
+      'email': email,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
     };
@@ -52,12 +60,14 @@ class ResponsibleModel {
   static ResponsibleModel fromMap(Map<String, dynamic> userProfile) {
     return ResponsibleModel(
       id: userProfile['id'] ?? 0,
-      userid: userProfile['userid'],
-      compnayName: userProfile['compnayName'] ?? '',
+      userId: userProfile['userId'],
+      companyName: userProfile['companyName'] ?? '',
       businessType: userProfile['businessType'] ?? '',
       phoneNo: userProfile['phoneNo'] ?? '',
       address: userProfile['address'] ?? '',
-      KbisNumber: userProfile['KbisNumber'] ?? '',
+      kbisNumber: userProfile['kbisNumber'] ?? '',
+      managerName: userProfile['managerName'],
+      email: userProfile['email'],
       createdAt: userProfile['createdAt'],
       updatedAt: userProfile['updatedAt'],
     );

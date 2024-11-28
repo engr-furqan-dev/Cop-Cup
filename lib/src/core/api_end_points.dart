@@ -14,6 +14,8 @@ class ApiEndpoints {
   static const String verifyResetOtp = '$baseUrl//verify-reset-otp';
   static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
 
+  static const String updateProfile = '$baseUrl/updateProfile';
+
   /// ############################# [food catgory] #############################
   static const String createFoodCatagory = '$baseUrl/create-food-category';
   static const String allFoodCategory = '$baseUrl/all-food-categories';
@@ -47,5 +49,4 @@ class ApiEndpoints {
       '$baseUrl/add-professional-account';
   static const String professionalVerifyPin =
       '$baseUrl/verify-professional-pin';
-
 }

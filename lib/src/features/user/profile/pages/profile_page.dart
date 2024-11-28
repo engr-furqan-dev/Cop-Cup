@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/widgets/settings_option.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -19,27 +20,46 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../seller/setting/provider/seller_setting_provider.dart';
 
-class ProfilePage extends StatelessWidget {
+class ProfilePage extends StatefulWidget {
+  const ProfilePage({super.key});
+
+  @override
+  State<ProfilePage> createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
+  // @override
+  // void initState() {
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     getUser();
+  //   });
+  //   super.initState();
+  // }
+
+  // getUser() async {
+  //   final provider = Provider.of<AuthController>(context, listen: false);
+  //   await provider.g();
+  // }
+
+  final ImagePicker _picker = ImagePicker();
+  final ValueNotifier<File?> _profileImageNotifier = ValueNotifier<File?>(null);
+
+  Future<void> _pickImage() async {
+    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+
+    if (pickedFile != null) {
+      _profileImageNotifier.value = File(pickedFile.path);
+    }
+  }
+
+  Future<void> logoutUser(BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    context.pushNamed(AppRoute.signInPage, extra: 'User');
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ImagePicker _picker = ImagePicker();
-    final ValueNotifier<File?> _profileImageNotifier =
-        ValueNotifier<File?>(null);
-
-    Future<void> _pickImage() async {
-      final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-
-      if (pickedFile != null) {
-        _profileImageNotifier.value = File(pickedFile.path);
-      }
-    }
-
-    Future<void> logoutUser(BuildContext context) async {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      await prefs.clear();
-      context.pushNamed(AppRoute.signInPage, extra: 'User');
-    }
-
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.profilePageTitle,
