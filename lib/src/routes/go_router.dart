@@ -62,7 +62,7 @@ import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user
 import 'package:flutter_application_copcup/src/features/user/calender/pages/add_new_card.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/check_out_page.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/pages/my_cart_page.dart';
+import 'package:flutter_application_copcup/src/features/user/cart/pages/my_cart_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/my_order_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/payement_method_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/product_detail_page.dart';
@@ -144,6 +144,7 @@ class MyAppRouter {
             context: context,
             state: state,
             child: FoodDetailPage(
+              id: args['id'],
               title: args['title'],
               imageUrl: args['imageUrl'],
               duration: args['duration'],
