@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../../common/constants/static_data.dart';
 
 class AuthRepositary {
   final ApiHelper _apiHelper = ApiHelper();
@@ -266,6 +267,7 @@ class AuthRepositary {
       return false;
     }
   }
+
   Future<void> updateUserProfile(UserProfile user) async {
     try {
       final response = await http.put(
@@ -280,5 +282,4 @@ class AuthRepositary {
       throw Exception('Error: ${e.toString()}');
     }
   }
-
 }
