@@ -1,17 +1,135 @@
-import 'package:flutter_application_copcup/src/models/food_item_model.dart';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/repository/food_item_repository.dart';
+import 'package:flutter_application_copcup/src/models/food_item_model.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
-class FoodItemController {
-  final FoodItemRepository repository;
+class FoodItemController with ChangeNotifier {
+  final FoodItemRepository _foodItemRepository = FoodItemRepository();
 
-  FoodItemController(this.repository);
+  bool _isFoodItemLoading = false;
+  bool get isFoodItemLoading => _isFoodItemLoading;
 
-  Future<bool> addItem(FoodItem item) async {
-    try {
-      return await repository.addFoodItem(item);
-    } catch (e) {
-      print('Error adding item: $e');
-      return false;
+  //! Get All Food Items
+  List<FoodItemModel> _foodItemList = [];
+  List<FoodItemModel> get foodItemList => _foodItemList;
+
+  Future<void> getFoodItemList() async {
+    _isFoodItemLoading = true;
+    notifyListeners();
+    _foodItemList = await _foodItemRepository.getAllFoodItem();
+    _isFoodItemLoading = false;
+    notifyListeners();
+    print(_foodItemList);
+  }
+
+  //! Selected Item
+  String? _selectedItem;
+  String? get selectedItem => _selectedItem;
+
+  void selectCategory(String category) {
+    _selectedItem = category;
+    notifyListeners();
+  }
+
+  //! Add Food Item
+  Future<void> addFoodItem({
+    required String name,
+    required File image,
+    required int foodcategory_id,
+    required int eventid,
+    required int price,
+    required int is_alcoholic,
+    required String description,
+    required String start_time,
+    required String end_time,
+  }) async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      showSnackbar(
+          message: "Authorization token is missing or expired", isError: true);
+      return;
+    }
+
+    final bool result = await _foodItemRepository.addFoodItem(
+      name: name,
+      image: image,
+      foodcategoryid: foodcategory_id,
+      eventid: eventid,
+      price: price,
+      is_alcoholic: is_alcoholic,
+      description: description,
+      start_time: start_time,
+      end_time: end_time,
+    );
+
+    if (result) {
+      showSnackbar(message: "Food item added successfully");
+      notifyListeners();
+      getFoodItemList();
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
+    }
+  }
+
+  //! Update Food Item
+  Future<void> updateFoodItem({
+    required BuildContext context,
+    required String name,
+    required File image,
+    required String id,
+    required int foodcategoryid,
+    required int eventid,
+    required int price,
+    required int is_alcoholic,
+    required String description,
+    required String start_time,
+    required String end_time,
+  }) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _foodItemRepository.updateFoodItem(
+      name: name,
+      image: image,
+      id: id,
+      foodcategoryid: foodcategoryid,
+      eventid: eventid,
+      price: price,
+      is_alcoholic: is_alcoholic,
+      description: description,
+      start_time: start_time,
+      end_time: end_time,
+    );
+
+    context.loaderOverlay.hide();
+    if (result) {
+      showSnackbar(message: "Food item updated successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
+    }
+  }
+
+  //! Delete Food Item
+  Future<void> deleteFoodItem({
+    required BuildContext context,
+    required String id,
+  }) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _foodItemRepository.deleteFoodItem(id: id);
+
+    context.loaderOverlay.hide();
+    if (result) {
+      showSnackbar(message: "Food item deleted successfully");
+      notifyListeners();
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
+
     }
   }
 }

@@ -7,6 +7,8 @@ import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
+
 
 class AuthRepositary {
   final ApiHelper _apiHelper = ApiHelper();
@@ -117,6 +119,8 @@ class AuthRepositary {
         final responseBody = jsonDecode(response.body);
         String accessToken = responseBody['access_token'];
 
+        StaticData.isLoggedIn = true;
+        StaticData.accessToken = accessToken;
         await SharedPrefHelper.saveAccessToken(accessToken);
         await SharedPrefHelper.saveBool(isLoggedInText, true);
 
@@ -262,4 +266,19 @@ class AuthRepositary {
       return false;
     }
   }
+  Future<void> updateUserProfile(UserProfile user) async {
+    try {
+      final response = await http.put(
+        Uri.parse('${ApiEndpoints.baseUrl}${user.id}'),
+        body: user.toJson(),
+      );
+      if (response.statusCode == 200) {
+      } else {
+        throw Exception('Failed to update user profile');
+      }
+    } catch (e) {
+      throw Exception('Error: ${e.toString()}');
+    }
+  }
+
 }

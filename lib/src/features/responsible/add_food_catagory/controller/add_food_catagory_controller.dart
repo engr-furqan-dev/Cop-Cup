@@ -1,42 +1,112 @@
 import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/repository/add_food_catagory_repository.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
-class FoodCategoryController {
-  final FoodCategoryRepository foodCategoryRepository =
-      FoodCategoryRepository();
+class FoodCatagoryController with ChangeNotifier {
+  FoodCatagoryRepository _foodCategoryRepository = FoodCatagoryRepository();
 
-  Future<void> addFoodCategory({
-    required String categoryName,
-    required File image,
-    required Function(String) onSuccess,
-    required Function(String) onError,
-  }) async {
-    try {
-      // Validate inputs
-      if (categoryName.trim().isEmpty) {
-        onError('Category name cannot be empty.');
-        return;
-      }
+  bool _isFoodCategoryLoading = false;
+  bool get isFoodCategoryLoading => _isFoodCategoryLoading;
 
-      if (image == null || !image.existsSync()) {
-        onError('Please provide a valid image.');
-        return;
-      }
+  //! Get All Food Category
+  List<FoodCatagoryModel> _foodCategoryList = [];
+  List<FoodCatagoryModel> get foodCategoryList => _foodCategoryList;
 
-      final imageUrl = await foodCategoryRepository.uploadImage(image);
+  Future<void> getFoodCategoryList() async {
+    _isFoodCategoryLoading = true;
+    notifyListeners();
+    _foodCategoryList = await _foodCategoryRepository.getAllFoodCatagory();
+    _isFoodCategoryLoading = false;
+    notifyListeners();
+    print(_foodCategoryList);
+  }
 
-      final isCategoryAdded = await FoodCategoryRepository.uploadFoodItem(
-        name: categoryName,
-        imagePath: imageUrl,
-      );
+  //! Selected Category
+  String? _selectedCategory;
+  String? get selectedCategory => _selectedCategory;
 
-      if (isCategoryAdded) {
-        onSuccess('Category added successfully!');
-      } else {
-        onError('Failed to add category.');
-      }
-    } catch (e) {
-      onError('Error occurred: $e');
+  void selectCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  }
+
+  //! Add food Category
+
+  Future<void> addFoodCatagory(
+      {required BuildContext context,
+      required String name,
+      required File image}) async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      showSnackbar(
+          message: "Authorization token is missing or expired", isError: true);
+      return;
+    }
+    context.loaderOverlay.show();
+
+    final bool result = await _foodCategoryRepository.addFoodCatagory(
+      name: name,
+      image: image,
+    );
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category added successfully");
+      notifyListeners();
+      getFoodCategoryList();
+      // context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
+  }
+
+  //! Update Food Category
+  Future<void> updateFoodCatagory(
+      {required BuildContext context,
+      required String name,
+      required File image,
+      required String id}) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _foodCategoryRepository.updateFoodCatagory(
+      name: name,
+      image: image,
+      id: id,
+    );
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category updated successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
+  }
+
+  //! Delete Food Category
+
+  Future<void> deleteFoodCatagory(
+      {required BuildContext context, required String id}) async {
+    context.loaderOverlay.show();
+
+    final bool result =
+        await _foodCategoryRepository.deleteFoodCatagory(id: id);
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category deleted successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+
     }
   }
 }

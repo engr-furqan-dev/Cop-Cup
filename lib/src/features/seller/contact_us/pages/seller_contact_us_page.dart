@@ -4,15 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class SellerContactUsPage extends StatelessWidget {
   SellerContactUsPage({super.key});
@@ -160,19 +163,21 @@ class SellerContactUsPage extends StatelessWidget {
                   height: 55,
                   arrowCircleRadius: 22,
                   text: 'Submit',
-                  onPressed: () {
+                  onPressed: () async {
                     if (_formkey.currentState!.validate()) {
-                      context.pushNamed(AppRoute.sellerBottomBar);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            " Message submitted succesfully",
-                            style: textTheme(context)
-                                .bodyLarge
-                                ?.copyWith(color: colorScheme(context).surface),
-                          ),
-                          backgroundColor: colorScheme(context).primary,
-                        ),
+                      final contactUsController =
+                          context.read<ContactUsController>();
+
+                      contactUsController.contactUs(
+                        name: nameController.text,
+                        email: emailController.text,
+                        message: msgController.text,
+                        onSuccess: (message) async {
+                          showSnackbar(message: 'Sucess$message');
+                        },
+                        onError: (error) {
+                          showSnackbar(message: error, isError: true);
+                        },
                       );
                     }
                   },

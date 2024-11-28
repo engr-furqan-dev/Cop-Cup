@@ -7,8 +7,13 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/provider/payment_provider.dart';
@@ -18,6 +23,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/bank_select_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/sim_selction_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
@@ -128,6 +134,21 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => CartProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => EventCategoryController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => EventController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => FoodCatagoryController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => FoodItemController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ContactUsController(),
       ),
     ],
     child: MyApp(),

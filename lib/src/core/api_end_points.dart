@@ -11,8 +11,41 @@ class ApiEndpoints {
   static const String login = '$baseUrl/login';
   static const String forgotPassword = '$baseUrl/forgot-password';
   static const String passwordReset = '$baseUrl/password/reset';
+  static const String verifyResetOtp = '$baseUrl//verify-reset-otp';
   static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
 
   /// ############################# [food catgory] #############################
   static const String createFoodCatagory = '$baseUrl/create-food-category';
+  static const String allFoodCategory = '$baseUrl/all-food-categories';
+  static const String deleteFoodCategory = '$baseUrl/delete-food-category';
+  static const String updateFoodCategory = '$baseUrl/update-food-category';
+
+  /// ############################# [food Item] #############################
+  static const String createFoodItem = '$baseUrl/create-food-item';
+  static const String allFoodItem = '$baseUrl/all-food-items';
+  static const String deleteFoodItem = '$baseUrl/delete-food-item';
+  static const String updateFoodItem = '$baseUrl/update-food-item';
+
+  /// ############################# [Event Categories] #############################
+  static const String allEventsCategory = '$baseUrl/all-event-categories';
+  static const String deleteEventCategory = '$baseUrl/delete-event-category';
+  static const String addEventCategory = '$baseUrl/create-event-category';
+  static const String updateEventCategory = '$baseUrl/update-event-category';
+
+  /// ############################# [Event] #############################
+  static const String allEvents = '$baseUrl/allEvents';
+  static const String addEvent = '$baseUrl/createEvent';
+  static const String updateEvent = '$baseUrl/updateEvent';
+  static const String deleteEvent = '$baseUrl/deleteEvent';
+
+  /// ############################# [Contact Us] #############################
+  static const String contactUs = '$baseUrl/contactUs';
+
+  /// ############################# [ Responsible Auth] #############################
+
+  static const String addProfessionalAccount =
+      '$baseUrl/add-professional-account';
+  static const String professionalVerifyPin =
+      '$baseUrl/verify-professional-pin';
+
 }

@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/pages/all_food_catagories_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/pages/food_catagory_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_change_password_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_email_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_phone.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/add_event_catagory.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/responsible_update_category_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/add_payment_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_data_page.dart';
@@ -15,11 +20,11 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_sign_in_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/add_event_page.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/add_seller_page.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/edit_seller_page.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/manage_events_page.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_manage_account_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/add_event_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/add_seller_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/edit_seller_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/manage_events_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/responsible_manage_account_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_sales_report_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/select_sim_card_servic_page.dart';
@@ -29,17 +34,14 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
-
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_all_order_page.dart';
-
-import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_contact_us_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/contact_us/pages/seller_contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_faqs_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_maximum_order_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_notification_page.dart';
@@ -75,18 +77,19 @@ import 'package:flutter_application_copcup/src/features/user/profile/pages/profi
 import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/transaction_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
-
 import '../features/responsible/responsible_auth/pages/reponsible_otp_send_method.dart';
+import '../features/responsible/add_food_catagory/pages/add_food_catagory_page.dart';
 import '../features/responsible/add_food_catagory/responsible_add_category.dart';
 import '../features/responsible/responsible_bottom_nav_bar/pages/responsible_bottom_bar.dart';
-import '../features/responsible/responsible_home/pages/responsible_category_page.dart';
+import '../features/responsible/add_event_catagory/pages/all_event_catagories.dart';
 import '../features/responsible/responsible_home/pages/responsible_chat_page.dart';
+import '../features/responsible/add_food_item/pages/create_food_item_page.dart';
 import '../features/responsible/add_food_item/pages/responsible_create_item.dart';
-
-import '../features/responsible/responsible_home/pages/responsible_manage_category_page.dart';
+import '../features/responsible/add_event_catagory/pages/event_catagory_detail_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
 import '../features/user/profile/pages/change_password_page.dart';
@@ -491,33 +494,31 @@ class MyAppRouter {
         path: '/${AppRoute.responsibleBottomBar}',
       ),
       GoRoute(
-        name: AppRoute.responsibleCategoryPage,
+        name: AppRoute.allEventCatagories,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: ResponsibleCategoryPage()),
-        path: '/${AppRoute.responsibleCategoryPage}',
+            context: context, state: state, child: AllEventCatagories()),
+        path: '/${AppRoute.allEventCatagories}',
       ),
       GoRoute(
-        path: '/${AppRoute.responsibleManageCategoryPage}',
-        name: AppRoute.responsibleManageCategoryPage,
+        path: '/${AppRoute.eventCatagoryDetailPage}',
+        name: AppRoute.eventCatagoryDetailPage,
         builder: (context, state) {
-          final category = state.extra as CategoryModel;
-          return ResponsibleManageCategoryPage(category: category);
+          final category = state.extra as EventCategoryModel;
+          return EventCatagoryDetailPage(category: category);
         },
       ),
 
       GoRoute(
-        name: AppRoute.responsibleCreateItemPage,
+        name: AppRoute.createFoodItemPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: ResponsibleCreateItemPage()),
-        path: '/${AppRoute.responsibleCreateItemPage}',
+            context: context, state: state, child: CreateFoodItemPage()),
+        path: '/${AppRoute.createFoodItemPage}',
       ),
       GoRoute(
-        name: AppRoute.responsibleAddCategoryPage,
+        name: AppRoute.addEventCatagoryPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context,
-            state: state,
-            child: ResponsibleAddCategoryPage()),
-        path: '/${AppRoute.responsibleAddCategoryPage}',
+            context: context, state: state, child: AddEventCatagoryPage()),
+        path: '/${AppRoute.addEventCatagoryPage}',
       ),
       GoRoute(
         name: AppRoute.responsibleSupportRequestPage,
@@ -729,6 +730,42 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.responsibleforgotPasswordPage}',
       ),
+      GoRoute(
+        name: AppRoute.responsibleUpdateCategoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleUpdateCategoryPage(
+              category: state.extra as EventCategoryModel),
+        ),
+        path: '/${AppRoute.responsibleUpdateCategoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.addFoodCatagoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AddFoodCatagoryPage(),
+        ),
+        path: '/${AppRoute.addFoodCatagoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.allFoodCatagoriesPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AllFoodCatagoriesPage(),
+        ),
+        path: '/${AppRoute.allFoodCatagoriesPage}',
+      ),
+      GoRoute(
+        name: AppRoute.foodCatagoryDetailPage,
+        builder: (context, state) {
+          final foodcategory = state.extra as FoodCatagoryModel;
+          return FoodCatagoryDetailPage(foodcategory: foodcategory);
+        },
+        path: '/${AppRoute.foodCatagoryDetailPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -821,22 +858,25 @@ class AppRoute {
   static const String selectCardPage = 'selectCardPage';
   static const String productDetailPage = 'productDetailPage';
   //Responsible
+
   static const String responsibleHomePage = 'responsible-home-page';
   static const String responsibleStock = 'responsible-stock';
   static const String responsibleBottomBar = 'responsible-bottom-bar';
-  static const String responsibleCategoryPage = 'responsible-category_page';
-  static const String responsibleManageCategoryPage =
-      'responsible-manage-category-page';
-  static const String responsibleCreateItemPage =
-      'responsible-create-item-page';
-  static const String responsibleAddCategoryPage =
-      'responsible-add-category_page';
+  //Event catagories
+  static const String allEventCatagories = 'allEventCatagories';
+  static const String eventCatagoryDetailPage = 'eventCatagoryDetailPage';
+  static const String responsibleUpdateCategoryPage =
+      'responsible-update-category_page';
+  static const String addEventCatagoryPage = 'addEventCatagoryPage';
+  //Food Item
+  static const String createFoodItemPage = 'createFoodItemPage';
+
+// support Request
   static const String responsibleSupportRequestPage =
       'responsible-support-request-page';
   static const String responsibleChatPage = 'responsible-chat_page';
   static const String responsibleOrderPage = 'responsibleOrderPage';
   // responsible auth section
-
   static const String responsiblesignInPage = 'responsiblesignInPage';
   static const String responsiblesignUpPage = 'responsiblesignUpPage';
   static const String responsibleOtpCreateNewPin = 'responsibleOtpCreateNewPin';
@@ -848,6 +888,10 @@ class AppRoute {
   static const String responsibleotpVerificationEmailPage =
       'responsibleotpVerificationEmailPage';
   static const String responsiblechangePasswordPage = 'changePasswordPage';
+  // add food catagory
+  static const addFoodCatagoryPage = 'addFoodCatagoryPage';
+  static const allFoodCatagoriesPage = 'allFoodCatagoriesPage';
+  static const foodCatagoryDetailPage = 'foodCatagoryDetailPage';
 // responsible profile section
   static const responsibleProfilePage = 'responsibleProfilePage';
   static const responsibleManageAccount = 'responsibleManageAccount';
@@ -862,4 +906,6 @@ class AppRoute {
   static const selectSimCardServicPage = 'selectSimCardServicPage';
   static const transferMoneyVerifiedNumberPage =
       'transferMoneyVerifiedNumberPage';
+
+  static const demoPage = 'demo-page';
 }

@@ -1,54 +1,75 @@
-class FoodItem {
-  String name;
-  String image;
-  int foodCategoryId;
-  int eventId;
-  double price;
-  bool isAlcoholic;
-  String description;
-  DateTime startTime;
-  DateTime endTime;
+class FoodItemModel {
+  final int? id;
+  final String? name;
+  final String? image;
+  final int? foodCategoryId;
+  final int? eventId;
+  final double? price;
+  final String? description;
+  final DateTime? startTime;
+  final DateTime? endTime;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+  final int isAlcoholic;
 
-  FoodItem({
+  FoodItemModel({
+    this.id,
+    this.createdAt,
+    this.updatedAt,
+
     required this.name,
     required this.image,
     required this.foodCategoryId,
     required this.eventId,
     required this.price,
-    required this.isAlcoholic,
     required this.description,
-    required this.startTime,
-    required this.endTime,
+    this.startTime,
+    this.endTime,
+    required this.isAlcoholic,
   });
 
-  factory FoodItem.fromJson(Map<String, dynamic> json) {
-    return FoodItem(
-      name: json['name'] ?? '',
-      image: json['image'] ??
+  factory FoodItemModel.fromJson(Map<String, dynamic> json) {
+    return FoodItemModel(
+      id: json['id'] as int?,
+      name: json['name'] as String? ?? '',
+      image: json['image'] as String? ??
           'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg',
-      foodCategoryId: json['food_category_id'] ?? 0,
-      eventId: json['event_id'] ?? 0,
+      foodCategoryId: json['foodcategory_id'] as int?,
+      eventId: json['event_id'] as int?,
       price: (json['price'] ?? 0).toDouble(),
-      isAlcoholic: json['is_alcoholic'] ?? false,
-      description: json['description'] ?? '',
-      startTime: DateTime.tryParse(json['start_time'] ?? '') ?? DateTime.now(),
-      endTime: DateTime.tryParse(json['end_time'] ?? '') ?? DateTime.now(),
+      description: json['description'] as String? ?? '',
+      startTime: json['start_time'] != null
+          ? DateTime.tryParse(json['start_time'] as String)
+          : null,
+      endTime: json['end_time'] != null
+          ? DateTime.tryParse(json['end_time'] as String)
+          : null,
+      createdAt: json['created_at'] != null
+          ? DateTime.tryParse(json['created_at'] as String)
+          : null,
+      updatedAt: json['updated_at'] != null
+          ? DateTime.tryParse(json['updated_at'] as String)
+          : null,
+      isAlcoholic: json['is_alcoholic'] as int? ?? 0,
+
     );
   }
 
   Map<String, dynamic> toJson() {
     return {
+      'id': id,
       'name': name,
       'image': image,
       'food_category_id': foodCategoryId,
       'event_id': eventId,
       'price': price,
-      'is_alcoholic': isAlcoholic,
       'description': description,
-      'start_time': startTime.toIso8601String(),
-      'end_time': endTime.toIso8601String(),
+      'start_time': startTime?.toIso8601String(),
+      'end_time': endTime?.toIso8601String(),
+      'created_at': createdAt?.toIso8601String(),
+      'updated_at': updatedAt?.toIso8601String(),
+      'is_alcoholic': isAlcoholic,
     };
   }
 
-  static fromMap(Map<String, dynamic> foodItem) {}
 }

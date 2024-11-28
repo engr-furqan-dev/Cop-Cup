@@ -1,78 +1,122 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
-import 'package:http/http.dart' as http;
+import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 
-class FoodCategoryRepository {
-  Future<String> uploadImage(File image) async {
+class FoodCatagoryRepository {
+  ApiHelper _apiHelper = ApiHelper();
+
+  Future<List<FoodCatagoryModel>> getAllFoodCatagory() async {
     try {
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse(ApiEndpoints.createFoodCatagory),
-      );
-      request.files.add(await http.MultipartFile.fromPath('file', image.path));
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
 
-      var response = await request.send();
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.allFoodCategory,
+        authToken: token,
+      );
+
       if (response.statusCode == 200) {
-        var responseData = await response.stream.bytesToString();
-        var json = jsonDecode(responseData);
-        if (!json.containsKey('image')) {
-          throw Exception('Image URL not returned by the server.');
-        }
-        return json['image'];
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['data'];
+
+        return data.map((e) => FoodCatagoryModel.fromJson(e)).toList();
       } else {
-        throw Exception(
-            'Image upload failed with status: ${response.statusCode}');
+        log('Failed to get food categories: ${response.statusCode}');
+        return [];
       }
     } catch (e) {
-      throw Exception('Image upload failed: $e');
+      log('Error fetching food categories: $e');
+      return [];
     }
   }
 
-  static Future<bool> uploadFoodItem({
-    required String imagePath,
-    required String name,
-  }) async {
-    File? file = File(imagePath);
-
+  Future<bool> addFoodCatagory(
+      {required String name, required File image}) async {
     try {
-      var stream = http.ByteStream(file.openRead());
-      stream.cast();
-      var length = await file.length();
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
 
-      var foodItemPostUrl = Uri.parse(
-          '${ApiEndpoints.baseUrl}${ApiEndpoints.createFoodCatagory}');
+      final data = {'category_name': name};
+      final response = await _apiHelper.postFileRequest(
+        authToken: token,
+        data: data,
+        endpoint: ApiEndpoints.createFoodCatagory,
+        file: image,
+        key: 'image',
+      );
 
-      var request = http.MultipartRequest('POST', foodItemPostUrl);
+      final responseBody = await response.stream.bytesToString();
+      log('Response Status Code: ${response.statusCode}');
+      log('Response Body: $responseBody');
 
-      request.fields['category_name'] = name;
+      return response.statusCode == 201;
+    } catch (e) {
+      log('Error adding category: $e');
+      return false;
+    }
+  }
 
-      var multiports = http.MultipartFile('image', stream, length,
-          filename: file.path.split('/').last);
-      request.files.add(multiports);
+  Future<bool> updateFoodCatagory(
+      {required String name, required File image, required String id}) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
 
-      request.headers['Authorization'] = 'Bearer YOUR_API_TOKEN'; // Optional
-      log('Uploading food item with file size: ${await file.length()} bytes');
+      final data = {'category_name': name};
+      final response = await _apiHelper.postFileRequest(
+        authToken: token,
+        data: data,
+        endpoint: "${ApiEndpoints.updateFoodCategory}/$id",
+        file: image,
+        key: 'image',
+      );
 
-      var response = await request.send();
+      // Log response details
+      final responseBody = await response.stream.bytesToString();
+      log('Response Status Code: ${response.statusCode}');
+      log('Response Body: $responseBody');
 
-      if (response.statusCode >= 200 && response.statusCode < 300) {
-        log('Food item uploaded successfully');
+      if (response.statusCode == 201) {
+        print(response);
         return true;
       } else {
-        log('Failed to upload food item. Status code: ${response.statusCode}');
+        print(response.statusCode);
         return false;
       }
-    } on http.ClientException catch (e) {
-      log('ClientException: $e');
-      return false;
-    } on SocketException catch (e) {
-      log('SocketException: $e');
-      return false;
     } catch (e) {
-      log('Unexpected error: $e');
+      log('Error adding Event: $e');
       return false;
+    }
+  }
+
+  Future<bool> deleteFoodCatagory({required String id}) async {
+    try {
+      final response = await _apiHelper.deleteRequest(
+        endpoint: "${ApiEndpoints.deleteFoodCategory}/$id",
+      );
+
+      if (response.statusCode == 200) {
+        // final responseBody = jsonDecode(response.body);
+        // String message = responseBody['message'];
+
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log('Error fetching Events: $e');
+      return true;
+
     }
   }
 }

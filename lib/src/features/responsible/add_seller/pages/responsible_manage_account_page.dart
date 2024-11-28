@@ -21,7 +21,6 @@ class _ResponsibleManageAccountPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       appBar: ResponsibleAppBar(
         title: "Manage Accounts",
         onLeadingPressed: () {
