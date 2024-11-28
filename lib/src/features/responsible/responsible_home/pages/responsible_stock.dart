@@ -180,7 +180,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                                 Text(
                                   category.categoryName!,
                                   textAlign: TextAlign.center,
-                                  maxLines: 1,
+                                  maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: textTheme(context)
                                       .labelLarge
@@ -321,17 +321,6 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                                                   fontWeight: FontWeight.w600,
                                                   fontSize: 12),
                                         ),
-                                        Text(
-                                          '${foodItem.price}',
-                                          style: textTheme(context)
-                                              .bodyMedium
-                                              ?.copyWith(
-                                                color: colorScheme(context)
-                                                    .primary,
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                        ),
                                       ],
                                     ),
                                   ],
@@ -340,48 +329,69 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                               Padding(
                                 padding: EdgeInsets.symmetric(horizontal: 8.0),
                                 child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceEvenly,
                                     children: [
-                                      GestureDetector(
-                                        onTap: () {},
-                                        child: Container(
-                                          height: 20,
-                                          width: 20,
-                                          child: Center(
-                                              child: SvgPicture.asset(
-                                            AppIcons.editIcon,
-                                            height: 10,
-                                          )),
-                                          decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: AppColor.kellyGreen),
-                                        ),
+                                      Text(
+                                        '${foodItem.price}',
+                                        style: textTheme(context)
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color:
+                                                  colorScheme(context).primary,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w700,
+                                            ),
                                       ),
-                                      SizedBox(
-                                        width: 8,
-                                      ),
-                                      Consumer<FoodItemController>(
-                                          builder: (context, provider, child) =>
-                                              GestureDetector(
-                                                onTap: () {
-                                                  provider.deleteFoodItem(
-                                                    context: context,
-                                                    id: foodItem.id!.toString(),
-                                                  );
-                                                },
-                                                child: Container(
-                                                  height: 20,
-                                                  width: 20,
-                                                  child: Center(
-                                                      child: SvgPicture.asset(
-                                                    AppIcons.deleteIcon1,
-                                                    height: 10,
-                                                  )),
-                                                  decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      color: AppColor.redColor),
-                                                ),
+                                      Row(
+                                        children: [
+                                          GestureDetector(
+                                            onTap: () {},
+                                            child: Container(
+                                              height: 20,
+                                              width: 20,
+                                              child: Center(
+                                                  child: SvgPicture.asset(
+                                                AppIcons.editIcon,
+                                                height: 10,
                                               )),
+                                              decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: AppColor.kellyGreen),
+                                            ),
+                                          ),
+                                          SizedBox(
+                                            width: 8,
+                                          ),
+                                          Consumer<FoodItemController>(
+                                              builder: (context, provider,
+                                                      child) =>
+                                                  GestureDetector(
+                                                    onTap: () {
+                                                      provider.deleteFoodItem(
+                                                        context: context,
+                                                        id: foodItem.id!
+                                                            .toString(),
+                                                      );
+                                                    },
+                                                    child: Container(
+                                                      height: 20,
+                                                      width: 20,
+                                                      child: Center(
+                                                          child:
+                                                              SvgPicture.asset(
+                                                        AppIcons.deleteIcon1,
+                                                        height: 10,
+                                                      )),
+                                                      decoration: BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: AppColor
+                                                              .redColor),
+                                                    ),
+                                                  )),
+                                        ],
+                                      ),
                                     ]),
                               )
                             ],

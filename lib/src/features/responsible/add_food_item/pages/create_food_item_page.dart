@@ -5,10 +5,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -45,11 +47,11 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
   final itemDescription = TextEditingController();
 
   List<FoodCatagoryModel> foodcategories = [];
-  List<EventCategoryModel> eventcatagories = [];
+  List<EventModel> events = [];
   String? selectedFoodCategory;
   int? selectedFoodCatgoryId;
-  int? selectedEventCatgoryId;
-  String? selectedEventCategory;
+  int? selectedEventId;
+  String? selectedEvent;
   int selectedAlcoholType = 0;
   final List<int> alcoholTypes = [0, 1];
   final _formKey = GlobalKey<FormState>();
@@ -57,7 +59,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getFoodCategory();
-      getEventsCatagory();
+      getEvents();
     });
     super.initState();
   }
@@ -72,13 +74,12 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
     });
   }
 
-  getEventsCatagory() async {
-    final provider =
-        Provider.of<EventCategoryController>(context, listen: false);
-    await provider.getCategoryList();
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
     setState(() {
-      eventcatagories = provider.eventCategoryList;
-      print(provider.eventCategoryList);
+      events = provider.eventList;
+      print(provider.eventList);
     });
   }
 
@@ -322,15 +323,15 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   padding: const EdgeInsets.all(8.0),
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
-                    value: selectedEventCategory,
-                    hint: Text('Select Event Category'),
+                    value: selectedEvent,
+                    hint: Text('Select Event'),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
-                    items: eventcatagories.map((eventcategory) {
+                    items: events.map((event) {
                       return DropdownMenuItem(
-                        value: eventcategory.categoryName,
+                        value: event.eventName,
                         child: Text(
-                          eventcategory.categoryName!,
+                          event.eventName,
                           style: textTheme(context).bodyLarge?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -341,12 +342,11 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                     }).toList(),
                     onChanged: (value) {
                       setState(() {
-                        selectedEventCategory = value;
-                        selectedEventCatgoryId = eventcatagories
-                            .firstWhere(
-                                (category) => category.categoryName == value)
+                        selectedEvent = value;
+                        selectedEventId = events
+                            .firstWhere((event) => event.eventName == value)
                             .id;
-                        print('$selectedEventCatgoryId');
+                        print('$selectedEventId');
                       });
                     },
                   ),
@@ -522,22 +522,21 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       final id = selectedFoodCatgoryId;
-                      final eventid = selectedEventCatgoryId;
+                      final eventid = selectedEventId;
                       final alcoholType =
                           itemType.text.toLowerCase() == "alcoholic" ? 1 : 0;
 
                       Provider.of<FoodItemController>(context, listen: false)
                           .addFoodItem(
-                        name: itemName.text.trim(),
-                        image: File(_selectedImage!.path),
-                        foodcategory_id: id!,
-                        eventid: eventid!,
-                        price: int.parse(itemPrice.text.trim()),
-                        is_alcoholic: alcoholType,
-                        description: itemDescription.text.trim(),
-                        start_time: startTime!,
-                        end_time: endTime!,
-                      );
+                              name: itemName.text.trim(),
+                              image: File(_selectedImage!.path),
+                              foodcategory_id: id!,
+                              eventid: eventid!,
+                              price: int.parse(itemPrice.text.trim()),
+                              is_alcoholic: alcoholType,
+                              description: itemDescription.text.trim(),
+                              start_time: startTime!,
+                              end_time: endTime!);
 
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                         content: Text("Item created successfully"),

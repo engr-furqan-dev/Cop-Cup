@@ -40,4 +40,11 @@ class ApiEndpoints {
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';
+
+  /// ############################# [ Responsible Auth] #############################
+
+  static const String addProfessionalAccount =
+      '$baseUrl/add-professional-account';
+  static const String professionalVerifyPin =
+      '$baseUrl/verify-professional-pin';
 }
