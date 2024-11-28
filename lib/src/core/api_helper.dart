@@ -38,7 +38,8 @@ class ApiHelper {
   Future<StreamedResponse> postFileRequest({
     required String endpoint,
     required String key,
-    required File file,
+    File? file,
+    List<File>? files,
     Map<String, String>? data,
     required String authToken,
   }) async {
@@ -52,19 +53,27 @@ class ApiHelper {
     try {
       final request = MultipartRequest('POST', Uri.parse(endpoint));
 
-      // Add fields
       if (data != null) {
         request.fields.addEntries(data.entries);
       }
       log('Request Fields: ${request.fields}');
 
-      // Add file
-      request.files.add(await MultipartFile.fromPath(key, file.path));
+      if (file != null) {
+        request.files.add(await MultipartFile.fromPath(key, file.path));
+        log('Added single file: ${file.path}');
+      }
 
-      // Add headers
+      if (files != null) {
+        for (int i = 0; i < files.length; i++) {
+          final file = files[i];
+          request.files.add(await MultipartFile.fromPath(
+              '$key[$i]', file.path)); // Add each file with index
+          log('Added file from list: ${file.path}');
+        }
+      }
+
       request.headers.addEntries(headers.entries);
 
-      // Send the request
       final response = await request.send();
       log('Response Status Code: ${response.statusCode}');
 
@@ -74,7 +83,6 @@ class ApiHelper {
       rethrow;
     }
   }
-
   // Future<StreamedResponse> postFileRequest({
   //   required String endpoint,
   //   required String key,

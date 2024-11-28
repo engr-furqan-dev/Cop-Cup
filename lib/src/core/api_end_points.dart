@@ -16,6 +16,15 @@ class ApiEndpoints {
 
   /// ############################# [food catgory] #############################
   static const String createFoodCatagory = '$baseUrl/create-food-category';
+  static const String allFoodCategory = '$baseUrl/all-food-categories';
+  static const String deleteFoodCategory = '$baseUrl/delete-food-category';
+  static const String updateFoodCategory = '$baseUrl/update-food-category';
+
+  /// ############################# [food Item] #############################
+  static const String createFoodItem = '$baseUrl/create-food-item';
+  static const String allFoodItem = '$baseUrl/all-food-items';
+  static const String deleteFoodItem = '$baseUrl/delete-food-item';
+  static const String updateFoodItem = '$baseUrl/update-food-item';
 
   /// ############################# [Event Categories] #############################
   static const String allEventsCategory = '$baseUrl/all-event-categories';
@@ -28,4 +37,7 @@ class ApiEndpoints {
   static const String addEvent = '$baseUrl/createEvent';
   static const String updateEvent = '$baseUrl/updateEvent';
   static const String deleteEvent = '$baseUrl/deleteEvent';
+
+  /// ############################# [Contact Us] #############################
+  static const String contactUs = '$baseUrl/contactUs';
 }

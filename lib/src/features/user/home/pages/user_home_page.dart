@@ -2,24 +2,17 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
-import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
-
-import 'package:flutter_application_copcup/src/features/user/home/model/catagory_model.dart';
-
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
-
-import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_launcher_icons/xml_templates.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import '../../search/models/event.dart';
 
 class UserHomePage extends StatefulWidget {
   const UserHomePage({super.key});
@@ -33,7 +26,9 @@ class _UserHomePageState extends State<UserHomePage> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
+      getEvents();
     });
+
     super.initState();
   }
 
@@ -43,41 +38,34 @@ class _UserHomePageState extends State<UserHomePage> {
     await provider.getCategoryList();
   }
 
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    print(provider.eventList);
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final categoryProvider = Provider.of<CategoryProvider>(context);
-    List<Event> events = [
-      Event(
-          title: 'Music Concert',
-          location: '1234 Market street,san Francisco',
-          imageurl:
-              'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg'),
-      Event(
-          title: 'Art Exhibition',
-          location: 'US 1234 Market street,san Francisco,',
-          imageurl:
-              'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
-      Event(
-          title: 'Food Festival',
-          location: 'Los Angeles 1234 Market street',
-          imageurl:
-              'https://amazingfoodanddrink.com/wp-content/uploads/2022/10/a-vibrant-and-lively-outdoor-food-festival-scene-w-Im60X1KFQ12louNEI8Nj7g-2XGmCU7lRTqgxZsfmMQ7Pw.jpeg'),
-    ];
-    List<Category> categories = [
-      Category(icon: AppImages.festivalsImage, label: 'Festival'),
-      Category(icon: AppImages.carnivalsImage, label: 'Carnivals'),
-      Category(icon: AppImages.nightClubsImage, label: 'Night Clubs'),
-      Category(icon: AppImages.concertImage, label: 'Concerts'),
-      Category(icon: AppImages.artShowsImage, label: 'Art shows'),
-      Category(icon: AppImages.culturalEvensImage, label: 'Cultural Events'),
-      Category(icon: AppImages.outDoorEvents, label: 'Outdoor Events'),
-      Category(icon: AppImages.workShopsEvents, label: 'Workshops'),
-      Category(icon: AppImages.sportingEvents, label: 'Sporting Events'),
-      Category(icon: AppImages.fairExpos, label: 'Fairs and Expos'),
-      Category(icon: AppImages.filmScreening, label: 'Film Screenings'),
-      Category(icon: AppImages.musicFestivals, label: 'Music Festivals'),
-    ];
+
+    // List<Event> events = [
+    //   Event(
+    //       title: 'Music Concert',
+    //       location: '1234 Market street,san Francisco',
+    //       imageurl:
+    //           'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg'),
+    //   Event(
+    //       title: 'Art Exhibition',
+    //       location: 'US 1234 Market street,san Francisco,',
+    //       imageurl:
+    //           'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
+    //   Event(
+    //       title: 'Food Festival',
+    //       location: 'Los Angeles 1234 Market street',
+    //       imageurl:
+    //           'https://amazingfoodanddrink.com/wp-content/uploads/2022/10/a-vibrant-and-lively-outdoor-food-festival-scene-w-Im60X1KFQ12louNEI8Nj7g-2XGmCU7lRTqgxZsfmMQ7Pw.jpeg'),
+    // ];
 
     return Scaffold(
       appBar: AppBar(
@@ -98,15 +86,6 @@ class _UserHomePageState extends State<UserHomePage> {
           },
         ),
         actions: [
-          IconButton(
-            onPressed: () {
-              context.pushNamed(AppRoute.demoPage);
-            },
-            icon: Icon(
-              Icons.api,
-              color: Colors.white,
-            ),
-          ),
           Padding(
             padding: EdgeInsets.all(8.0),
             child: InkWell(
@@ -124,8 +103,7 @@ class _UserHomePageState extends State<UserHomePage> {
       drawer: CustomDrawer(),
       body: RefreshIndicator(
         onRefresh: () async {
-          // Call your refresh function here
-          await getEventsCategory(); // Make sure it returns a Future
+          await getEventsCategory();
         },
         child: SingleChildScrollView(
           child: Column(
@@ -299,10 +277,10 @@ class _UserHomePageState extends State<UserHomePage> {
                                   ),
                                   child: Center(
                                     child: CachedNetworkImage(
-                                      imageUrl:
-                                          "${ApiEndpoints.baseImageUrl}/${category.image}",
+                                      imageUrl: "${category.image}",
                                       height: 26,
                                       width: 26,
+                                      fit: BoxFit.cover,
                                       placeholder: (context, url) =>
                                           Shimmer.fromColors(
                                         baseColor: Colors.grey[300]!,
@@ -370,15 +348,26 @@ class _UserHomePageState extends State<UserHomePage> {
                   ],
                 ),
               ),
-              ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                itemCount: events.length,
-                itemBuilder: (context, index) {
-                  return EventCard(event: events[index]);
-                },
-              ),
+              Consumer<EventController>(builder: (context, provider, child) {
+                if (provider.isEventLoading) {
+                  return Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  itemCount: provider.eventList.length,
+                  itemBuilder: (context, index) {
+                    print(provider.eventList);
+
+                    final events = provider.eventList[index];
+
+                    return EventCard(event: events);
+                  },
+                );
+              }),
             ],
           ),
         ),

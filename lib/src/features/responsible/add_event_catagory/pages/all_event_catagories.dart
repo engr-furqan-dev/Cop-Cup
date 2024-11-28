@@ -4,28 +4,28 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
-import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
+
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_buton.dart';
 
-class ResponsibleCategoryPage extends StatefulWidget {
-  const ResponsibleCategoryPage({super.key});
+class AllEventCatagories extends StatefulWidget {
+  const AllEventCatagories({super.key});
 
   @override
-  State<ResponsibleCategoryPage> createState() =>
-      _ResponsibleCategoryPageState();
+  State<AllEventCatagories> createState() => _AllEventCatagoriesState();
 }
 
-class _ResponsibleCategoryPageState extends State<ResponsibleCategoryPage> {
+class _AllEventCatagoriesState extends State<AllEventCatagories> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
     });
+
     super.initState();
   }
 
@@ -39,7 +39,7 @@ class _ResponsibleCategoryPageState extends State<ResponsibleCategoryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBar(
-          title: 'All Categories',
+          title: 'All Event Categories',
           onLeadingPressed: () {
             Navigator.pop(context);
           },
@@ -72,11 +72,11 @@ class _ResponsibleCategoryPageState extends State<ResponsibleCategoryPage> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomContainer(
-                              height: 73,
+                              height: 65,
                               onTap: () async {
                                 provider.selectCategory(category.categoryName!);
                                 final result = await context.pushNamed(
-                                  AppRoute.responsibleManageCategoryPage,
+                                  AppRoute.eventCatagoryDetailPage,
                                   extra: category,
                                 );
                                 print(result);
@@ -84,15 +84,15 @@ class _ResponsibleCategoryPageState extends State<ResponsibleCategoryPage> {
                                   await provider.getCategoryList();
                                 }
                               },
-                              width: 75,
+                              width: 79,
                               borderRadius: 5,
                               color: provider.selectedCategory ==
                                       category.categoryName
                                   ? colorScheme(context).secondary
                                   : AppColor.categoryColor,
                               child: CachedNetworkImage(
-                                imageUrl:
-                                    "${ApiEndpoints.baseImageUrl}/${category.image}",
+                                fit: BoxFit.cover,
+                                imageUrl: "${category.image}",
                                 width: double.infinity,
                                 placeholder: (context, url) =>
                                     Shimmer.fromColors(
@@ -126,7 +126,7 @@ class _ResponsibleCategoryPageState extends State<ResponsibleCategoryPage> {
                 backgroundColor: colorScheme(context).secondary,
                 text: 'Add Category',
                 onPressed: () {
-                  context.pushNamed(AppRoute.responsibleAddCategoryPage);
+                  context.pushNamed(AppRoute.addEventCatagoryPage);
                 },
               ),
               SizedBox(

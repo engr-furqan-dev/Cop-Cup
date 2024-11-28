@@ -251,4 +251,8 @@ class AuthController extends ChangeNotifier {
       onError('An unexpected error occurred: $e');
     }
   }
+
+
+
 }
+

@@ -37,21 +37,21 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void initState() {
-    // Future.delayed(
-    //   Duration(seconds: 4),
-    //   () {
-    //     navigateBasedOnRole();
-    //   },
-    // );
-    if (StaticData.isLoggedIn) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        context.pushNamed(AppRoute.responsibleBottomBar);
-      });
-    } else {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        context.pushNamed(AppRoute.getStartedPage);
-      });
-    }
+    Future.delayed(
+      Duration(seconds: 4),
+      () {
+        navigateBasedOnRole();
+      },
+    );
+    // if (StaticData.isLoggedIn) {
+    //   WidgetsBinding.instance.addPostFrameCallback((_) {
+    //     context.pushNamed(AppRoute.responsibleBottomBar);
+    //   });
+    // } else {
+    //   WidgetsBinding.instance.addPostFrameCallback((_) {
+    //     context.pushNamed(AppRoute.getStartedPage);
+    //   });
+    // }
     super.initState();
   }
 

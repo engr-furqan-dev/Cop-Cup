@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/common_apis/model/event_category_model.dart';
+
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/search/models/event.dart';
+
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:provider/provider.dart';
 
 class EventCard extends StatelessWidget {
-  final Event event;
+  final EventModel event;
 
   const EventCard({Key? key, required this.event}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     final favoritesProvider = Provider.of<FavoritesProvider>(context);
-    final isFavorite = favoritesProvider.isFavorite(event.title);
+    final isFavorite = favoritesProvider.isFavorite(event.eventName);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -24,7 +25,7 @@ class EventCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               image: DecorationImage(
-                image: NetworkImage(event.imageurl),
+                image: NetworkImage("${event.image}"),
                 fit: BoxFit.cover,
               ),
             ),
@@ -37,7 +38,7 @@ class EventCard extends StatelessWidget {
               backgroundColor: colorScheme(context).surface.withOpacity(0.2),
               child: GestureDetector(
                 onTap: () {
-                  favoritesProvider.toggleFavorite(event.title);
+                  favoritesProvider.toggleFavorite("${event.eventName}");
                 },
                 child: Icon(
                   isFavorite ? Icons.favorite : Icons.favorite_outline,
@@ -54,14 +55,14 @@ class EventCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  event.title,
+                  "${event.eventName}",
                   style: textTheme(context).headlineSmall?.copyWith(
                       color: colorScheme(context).surface,
                       fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  event.location,
+                  "${event.description}",
                   style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).surface,
                       fontWeight: FontWeight.w400),

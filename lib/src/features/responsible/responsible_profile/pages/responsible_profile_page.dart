@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -24,9 +24,8 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Stack(
-                  clipBehavior: Clip.none, // Ensures the avatar is not clipped
+                  clipBehavior: Clip.none,
                   children: [
-                    // Background image
                     Container(
                       height: 200,
                       width: double.infinity,
@@ -39,7 +38,6 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         ),
                       ),
                     ),
-
                     Positioned(
                       bottom: -40,
                       left: 20,
@@ -178,6 +176,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         'Add Events',
                         () {
                           context.pushNamed(AppRoute.addEventsPage);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.clipCircle,
+                        'Add Event Catagory',
+                        () {
+                          context.pushNamed(AppRoute.allEventCatagories);
                         },
                       ),
                       SizedBox(height: 20),

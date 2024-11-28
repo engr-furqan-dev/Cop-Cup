@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/common_apis/controller/event_category_controller.dart';
-import 'package:flutter_application_copcup/src/features/common_apis/model/event_category_model.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -9,10 +9,10 @@ import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
 
-class ResponsibleManageCategoryPage extends StatelessWidget {
+class EventCatagoryDetailPage extends StatelessWidget {
   final EventCategoryModel category;
 
-  const ResponsibleManageCategoryPage({super.key, required this.category});
+  const EventCatagoryDetailPage({super.key, required this.category});
 
   @override
   Widget build(BuildContext context) {
