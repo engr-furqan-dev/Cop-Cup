@@ -1,0 +1,86 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/features/user/cart/model/cart_model.dart';
+
+class CartRepository {
+  ApiHelper _apiHelper = ApiHelper();
+
+  Future<List<CartModel>> getAllCarts() async {
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getAllCarts,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['carts'];
+
+        return data.map((e) => CartModel.fromJson(e)).toList();
+      } else {
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching Events: $e');
+      return [];
+    }
+  }
+
+  //! Add To Cart
+  Future<bool> addToCart({
+    required int productId,
+    required int quantity,
+  }) async {
+    try {
+      final data = {
+        'quantity': quantity,
+      };
+      final response = await _apiHelper.postRequest(
+        authToken: StaticData.accessToken,
+        data: data,
+        endpoint: "${ApiEndpoints.addToCart}/${productId}",
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final message = responseBody['message'];
+        print(response);
+        return true;
+      } else {
+        print(response.statusCode);
+        return false;
+      }
+    } catch (e) {
+      log('Error adding Event: $e');
+      return false;
+    }
+  }
+
+  //! Remove From Cart
+  Future<bool> removeFromCart({
+    required int productId,
+  }) async {
+    try {
+      final response = await _apiHelper.deleteRequest(
+        authToken: StaticData.accessToken,
+        endpoint: "${ApiEndpoints.removeFromCart}/${productId}",
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final message = responseBody['message'];
+        print(response);
+        return true;
+      } else {
+        print(response.statusCode);
+        return false;
+      }
+    } catch (e) {
+      log('Error adding Event: $e');
+      return false;
+    }
+  }
+}

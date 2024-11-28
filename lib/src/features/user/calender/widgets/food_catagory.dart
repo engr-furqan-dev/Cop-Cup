@@ -12,18 +12,23 @@ class FoodCategoryIcon extends StatelessWidget {
     return Column(
       children: [
         Container(
-          height: 73,
-          width: 79,
+          // padding: EdgeInsets.all(1),
+          height: 75,
+          width: 75,
           decoration: BoxDecoration(
             border: Border.all(
               color: colorScheme(context).onSurface.withOpacity(0.3),
             ),
             shape: BoxShape.circle,
           ),
-          child: Image.asset(
-            imageurl,
-            height: 20,
-            width: 20,
+          child: Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.all(Radius.circular(100)),
+              child: Image.network(
+                imageurl,
+                fit: BoxFit.cover,
+              ),
+            ),
           ),
         ),
         SizedBox(height: 5),

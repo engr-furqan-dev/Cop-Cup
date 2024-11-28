@@ -161,6 +161,7 @@ class FoodItemCard extends StatelessWidget {
         Positioned(
           top: 0,
           child: CircleAvatar(
+            backgroundColor: Colors.transparent,
             radius: 50,
             backgroundImage: NetworkImage(imageUrl),
           ),

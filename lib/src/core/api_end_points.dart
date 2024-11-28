@@ -49,4 +49,9 @@ class ApiEndpoints {
       '$baseUrl/add-professional-account';
   static const String professionalVerifyPin =
       '$baseUrl/verify-professional-pin';
+
+  /// ############################# [Cart] #############################
+  static const String addToCart = '$baseUrl/addToCart';
+  static const String getAllCarts = '$baseUrl/allCarts';
+  static const String removeFromCart = '$baseUrl/allCarts';
 }

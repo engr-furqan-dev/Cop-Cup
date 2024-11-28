@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
+import 'package:provider/provider.dart';
 
 class FoodDetailPage extends StatelessWidget {
+  final int id;
   final String title;
   final String imageUrl;
   final String duration;
@@ -9,6 +13,7 @@ class FoodDetailPage extends StatelessWidget {
   final double price;
 
   const FoodDetailPage({
+    required this.id,
     required this.title,
     required this.imageUrl,
     required this.duration,
@@ -18,6 +23,7 @@ class FoodDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ValueNotifier<int> quantity = ValueNotifier<int>(0);
     return Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,6 +75,70 @@ class FoodDetailPage extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                     ),
+                    Spacer(),
+                    Row(
+                      children: [
+                        Container(
+                          height: 26,
+                          width: 28,
+                          decoration: BoxDecoration(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.3),
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Center(
+                            child: GestureDetector(
+                              onTap: () {
+                                if (quantity.value > 1) {
+                                  quantity.value -= 1;
+                                }
+                              },
+                              child: Icon(
+                                Icons.remove,
+                                color: colorScheme(context).primary,
+                                size: 15,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 5),
+                        ValueListenableBuilder<int>(
+                          valueListenable: quantity,
+                          builder: (context, value, _) {
+                            return Text(
+                              value
+                                  .toString()
+                                  .padLeft(1, '0'), // Ensures "03" format
+                              style: textTheme(context).bodyLarge?.copyWith(
+                                    color: colorScheme(context).onSurface,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            );
+                          },
+                        ),
+                        SizedBox(width: 7),
+                        Container(
+                          height: 26,
+                          width: 28,
+                          decoration: BoxDecoration(
+                            color: colorScheme(context).primary,
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Center(
+                            child: GestureDetector(
+                              onTap: () {
+                                quantity.value += 1;
+                              },
+                              child: Icon(
+                                Icons.add,
+                                color: colorScheme(context).surface,
+                                size: 15,
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    )
                   ],
                 ),
                 SizedBox(height: 10),
@@ -133,25 +203,35 @@ class FoodDetailPage extends StatelessWidget {
                   size: 29,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.all(10.0),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).colorScheme.primary,
-                    minimumSize: Size(270, 50),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(19),
+              Consumer<CartController>(
+                builder: (context, provider, child) => Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).colorScheme.primary,
+                      minimumSize: Size(270, 50),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(19),
+                      ),
                     ),
-                  ),
-                  onPressed: () {
-                    // Add to cart functionality
-                  },
-                  child: Text(
-                    'Buy Now',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.surface,
-                          fontWeight: FontWeight.w400,
-                        ),
+                    onPressed: () {
+                      if (quantity.value < 1) {
+                        showSnackbar(message: "add quantity", isError: true);
+                      } else {
+                        provider.addToCart(
+                            context: context,
+                            productId: id,
+                            quantity: quantity.value);
+                      }
+                    },
+                    child: Text(
+                      // 'Buy Now',
+                      'Add to Cart',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: Theme.of(context).colorScheme.surface,
+                            fontWeight: FontWeight.w400,
+                          ),
+                    ),
                   ),
                 ),
               ),

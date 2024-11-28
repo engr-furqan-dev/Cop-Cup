@@ -106,7 +106,6 @@ class FoodCatagoryController with ChangeNotifier {
     } else {
       context.loaderOverlay.hide();
       showSnackbar(message: "somthing went wrong", isError: true);
-
     }
   }
 }

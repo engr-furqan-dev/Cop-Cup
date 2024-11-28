@@ -35,6 +35,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/controller/aut
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -153,6 +154,10 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => ResponsibleAuthController(),
+     
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CartController(),
       ),
     ],
     child: MyApp(),

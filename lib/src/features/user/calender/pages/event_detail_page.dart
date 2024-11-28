@@ -3,17 +3,25 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/model/event_detail_model.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/drink_items.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_catagory.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_item_card.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../routes/go_router.dart';
 
-class EventDetailPage extends StatelessWidget {
+class EventDetailPage extends StatefulWidget {
+  @override
+  State<EventDetailPage> createState() => _EventDetailPageState();
+}
+
+class _EventDetailPageState extends State<EventDetailPage> {
   Future<bool> checkAgeVerificationStatus() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getBool('ageVerificationShown') ?? false;
@@ -82,6 +90,31 @@ class EventDetailPage extends StatelessWidget {
       ),
     ],
   );
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getFoodCategory();
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getFoodCategory();
+      getFoodItems();
+    });
+    super.initState();
+  }
+
+  getFoodCategory() async {
+    final provider =
+        Provider.of<FoodCatagoryController>(context, listen: false);
+    await provider.getFoodCategoryList();
+    print(provider.foodCategoryList);
+  }
+
+  //! Food Items
+  getFoodItems() async {
+    final provider = Provider.of<FoodItemController>(context, listen: false);
+    await provider.getFoodItemList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -190,19 +223,72 @@ class EventDetailPage extends StatelessWidget {
                   ),
             ),
             SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                FoodCategoryIcon(
-                    label: "Convenience", imageurl: AppImages.convenienceImage),
-                FoodCategoryIcon(
-                    label: "Alcohol", imageurl: AppImages.alcholImage),
-                FoodCategoryIcon(
-                    label: "Pet Supplies",
-                    imageurl: AppImages.petSuppliesImage),
-                FoodCategoryIcon(label: "More", imageurl: AppImages.moreImage),
-              ],
+            Consumer<FoodCatagoryController>(
+              builder: (context, provider, child) => Row(
+                children: [
+                  Row(
+                    children: List.generate(
+                      provider.foodCategoryList.length > 3
+                          ? 3
+                          : provider.foodCategoryList.length,
+                      (index) {
+                        final category = provider.foodCategoryList[index];
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8.0),
+                          child: FoodCategoryIcon(
+                            label: category.categoryName!,
+                            imageurl: category.image!,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 75,
+                          // width: 75,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.3),
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Expanded(
+                            child: ClipRRect(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(100)),
+                              child: Image.asset(
+                                AppImages.moreImage,
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 5),
+                        Text("More", style: TextStyle(fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+            //   children: [
+            //     FoodCategoryIcon(
+            //         label: "Convenience", imageurl: AppImages.convenienceImage),
+            //     FoodCategoryIcon(
+            //         label: "Alcohol", imageurl: AppImages.alcholImage),
+            //     FoodCategoryIcon(
+            //         label: "Pet Supplies",
+            //         imageurl: AppImages.petSuppliesImage),
+            //     FoodCategoryIcon(label: "More", imageurl: AppImages.moreImage),
+            //   ],
+            // ),
             SizedBox(height: 10),
             Text(
               "Dishes",
@@ -212,42 +298,53 @@ class EventDetailPage extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
             ),
-            Container(
-              height: 230,
-              width: double.infinity,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: eventDetails.dishesList.length,
-                      itemBuilder: (context, index) {
-                        return FoodItemCard(
-                          ontap: () {
-                            context.pushNamed(
-                              AppRoute.productDetailPage,
-                              extra: {
-                                'title': eventDetails.dishesList[index].title,
-                                'imageUrl':
-                                    eventDetails.dishesList[index].imageUrl,
-                                'duration':
-                                    eventDetails.dishesList[index].duration,
-                                'rating': eventDetails.dishesList[index].rating,
-                                'price': eventDetails.dishesList[index].price,
-                              },
-                            );
-                          },
-                          title: eventDetails.dishesList[index].title,
-                          imageUrl: eventDetails.dishesList[index].imageUrl,
-                          duration: eventDetails.dishesList[index].duration,
-                          rating: eventDetails.dishesList[index].rating,
-                          price: eventDetails.dishesList[index].price,
-                        );
-                      },
+            Consumer<FoodItemController>(
+              builder: (context, provider, child) => Container(
+                height: 230,
+                width: double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Expanded(
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: provider.foodItemList.length,
+                        itemBuilder: (context, index) {
+                          final food = provider.foodItemList[index];
+                          Duration difference =
+                              food.endTime!.difference(food.startTime!);
+
+                          int hours = difference.inHours;
+                          int minutes = difference.inMinutes % 60;
+
+                          String formattedDifference =
+                              "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
+
+                          return FoodItemCard(
+                            ontap: () {
+                              context.pushNamed(
+                                AppRoute.productDetailPage,
+                                extra: {
+                                  'id': food.id,
+                                  'title': food.name,
+                                  'imageUrl': food.image!,
+                                  'duration': formattedDifference,
+                                  'rating': 0.0,
+                                  'price': food.price,
+                                },
+                              );
+                            },
+                            title: food.name!,
+                            imageUrl: food.image!,
+                            duration: formattedDifference,
+                            rating: 0,
+                            price: food.price!,
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             SizedBox(height: 20),
