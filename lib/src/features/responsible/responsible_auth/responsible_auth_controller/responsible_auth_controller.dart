@@ -1,39 +1,43 @@
+import 'dart:developer';
+import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_repository/responsible_auth_repository.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
-import 'package:flutter_application_copcup/src/models/responsible_model.dart';
-import 'package:flutter_application_copcup/src/models/user_model.dart';
 
-class AccountController {
-  final AuthRepositary userRepository;
-  final ResponsibleRepository responsibleRepository;
-
-  AccountController({
-    required this.userRepository,
-    required this.responsibleRepository,
-  });
-
-  Future<String> switchToProfessional(UserProfile user, String pinInput,
-      ResponsibleModel professionalInfo) async {
+class ResponsibleAuthController extends ChangeNotifier {
+  final ResponsibleRepository _repository = ResponsibleRepository();
+  Future<void> registerresponsible({
+    required String managerName,
+    required String email,
+    required String companyName,
+    required String buinessType,
+    required String phonenumber,
+    required String address,
+    required String kbisnumber,
+    required int userid,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+  }) async {
     try {
-      if (user.pin == pinInput && user.pinExpiresAt != null) {
-        DateTime pinExpiryTime = DateTime.parse(user.pinExpiresAt!);
-        if (DateTime.now().isBefore(pinExpiryTime)) {
-          user.role;
+      log('Starting registration for: $email');
 
-          await userRepository.updateUserProfile(user);
+      final bool isRegistered = await _repository.registerResponsible(
+        managerName,
+        email,
+        phonenumber,
+        companyName,
+        buinessType,
+        kbisnumber,
+        address,
+        userid,
+      );
 
-          // professionalInfo.userid = user.id;
-          await responsibleRepository.addProfessionalInfo(professionalInfo);
-
-          return 'Successfully switched to professional account.';
-        } else {
-          return 'PIN has expired. Please request a new PIN.';
-        }
+      if (isRegistered) {
+        onSuccess('Registration successful for $email');
       } else {
-        return 'Invalid PIN. Please try again.';
+        onError('Registration failed for $email');
       }
     } catch (e) {
-      return 'Error: ${e.toString()}';
+      log('Error in auth responsible: $e');
+      onError('An unexpected error occurred: $e');
     }
   }
 }

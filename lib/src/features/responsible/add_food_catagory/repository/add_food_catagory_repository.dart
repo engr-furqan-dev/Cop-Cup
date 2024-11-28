@@ -116,7 +116,6 @@ class FoodCatagoryRepository {
     } catch (e) {
       log('Error fetching Events: $e');
       return true;
-
     }
   }
 }

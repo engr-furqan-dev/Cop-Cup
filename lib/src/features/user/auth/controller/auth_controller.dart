@@ -1,17 +1,16 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 
-import 'package:image_picker/image_picker.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();
@@ -29,15 +28,20 @@ class AuthController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
-  Future<void> pickImage() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? selectedImage =
-        await picker.pickImage(source: ImageSource.gallery);
+  bool _isUserLoading = false;
+  bool get isUserLoading => _isUserLoading;
 
-    if (selectedImage != null) {
-      _image = File(selectedImage.path);
-      notifyListeners();
-    }
+  //! Get All Users
+  List<UserProfile> _usersList = [];
+  List<UserProfile> get userlist => _usersList;
+
+  Future<void> getUsersList() async {
+    _isUserLoading = true;
+    notifyListeners();
+    _usersList = await _repository.getAllUsers();
+    _isUserLoading = false;
+    notifyListeners();
+    print(_usersList);
   }
 
   Future<void> sendotp({
@@ -220,6 +224,34 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  Future<void> updateProfile(
+      {required BuildContext context,
+      required File profileimage,
+      required String name,
+      required String email,
+      required String password,
+      required String contact_number,
+      required int id}) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _repository.updateProfile(
+      name: name,
+      profileImage: profileimage,
+      id: id,
+      email: email,
+      password: password,
+      contact_number: contact_number,
+    );
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "category updated successfully");
+      notifyListeners();
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
+  }
+
   Future<void> registerUser({
     required String email,
     required String password,
@@ -251,6 +283,4 @@ class AuthController extends ChangeNotifier {
       onError('An unexpected error occurred: $e');
     }
   }
-
 }
-
