@@ -16,6 +16,7 @@ class FoodItemModel {
     this.id,
     this.createdAt,
     this.updatedAt,
+
     required this.name,
     required this.image,
     required this.foodCategoryId,
@@ -50,6 +51,7 @@ class FoodItemModel {
           ? DateTime.tryParse(json['updated_at'] as String)
           : null,
       isAlcoholic: json['is_alcoholic'] as int? ?? 0,
+
     );
   }
 
@@ -69,4 +71,5 @@ class FoodItemModel {
       'is_alcoholic': isAlcoholic,
     };
   }
+
 }

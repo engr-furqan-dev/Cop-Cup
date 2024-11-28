@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+
 
 class AuthRepositary {
   final ApiHelper _apiHelper = ApiHelper();
@@ -266,7 +266,6 @@ class AuthRepositary {
       return false;
     }
   }
-
   Future<void> updateUserProfile(UserProfile user) async {
     try {
       final response = await http.put(
@@ -281,4 +280,5 @@ class AuthRepositary {
       throw Exception('Error: ${e.toString()}');
     }
   }
+
 }

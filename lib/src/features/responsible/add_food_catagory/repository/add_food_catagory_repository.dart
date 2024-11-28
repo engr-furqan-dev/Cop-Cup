@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
@@ -117,6 +116,7 @@ class FoodCatagoryRepository {
     } catch (e) {
       log('Error fetching Events: $e');
       return true;
+
     }
   }
 }

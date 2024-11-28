@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
-
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
@@ -35,7 +34,6 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
-
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
@@ -43,7 +41,6 @@ import 'package:flutter_application_copcup/src/features/seller/home/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_all_order_page.dart';
-
 import 'package:flutter_application_copcup/src/features/seller/contact_us/pages/seller_contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_faqs_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_maximum_order_page.dart';
@@ -84,14 +81,14 @@ import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
-
 import '../features/responsible/responsible_auth/pages/reponsible_otp_send_method.dart';
 import '../features/responsible/add_food_catagory/pages/add_food_catagory_page.dart';
+import '../features/responsible/add_food_catagory/responsible_add_category.dart';
 import '../features/responsible/responsible_bottom_nav_bar/pages/responsible_bottom_bar.dart';
 import '../features/responsible/add_event_catagory/pages/all_event_catagories.dart';
 import '../features/responsible/responsible_home/pages/responsible_chat_page.dart';
 import '../features/responsible/add_food_item/pages/create_food_item_page.dart';
-
+import '../features/responsible/add_food_item/pages/responsible_create_item.dart';
 import '../features/responsible/add_event_catagory/pages/event_catagory_detail_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';

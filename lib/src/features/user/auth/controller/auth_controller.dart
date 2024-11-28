@@ -252,7 +252,5 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-
-
 }
 

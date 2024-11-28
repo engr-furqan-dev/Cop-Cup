@@ -47,4 +47,5 @@ class ApiEndpoints {
       '$baseUrl/add-professional-account';
   static const String professionalVerifyPin =
       '$baseUrl/verify-professional-pin';
+
 }

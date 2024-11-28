@@ -37,4 +37,5 @@ class FoodCatagoryModel {
       'updated_at': updatedAt?.toIso8601String(),
     };
   }
+
 }
