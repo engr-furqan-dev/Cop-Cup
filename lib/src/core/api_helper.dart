@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:http/http.dart';
+import 'package:http/http.dart' as http;
 
 class ApiHelper {
   final Duration _timeoutDuration = const Duration(seconds: 30);
@@ -83,39 +84,6 @@ class ApiHelper {
       rethrow;
     }
   }
-  // Future<StreamedResponse> postFileRequest({
-  //   required String endpoint,
-  //   required String key,
-  //   required File file,
-  //   Map<String, String>? data,
-  //   required String authToken,
-  // }) async {
-  //   Map<String, String> headers = {
-  //     'Authorization': 'Bearer $authToken',
-  //     'Content-Type': 'multipart/form-data',
-  //   };
-
-  //   log('REQUEST TO : $endpoint');
-  //   log('Headers: ${StaticData.accessToken}');
-  //   log('Headers: $headers');
-
-  //   try {
-  //     final request = MultipartRequest(
-  //       'POST',
-  //       Uri.parse(endpoint),
-  //     );
-  //     if (data != null) {
-  //       request.fields.addEntries(data.entries);
-  //     }
-  //     request.headers.addEntries(headers.entries);
-  //     request.files.add(await MultipartFile.fromPath(key, file.path));
-  //     final response = await request.send();
-  //     return response;
-  //   } catch (e, stackTrace) {
-  //     log('Error during POST request: $e', stackTrace: stackTrace);
-  //     rethrow;
-  //   }
-  // }
 
   Future<StreamedResponse> postFilesWithDataRequest({
     required String endpoint,
@@ -149,6 +117,62 @@ class ApiHelper {
       return response;
     } catch (e, stackTrace) {
       log('Error during POST request: $e', stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  Future<StreamedResponse> putFileRequest({
+    required String endpoint,
+    required String key,
+    File? file,
+    List<File>? files,
+    Map<String, String>? data,
+    required String authToken,
+  }) async {
+    Map<String, String> headers = {
+      'Authorization': 'Bearer $authToken',
+    };
+
+    log('REQUEST TO: $endpoint');
+    log('Headers: $headers');
+
+    try {
+      // Create a PUT request instead of POST
+      final request = MultipartRequest('PUT', Uri.parse(endpoint));
+
+      // Add any form data (fields)
+      if (data != null) {
+        request.fields.addEntries(data.entries);
+      }
+      log('Request Fields: ${request.fields}');
+
+      // Add a single file (if provided)
+      if (file != null) {
+        request.files.add(await MultipartFile.fromPath(key, file.path));
+        log('Added single file: ${file.path}');
+      }
+
+      // Add multiple files (if provided)
+      if (files != null) {
+        for (int i = 0; i < files.length; i++) {
+          final file = files[i];
+          request.files.add(await MultipartFile.fromPath(
+              '$key[$i]', file.path)); // Add each file with an indexed key
+          log('Added file from list: ${file.path}');
+        }
+      }
+
+      // Add headers to the request
+      request.headers.addEntries(headers.entries);
+
+      // Send the PUT request
+      final response = await request.send();
+      log('Response Status Code: ${response.statusCode}');
+
+      // Return the streamed response
+      return response;
+    } catch (e, stackTrace) {
+      log('Error during PUT request with file(s): $e', stackTrace: stackTrace);
       rethrow;
     }
   }

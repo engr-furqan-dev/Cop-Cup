@@ -1,12 +1,12 @@
 // ignore_for_file: unused_element
-
 import 'dart:developer';
 import 'dart:io';
-
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
@@ -29,15 +29,18 @@ class ProfilePage extends StatefulWidget {
 }
 
 class _ProfilePageState extends State<ProfilePage> {
-  final ImagePicker _picker = ImagePicker();
-  final ValueNotifier<File?> _profileImageNotifier = ValueNotifier<File?>(null);
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getUser();
+    });
 
-  Future<void> _pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+    super.initState();
+  }
 
-    if (pickedFile != null) {
-      _profileImageNotifier.value = File(pickedFile.path);
-    }
+  getUser() async {
+    final provider = Provider.of<UserDataProvider>(context, listen: false);
+    await provider.getUsersData();
   }
 
   @override
@@ -52,9 +55,11 @@ class _ProfilePageState extends State<ProfilePage> {
           child:
               Consumer<UserDataProvider>(builder: (context, provider, child) {
             log(provider.user.toString());
+            log('${StaticData.userId}');
 
             final user = provider.user;
             log(user.toString());
+            log(user?.image.toString() ?? '');
             if (user == null) {
               return Center(child: CircularProgressIndicator());
             }
@@ -77,11 +82,24 @@ class _ProfilePageState extends State<ProfilePage> {
                           children: [
                             CircleAvatar(
                               radius: 50,
-                              backgroundImage: NetworkImage(
+                              backgroundImage: CachedNetworkImageProvider(
                                 user.image ??
                                     'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
                               ),
-                            ),
+                              child: CachedNetworkImage(
+                                imageUrl: user.image ??
+                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                imageBuilder: (context, imageProvider) =>
+                                    CircleAvatar(
+                                  radius: 50,
+                                  backgroundImage: imageProvider,
+                                ),
+                                placeholder: (context, url) =>
+                                    CircularProgressIndicator(),
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.error),
+                              ),
+                            )
                           ],
                         ),
                       ),
@@ -193,20 +211,6 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                 ),
-                // GestureDetector(
-                //   onTap: () {
-                //     context.pushNamed(AppRoute.chooseLanguagePage);
-                //   },
-                //   child: SettingsOption(
-                //     imagesvg: AppIcons.languageXaIcon,
-                //     title: AppLocalizations.of(context)!.languageOption,
-                //     trailing: Icon(
-                //       Icons.arrow_forward,
-                //       color: colorScheme(context).primary,
-                //       size: 18,
-                //     ),
-                //   ),
-                // ),
                 GestureDetector(
                   onTap: () {
                     context.pushNamed(AppRoute.changePasswordPage);
@@ -452,7 +456,9 @@ void _showLogoutBottomSheet(BuildContext context) {
                     child: ElevatedButton(
                       onPressed: () {
                         provider.logout(context);
-                        context.pushNamed(AppRoute.signInPage);
+                        context.pushNamed(AppRoute.signInPage, extra: {
+                          'role': 'user',
+                        });
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorScheme(context).primary,

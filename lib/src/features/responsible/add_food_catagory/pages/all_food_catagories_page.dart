@@ -4,7 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
@@ -90,6 +90,7 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                                   ? colorScheme(context).secondary
                                   : AppColor.categoryColor,
                               child: CachedNetworkImage(
+                                fit: BoxFit.cover,
                                 imageUrl: "${category.image}",
                                 width: double.infinity,
                                 placeholder: (context, url) =>
@@ -103,6 +104,9 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                                 errorWidget: (context, url, error) =>
                                     Icon(Icons.error),
                               ),
+                            ),
+                            SizedBox(
+                              height: 4,
                             ),
                             Text(
                               category.categoryName!,

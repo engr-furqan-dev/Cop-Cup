@@ -1,8 +1,7 @@
 class ApiEndpoints {
   static const String baseUrl = 'https://copcup.nextwys.com/api';
 
-  static const String baseImageUrl =
-      'https://pet-insta.nextwys.com/public/uploads/';
+  static const String baseImageUrl = 'https://copcup.nextwys.com/public/';
 
   /// ############################# [Auth] #############################
   static const String sendOtp = '$baseUrl/send-otp';

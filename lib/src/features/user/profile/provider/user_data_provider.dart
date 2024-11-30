@@ -83,10 +83,10 @@ class UserDataProvider extends ChangeNotifier {
       email: email,
       password: password,
       contact_number: contact_number,
-    );
+    ).whenComplete(getUsersData);
     if (result) {
       context.loaderOverlay.hide();
-      showSnackbar(message: "category updated successfully");
+      showSnackbar(message: "user updated successfully");
       notifyListeners();
     } else {
       context.loaderOverlay.hide();

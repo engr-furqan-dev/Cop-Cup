@@ -209,7 +209,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(message)),
                           );
-                          context.pushNamed(AppRoute.signInPage, extra: {});
+                          context.pushNamed(AppRoute.signInPage,
+                              extra: {'role': widget.role});
                         },
                         onError: (error) {
                           overlay.hide();

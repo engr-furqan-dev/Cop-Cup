@@ -111,6 +111,7 @@ class AuthController extends ChangeNotifier {
       _isLoading = true;
       notifyListeners();
       getFCMToken();
+      
 
       log('Logging in user: $email');
       log('FCM Token: $_fcmToken');

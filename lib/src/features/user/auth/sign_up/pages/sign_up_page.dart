@@ -21,6 +21,7 @@ import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../../common/constants/app_images.dart';
 import 'package:http/http.dart' as http;
@@ -301,6 +302,9 @@ class SignUpPage extends StatelessWidget {
                     backgroundColor: colorScheme(context).primary,
                     onPressed: () async {
                       if (_formKey.currentState?.validate() ?? false) {
+                        final overlay = context.loaderOverlay;
+
+                        overlay.show();
                         final user = UserProfile(
                             name: name.text,
                             surname: surName.text,
@@ -309,15 +313,13 @@ class SignUpPage extends StatelessWidget {
                             id: 1,
                             profileImage: '',
                             role: 'user');
-                        // final overlay = context.loaderOverlay;
 
-                        // overlay.show();
                         await authcontroller.registerUser(
                           onError: (error) {
                             showSnackbar(message: error, isError: true);
                           },
                           onSuccess: (message) {
-                            // overlay.hide();
+                            overlay.hide();
                             context.pushNamed(
                               AppRoute.selectSignUpMethod,
                               extra: {'user': user, 'password': password.text},

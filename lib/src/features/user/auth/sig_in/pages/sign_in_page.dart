@@ -232,24 +232,24 @@ class _SignInPageState extends State<SignInPage> {
                   final overlay = context.loaderOverlay;
 
                   if (_formKey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.userBottomNavBar);
                     authcontroller.rememberMe
                         ? TextInput.finishAutofillContext()
                         : null;
+                    final overlay = context.loaderOverlay;
+
+                    overlay.show();
                     authcontroller.loginUser(
                       email: email.text,
                       password: password.text,
                       onSuccess: (message) async {
+                        overlay.hide();
                         showSnackbar(message: 'Sucess$message');
                         Provider.of<UserDataProvider>(context, listen: false)
                             .getUsersData();
-                        overlay.hide();
-                        if (context.mounted) {
-                          saveLoginState();
-                        }
+                        saveLoginState();
+                        context.pushReplacementNamed(AppRoute.userBottomNavBar);
                       },
                       onError: (error) {
-                        overlay.hide();
                         showSnackbar(message: error, isError: true);
                       },
                     );
