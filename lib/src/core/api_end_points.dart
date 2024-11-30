@@ -64,4 +64,19 @@ class ApiEndpoints {
   /// ############################# [Seller] #############################
   static const String addSellerAccount = '$baseUrl/add-seller-account';
   static const String verifySellerPin = '$baseUrl/verify-seller-pin';
+  // static const String removeFromCart = '$baseUrl/removeFromCart';
+
+  /// ############################# [Payment] #############################
+  static const String makePayment = '$baseUrl/payment-intent/create';
+
+  /// ############################# [Delivery Charges] #############################
+  static const String deliveryCharges = '$baseUrl/delivery-charges';
+  static const String paymentSuccess = '$baseUrl/payment';
+
+  /// ############################# [Chat] #############################
+  static const String sendMessage = '$baseUrl/messages';
+  static const String GetMessage = '$baseUrl/messages';
+  static const String readAsMark = '$baseUrl/messages/mark-as-read';
+  static const String deleteMessage = '$baseUrl/messages/delete';
+  static const String fetchUserChats = '$baseUrl/';
 }

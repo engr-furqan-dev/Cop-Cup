@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:go_router/go_router.dart';
@@ -75,161 +76,25 @@ class _PayementMethodState extends State<PayementMethod> {
             SizedBox(
               height: 60,
             ),
-            CustomButton(
-              iconColor: colorScheme(context).primary,
-              arrowCircleColor: colorScheme(context).surface,
-              text: 'Pay Now',
-              backgroundColor: colorScheme(context).primary,
-              onPressed: () {
-                showDialog(
+            Consumer<PaymentController>(
+              builder: (context, provider, child) => CustomButton(
+                iconColor: colorScheme(context).primary,
+                arrowCircleColor: colorScheme(context).surface,
+                text: 'Pay Now',
+                backgroundColor: colorScheme(context).primary,
+                onPressed: () {
+                  String sessionId =
+                      "success?session_id=cs_test_a1B5nGn6pHqELFYt6qul1YioH544dOhRSzRw9JvfHOFscnrWzA6qUqaDDg";
+                  provider.paymentSuccess(
                     context: context,
-                    builder: (BuildContext context) {
-                      return Dialog(
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20.0)),
-                        child: Container(
-                          height: 450,
-                          width: 450,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Center(
-                                child: Lottie.asset(
-                                  AppLottieImage.lottieCongrats,
-                                  height: 142,
-                                  width: 139,
-                                ),
-                              ),
-                              Text(
-                                "Congratulations",
-                                style: textTheme(context).titleLarge?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.8),
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w600),
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              Text(
-                                "You Have Successfully Placed order party",
-                                style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.8),
-                                    fontWeight: FontWeight.w700),
-                              ),
-                              Text(
-                                " with Friends enjoy event!.",
-                                style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.8),
-                                    fontWeight: FontWeight.w700),
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              SizedBox(
-                                width: size.width * 0.7,
-                                height: size.height * 0.08,
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    context.pushNamed(AppRoute.trackOrderPage);
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        colorScheme(context).primary,
-                                    shape: RoundedRectangleBorder(
-                                      side: BorderSide(
-                                          color: colorScheme(context).primary),
-                                      borderRadius: BorderRadius.circular(30.0),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text('Track Order',
-                                          style: textTheme(context)
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .surface,
-                                                  fontWeight: FontWeight.w600)),
-                                      CircleAvatar(
-                                        radius: 15,
-                                        backgroundColor:
-                                            colorScheme(context).surface,
-                                        child: Icon(
-                                          Icons.arrow_forward,
-                                          color: colorScheme(context).primary,
-                                          size: 15.0,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              SizedBox(
-                                height: 20,
-                              ),
-                              SizedBox(
-                                width: size.width * 0.7,
-                                height: size.height * 0.08,
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    context.pushReplacementNamed(
-                                        AppRoute.userBottomNavBar);
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor:
-                                        colorScheme(context).surface,
-                                    shape: RoundedRectangleBorder(
-                                      side: BorderSide(
-                                          color: colorScheme(context).primary),
-                                      borderRadius: BorderRadius.circular(30.0),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      SizedBox(
-                                        width: 5,
-                                      ),
-                                      Text('Go to home',
-                                          style: textTheme(context)
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .primary,
-                                                  fontWeight: FontWeight.w600)),
-                                      CircleAvatar(
-                                        radius: 15,
-                                        backgroundColor:
-                                            colorScheme(context).primary,
-                                        child: Icon(
-                                          Icons.arrow_forward,
-                                          color: colorScheme(context).surface,
-                                          size: 15.0,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    });
-              },
+                    sessionId: sessionId,
+                    onSuccess: () {
+                      successDialog();
+                    },
+                  );
+                  ;
+                },
+              ),
             ),
             SizedBox(
               height: 10,
@@ -274,5 +139,136 @@ class _PayementMethodState extends State<PayementMethod> {
         ),
       ),
     );
+  }
+
+  void successDialog() {
+    final size = MediaQuery.of(context).size;
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20.0)),
+            child: Container(
+              height: 450,
+              width: 450,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Center(
+                    child: Lottie.asset(
+                      AppLottieImage.lottieCongrats,
+                      height: 142,
+                      width: 139,
+                    ),
+                  ),
+                  Text(
+                    "Congratulations",
+                    style: textTheme(context).titleLarge?.copyWith(
+                        color: colorScheme(context).onSurface.withOpacity(0.8),
+                        fontSize: 24,
+                        fontWeight: FontWeight.w600),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Text(
+                    "You Have Successfully Placed order party",
+                    style: textTheme(context).bodySmall?.copyWith(
+                        color: colorScheme(context).onSurface.withOpacity(0.8),
+                        fontWeight: FontWeight.w700),
+                  ),
+                  Text(
+                    " with Friends enjoy event!.",
+                    style: textTheme(context).bodySmall?.copyWith(
+                        color: colorScheme(context).onSurface.withOpacity(0.8),
+                        fontWeight: FontWeight.w700),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  SizedBox(
+                    width: size.width * 0.7,
+                    height: size.height * 0.08,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        context.pushNamed(AppRoute.trackOrderPage);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).primary,
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(color: colorScheme(context).primary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(
+                            width: 5,
+                          ),
+                          Text('Track Order',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).surface,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).surface,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).primary,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  SizedBox(
+                    width: size.width * 0.7,
+                    height: size.height * 0.08,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        context.pushReplacementNamed(AppRoute.userBottomNavBar);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).surface,
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(color: colorScheme(context).primary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(
+                            width: 5,
+                          ),
+                          Text('Go to home',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).primary,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).primary,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).surface,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
   }
 }

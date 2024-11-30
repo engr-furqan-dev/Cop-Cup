@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/model/seller_food_model.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/model/event_detail_model.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/drink_items.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_catagory.dart';
@@ -224,178 +225,165 @@ class _EventDetailPageState extends State<EventDetailPage> {
             ),
             SizedBox(height: 10),
             Consumer<FoodCatagoryController>(
-              builder: (context, provider, child) => Row(
-                children: [
-                  Row(
-                    children: List.generate(
-                      provider.foodCategoryList.length > 3
-                          ? 3
-                          : provider.foodCategoryList.length,
-                      (index) {
-                        final category = provider.foodCategoryList[index];
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
-                          child: FoodCategoryIcon(
-                            label: category.categoryName!,
-                            imageurl: category.image!,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
+              builder: (context, provider, child) {
+                if (provider.isFoodCategoryLoading) {
+                  return Center(
+                    child: CircularProgressIndicator(),
+                  );
+                } else if (provider.foodCategoryList.isEmpty) {
+                  return Center(child: Text("no category available"));
+                }
+
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Determine the maximum number of items that can fit in a row
+                    double availableWidth = constraints.maxWidth;
+                    double itemWidth =
+                        90; // Approximate width of each category item
+                    int itemsThatFit = (availableWidth / itemWidth).floor();
+
+                    // Add a "More" item if the list overflows
+                    bool showMore =
+                        provider.foodCategoryList.length > itemsThatFit;
+                    int visibleItems =
+                        showMore ? itemsThatFit - 1 : itemsThatFit;
+
+                    return Wrap(
+                      spacing: 8.0, // Spacing between items
                       children: [
-                        Container(
-                          height: 75,
-                          // width: 75,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.3),
-                            ),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Expanded(
-                            child: ClipRRect(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(100)),
-                              child: Image.asset(
-                                AppImages.moreImage,
+                        ...List.generate(
+                          visibleItems.clamp(
+                              0, provider.foodCategoryList.length),
+                          (index) {
+                            final category = provider.foodCategoryList[index];
+                            return FoodCategoryIcon(
+                              label: category.categoryName!,
+                              imageurl: category.image!,
+                            );
+                          },
+                        ),
+                        if (showMore)
+                          GestureDetector(
+                            onTap: () {
+                              // Handle "More" action (e.g., navigate to a full list)
+                            },
+                            child: Container(
+                              height: 75,
+                              width: 75,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(0.3),
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(100),
+                                child: Image.asset(
+                                  AppImages.moreImage,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        SizedBox(height: 5),
-                        Text("More", style: TextStyle(fontSize: 12)),
                       ],
-                    ),
-                  ),
-                ],
-              ),
+                    );
+                  },
+                );
+              },
             ),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceAround,
-            //   children: [
-            //     FoodCategoryIcon(
-            //         label: "Convenience", imageurl: AppImages.convenienceImage),
-            //     FoodCategoryIcon(
-            //         label: "Alcohol", imageurl: AppImages.alcholImage),
-            //     FoodCategoryIcon(
-            //         label: "Pet Supplies",
-            //         imageurl: AppImages.petSuppliesImage),
-            //     FoodCategoryIcon(label: "More", imageurl: AppImages.moreImage),
-            //   ],
-            // ),
             SizedBox(height: 10),
-            Text(
-              "Dishes",
-              style: textTheme(context).headlineLarge?.copyWith(
-                    color: colorScheme(context).onSurface,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            Consumer<FoodItemController>(
-              builder: (context, provider, child) => Container(
-                height: 230,
-                width: double.infinity,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Expanded(
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: provider.foodItemList.length,
-                        itemBuilder: (context, index) {
-                          final food = provider.foodItemList[index];
-                          Duration difference =
-                              food.endTime!.difference(food.startTime!);
+            Consumer<FoodCatagoryController>(
+              builder: (context, foodCategoryProvider, child) {
+                return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: foodCategoryProvider.foodCategoryList.length,
+                    itemBuilder: (context, index) {
+                      final foodCategory =
+                          foodCategoryProvider.foodCategoryList[index];
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            foodCategory.categoryName!,
+                            style: textTheme(context).headlineLarge?.copyWith(
+                                  color: colorScheme(context).onSurface,
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          Consumer<FoodItemController>(
+                            builder: (context, provider, child) => Container(
+                              height: 230,
+                              width: double.infinity,
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                scrollDirection: Axis.horizontal,
+                                itemCount: provider.foodItemList
+                                    .where(
+                                      (food) =>
+                                          food.foodCategoryId ==
+                                          foodCategory.id,
+                                    )
+                                    .length,
+                                itemBuilder: (context, index) {
+                                  if (provider.isFoodItemLoading) {
+                                    return Center(
+                                      child: CircularProgressIndicator(),
+                                    );
+                                  } else if (provider.foodItemList.isEmpty) {
+                                    return Center(
+                                        child: Text("no food available"));
+                                  }
+                                  final foodList = provider.foodItemList
+                                      .where(
+                                        (food) =>
+                                            food.foodCategoryId ==
+                                            foodCategory.id,
+                                      )
+                                      .toList();
+                                  final food = foodList[index];
+                                  Duration difference =
+                                      food.endTime!.difference(food.startTime!);
 
-                          int hours = difference.inHours;
-                          int minutes = difference.inMinutes % 60;
+                                  int hours = difference.inHours;
+                                  int minutes = difference.inMinutes % 60;
 
-                          String formattedDifference =
-                              "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
+                                  String formattedDifference =
+                                      "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
 
-                          return FoodItemCard(
-                            ontap: () {
-                              context.pushNamed(
-                                AppRoute.productDetailPage,
-                                extra: {
-                                  'id': food.id,
-                                  'title': food.name,
-                                  'imageUrl': food.image!,
-                                  'duration': formattedDifference,
-                                  'rating': 0.0,
-                                  'price': food.price,
+                                  return FoodItemCard(
+                                    ontap: () {
+                                      context.pushNamed(
+                                        AppRoute.productDetailPage,
+                                        extra: {
+                                          'id': food.id,
+                                          'title': food.name,
+                                          'imageUrl': food.image!,
+                                          'duration': formattedDifference,
+                                          'rating': 0.0,
+                                          'price': food.price,
+                                        },
+                                      );
+                                    },
+                                    title: food.name!,
+                                    imageUrl: food.image!,
+                                    duration: formattedDifference,
+                                    rating: 0,
+                                    price: food.price!,
+                                  );
                                 },
-                              );
-                            },
-                            title: food.name!,
-                            imageUrl: food.image!,
-                            duration: formattedDifference,
-                            rating: 0,
-                            price: food.price!,
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    });
+              },
+              // child: ,
             ),
             SizedBox(height: 20),
-            Text(
-              "Drinks",
-              style: textTheme(context).headlineLarge?.copyWith(
-                    color: colorScheme(context).onSurface,
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-            ),
-            SizedBox(height: 10),
-            Container(
-              height: 230,
-              width: double.infinity,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: eventDetails.drinkList.length,
-                      itemBuilder: (context, index) {
-                        return DrinkItems(
-                          ontap: () {
-                            context.pushNamed(
-                              AppRoute.productDetailPage,
-                              extra: {
-                                'title': eventDetails.drinkList[index].title,
-                                'imageUrl':
-                                    eventDetails.drinkList[index].imageUrl,
-                                'duration':
-                                    eventDetails.drinkList[index].duration,
-                                'rating': eventDetails.drinkList[index].rating,
-                                'price': eventDetails.drinkList[index].price,
-                              },
-                            );
-                          },
-                          title: eventDetails.drinkList[index].title,
-                          imageUrl: eventDetails.drinkList[index].imageUrl,
-                          duration: eventDetails.drinkList[index].duration,
-                          rating: eventDetails.drinkList[index].rating,
-                          price: eventDetails.drinkList[index].price,
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 10),
             Center(
               child: Text(
                 'You must have to be older than 18yo and abusing alcohol is dangerous for the health',

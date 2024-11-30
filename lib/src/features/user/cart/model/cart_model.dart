@@ -24,9 +24,10 @@ class CartModel {
       status: json['status'],
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
-      cartItems: (json['cartitems'] as List)
-          .map((item) => CartItemModel.fromJson(item))
-          .toList(),
+      cartItems: (json['cartitems'] as List?)
+              ?.map((item) => CartItemModel.fromJson(item))
+              .toList() ??
+          [],
     );
   }
 

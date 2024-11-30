@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
@@ -61,7 +62,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/add_new_card.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/pages/check_out_page.dart';
+import 'package:flutter_application_copcup/src/features/user/payment/pages/check_out_page.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/pages/my_cart_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/my_order_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/payement_method_page.dart';
@@ -762,6 +763,15 @@ class MyAppRouter {
         path: '/${AppRoute.allFoodCatagoriesPage}',
       ),
       GoRoute(
+        name: AppRoute.inbox,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: InboxPage(),
+        ),
+        path: '/${AppRoute.inbox}',
+      ),
+      GoRoute(
         name: AppRoute.foodCatagoryDetailPage,
         builder: (context, state) {
           final foodcategory = state.extra as FoodCatagoryModel;
@@ -826,6 +836,7 @@ class AppRoute {
   // profile
   static const String notificationsPage = 'notificationsPage';
   static const String termsConditionPage = 'termsConditionPage';
+  static const String inbox = 'inbox';
   static const String contactUsPage = 'contactUsPage';
   static const String editProfilePage = 'editProfilePage';
   static const String transactionPage = 'transactionPage';

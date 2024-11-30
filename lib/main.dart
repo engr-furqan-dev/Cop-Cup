@@ -26,6 +26,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/sim_selction_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
+import 'package:flutter_application_copcup/src/features/seller/delivery_charges/controller/delivery_charges_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
@@ -40,6 +41,7 @@ import 'package:flutter_application_copcup/src/features/user/cart/controller/car
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -165,6 +167,12 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => SellerAuthController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => DeliveryChargesController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => PaymentController(),
       ),
     ],
     child: MyApp(),

@@ -34,9 +34,31 @@ class CartController with ChangeNotifier {
     }
   }
 
+  //! Add to Cart For Loop
+  Future<void> addToCartMultiple({
+    required BuildContext context,
+    required int productId,
+    required int quantity,
+  }) async {
+    try {
+      context.loaderOverlay.show();
+      final bool isAdded = await _cartRepository.addToCart(
+          productId: productId, quantity: quantity);
+      if (isAdded) {
+        showSnackbar(message: "Add to Cart Successfully");
+      }
+    } catch (e) {
+      showSnackbar(message: e.toString(), isError: true);
+
+      print('Error in addToCart: $e');
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
   //! Get All Cart
-  List<CartModel> _cartList = [];
-  List<CartModel> get cartList => _cartList;
+  CartModel? _cart = null;
+  CartModel? get cart => _cart;
 
   List<CartItemModel> _cartItemList = [];
   List<CartItemModel> get cartItemList => _cartItemList;
@@ -44,17 +66,19 @@ class CartController with ChangeNotifier {
   List<FoodItemModel> _cartFoodList = [];
   List<FoodItemModel> get cartFoodList => _cartFoodList;
 
+  double? _deliveryCharges = CartRepository.deliveryCharges;
+  double? get deliveryCharges => _deliveryCharges;
+
   Future<void> getAllCarts({
     required BuildContext context,
   }) async {
     try {
       context.loaderOverlay.show();
-      _cartList = await _cartRepository.getAllCarts();
-      if (_cartList.isNotEmpty) {
+      _cart = await _cartRepository.getAllCarts();
+      if (_cart != null) {
         _cartItemList.clear();
-        for (var cart in _cartList) {
-          _cartItemList.addAll(cart.cartItems);
-        }
+
+        _cartItemList.addAll(_cart!.cartItems);
       }
       notifyListeners();
     } catch (e) {
@@ -74,7 +98,9 @@ class CartController with ChangeNotifier {
       context.loaderOverlay.show();
       final isDeleted =
           await _cartRepository.removeFromCart(productId: productId);
+      await getAllCarts(context: context);
       notifyListeners();
+
       if (isDeleted) {
         showSnackbar(message: "Removed From Cart Successfully");
       } else {
@@ -87,4 +113,32 @@ class CartController with ChangeNotifier {
       context.loaderOverlay.hide();
     }
   }
+
+  //! Get Subtotal
+  double get subTotal {
+    return cartItemList.fold(
+      0,
+      (sum, item) => sum + (item.foodItem.price! * item.quantity),
+    );
+  }
+
+  double _price = 0;
+  double get price => _price;
+
+  updatePrice(double quantity) {
+    _price = quantity * price;
+    notifyListeners();
+  }
+
+  // //! Update Subtotal
+  // void updateSubtotal() {
+  //   double total = 0.0;
+
+  //   for (var cartItem in _cartItemList) {
+  //     total += cartItem.quantity * cartItem.foodItem.price!;
+  //   }
+
+  //   subTotal = total; // Update the cart model subtotal
+  //   notifyListeners();
+  // }
 }
