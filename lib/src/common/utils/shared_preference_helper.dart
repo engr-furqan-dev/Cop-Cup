@@ -5,6 +5,7 @@ import '../constants/static_data.dart';
 
 const String isSellerOnboardedText = 'isSellerOnboarded';
 const String accessTokenText = 'access_token';
+const String userIdText = 'userId';
 
 class SharedPrefHelper {
   static late SharedPreferences _prefs;
@@ -17,6 +18,7 @@ class SharedPrefHelper {
     StaticData.isUser = getBool(isUserText) ?? false;
     StaticData.email = getString(emailText) ?? '';
     StaticData.accessToken = getString(accessTokenText) ?? '';
+    StaticData.userId = getInt(userIdText) ?? 0;
   }
 
   static Future<void> saveBool(String key, bool value) async {
@@ -45,9 +47,22 @@ class SharedPrefHelper {
     await _prefs.setString(key, value);
   }
 
+  static int? getInt(String key) {
+    return _prefs.getInt(key);
+  }
+
+  static Future<void> saveInt(String key, int value) async {
+    await _prefs.setInt(key, value);
+  }
+
   static Future<void> saveAccessToken(String token) async {
     await saveString(accessTokenText, token);
     StaticData.accessToken = token;
+  }
+
+  static Future<void> saveUserId(int userId) async {
+    await saveInt(userIdText, userId);
+    StaticData.userId = userId;
   }
 
   static String? getAccessToken() {

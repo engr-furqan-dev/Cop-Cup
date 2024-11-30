@@ -1,0 +1,79 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../core/api_helper.dart';
+
+class SellerAuthRepository {
+  final ApiHelper _apiHelper = ApiHelper();
+  Future<bool> registerSeller(
+    String name,
+    String surname,
+    String email,
+    String password,
+    int eventid,
+  ) async {
+    try {
+      final data = {
+        'name': name,
+        'sur_name': surname,
+        'email': email,
+        'password': password,
+        'event_id': eventid,
+      };
+
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.addSellerAccount,
+        data: data,
+      );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('data', json.encode(data));
+      log('seller data saved ');
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        log('Regsiter succesfully');
+
+        return true;
+      } else {
+        log('Request failed with status ');
+        return false;
+      }
+    } catch (e) {
+      log('Error during registration: $e');
+      return false;
+    }
+  }
+
+  Future<bool> verifyOtp({
+    required String otpCode,
+    required String email,
+  }) async {
+    try {
+      final data = {
+        'pin': otpCode,
+        'email': email,
+      };
+
+      log('REQUEST DATA: $data');
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.verifySellerPin,
+        data: data,
+      );
+
+      log('RESPONSE STATUS CODE: ${response.statusCode}');
+      log('RESPONSE BODY: ${response.body}');
+
+      if (response.statusCode == 200) {
+        log('OTP verified successfully');
+        return true;
+      } else {
+        log('Failed to verify OTP: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Error verifying OTP: $e');
+      return false;
+    }
+  }
+}

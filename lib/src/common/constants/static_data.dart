@@ -5,4 +5,5 @@ class StaticData {
   static bool isLoggedIn = false;
   static String email = '';
   static String accessToken = '';
+  static int userId = 0;
 }

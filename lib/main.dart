@@ -15,6 +15,7 @@ import 'package:flutter_application_copcup/src/features/get_started/provider/lan
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/provider/payment_provider.dart';
@@ -38,6 +39,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/provider/r
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -154,10 +156,15 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => ResponsibleAuthController(),
-     
       ),
       ChangeNotifierProvider(
         create: (_) => CartController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => UserDataProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SellerAuthController(),
       ),
     ],
     child: MyApp(),

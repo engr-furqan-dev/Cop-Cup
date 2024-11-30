@@ -33,7 +33,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_bank_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/seller_create_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
@@ -251,9 +251,13 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.sellerCreatePin,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SellerCreatePinPage()),
         path: '/${AppRoute.sellerCreatePin}',
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return SellerCreatePinPage(
+            email: data['email'] as String,
+          );
+        },
       ),
       GoRoute(
         name: AppRoute.sellerCreatePassword,

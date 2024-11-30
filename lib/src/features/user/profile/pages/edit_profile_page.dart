@@ -1,14 +1,19 @@
 // ignore_for_file: unused_local_variable, unused_field
+import 'dart:developer';
 import 'dart:io';
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/models/user_model.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -29,13 +34,25 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
-  
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   final userDataProvider =
+  //       Provider.of<UserDataProvider>(context, listen: false);
+  //   userDataProvider.getUsersData().then((_) {
+  //     final user = userDataProvider.user;
+  //     name.text = user?.name ?? '';
+  //     email.text = user?.email ?? '';
+  //     phoneNumber.text = user?.contactNumber ?? '';
+  //   });
+  // }
+
   final name = TextEditingController();
   final email = TextEditingController();
   final phoneNumber = TextEditingController();
   final ImagePicker _picker = ImagePicker();
   File? _selectedImage;
-
+  final TextEditingController _controller = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   Future<void> _showImagePickerDialog() async {
     showDialog(
@@ -103,9 +120,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   final AuthController authController = AuthController();
-  final PasswordVisibilityProvider _provider = PasswordVisibilityProvider();
+
   @override
   Widget build(BuildContext context) {
+    final countryPickerProvider = Provider.of<CountryPickerProvider>(
+      context,
+    );
+    final _provider =
+        Provider.of<PasswordVisibilityProvider>(context, listen: false);
+
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.editProfileTitle,
@@ -222,73 +245,142 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 ),
                 SizedBox(height: 20),
                 Consumer<PasswordVisibilityProvider>(
-                  builder: (context, visibilityProvider, child) {
-                    return CustomTextFormField(
-                      prefixIcon: Padding(
-                        padding: const EdgeInsets.all(15.0),
-                        child: SvgPicture.asset(
-                          AppIcons.lockIcon,
-                        ),
+                    builder: (context, visibilityProvider, child) {
+                  return CustomTextFormField(
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: SvgPicture.asset(
+                        AppIcons.lockIcon,
                       ),
-                      suffixIcon: Padding(
-                        padding: const EdgeInsets.all(15.0),
-                        child: GestureDetector(
-                          onTap: () {
-                            visibilityProvider.togglePasswordVisibility();
-                          },
-                          child: visibilityProvider.isConfirmPasswordObscured
-                              ? Icon(
-                                  Icons.visibility_off_outlined,
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.8),
-                                )
-                              : Icon(
-                                  Icons.visibility_outlined,
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.8),
-                                ),
-                        ),
+                    ),
+                    suffixIcon: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: GestureDetector(
+                        onTap: () {
+                          visibilityProvider.togglePasswordVisibility();
+                        },
+                        child: visibilityProvider.isPasswordObscured
+                            ? Icon(
+                                Icons.visibility_off_outlined,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                              )
+                            : Icon(
+                                Icons.visibility_outlined,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                              ),
                       ),
-                      validationType: ValidationType.password,
-                      obscureText: visibilityProvider.isPasswordObscured,
-                      hint: AppLocalizations.of(context)!.passwordHint,
-                      controller: visibilityProvider.password,
-                      filled: true,
-                      fillColor: colorScheme(context).surface,
-                      height: 60,
-                      isDense: true,
-                      borderColor:
-                          colorScheme(context).onSurface.withOpacity(.10),
-                      focusBorderColor:
-                          colorScheme(context).onSurface.withOpacity(.10),
-                      contentPadding: const EdgeInsets.symmetric(
-                          vertical: 23, horizontal: 10),
-                      autoValidateMode: AutovalidateMode.onUserInteraction,
-                    );
-                  },
+                    ),
+                    validationType: ValidationType.password,
+                    obscureText: visibilityProvider.isPasswordObscured,
+                    hint: AppLocalizations.of(context)!.passwordHint,
+                    controller: visibilityProvider.password,
+                    filled: true,
+                    fillColor: colorScheme(context).surface,
+                    height: 60,
+                    isDense: true,
+                    borderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    focusBorderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        vertical: 23, horizontal: 10),
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                  );
+                }),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomTextFormField(
+                  controller: _controller,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) =>
+                      Validation.fieldValidation(value, 'Country'),
+                  textStyle: textTheme(context).bodyLarge?.copyWith(
+                      color: colorScheme(context).onSurface.withOpacity(0.7),
+                      fontWeight: FontWeight.w700),
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 70,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(12),
+                  ],
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 20.0,
+                    horizontal: 10.0,
+                  ),
+                  prefixIcon: GestureDetector(
+                    onTap: () {
+                      showCountryPicker(
+                        context: context,
+                        showPhoneCode: true,
+                        onSelect: (Country country) {
+                          countryPickerProvider.updateCountry(
+                            country.flagEmoji,
+                            '+${country.phoneCode}',
+                          );
+                          _controller.text = '+${country.phoneCode} ';
+                          _controller.selection = TextSelection.fromPosition(
+                            TextPosition(offset: _controller.text.length),
+                          );
+                        },
+                      );
+                    },
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SizedBox(width: 10),
+                        Text(countryPickerProvider.selectedFlag),
+                        const SizedBox(width: 3),
+                        Icon(
+                          Icons.keyboard_arrow_down,
+                          color: colorScheme(context).onSurface,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          countryPickerProvider.selectedPrefix,
+                          style: textTheme(context)
+                              .bodyLarge
+                              ?.copyWith(color: colorScheme(context).surface),
+                        ),
+                      ],
+                    ),
+                  ),
+                  hint: "(+1) 724-848-1225",
                 ),
                 SizedBox(height: 80),
-                CustomButton(
-                  text: AppLocalizations.of(context)!.editProfileButton,
-                  backgroundColor: colorScheme(context).primary,
-                  onPressed: () async {
-                    if (_formKey.currentState?.validate() ?? false) {
-                      // await authController.updateProfile(
-                      //   context: context,
-                      //   profileimage: _selectedImage!,
-                      //   name: name.text,
-                      //   email: email.text,
-                      //   password: _provider.password.text,
-                      //   contact_number: phoneNumber.text,
-                      //   // id: widget.userProfile.id,
-                      // );
+                Consumer<UserDataProvider>(
+                    builder: (context, userdataProvider, child) {
+                  return CustomButton(
+                    text: 'Save Changes',
+                    backgroundColor: colorScheme(context).primary,
+                    onPressed: () async {
+                      if (_formKey.currentState?.validate() ?? false) {
+                        await userdataProvider.updateProfileControllerData(
+                          context: context,
+                          profileimage: _selectedImage!,
+                          name: name.text,
+                          email: email.text,
+                          password: _provider.password.text,
+                          contact_number: _controller.text,
+                          id: userdataProvider.user!.id,
+                        );
 
-                      context.pushNamed(AppRoute.userBottomNavBar);
-                    }
-                  },
-                ),
+                        context.pushNamed(AppRoute.userBottomNavBar);
+                      }
+                    },
+                  );
+                }),
               ],
             ),
           ),

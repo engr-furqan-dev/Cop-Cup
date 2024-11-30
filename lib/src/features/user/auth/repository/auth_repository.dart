@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
@@ -120,10 +119,13 @@ class AuthRepositary {
 
         final responseBody = jsonDecode(response.body);
         String accessToken = responseBody['access_token'];
-
+        int userId = responseBody['user']['id'];
+        log(userId.toString());
         StaticData.isLoggedIn = true;
         StaticData.accessToken = accessToken;
         await SharedPrefHelper.saveAccessToken(accessToken);
+        await SharedPrefHelper.saveUserId(userId);
+
         await SharedPrefHelper.saveBool(isLoggedInText, true);
 
         return true;
@@ -269,77 +271,38 @@ class AuthRepositary {
     }
   }
 
-
-
-  Future<bool> updateProfile({
-    required File profileImage,
-    required int id,
-    required String name,
-    required String email,
-    required String password,
-    required String contact_number,
-  }) async {
+  Future<bool> logout() async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
 
-      final data = {
-        'name': name,
-        'email': email,
-        'password': password,
-        'contact_number': contact_number,
-      };
-
-      final response = await _apiHelper.postFileRequest(
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.logOut,
         authToken: token,
-        data: data,
-        endpoint: "${ApiEndpoints.updateProfile}/$id",
-        file: profileImage,
-        key: 'image',
       );
 
-      final responseBody = await response.stream.bytesToString();
-      log('Response Status Code: ${response.statusCode}');
-      log('Response Body: $responseBody');
-
       if (response.statusCode == 200) {
-        return true;
+        final prefs = await SharedPreferences.getInstance();
+
+        await prefs.remove(StaticData.accessToken);
+
+        String? tokenAfterRemoval = prefs.getString(StaticData.accessToken);
+        if (tokenAfterRemoval == null) {
+          print('Token removed successfully');
+          return true;
+        } else {
+          print('Failed to remove token');
+          return false;
+        }
       } else {
-        log('Failed to update profile. Status Code: ${response.statusCode}');
+        print('Logout failed with status code: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      log('Error updating profile: $e');
+      print('Error during logout: $e');
       return false;
-    }
-  }
-
-  Future<List<UserProfile>> getAllUsers() async {
-    try {
-      final token = StaticData.accessToken;
-      if (token == null || token.isEmpty) {
-        throw Exception('Authorization token is missing or expired');
-      }
-
-      final response = await _apiHelper.getRequest(
-        endpoint: ApiEndpoints.allFoodCategory,
-        authToken: token,
-      );
-
-      if (response.statusCode == 200) {
-        final responseBody = jsonDecode(response.body);
-        final List data = responseBody['data'];
-
-        return data.map((e) => UserProfile.fromJson(e)).toList();
-      } else {
-        log('Failed to get user: ${response.statusCode}');
-        return [];
-      }
-    } catch (e) {
-      log('Error fetching user list: $e');
-      return [];
     }
   }
 }
