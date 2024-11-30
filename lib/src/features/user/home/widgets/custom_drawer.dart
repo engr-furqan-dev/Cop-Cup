@@ -107,6 +107,13 @@ class CustomDrawer extends StatelessWidget {
                   onTap: () {},
                 ),
                 DrawerItem(
+                  svgImage: AppIcons.emailIcon,
+                  text: 'Message',
+                  onTap: () {
+                    context.pushNamed(AppRoute.inbox);
+                  },
+                ),
+                DrawerItem(
                   svgImage: AppIcons.callIcon,
                   text: 'Contact Us',
                   onTap: () {

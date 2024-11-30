@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/features/user/cart/model/cart_mod
 
 class CartRepository {
   ApiHelper _apiHelper = ApiHelper();
+  static double deliveryCharges = 0;
 
   Future<CartModel?> getAllCarts() async {
     try {
@@ -19,6 +20,8 @@ class CartRepository {
         final responseBody = jsonDecode(response.body);
 
         final data = responseBody['cart'];
+        final deliveryCharges = responseBody['deliveryCharges'];
+        print("deliveryCharges is $deliveryCharges");
         return CartModel.fromJson(data);
         // return data.map((e) => CartModel.fromJson(e)).toList();
       } else {

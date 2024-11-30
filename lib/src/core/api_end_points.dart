@@ -59,4 +59,11 @@ class ApiEndpoints {
   /// ############################# [Delivery Charges] #############################
   static const String deliveryCharges = '$baseUrl/delivery-charges';
   static const String paymentSuccess = '$baseUrl/payment';
+
+  /// ############################# [Chat] #############################
+  static const String sendMessage = '$baseUrl/messages';
+  static const String GetMessage = '$baseUrl/messages';
+  static const String readAsMark = '$baseUrl/messages/mark-as-read';
+  static const String deleteMessage = '$baseUrl/messages/delete';
+  static const String fetchUserChats = '$baseUrl/';
 }

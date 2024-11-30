@@ -3,16 +3,12 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/model/cart_model.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/dashed_divider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-
-import '../../calender/widgets/custom_cart_card.dart';
 
 class CheckOutPage extends StatefulWidget {
   const CheckOutPage({super.key});
@@ -263,7 +259,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                                             fontWeight: FontWeight.w700),
                                   ),
                                   Text(
-                                    'Item: ${food.id}',
+                                    'Item Id: ${food.id}',
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodySmall
@@ -275,65 +271,77 @@ class _CheckOutPageState extends State<CheckOutPage> {
                                             fontWeight: FontWeight.w400),
                                   ),
                                   const SizedBox(height: 5),
-                                  ValueListenableBuilder<int>(
-                                    valueListenable: quantity,
-                                    builder: (context, value, _) {
-                                      return Row(children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            if (quantity.value > 1) {
-                                              quantity.value -= 1;
-                                            }
-                                          },
-                                          child: Container(
-                                            height: 26,
-                                            width: 28,
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  Colors.grey.withOpacity(0.3),
-                                              borderRadius:
-                                                  BorderRadius.circular(9),
-                                            ),
-                                            child: Center(
-                                              child: Icon(
-                                                Icons.remove,
-                                                color: Colors.red,
-                                                size: 15,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        SizedBox(width: 5),
-                                        Text(
-                                          value.toString().padLeft(1, '0'),
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.w600),
-                                        ),
-                                        SizedBox(width: 5),
-                                        GestureDetector(
-                                          onTap: () {
-                                            quantity.value += 1;
-                                          },
-                                          child: Container(
-                                            height: 26,
-                                            width: 28,
-                                            decoration: BoxDecoration(
-                                              color: Colors.green,
-                                              borderRadius:
-                                                  BorderRadius.circular(9),
-                                            ),
-                                            child: Center(
-                                              child: Icon(
-                                                Icons.add,
-                                                color: Colors.white,
-                                                size: 15,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ]);
-                                    },
-                                  )
+                                  Text(
+                                    'Quantity: ${quantity.value}',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurface
+                                                .withOpacity(0.4),
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                  // ValueListenableBuilder<int>(
+                                  //   valueListenable: quantity,
+                                  //   builder: (context, value, _) {
+                                  //     return Row(children: [
+                                  //       GestureDetector(
+                                  //         onTap: () {
+                                  //           if (quantity.value > 1) {
+                                  //             quantity.value -= 1;
+                                  //           }
+                                  //         },
+                                  //         child: Container(
+                                  //           height: 26,
+                                  //           width: 28,
+                                  //           decoration: BoxDecoration(
+                                  //             color:
+                                  //                 Colors.grey.withOpacity(0.3),
+                                  //             borderRadius:
+                                  //                 BorderRadius.circular(9),
+                                  //           ),
+                                  //           child: Center(
+                                  //             child: Icon(
+                                  //               Icons.remove,
+                                  //               color: Colors.red,
+                                  //               size: 15,
+                                  //             ),
+                                  //           ),
+                                  //         ),
+                                  //       ),
+                                  //       SizedBox(width: 5),
+                                  //       Text(
+                                  //         value.toString().padLeft(1, '0'),
+                                  //         style: TextStyle(
+                                  //             fontWeight: FontWeight.w600),
+                                  //       ),
+                                  //       SizedBox(width: 5),
+                                  //       GestureDetector(
+                                  //         onTap: () {
+                                  //           quantity.value += 1;
+                                  //         },
+                                  //         child: Container(
+                                  //           height: 26,
+                                  //           width: 28,
+                                  //           decoration: BoxDecoration(
+                                  //             color: Colors.green,
+                                  //             borderRadius:
+                                  //                 BorderRadius.circular(9),
+                                  //           ),
+                                  //           child: Center(
+                                  //             child: Icon(
+                                  //               Icons.add,
+                                  //               color: Colors.white,
+                                  //               size: 15,
+                                  //             ),
+                                  //           ),
+                                  //         ),
+                                  //       ),
+                                  //     ]);
+                                  //   },
+                                  // )
                                 ],
                               ),
                             ],

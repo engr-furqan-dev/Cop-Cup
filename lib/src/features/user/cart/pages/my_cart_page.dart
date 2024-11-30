@@ -67,8 +67,17 @@ class _MyCartPageState extends State<MyCartPage> {
     await provider.getDeliveryCharges(context: context);
   }
 
-  double subTotal = 0;
-  double price = 0;
+  ValueNotifier<double> subTotal = ValueNotifier(0);
+
+  void updateSubTotal(CartController provider) {
+    double total = 0;
+    for (var cartItem in provider.cartItemList) {
+      total += cartItem.quantity * cartItem.foodItem.price!;
+    }
+    subTotal.value = total; // Update the ValueNotifier
+  }
+
+  List<Map<String, dynamic>> cartItems = [];
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +95,8 @@ class _MyCartPageState extends State<MyCartPage> {
               child: Text("No Item in Cart"),
             );
 
+          updateSubTotal(provider);
+
           return SingleChildScrollView(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -98,9 +109,10 @@ class _MyCartPageState extends State<MyCartPage> {
                     final food = provider.cartItemList[index].foodItem;
                     final ValueNotifier<int> quantity = ValueNotifier<int>(
                         provider.cartItemList[index].quantity);
-                    price = quantity.value * food.price!;
 
-                    subTotal += price;
+                    final ValueNotifier<double> price = ValueNotifier<double>(
+                        provider.cartItemList[index].quantity * food.price!);
+
                     print(price);
                     return Dismissible(
                       key: UniqueKey(),
@@ -181,16 +193,22 @@ class _MyCartPageState extends State<MyCartPage> {
                             ),
                             Column(
                               children: [
-                                Text(
-                                  price.toStringAsFixed(2),
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleSmall
-                                      ?.copyWith(
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                          fontWeight: FontWeight.w700),
+                                ValueListenableBuilder(
+                                  valueListenable: price,
+                                  builder: (context, value, _) {
+                                    return Text(
+                                      price.value.toStringAsFixed(2),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleSmall
+                                          ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
+                                              fontWeight: FontWeight.w700),
+                                    );
+                                  },
+                                  // child: ,
                                 ),
                                 Text(
                                   'Item: ${food.id}',
@@ -213,7 +231,24 @@ class _MyCartPageState extends State<MyCartPage> {
                                         onTap: () {
                                           if (quantity.value > 1) {
                                             quantity.value -= 1;
+                                            price.value =
+                                                quantity.value * food.price!;
                                           }
+
+                                          var index = cartItems.indexWhere(
+                                              (item) =>
+                                                  item['foodId'] == food.id);
+                                          if (index != -1) {
+                                            cartItems[index]['quantity'] =
+                                                quantity.value;
+                                          } else {
+                                            cartItems.add({
+                                              'foodId': food.id,
+                                              'quantity': quantity.value
+                                            });
+                                          }
+
+                                          // updateSubTotal(provider);
                                         },
                                         child: Container(
                                           height: 26,
@@ -242,6 +277,23 @@ class _MyCartPageState extends State<MyCartPage> {
                                       GestureDetector(
                                         onTap: () {
                                           quantity.value += 1;
+
+                                          price.value =
+                                              quantity.value * food.price!;
+                                          // updateSubTotal(provider);
+
+                                          var index = cartItems.indexWhere(
+                                              (item) =>
+                                                  item['foodId'] == food.id);
+                                          if (index != -1) {
+                                            cartItems[index]['quantity'] =
+                                                quantity.value;
+                                          } else {
+                                            cartItems.add({
+                                              'foodId': food.id,
+                                              'quantity': quantity.value
+                                            });
+                                          }
                                         },
                                         child: Container(
                                           height: 26,
@@ -282,11 +334,18 @@ class _MyCartPageState extends State<MyCartPage> {
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.3),
                             fontWeight: FontWeight.w500)),
-                    Text('\$${provider.subTotal.toStringAsFixed(2)}',
-                        style: textTheme(context).titleSmall?.copyWith(
-                            color:
-                                colorScheme(context).onSurface.withOpacity(0.3),
-                            fontWeight: FontWeight.w500)),
+                    ValueListenableBuilder(
+                      valueListenable: subTotal,
+                      builder: (context, value, child) {
+                        print("subtotal listen is $value");
+                        return Text('\$${value.toStringAsFixed(2)}',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.3),
+                                fontWeight: FontWeight.w500));
+                      },
+                    ),
                   ],
                 ),
                 const SizedBox(height: 10),
@@ -300,7 +359,8 @@ class _MyCartPageState extends State<MyCartPage> {
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.3),
                             fontWeight: FontWeight.w500)),
-                    Text('\$3.00',
+                    Text(
+                        '\$${provider.deliveryCharges == null ? 0 : provider.deliveryCharges!.toStringAsFixed(2)}',
                         style: textTheme(context).titleSmall?.copyWith(
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.3),
@@ -317,7 +377,8 @@ class _MyCartPageState extends State<MyCartPage> {
                         style: textTheme(context).titleSmall?.copyWith(
                             color: colorScheme(context).onSurface,
                             fontWeight: FontWeight.w500)),
-                    Text('\$62.55',
+                    Text(
+                        '\$${subTotal.value + (provider.deliveryCharges == null ? 0.0 : provider.deliveryCharges!)}',
                         style: textTheme(context).titleSmall?.copyWith(
                             color: colorScheme(context).onSurface,
                             fontWeight: FontWeight.w500)),
@@ -329,8 +390,35 @@ class _MyCartPageState extends State<MyCartPage> {
                   arrowCircleColor: colorScheme(context).surface,
                   text: 'Check Out',
                   backgroundColor: colorScheme(context).primary,
-                  onPressed: () {
-                    context.pushNamed(AppRoute.checkOutPage);
+                  onPressed: () async {
+                    print("click");
+                    if (cartItems.isNotEmpty) {
+                      // for (var item in cartItems) {
+                      //   provider.addToCartMultiple(
+                      //     context: context,
+                      //     productId: item['foodId'],
+                      //     quantity: item['quantity'],
+                      //   );
+                      // }
+                      List<Future> tasks = [];
+
+                      // Add each API call to the list
+                      for (var item in cartItems) {
+                        tasks.add(provider.addToCartMultiple(
+                          context: context,
+                          productId: item['foodId'],
+                          quantity: item['quantity'],
+                        ));
+                      }
+
+                      // Wait for all API calls to complete
+                      await Future.wait(tasks);
+
+                      // Navigate after all tasks are done
+                      context.pushNamed(AppRoute.checkOutPage);
+                    } else {
+                      context.pushNamed(AppRoute.checkOutPage);
+                    }
                   },
                 ),
               ],
