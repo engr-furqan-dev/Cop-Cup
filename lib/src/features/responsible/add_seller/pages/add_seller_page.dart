@@ -2,18 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import 'package:flutter_svg/svg.dart';
 
 import 'package:go_router/go_router.dart';
-import 'package:lottie/lottie.dart';
+
 import 'package:provider/provider.dart';
 
 class AddSellerPage extends StatefulWidget {
@@ -31,9 +34,34 @@ class _AddSellerPageState extends State<AddSellerPage> {
   final password = TextEditingController();
   final address = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  List<EventModel> events = [];
+  int? selectedEventId;
+  String? selectedEvent;
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEvents();
+    });
+    super.initState();
+  }
+
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    setState(() {
+      events = provider.eventList;
+      print(provider.eventList);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final visibilityProvider = Provider.of<PasswordVisibilityProvider>(context);
+    final visibilityProvider =
+        Provider.of<PasswordVisibilityProvider>(context, listen: false);
+    final sellerAuthController =
+        Provider.of<SellerAuthController>(context, listen: false);
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: ResponsibleAppBar(
@@ -190,97 +218,80 @@ class _AddSellerPageState extends State<AddSellerPage> {
               SizedBox(
                 height: 20,
               ),
-              CustomTextFormField(
-                hint: 'Attributed Event',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Attributed Event'),
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: attributedEvent,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 70,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                isDense: true,
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton(
+                    underline: SizedBox.shrink(),
+                    value: selectedEvent,
+                    hint: Text('Select Event'),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: events.map((event) {
+                      return DropdownMenuItem(
+                        value: event.eventName,
+                        child: Text(
+                          event.eventName,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedEvent = value;
+                        selectedEventId = events
+                            .firstWhere((event) => event.eventName == value)
+                            .id;
+                        print('$selectedEventId');
+                      });
+                    },
+                  ),
+                ),
               ),
               SizedBox(
                 height: 90,
               ),
               CustomButton(
-                iconColor: colorScheme(context).secondary,
-                arrowCircleColor: colorScheme(context).surface,
-                text: 'Create Account',
-                backgroundColor: colorScheme(context).secondary,
-                onPressed: () {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    showDialog(
+                  iconColor: colorScheme(context).secondary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  text: 'Create Account',
+                  backgroundColor: colorScheme(context).secondary,
+                  onPressed: () {
+                    if (_formKey.currentState?.validate() ?? false) {
+                      final eventid = selectedEventId;
+                      sellerAuthController.registerSellerAccount(
                         context: context,
-                        builder: (BuildContext context) {
-                          return Dialog(
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20.0)),
-                            child: Container(
-                              height: 380,
-                              width: 320,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Center(
-                                    child: Lottie.asset(
-                                      AppLottieImage.lottieCongrats,
-                                      height: 142,
-                                      width: 139,
-                                    ),
-                                  ),
-                                  Text(
-                                    "Congratulations",
-                                    style: textTheme(context)
-                                        .titleLarge
-                                        ?.copyWith(
-                                            color: colorScheme(context)
-                                                .onSurface
-                                                .withOpacity(0.8),
-                                            fontSize: 24,
-                                            fontWeight: FontWeight.w600),
-                                  ),
-                                  SizedBox(
-                                    height: 20,
-                                  ),
-                                  Text(
-                                    "Seller account has been created",
-                                    style: textTheme(context)
-                                        .bodyLarge
-                                        ?.copyWith(
-                                            color: colorScheme(context)
-                                                .onSurface
-                                                .withOpacity(0.5),
-                                            fontWeight: FontWeight.w500),
-                                  ),
-                                  SpinKitFadingCircle(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.6),
-                                    size: 50.0,
-                                  ),
-                                ],
-                              ),
-                            ),
+                        name: name.text,
+                        surname: surName.text,
+                        email: email.text,
+                        password: password.text,
+                        eventid: eventid!,
+                        onSuccess: (message) async {
+                          showSnackbar(message: 'Sucess$message');
+
+                          context.pushNamed(
+                            AppRoute.sellerCreatePin,
+                            extra: {'email': email.text},
                           );
-                        });
-                    Future.delayed(Duration(seconds: 4), () {
-                      context.pop(context);
-                      context
-                          .pushReplacementNamed(AppRoute.responsibleBottomBar);
-                    });
-                  }
-                },
-              ),
+                        },
+                        onError: (error) {
+                          showSnackbar(message: error, isError: true);
+                        },
+                      );
+                    }
+                  }),
             ],
           ),
         ),

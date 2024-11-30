@@ -1,0 +1,124 @@
+class UserProfessionalModel {
+  final int id;
+  final String? eventId;
+  final String name;
+  final String surName;
+  final String email;
+  final String? emailVerifiedAt;
+  final String contactNumber;
+  final String? image;
+  final String pin;
+  final String pinExpiresAt;
+  final String? stripeAccountId;
+  final String walletBalance;
+  final String createdAt;
+  final String updatedAt;
+  final List<Role> roles;
+  final List<Professional> professional;
+
+  UserProfessionalModel({
+    required this.id,
+    this.eventId,
+    required this.name,
+    required this.surName,
+    required this.email,
+    this.emailVerifiedAt,
+    required this.contactNumber,
+    this.image,
+    required this.pin,
+    required this.pinExpiresAt,
+    this.stripeAccountId,
+    required this.walletBalance,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.roles,
+    required this.professional,
+  });
+
+  // fromJson method
+  factory UserProfessionalModel.fromJson(Map<String, dynamic> json) {
+    return UserProfessionalModel(
+      id: json['id'],
+      eventId: json['event_id'],
+      name: json['name'],
+      surName: json['sur_name'],
+      email: json['email'],
+      emailVerifiedAt: json['email_verified_at'],
+      contactNumber: json['contact_number'],
+      image: json['image'] as String? ??
+          'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg',
+      pin: json['pin'],
+      pinExpiresAt: json['pin_expires_at'],
+      stripeAccountId: json['stripe_account_id'],
+      walletBalance: json['wallet_balance'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
+      roles: (json['roles'] as List)
+          .map((roleJson) => Role.fromJson(roleJson))
+          .toList(),
+      professional: (json['professional'] as List)
+          .map((professionalJson) => Professional.fromJson(professionalJson))
+          .toList(),
+    );
+  }
+}
+
+class Role {
+  final int id;
+  final String name;
+  final String guardName;
+
+  Role({
+    required this.id,
+    required this.name,
+    required this.guardName,
+  });
+
+  // fromJson method
+  factory Role.fromJson(Map<String, dynamic> json) {
+    return Role(
+      id: json['id'],
+      name: json['name'],
+      guardName: json['guard_name'],
+    );
+  }
+}
+
+class Professional {
+  final int id;
+  final int userId;
+  final String companyName;
+  final String businessType;
+  final String phoneNumber;
+  final String address;
+  final String kbisNumber;
+  final String createdAt;
+  final String updatedAt;
+
+  Professional({
+    required this.id,
+    required this.userId,
+    required this.companyName,
+    required this.businessType,
+    required this.phoneNumber,
+    required this.address,
+    required this.kbisNumber,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  // fromJson method
+  factory Professional.fromJson(Map<String, dynamic> json) {
+    return Professional(
+      id: json['id'],
+      userId: json['user_id'],
+      companyName: json['company_name'],
+      businessType: json['business_type'],
+      phoneNumber: json['phone_number'],
+      address: json['address'],
+      kbisNumber: json['kbis_number'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
+    );
+  }
+}

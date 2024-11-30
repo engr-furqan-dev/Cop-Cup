@@ -8,16 +8,13 @@ import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dar
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
-
-import 'package:loader_overlay/loader_overlay.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();
 
   String? _fcmToken;
-  List<UserProfile> _userProfiles = [];
-  List<UserProfile> get userProfiles => _userProfiles;
   File? _image;
   File? get image => _image;
   UserProfile? _user;
@@ -30,19 +27,6 @@ class AuthController extends ChangeNotifier {
 
   bool _isUserLoading = false;
   bool get isUserLoading => _isUserLoading;
-
-  //! Get All Users
-  List<UserProfile> _usersList = [];
-  List<UserProfile> get userlist => _usersList;
-
-  Future<void> getUsersList() async {
-    _isUserLoading = true;
-    notifyListeners();
-    _usersList = await _repository.getAllUsers();
-    _isUserLoading = false;
-    notifyListeners();
-    print(_usersList);
-  }
 
   Future<void> sendotp({
     required String email,
@@ -139,6 +123,8 @@ class AuthController extends ChangeNotifier {
 
       if (isLogin) {
         onSuccess('Login Successful!');
+
+       
       } else {
         onError(
             'Failed to login. Please check your credentials and try again.');
@@ -224,34 +210,6 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-  Future<void> updateProfile(
-      {required BuildContext context,
-      required File profileimage,
-      required String name,
-      required String email,
-      required String password,
-      required String contact_number,
-      required int id}) async {
-    context.loaderOverlay.show();
-
-    final bool result = await _repository.updateProfile(
-      name: name,
-      profileImage: profileimage,
-      id: id,
-      email: email,
-      password: password,
-      contact_number: contact_number,
-    );
-    if (result) {
-      context.loaderOverlay.hide();
-      showSnackbar(message: "category updated successfully");
-      notifyListeners();
-    } else {
-      context.loaderOverlay.hide();
-      showSnackbar(message: "somthing went wrong", isError: true);
-    }
-  }
-
   Future<void> registerUser({
     required String email,
     required String password,
@@ -281,6 +239,25 @@ class AuthController extends ChangeNotifier {
     } catch (e) {
       log('Error in AuthController: $e');
       onError('An unexpected error occurred: $e');
+    }
+  }
+
+  Future<void> logout(BuildContext context) async {
+    print('Logging out...');
+
+    bool success = await _repository.logout();
+
+    print('Logout success: $success');
+
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Logout successful')),
+      );
+      Navigator.pop(context);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Logout failed. Please try again.')),
+      );
     }
   }
 }

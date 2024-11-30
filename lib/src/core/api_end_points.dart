@@ -54,4 +54,14 @@ class ApiEndpoints {
   static const String addToCart = '$baseUrl/addToCart';
   static const String getAllCarts = '$baseUrl/allCarts';
   static const String removeFromCart = '$baseUrl/allCarts';
+
+  /// ############################# [LogOut] #############################
+  static const String logOut = '$baseUrl/logout';
+
+  /// ############################# [GetUser] #############################
+  static const String getUser = '$baseUrl/getUser';
+
+  /// ############################# [Seller] #############################
+  static const String addSellerAccount = '$baseUrl/add-seller-account';
+  static const String verifySellerPin = '$baseUrl/verify-seller-pin';
 }
