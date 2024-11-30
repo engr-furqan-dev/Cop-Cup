@@ -35,8 +35,8 @@ class CartController with ChangeNotifier {
   }
 
   //! Get All Cart
-  List<CartModel> _cartList = [];
-  List<CartModel> get cartList => _cartList;
+  CartModel? _cart = null;
+  CartModel? get cart => _cart;
 
   List<CartItemModel> _cartItemList = [];
   List<CartItemModel> get cartItemList => _cartItemList;
@@ -49,12 +49,11 @@ class CartController with ChangeNotifier {
   }) async {
     try {
       context.loaderOverlay.show();
-      _cartList = await _cartRepository.getAllCarts();
-      if (_cartList.isNotEmpty) {
+      _cart = await _cartRepository.getAllCarts();
+      if (_cart != null) {
         _cartItemList.clear();
-        for (var cart in _cartList) {
-          _cartItemList.addAll(cart.cartItems);
-        }
+
+        _cartItemList.addAll(_cart!.cartItems);
       }
       notifyListeners();
     } catch (e) {
@@ -74,7 +73,9 @@ class CartController with ChangeNotifier {
       context.loaderOverlay.show();
       final isDeleted =
           await _cartRepository.removeFromCart(productId: productId);
+      await getAllCarts(context: context);
       notifyListeners();
+
       if (isDeleted) {
         showSnackbar(message: "Removed From Cart Successfully");
       } else {
@@ -86,5 +87,13 @@ class CartController with ChangeNotifier {
     } finally {
       context.loaderOverlay.hide();
     }
+  }
+
+  //! Get Subtotal
+  double get subTotal {
+    return cartItemList.fold(
+      0,
+      (sum, item) => sum + (item.foodItem.price! * item.quantity),
+    );
   }
 }

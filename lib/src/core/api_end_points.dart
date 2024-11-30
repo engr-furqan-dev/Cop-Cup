@@ -51,5 +51,12 @@ class ApiEndpoints {
   /// ############################# [Cart] #############################
   static const String addToCart = '$baseUrl/addToCart';
   static const String getAllCarts = '$baseUrl/allCarts';
-  static const String removeFromCart = '$baseUrl/allCarts';
+  static const String removeFromCart = '$baseUrl/removeFromCart';
+
+  /// ############################# [Payment] #############################
+  static const String makePayment = '$baseUrl/payment-intent/create';
+
+  /// ############################# [Delivery Charges] #############################
+  static const String deliveryCharges = '$baseUrl/delivery-charges';
+  static const String paymentSuccess = '$baseUrl/payment';
 }

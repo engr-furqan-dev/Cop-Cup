@@ -61,7 +61,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/user_bottom_nav_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/add_new_card.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/pages/check_out_page.dart';
+import 'package:flutter_application_copcup/src/features/user/payment/pages/check_out_page.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/pages/my_cart_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/my_order_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/payement_method_page.dart';

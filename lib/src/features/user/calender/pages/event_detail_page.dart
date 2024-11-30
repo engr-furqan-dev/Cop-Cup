@@ -224,70 +224,137 @@ class _EventDetailPageState extends State<EventDetailPage> {
             ),
             SizedBox(height: 10),
             Consumer<FoodCatagoryController>(
-              builder: (context, provider, child) => Row(
-                children: [
-                  Row(
-                    children: List.generate(
-                      provider.foodCategoryList.length > 3
-                          ? 3
-                          : provider.foodCategoryList.length,
-                      (index) {
-                        final category = provider.foodCategoryList[index];
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8.0),
-                          child: FoodCategoryIcon(
-                            label: category.categoryName!,
-                            imageurl: category.image!,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
+              builder: (context, provider, child) {
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    // Determine the maximum number of items that can fit in a row
+                    double availableWidth = constraints.maxWidth;
+                    double itemWidth =
+                        90; // Approximate width of each category item
+                    int itemsThatFit = (availableWidth / itemWidth).floor();
+
+                    // Add a "More" item if the list overflows
+                    bool showMore =
+                        provider.foodCategoryList.length > itemsThatFit;
+                    int visibleItems =
+                        showMore ? itemsThatFit - 1 : itemsThatFit;
+
+                    return Wrap(
+                      spacing: 8.0, // Spacing between items
                       children: [
-                        Container(
-                          height: 75,
-                          // width: 75,
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.3),
-                            ),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Expanded(
-                            child: ClipRRect(
-                              borderRadius:
-                                  BorderRadius.all(Radius.circular(100)),
-                              child: Image.asset(
-                                AppImages.moreImage,
+                        ...List.generate(
+                          visibleItems.clamp(
+                              0, provider.foodCategoryList.length),
+                          (index) {
+                            final category = provider.foodCategoryList[index];
+                            return FoodCategoryIcon(
+                              label: category.categoryName!,
+                              imageurl: category.image!,
+                            );
+                          },
+                        ),
+                        if (showMore)
+                          GestureDetector(
+                            onTap: () {
+                              // Handle "More" action (e.g., navigate to a full list)
+                            },
+                            child: Container(
+                              height: 75,
+                              width: 75,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(0.3),
+                                ),
+                                shape: BoxShape.circle,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(100),
+                                child: Image.asset(
+                                  AppImages.moreImage,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        SizedBox(height: 5),
-                        Text("More", style: TextStyle(fontSize: 12)),
                       ],
-                    ),
-                  ),
-                ],
-              ),
+                    );
+                  },
+                );
+              },
             ),
-            // Row(
-            //   mainAxisAlignment: MainAxisAlignment.spaceAround,
-            //   children: [
-            //     FoodCategoryIcon(
-            //         label: "Convenience", imageurl: AppImages.convenienceImage),
-            //     FoodCategoryIcon(
-            //         label: "Alcohol", imageurl: AppImages.alcholImage),
-            //     FoodCategoryIcon(
-            //         label: "Pet Supplies",
-            //         imageurl: AppImages.petSuppliesImage),
-            //     FoodCategoryIcon(label: "More", imageurl: AppImages.moreImage),
-            //   ],
+
+            // Consumer<FoodCatagoryController>(
+            //   builder: (context, provider, child) => Row(
+            //     children: [
+            //       Row(
+            //         mainAxisAlignment: MainAxisAlignment.spaceAround,
+            //         children: List.generate(
+            //           provider.foodCategoryList.length > 3
+            //               ? 4
+            //               : provider.foodCategoryList.length,
+            //           (index) {
+            //             final category = provider.foodCategoryList[index];
+            //             return index < 3
+            //                 ? Padding(
+            //                     padding: const EdgeInsets.only(right: 8.0),
+            //                     child: FoodCategoryIcon(
+            //                       label: category.categoryName!,
+            //                       imageurl: category.image!,
+            //                     ),
+            //                   )
+            //                 : Container(
+            //                     height: 75,
+            //                     // width: 75,
+            //                     decoration: BoxDecoration(
+            //                       border: Border.all(
+            //                         color: colorScheme(context)
+            //                             .onSurface
+            //                             .withOpacity(0.3),
+            //                       ),
+            //                       shape: BoxShape.circle,
+            //                     ),
+            //                     child: ClipRRect(
+            //                       borderRadius:
+            //                           BorderRadius.all(Radius.circular(100)),
+            //                       child: Image.asset(
+            //                         AppImages.moreImage,
+            //                       ),
+            //                     ),
+            //                   );
+            //           },
+            //         ),
+            //       ),
+            //       // SizedBox(width: 8),
+            //       // Expanded(
+            //       //   child: Column(
+            //       //     children: [
+            //       //       Container(
+            //       //         height: 75,
+            //       //         // width: 75,
+            //       //         decoration: BoxDecoration(
+            //       //           border: Border.all(
+            //       //             color: colorScheme(context)
+            //       //                 .onSurface
+            //       //                 .withOpacity(0.3),
+            //       //           ),
+            //       //           shape: BoxShape.circle,
+            //       //         ),
+            //       //         child: ClipRRect(
+            //       //           borderRadius:
+            //       //               BorderRadius.all(Radius.circular(100)),
+            //       //           child: Image.asset(
+            //       //             AppImages.moreImage,
+            //       //           ),
+            //       //         ),
+            //       //       ),
+            //       //       SizedBox(height: 5),
+            //       //       Text("More", style: TextStyle(fontSize: 12)),
+            //       //     ],
+            //       //   ),
+            //       // ),
+            //     ],
+            //   ),
             // ),
             SizedBox(height: 10),
             Text(
