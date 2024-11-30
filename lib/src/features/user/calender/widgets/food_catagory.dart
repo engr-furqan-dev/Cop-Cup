@@ -21,13 +21,11 @@ class FoodCategoryIcon extends StatelessWidget {
             ),
             shape: BoxShape.circle,
           ),
-          child: Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.all(Radius.circular(100)),
-              child: Image.network(
-                imageurl,
-                fit: BoxFit.cover,
-              ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.all(Radius.circular(100)),
+            child: Image.network(
+              imageurl,
+              fit: BoxFit.cover,
             ),
           ),
         ),

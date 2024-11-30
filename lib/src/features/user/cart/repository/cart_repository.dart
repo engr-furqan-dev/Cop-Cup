@@ -8,8 +8,9 @@ import 'package:flutter_application_copcup/src/features/user/cart/model/cart_mod
 
 class CartRepository {
   ApiHelper _apiHelper = ApiHelper();
+  static double deliveryCharges = 0;
 
-  Future<List<CartModel>> getAllCarts() async {
+  Future<CartModel?> getAllCarts() async {
     try {
       final response = await _apiHelper.getRequest(
         endpoint: ApiEndpoints.getAllCarts,
@@ -17,15 +18,19 @@ class CartRepository {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
-        final List data = responseBody['carts'];
 
-        return data.map((e) => CartModel.fromJson(e)).toList();
+        final data = responseBody['cart'];
+        final deliveryCharges = responseBody['deliveryCharges'];
+        print("deliveryCharges is $deliveryCharges");
+        return CartModel.fromJson(data);
+        // return data.map((e) => CartModel.fromJson(e)).toList();
       } else {
-        return [];
+        print("repository response is $response");
+        return null;
       }
     } catch (e) {
-      log('Error fetching Events: $e');
-      return [];
+      log('Error fetching Carts: $e');
+      return null;
     }
   }
 
@@ -68,7 +73,7 @@ class CartRepository {
         authToken: StaticData.accessToken,
         endpoint: "${ApiEndpoints.removeFromCart}/${productId}",
       );
-
+      print("respoinse is ${response.body}");
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
         final message = responseBody['message'];
@@ -79,7 +84,7 @@ class CartRepository {
         return false;
       }
     } catch (e) {
-      log('Error adding Event: $e');
+      log('Error Removing From Cart: $e');
       return false;
     }
   }

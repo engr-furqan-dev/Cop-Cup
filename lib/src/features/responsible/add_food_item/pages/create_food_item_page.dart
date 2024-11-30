@@ -6,27 +6,19 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
-import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
-import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
-
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
-
 import 'package:provider/provider.dart';
-
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
-
 import '../../../../common/widgets/custom_app_bar.dart';
 
 class CreateFoodItemPage extends StatefulWidget {
@@ -368,7 +360,13 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   padding: const EdgeInsets.all(8.0),
                   child: DropdownButton<int>(
                     value: selectedAlcoholType,
-                    hint: Text('Alcoholic'),
+                    hint: Text(
+                      'Alcoholic',
+                      style: textTheme(context).bodyLarge?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.7),
+                          fontWeight: FontWeight.w500),
+                    ),
                     onChanged: (int? newValue) {
                       setState(() {
                         selectedAlcoholType = newValue!;
@@ -377,11 +375,25 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                     items: [
                       DropdownMenuItem<int>(
                         value: 0,
-                        child: Text("Non-Alcoholic"),
+                        child: Text(
+                          "Non-Alcoholic",
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
                       ),
                       DropdownMenuItem<int>(
                         value: 1,
-                        child: Text("Alcoholic"),
+                        child: Text(
+                          "Alcoholic",
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
                       ),
                     ],
                     underline: SizedBox.shrink(),

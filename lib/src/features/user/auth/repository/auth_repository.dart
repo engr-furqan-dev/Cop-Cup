@@ -123,6 +123,7 @@ class AuthRepositary {
         log(userId.toString());
         StaticData.isLoggedIn = true;
         StaticData.accessToken = accessToken;
+        StaticData.userId = userId;
         await SharedPrefHelper.saveAccessToken(accessToken);
         await SharedPrefHelper.saveUserId(userId);
 
