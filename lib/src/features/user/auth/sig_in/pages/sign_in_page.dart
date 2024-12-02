@@ -11,6 +11,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -229,24 +230,26 @@ class _SignInPageState extends State<SignInPage> {
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
+
                   if (_formKey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.userBottomNavBar);
                     authcontroller.rememberMe
                         ? TextInput.finishAutofillContext()
                         : null;
+                    final overlay = context.loaderOverlay;
+
+                    overlay.show();
                     authcontroller.loginUser(
                       email: email.text,
                       password: password.text,
                       onSuccess: (message) async {
-                        showSnackbar(message: 'Sucess$message');
-
                         overlay.hide();
-                        if (context.mounted) {
-                          saveLoginState();
-                        }
+                        showSnackbar(message: 'Sucess$message');
+                        Provider.of<UserDataProvider>(context, listen: false)
+                            .getUsersData();
+                        saveLoginState();
+                        context.pushReplacementNamed(AppRoute.userBottomNavBar);
                       },
                       onError: (error) {
-                        overlay.hide();
                         showSnackbar(message: error, isError: true);
                       },
                     );

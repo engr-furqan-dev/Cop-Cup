@@ -1,8 +1,7 @@
 class ApiEndpoints {
   static const String baseUrl = 'https://copcup.nextwys.com/api';
 
-  static const String baseImageUrl =
-      'https://pet-insta.nextwys.com/public/uploads/';
+  static const String baseImageUrl = 'https://copcup.nextwys.com/public/';
 
   /// ############################# [Auth] #############################
   static const String sendOtp = '$baseUrl/send-otp';
@@ -13,6 +12,8 @@ class ApiEndpoints {
   static const String passwordReset = '$baseUrl/password/reset';
   static const String verifyResetOtp = '$baseUrl//verify-reset-otp';
   static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
+
+  static const String updateProfile = '$baseUrl/updateProfile';
 
   /// ############################# [food catgory] #############################
   static const String createFoodCatagory = '$baseUrl/create-food-category';
@@ -51,7 +52,18 @@ class ApiEndpoints {
   /// ############################# [Cart] #############################
   static const String addToCart = '$baseUrl/addToCart';
   static const String getAllCarts = '$baseUrl/allCarts';
-  static const String removeFromCart = '$baseUrl/removeFromCart';
+  static const String removeFromCart = '$baseUrl/allCarts';
+
+  /// ############################# [LogOut] #############################
+  static const String logOut = '$baseUrl/logout';
+
+  /// ############################# [GetUser] #############################
+  static const String getUser = '$baseUrl/getUser';
+
+  /// ############################# [Seller] #############################
+  static const String addSellerAccount = '$baseUrl/add-seller-account';
+  static const String verifySellerPin = '$baseUrl/verify-seller-pin';
+  // static const String removeFromCart = '$baseUrl/removeFromCart';
 
   /// ############################# [Payment] #############################
   static const String makePayment = '$baseUrl/payment-intent/create';

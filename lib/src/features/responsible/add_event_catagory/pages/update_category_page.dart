@@ -166,7 +166,7 @@ class _ResponsibleUpdateCategoryPageState
                         _selectedImage != null) {
                       final String name = catagoryName.text.trim();
                       provider.updateEventCategory(
-                        id: widget.category.id.toString(),
+                        id: widget.category.id!,
                         context: context,
                         name: name,
                         image: File(_selectedImage!.path),

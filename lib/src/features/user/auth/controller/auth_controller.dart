@@ -1,24 +1,20 @@
-import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
-
-import 'package:image_picker/image_picker.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();
 
   String? _fcmToken;
-  List<UserProfile> _userProfiles = [];
-  List<UserProfile> get userProfiles => _userProfiles;
   File? _image;
   File? get image => _image;
   UserProfile? _user;
@@ -29,16 +25,8 @@ class AuthController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
-  Future<void> pickImage() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? selectedImage =
-        await picker.pickImage(source: ImageSource.gallery);
-
-    if (selectedImage != null) {
-      _image = File(selectedImage.path);
-      notifyListeners();
-    }
-  }
+  bool _isUserLoading = false;
+  bool get isUserLoading => _isUserLoading;
 
   Future<void> sendotp({
     required String email,
@@ -123,6 +111,7 @@ class AuthController extends ChangeNotifier {
       _isLoading = true;
       notifyListeners();
       getFCMToken();
+      
 
       log('Logging in user: $email');
       log('FCM Token: $_fcmToken');
@@ -135,6 +124,8 @@ class AuthController extends ChangeNotifier {
 
       if (isLogin) {
         onSuccess('Login Successful!');
+
+       
       } else {
         onError(
             'Failed to login. Please check your credentials and try again.');
@@ -252,5 +243,22 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-}
+  Future<void> logout(BuildContext context) async {
+    print('Logging out...');
 
+    bool success = await _repository.logout();
+
+    print('Logout success: $success');
+
+    if (success) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Logout successful')),
+      );
+      Navigator.pop(context);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Logout failed. Please try again.')),
+      );
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/update_category_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
@@ -10,7 +11,6 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_email_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/responsible_otp_phone.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/add_event_catagory.dart';
-import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/responsible_update_category_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/pages/responsible_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/add_payment_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/pages/card_data_page.dart';
@@ -34,7 +34,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_bank_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_pin_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/seller_create_pin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
@@ -252,9 +252,13 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.sellerCreatePin,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SellerCreatePinPage()),
         path: '/${AppRoute.sellerCreatePin}',
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return SellerCreatePinPage(
+            email: data['email'] as String,
+          );
+        },
       ),
       GoRoute(
         name: AppRoute.sellerCreatePassword,

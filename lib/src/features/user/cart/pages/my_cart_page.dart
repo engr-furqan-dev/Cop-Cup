@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
@@ -75,7 +76,7 @@ class _MyCartPageState extends State<MyCartPage> {
     for (var cartItem in provider.cartItemList) {
       total += cartItem.quantity * cartItem.foodItem.price!;
     }
-    subTotal.value = total; // Update the ValueNotifier
+    subTotal.value = total;
   }
 
   List<Map<String, dynamic>> cartItems = [];
@@ -159,7 +160,23 @@ class _MyCartPageState extends State<MyCartPage> {
                           children: [
                             CircleAvatar(
                               radius: 25,
-                              backgroundImage: NetworkImage(food.image!),
+                              backgroundImage: CachedNetworkImageProvider(
+                                food.image ??
+                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                              ),
+                              child: CachedNetworkImage(
+                                imageUrl: food.image ??
+                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                imageBuilder: (context, imageProvider) =>
+                                    CircleAvatar(
+                                  radius: 50,
+                                  backgroundImage: imageProvider,
+                                ),
+                                placeholder: (context, url) =>
+                                    CircularProgressIndicator(),
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.error),
+                              ),
                             ),
                             const SizedBox(width: 7),
                             Expanded(

@@ -61,19 +61,20 @@ class EventCategoryController with ChangeNotifier {
       {required BuildContext context,
       required String name,
       required File image,
-      required String id}) async {
+      required int id}) async {
     context.loaderOverlay.show();
 
-    final bool result = await _eventCategoryRepository.updateEventCategory(
-      name: name,
-      image: image,
-      id: id,
-    );
+    final bool result = await _eventCategoryRepository
+        .updateEventCategory(
+          name: name,
+          image: image,
+          id: id,
+        )
+        .whenComplete(getCategoryList);
     if (result) {
       context.loaderOverlay.hide();
       showSnackbar(message: "category updated successfully");
       notifyListeners();
-      context.pop(true);
     } else {
       context.loaderOverlay.hide();
       showSnackbar(message: "somthing went wrong", isError: true);

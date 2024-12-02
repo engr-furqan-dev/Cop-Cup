@@ -119,10 +119,14 @@ class AuthRepositary {
 
         final responseBody = jsonDecode(response.body);
         String accessToken = responseBody['access_token'];
-
+        int userId = responseBody['user']['id'];
+        log(userId.toString());
         StaticData.isLoggedIn = true;
         StaticData.accessToken = accessToken;
+        StaticData.userId = userId;
         await SharedPrefHelper.saveAccessToken(accessToken);
+        await SharedPrefHelper.saveUserId(userId);
+
         await SharedPrefHelper.saveBool(isLoggedInText, true);
 
         return true;
@@ -268,18 +272,38 @@ class AuthRepositary {
     }
   }
 
-  Future<void> updateUserProfile(UserProfile user) async {
+  Future<bool> logout() async {
     try {
-      final response = await http.put(
-        Uri.parse('${ApiEndpoints.baseUrl}${user.id}'),
-        body: user.toJson(),
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.logOut,
+        authToken: token,
       );
+
       if (response.statusCode == 200) {
+        final prefs = await SharedPreferences.getInstance();
+
+        await prefs.remove(StaticData.accessToken);
+
+        String? tokenAfterRemoval = prefs.getString(StaticData.accessToken);
+        if (tokenAfterRemoval == null) {
+          print('Token removed successfully');
+          return true;
+        } else {
+          print('Failed to remove token');
+          return false;
+        }
       } else {
-        throw Exception('Failed to update user profile');
+        print('Logout failed with status code: ${response.statusCode}');
+        return false;
       }
     } catch (e) {
-      throw Exception('Error: ${e.toString()}');
+      print('Error during logout: $e');
+      return false;
     }
   }
 }

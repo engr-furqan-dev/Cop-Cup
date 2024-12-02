@@ -69,10 +69,14 @@ class EventCategoryRepository {
   }
 
   Future<bool> updateEventCategory(
-      {required String name, required File image, required String id}) async {
+      {required String name, required File image, required int id}) async {
     try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
       final data = {'category_name': name};
-      final response = await _apiHelper.postFileRequest(
+      final response = await _apiHelper.putFileRequest(
         authToken: StaticData.accessToken,
         data: data,
         endpoint: "${ApiEndpoints.updateEventCategory}/$id",
@@ -80,7 +84,6 @@ class EventCategoryRepository {
         key: 'image',
       );
 
-      // Log response details
       final responseBody = await response.stream.bytesToString();
       log('Response Status Code: ${response.statusCode}');
       log('Response Body: $responseBody');
