@@ -59,13 +59,14 @@ class _MyCartPageState extends State<MyCartPage> {
   getAllCart() async {
     final provider = Provider.of<CartController>(context, listen: false);
     await provider.getAllCarts(context: context);
+    print(provider.cartItemList);
   }
 
-  getDeliveryCharges() async {
-    final provider =
-        Provider.of<DeliveryChargesController>(context, listen: false);
-    await provider.getDeliveryCharges(context: context);
-  }
+  // getDeliveryCharges() async {
+  //   final provider =
+  //       Provider.of<DeliveryChargesController>(context, listen: false);
+  //   await provider.getDeliveryCharges(context: context);
+  // }
 
   ValueNotifier<double> subTotal = ValueNotifier(0);
 

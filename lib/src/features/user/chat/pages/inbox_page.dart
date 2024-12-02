@@ -47,7 +47,9 @@ class _InboxPageState extends State<InboxPage> {
               itemCount: 3,
               itemBuilder: (context, index) {
                 return ListTile(
-                  onTap: () {},
+                  onTap: () {
+                    // context.pushNamed(AppRoute.ch)
+                  },
                   contentPadding: EdgeInsets.all(0),
                   leading: CircleAvatar(),
                   title: Text(
