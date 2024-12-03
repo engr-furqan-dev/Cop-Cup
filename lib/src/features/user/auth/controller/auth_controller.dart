@@ -111,7 +111,6 @@ class AuthController extends ChangeNotifier {
       _isLoading = true;
       notifyListeners();
       getFCMToken();
-      
 
       log('Logging in user: $email');
       log('FCM Token: $_fcmToken');
@@ -124,8 +123,6 @@ class AuthController extends ChangeNotifier {
 
       if (isLogin) {
         onSuccess('Login Successful!');
-
-       
       } else {
         onError(
             'Failed to login. Please check your credentials and try again.');

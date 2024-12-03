@@ -4,14 +4,15 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class SellerMaximumOrderPage extends StatelessWidget {
   SellerMaximumOrderPage({super.key});
   TextEditingController orderLimitController = TextEditingController();
-  @override
   final _formKey = GlobalKey<FormState>();
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
@@ -59,8 +60,9 @@ class SellerMaximumOrderPage extends StatelessWidget {
               CustomTextFormField(
                 validator: (val) {
                   if (val!.isEmpty) {
-                    return 'please enter at least one item';
+                    return 'please enter limit';
                   }
+                  return null;
                 },
                 borderRadius: 12,
                 hint: '200',
@@ -77,22 +79,29 @@ class SellerMaximumOrderPage extends StatelessWidget {
               SizedBox(
                 height: 70,
               ),
-              CustomButton(
-                text: 'Save',
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    context.pushNamed(AppRoute.sellerBottomBar);
-                  }
-                },
-                boxShadow: [
-                  BoxShadow(
-                      color: colorScheme(context).onSurface.withOpacity(.3),
-                      offset: Offset(1, 2),
-                      blurRadius: 8)
-                ],
-                backgroundColor: colorScheme(context).secondary,
-                arrowCircleColor: colorScheme(context).surface,
-                iconColor: colorScheme(context).secondary,
+              Consumer<SellerOrderProvider>(
+                builder: (context, provider, child) => CustomButton(
+                  text: 'Save',
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      final String limit = orderLimitController.text.trim();
+                      provider.orderLimit(
+                        context: context,
+                        orderLimit: int.parse(limit),
+                        eventId: 1,
+                      );
+                    }
+                  },
+                  boxShadow: [
+                    BoxShadow(
+                        color: colorScheme(context).onSurface.withOpacity(.3),
+                        offset: Offset(1, 2),
+                        blurRadius: 8)
+                  ],
+                  backgroundColor: colorScheme(context).secondary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  iconColor: colorScheme(context).secondary,
+                ),
               )
             ],
           ),

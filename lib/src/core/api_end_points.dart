@@ -78,4 +78,11 @@ class ApiEndpoints {
   static const String readAsMark = '$baseUrl/messages/mark-as-read';
   static const String deleteMessage = '$baseUrl/messages/delete';
   static const String fetchUserChats = '$baseUrl/';
+
+  /// ############################# [Order] #############################
+  static const String allOrders = '$baseUrl/allOrders';
+  static const String confirmOrder = '$baseUrl/order/confirm';
+  static const String declineOrder = '$baseUrl/order/decline';
+  static const String orderReady = '$baseUrl/order/ready';
+  static const String orderLimit = '$baseUrl/order/setOrderLimit';
 }

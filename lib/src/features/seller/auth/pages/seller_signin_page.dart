@@ -188,6 +188,7 @@ class SellerSigninPage extends StatelessWidget {
                 onPressed: () {
                   if (_formkey.currentState!.validate()) {
                     // saveSellerLoginState();
+
                     context.pushNamed(AppRoute.sellerBottomBar);
                   }
                 },
