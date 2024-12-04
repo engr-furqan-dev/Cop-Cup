@@ -261,9 +261,20 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                     return Stack(
                       children: [
                         CustomContainer(
-                          onTap: () {
-                            showStockDialog(context);
+                          onTap: () async {
+                            provider.selectItem(foodItem.name!);
+                            final result = await context.pushNamed(
+                              AppRoute.foodItemDetailPage,
+                              extra: foodItem,
+                            );
+                            print(result);
+                            if (result == true) {
+                              await provider.getFoodItemList();
+                            }
                           },
+                          // onTap: () {
+                          //   // showStockDialog(context);
+                          // },
                           height: 235,
                           color: colorScheme(context).surface,
                           boxShadow: [
@@ -346,7 +357,9 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                                       Row(
                                         children: [
                                           GestureDetector(
-                                            onTap: () {},
+                                            onTap: () {
+                                              // context.pushNamed(AppRoute.editFoodItemPage,extra: );
+                                            },
                                             child: Container(
                                               height: 20,
                                               width: 20,

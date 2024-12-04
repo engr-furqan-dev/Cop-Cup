@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -14,7 +15,9 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ResponsibleSignInPage extends StatelessWidget {
-  ResponsibleSignInPage({super.key});
+  ResponsibleSignInPage({
+    super.key,
+  });
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -221,7 +224,9 @@ class ResponsibleSignInPage extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.responsiblesignUpPage);
+                      context.pushNamed(
+                        AppRoute.responsiblesignUpPage,
+                      );
                     },
                     child: Text(
                       'Register here',

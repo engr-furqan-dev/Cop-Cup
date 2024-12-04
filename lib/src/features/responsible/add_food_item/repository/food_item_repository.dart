@@ -86,7 +86,7 @@ class FoodItemRepository {
   Future<bool> updateFoodItem({
     required String name,
     required File image,
-    required String id,
+    required int id,
     required int price,
     required int is_alcoholic,
     required String description,
@@ -110,6 +110,7 @@ class FoodItemRepository {
         'end_time': end_time,
         'event_id': eventid.toString(),
         'foodcategory_id': foodcategoryid.toString(),
+        '_method': 'put',
       };
 
       log('Request Data: $data');
@@ -155,5 +156,4 @@ class FoodItemRepository {
       return true;
     }
   }
-
 }

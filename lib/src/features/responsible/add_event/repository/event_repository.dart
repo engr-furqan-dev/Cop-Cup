@@ -79,25 +79,24 @@ class EventRepository {
       required List<String> days,
       required String description,
       required int event_category_id,
-      required String id}) async {
+      required int id}) async {
     try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
       final data = {
         'event_name': event_name,
-        'event_category_id': event_category_id,
+        'event_category_id': event_category_id.toString(),
         'address': address,
         'description': description,
-        'days': days
+        'days': days.toString(),
+        '_method': 'put',
       };
       final response = await _apiHelper.postFileRequest(
-        authToken: StaticData.accessToken,
-        data: {
-          'event_name': event_name,
-          'event_category_id': event_category_id.toString(),
-          'address': address,
-          'description': description,
-          'days': days.toString(),
-          'image': image.path
-        },
+        authToken: token,
+        data: data,
         endpoint: "${ApiEndpoints.updateEvent}/$id",
         file: image,
         key: 'image',
@@ -108,15 +107,15 @@ class EventRepository {
       log('Response Status Code: ${response.statusCode}');
       log('Response Body: $responseBody');
 
-      if (response.statusCode == 201) {
-        print(response);
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        log('event updated successfully');
         return true;
       } else {
-        print(response.statusCode);
+        log('Failed to update event: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      log('Error adding Event: $e');
+      log('Error updating event: $e');
       return false;
     }
   }

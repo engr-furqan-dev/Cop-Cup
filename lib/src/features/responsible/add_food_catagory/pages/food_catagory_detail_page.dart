@@ -3,6 +3,8 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:provider/provider.dart';
 
@@ -24,8 +26,8 @@ class FoodCatagoryDetailPage extends StatelessWidget {
         },
         action: IconButton(
           onPressed: () {
-            // context.pushNamed(AppRoute.responsibleUpdateCategoryPage,
-            //     extra: foodcategory);
+            context.pushNamed(AppRoute.updateFoodCatagoryPage,
+                extra: foodcategory);
           },
           icon: Icon(Icons.edit),
         ),
@@ -42,7 +44,10 @@ class FoodCatagoryDetailPage extends StatelessWidget {
                 color: colorScheme(context).secondary,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Image.network(foodcategory.image!),
+              child: Image.network(
+                foodcategory.image!,
+                fit: BoxFit.cover,
+              ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 15),

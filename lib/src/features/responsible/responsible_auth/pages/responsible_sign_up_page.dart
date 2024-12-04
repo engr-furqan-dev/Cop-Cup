@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:go_router/go_router.dart';
 
 class ResponsibleSignUpPage extends StatelessWidget {
-  ResponsibleSignUpPage({super.key});
+  ResponsibleSignUpPage({
+    super.key,
+  });
 
   final email = TextEditingController();
   final companyName = TextEditingController();
@@ -50,46 +54,8 @@ class ResponsibleSignUpPage extends StatelessWidget {
               const SizedBox(
                 height: 15,
               ),
-              CustomTextFormField(
-                hint: 'Manager Name',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Manager Name'),
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: mangerName,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 70,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                isDense: true,
-              ),
               const SizedBox(
-                height: 10,
-              ),
-              CustomTextFormField(
-                hint: 'Email',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                validationType: ValidationType.email,
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: email,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 70,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                isDense: true,
-              ),
-              const SizedBox(
-                height: 10,
+                height: 20,
               ),
               CustomTextFormField(
                 hint: 'Company Name',
@@ -110,7 +76,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               const SizedBox(
-                height: 10,
+                height: 20,
               ),
               CustomTextFormField(
                 hint: 'Business Type',
@@ -131,7 +97,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 10,
+                height: 20,
               ),
               CustomTextFormField(
                 hint: 'Phone Number',
@@ -151,7 +117,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 10,
+                height: 20,
               ),
               CustomTextFormField(
                 hint: 'Address',
@@ -171,7 +137,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 10,
+                height: 20,
               ),
               CustomTextFormField(
                 hint: 'KBIS',
@@ -191,7 +157,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 isDense: true,
               ),
               SizedBox(
-                height: 15,
+                height: 55,
               ),
               CustomButton(
                 iconColor: colorScheme(context).secondary,
@@ -202,114 +168,122 @@ class ResponsibleSignUpPage extends StatelessWidget {
                   if (_formKey.currentState?.validate() ?? false) {
                     final ResponsibleAuthController responsibleAuthController =
                         ResponsibleAuthController();
-                    // responsibleAuthController.registerresponsible(
-                    //   userid: ,
-                    //   managerName: mangerName.text,
-                    //   email: email.text,
-                    //   companyName: companyName.text,
-                    //   buinessType: businessType.text,
-                    //   phonenumber: phoneNo.text,
-                    //   address: address.text,
-                    //   kbisnumber: kbIs.text,
-                    //   onSuccess: (message) async {
-                    //     showSnackbar(message: 'Sucess$message');
-                    //   },
-                    //   onError: (error) {
-                    //     showSnackbar(message: error, isError: true);
-                    //   },
-                    // );
-                    showGeneralDialog(
-                        context: context,
-                        barrierDismissible: true,
-                        barrierLabel: MaterialLocalizations.of(context)
-                            .modalBarrierDismissLabel,
-                        barrierColor: Colors.black45,
-                        transitionDuration: const Duration(milliseconds: 200),
-                        pageBuilder: (BuildContext buildContext,
-                            Animation animation, Animation secondaryAnimation) {
-                          return Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                color: Colors.white,
-                              ),
-                              width: MediaQuery.of(context).size.width * 0.7,
-                              height: MediaQuery.of(context).size.height * 0.3,
-                              padding: EdgeInsets.all(20),
-                              child: Column(children: [
-                                Center(
-                                  child: Text('Alert!',
-                                      style: textTheme(context)
-                                          .titleLarge
-                                          ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface,
-                                              fontWeight: FontWeight.w600)),
-                                ),
-                                SizedBox(
-                                  height: 20,
-                                ),
-                                Center(
-                                  child: Text(
-                                      'Your account is in preview, You’ll receive an email when you are eligible for this.',
-                                      style: textTheme(context)
-                                          .bodySmall
-                                          ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface,
-                                              fontWeight: FontWeight.w400)),
-                                ),
-                                const SizedBox(height: 30),
-                                SizedBox(
-                                  width: size.width * 0.7,
-                                  height: size.height * 0.07,
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      context.pushNamed(
-                                          AppRoute.responsibleOtpCreateNewPin);
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor:
-                                          colorScheme(context).secondary,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(30.0),
-                                      ),
-                                    ),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        SizedBox(
-                                          width: 20,
-                                        ),
-                                        Text('Done',
-                                            style: textTheme(context)
-                                                .bodySmall
-                                                ?.copyWith(
-                                                    color: colorScheme(context)
-                                                        .surface,
-                                                    fontWeight:
-                                                        FontWeight.w600)),
-                                        CircleAvatar(
-                                          radius: 15,
-                                          backgroundColor:
-                                              colorScheme(context).surface,
-                                          child: Icon(
-                                            Icons.arrow_forward,
-                                            color:
-                                                colorScheme(context).secondary,
-                                            size: 15.0,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          );
-                        });
+                    responsibleAuthController.registerresponsible(
+                      context: context,
+                      companyName: companyName.text,
+                      buinessType: businessType.text,
+                      phonenumber: phoneNo.text,
+                      address: address.text,
+                      kbisnumber: kbIs.text,
+                      onSuccess: (message) async {
+                        showSnackbar(message: 'Sucess$message');
+                        context.pushNamed(
+                          AppRoute.responsibleOtpCreateNewPin,
+                        );
+                      },
+                      //   showGeneralDialog(
+                      //       context: context,
+                      //       barrierDismissible: true,
+                      //       barrierLabel: MaterialLocalizations.of(context)
+                      //           .modalBarrierDismissLabel,
+                      //       barrierColor: Colors.black45,
+                      //       transitionDuration:
+                      //           const Duration(milliseconds: 200),
+                      //       pageBuilder: (BuildContext buildContext,
+                      //           Animation animation,
+                      //           Animation secondaryAnimation) {
+                      //         return Center(
+                      //           child: Container(
+                      //             decoration: BoxDecoration(
+                      //               borderRadius: BorderRadius.circular(12),
+                      //               color: Colors.white,
+                      //             ),
+                      //             width:
+                      //                 MediaQuery.of(context).size.width * 0.7,
+                      //             height:
+                      //                 MediaQuery.of(context).size.height * 0.3,
+                      //             padding: EdgeInsets.all(20),
+                      //             child: Column(children: [
+                      //               Center(
+                      //                 child: Text('Alert!',
+                      //                     style: textTheme(context)
+                      //                         .titleLarge
+                      //                         ?.copyWith(
+                      //                             color: colorScheme(context)
+                      //                                 .onSurface,
+                      //                             fontWeight: FontWeight.w600)),
+                      //               ),
+                      //               SizedBox(
+                      //                 height: 20,
+                      //               ),
+                      //               Center(
+                      //                 child: Text(
+                      //                     'Your account is in preview, You’ll receive an email when you are eligible for this.',
+                      //                     style: textTheme(context)
+                      //                         .bodySmall
+                      //                         ?.copyWith(
+                      //                             color: colorScheme(context)
+                      //                                 .onSurface,
+                      //                             fontWeight: FontWeight.w400)),
+                      //               ),
+                      //               const SizedBox(height: 30),
+                      //               SizedBox(
+                      //                 width: size.width * 0.7,
+                      //                 height: size.height * 0.07,
+                      //                 child: ElevatedButton(
+                      //                   onPressed: () {
+                      //                     context.pushNamed(
+                      //                       AppRoute.responsibleOtpCreateNewPin,
+                      //                     );
+                      //                   },
+                      //                   style: ElevatedButton.styleFrom(
+                      //                     backgroundColor:
+                      //                         colorScheme(context).secondary,
+                      //                     shape: RoundedRectangleBorder(
+                      //                       borderRadius:
+                      //                           BorderRadius.circular(30.0),
+                      //                     ),
+                      //                   ),
+                      //                   child: Row(
+                      //                     mainAxisAlignment:
+                      //                         MainAxisAlignment.spaceBetween,
+                      //                     children: [
+                      //                       SizedBox(
+                      //                         width: 20,
+                      //                       ),
+                      //                       Text('Done',
+                      //                           style: textTheme(context)
+                      //                               .bodySmall
+                      //                               ?.copyWith(
+                      //                                   color:
+                      //                                       colorScheme(context)
+                      //                                           .surface,
+                      //                                   fontWeight:
+                      //                                       FontWeight.w600)),
+                      //                       CircleAvatar(
+                      //                         radius: 15,
+                      //                         backgroundColor:
+                      //                             colorScheme(context).surface,
+                      //                         child: Icon(
+                      //                           Icons.arrow_forward,
+                      //                           color: colorScheme(context)
+                      //                               .secondary,
+                      //                           size: 15.0,
+                      //                         ),
+                      //                       ),
+                      //                     ],
+                      //                   ),
+                      //                 ),
+                      //               ),
+                      //             ]),
+                      //           ),
+                      //         );
+                      //       });
+                      // },
+                      onError: (error) {
+                        showSnackbar(message: error, isError: true);
+                      },
+                    );
                   }
                 },
               ),

@@ -61,4 +61,5 @@ class SellerAuthController extends ChangeNotifier {
       onError('Error: ${e.toString()}');
     }
   }
+
 }
