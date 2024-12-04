@@ -25,7 +25,7 @@ class CartRepository {
         return CartModel.fromJson(data);
         // return data.map((e) => CartModel.fromJson(e)).toList();
       } else {
-        print("repository response is $response");
+        print("repository response is ${response.body}");
         return null;
       }
     } catch (e) {

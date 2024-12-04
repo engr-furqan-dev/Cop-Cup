@@ -11,7 +11,7 @@ class SellerLogOutDialogue extends StatelessWidget {
   Future<void> logoutSeller(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.clear();
-    context.pushNamed(AppRoute.sellerSignIn);
+    context.pushNamed(AppRoute.sigInMethodSelectionPage);
   }
 
   @override

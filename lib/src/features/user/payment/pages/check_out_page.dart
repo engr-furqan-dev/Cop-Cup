@@ -283,65 +283,6 @@ class _CheckOutPageState extends State<CheckOutPage> {
                                                 .withOpacity(0.4),
                                             fontWeight: FontWeight.w400),
                                   ),
-                                  // ValueListenableBuilder<int>(
-                                  //   valueListenable: quantity,
-                                  //   builder: (context, value, _) {
-                                  //     return Row(children: [
-                                  //       GestureDetector(
-                                  //         onTap: () {
-                                  //           if (quantity.value > 1) {
-                                  //             quantity.value -= 1;
-                                  //           }
-                                  //         },
-                                  //         child: Container(
-                                  //           height: 26,
-                                  //           width: 28,
-                                  //           decoration: BoxDecoration(
-                                  //             color:
-                                  //                 Colors.grey.withOpacity(0.3),
-                                  //             borderRadius:
-                                  //                 BorderRadius.circular(9),
-                                  //           ),
-                                  //           child: Center(
-                                  //             child: Icon(
-                                  //               Icons.remove,
-                                  //               color: Colors.red,
-                                  //               size: 15,
-                                  //             ),
-                                  //           ),
-                                  //         ),
-                                  //       ),
-                                  //       SizedBox(width: 5),
-                                  //       Text(
-                                  //         value.toString().padLeft(1, '0'),
-                                  //         style: TextStyle(
-                                  //             fontWeight: FontWeight.w600),
-                                  //       ),
-                                  //       SizedBox(width: 5),
-                                  //       GestureDetector(
-                                  //         onTap: () {
-                                  //           quantity.value += 1;
-                                  //         },
-                                  //         child: Container(
-                                  //           height: 26,
-                                  //           width: 28,
-                                  //           decoration: BoxDecoration(
-                                  //             color: Colors.green,
-                                  //             borderRadius:
-                                  //                 BorderRadius.circular(9),
-                                  //           ),
-                                  //           child: Center(
-                                  //             child: Icon(
-                                  //               Icons.add,
-                                  //               color: Colors.white,
-                                  //               size: 15,
-                                  //             ),
-                                  //           ),
-                                  //         ),
-                                  //       ),
-                                  //     ]);
-                                  //   },
-                                  // )
                                 ],
                               ),
                             ],
@@ -353,36 +294,6 @@ class _CheckOutPageState extends State<CheckOutPage> {
 
                   //!
 
-                  // ListView.builder(
-                  //   physics: NeverScrollableScrollPhysics(),
-                  //   shrinkWrap: true,
-                  //   itemCount: cartItems.length,
-                  //   itemBuilder: (context, index) {
-                  //     return Dismissible(
-                  //       key: UniqueKey(),
-                  //       direction: DismissDirection.endToStart,
-                  //       background: Container(
-                  //         alignment: Alignment.centerRight,
-                  //         color: Colors.white,
-                  //         padding: const EdgeInsets.symmetric(horizontal: 20),
-                  //         child: Container(
-                  //           height: 109,
-                  //           width: 90,
-                  //           decoration: BoxDecoration(
-                  //             color: colorScheme(context).error,
-                  //             borderRadius: BorderRadius.circular(12),
-                  //           ),
-                  //           child: Icon(
-                  //             Icons.delete_outline,
-                  //             color: colorScheme(context).surface,
-                  //           ),
-                  //         ),
-                  //       ),
-                  //       onDismissed: (direction) {},
-                  //       child: CartItemCard(cartItem: cartItems[index]),
-                  //     );
-                  //   },
-                  // ),
                   const SizedBox(height: 20),
                   Row(
                     children: [
@@ -480,23 +391,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                               fontWeight: FontWeight.w500)),
                     ],
                   ),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  //   children: [
-                  //     Text('Subtotal',
-                  //         style: textTheme(context).titleSmall?.copyWith(
-                  //             color: colorScheme(context)
-                  //                 .onSurface
-                  //                 .withOpacity(0.3),
-                  //             fontWeight: FontWeight.w500)),
-                  //     Text('\$58.96',
-                  //         style: textTheme(context).titleSmall?.copyWith(
-                  //             color: colorScheme(context)
-                  //                 .onSurface
-                  //                 .withOpacity(0.3),
-                  //             fontWeight: FontWeight.w500)),
-                  //   ],
-                  // ),
+
                   const SizedBox(height: 10),
                   DashedDivider(),
                   const SizedBox(height: 20),
@@ -509,12 +404,13 @@ class _CheckOutPageState extends State<CheckOutPage> {
                                   .onSurface
                                   .withOpacity(0.3),
                               fontWeight: FontWeight.w500)),
-                      Text('\$3.59',
+                      Text(
+                          '\$${provider.deliveryCharges == null ? 0 : provider.deliveryCharges!.toStringAsFixed(2)}',
                           style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
                                   .withOpacity(0.3),
-                              fontWeight: FontWeight.w500)),
+                              fontWeight: FontWeight.w500))
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -527,7 +423,8 @@ class _CheckOutPageState extends State<CheckOutPage> {
                           style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context).onSurface,
                               fontWeight: FontWeight.w500)),
-                      Text('\$62.55',
+                      Text(
+                          '\$${provider.subTotal + (provider.deliveryCharges == null ? 0.0 : provider.deliveryCharges!)}',
                           style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context).onSurface,
                               fontWeight: FontWeight.w500)),
