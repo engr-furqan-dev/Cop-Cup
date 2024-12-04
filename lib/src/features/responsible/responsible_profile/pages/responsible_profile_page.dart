@@ -134,8 +134,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         AppIcons.boxIcon,
                         'Manage Events',
                         () {
-                          context
-                              .pushNamed(AppRoute.responsibleManageEventsPage);
+                          context.pushNamed(AppRoute.allEventsPage);
                         },
                       ),
                       buildMenuItem(
@@ -176,13 +175,6 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         'Add Events',
                         () {
                           context.pushNamed(AppRoute.addEventsPage);
-                        },
-                      ),
-                      buildMenuItem(
-                        AppIcons.clipCircle,
-                        'All Events',
-                        () {
-                          context.pushNamed(AppRoute.allEventsPage);
                         },
                       ),
                       buildMenuItem(

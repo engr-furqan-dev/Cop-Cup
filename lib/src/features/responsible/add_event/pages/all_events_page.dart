@@ -38,6 +38,9 @@ class _AllEventPageState extends State<AllEventPage> {
     return Scaffold(
       appBar: CustomAppBar(
         title: 'All Events',
+        onLeadingPressed: () {
+          context.pop();
+        },
       ),
       body: RefreshIndicator(
         onRefresh: () async {

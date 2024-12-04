@@ -64,7 +64,7 @@ class ResponsibleRepository {
 
       log('REQUEST DATA: $data');
       final response = await _apiHelper.postRequest(
-        endpoint: ApiEndpoints.verifySellerPin,
+        endpoint: ApiEndpoints.professionalVerifyPin,
         data: data,
       );
 
