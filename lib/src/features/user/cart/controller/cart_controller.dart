@@ -75,6 +75,7 @@ class CartController with ChangeNotifier {
     try {
       context.loaderOverlay.show();
       _cart = await _cartRepository.getAllCarts();
+      print("cart is $_cart");
       if (_cart != null) {
         _cartItemList.clear();
 

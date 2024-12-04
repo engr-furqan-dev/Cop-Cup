@@ -66,6 +66,36 @@ class UserDataProvider extends ChangeNotifier {
     }
   }
 
+  Future<UserProfessionalModel?> getUserById({required int userId}) async {
+    try {
+      // final token = StaticData.accessToken;
+
+      final token =
+          "3|26ycKYeHDksdQT5D1xAzhIbHJufJWrGZcmR7JSiq48b2095a"; //! A dummy token. make sure to remove it
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getUser + '/${userId}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        _user = UserProfessionalModel.fromJson(responseBody['user']);
+
+        return _user;
+      } else {
+        log('Failed to get user: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      log('Error fetching user list: $e');
+      return null;
+    }
+  }
+
   Future<void> updateProfileControllerData(
       {required BuildContext context,
       required File profileimage,
