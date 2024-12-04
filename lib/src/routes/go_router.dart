@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_event_ca
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/pages/update_food_catagory.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/edit_food_item_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/food_item_detail_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/create_bank_account_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
@@ -835,6 +836,15 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.eventsDetailPage}',
       ),
+      GoRoute(
+        name: AppRoute.createSellerBankAccount,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: CreateSellerBankAccount(),
+        ),
+        path: '/${AppRoute.createSellerBankAccount}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -903,6 +913,7 @@ class AppRoute {
   static const String sellerStockPage = 'sellerStockPage';
   static const String sellerCategoryPage = 'sellerCategoryPage';
   static const String sellerOrderPage = 'sellerOrderPage';
+  static const String createSellerBankAccount = 'createSellerBankAccount';
   // calender
   static const String myCartPage = 'myCartPage';
   static const String payementMethodPage = 'payementMethodPage';

@@ -178,6 +178,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         },
                       ),
                       buildMenuItem(
+                        AppIcons.boxIcon,
+                        'Add Seller Bank Account',
+                        () {
+                          context.pushNamed(AppRoute.createSellerBankAccount);
+                        },
+                      ),
+                      buildMenuItem(
                         AppIcons.clipCircle,
                         'Add Event Catagory',
                         () {

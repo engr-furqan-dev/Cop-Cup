@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-
-import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:provider/provider.dart';
@@ -13,8 +12,8 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final favoritesProvider = Provider.of<FavoritesProvider>(context);
-    final isFavorite = favoritesProvider.isFavorite(event.eventName);
+    final favoritesController = Provider.of<FavouriteController>(context);
+    final isFavorite = favoritesController.isFavorite(event.id.toString());
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -38,7 +37,13 @@ class EventCard extends StatelessWidget {
               backgroundColor: colorScheme(context).surface.withOpacity(0.2),
               child: GestureDetector(
                 onTap: () {
-                  favoritesProvider.toggleFavorite("${event.eventName}");
+                  if (isFavorite) {
+                    favoritesController.removeFavorite(
+                        context: context, eventId: event.id.toString());
+                  } else {
+                    favoritesController.addFavorite(
+                        context: context, eventId: event.id.toString());
+                  }
                 },
                 child: Icon(
                   isFavorite ? Icons.favorite : Icons.favorite_outline,

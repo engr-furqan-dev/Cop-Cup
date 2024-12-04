@@ -2,9 +2,25 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_repository/seller_auth_repository.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 
 class SellerAuthController extends ChangeNotifier {
   final SellerAuthRepository sellerAuthRepository = SellerAuthRepository();
+  bool _isSellerLoading = false;
+  bool get isSelerLoading => _isSellerLoading;
+  //! Get All Sellers
+  List<UserProfessionalModel> _allSellerList = [];
+  List<UserProfessionalModel> get allSellerList => _allSellerList;
+
+  Future<void> getSellerList() async {
+    _isSellerLoading = true;
+    notifyListeners();
+    _allSellerList = await sellerAuthRepository.getAllSeller();
+    _isSellerLoading = false;
+    notifyListeners();
+    print(_allSellerList);
+  }
+
   Future<void> registerSellerAccount({
     required String name,
     required String surname,
@@ -62,4 +78,18 @@ class SellerAuthController extends ChangeNotifier {
     }
   }
 
+  bool _isResponisbleLoading = false;
+  bool get isResponisbleLoading => _isResponisbleLoading;
+  //! Get All Sellers
+  List<UserProfessionalModel> _allResponisbleList = [];
+  List<UserProfessionalModel> get allResponisbleList => _allResponisbleList;
+
+  Future<void> getResponsiblesList() async {
+    _isResponisbleLoading = true;
+    notifyListeners();
+    _allResponisbleList = await sellerAuthRepository.getAllProfessionals();
+    _isResponisbleLoading = false;
+    notifyListeners();
+    print(_allResponisbleList);
+  }
 }

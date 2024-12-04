@@ -24,6 +24,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/resposible_transfer_provider/reposible_transfer_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/bank_select_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/widget/sim_selction_provider.dart';
+import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/controller/seller_bank_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/delivery_charges/controller/delivery_charges_controller.dart';
@@ -38,6 +39,7 @@ import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/prov
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
@@ -173,6 +175,12 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => PaymentController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => FavouriteController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SellerBankAccountController(),
       ),
     ],
     child: MyApp(),
