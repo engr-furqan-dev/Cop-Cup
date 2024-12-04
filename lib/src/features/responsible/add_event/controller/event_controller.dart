@@ -1,33 +1,21 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/repository/event_repository.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class EventController with ChangeNotifier {
   final EventRepository _eventRepository = EventRepository();
-  String? selectedCategory;
-  int? selectedCategoryId;
-  String? selectedDay;
 
-  final List<String> daysOfWeek = [
-    'Mon',
-    'Tue',
-    'Wed',
-    'Thu',
-    'Fri',
-    'Sat',
-    'Sun'
-  ];
+  //! Selected Event
+  String? _selectedEvent;
+  String? get selectedEvent => _selectedEvent;
 
-  void updateCategory(String categoryName, int categoryId) {
-    selectedCategory = categoryName;
-    selectedCategoryId = categoryId;
-    notifyListeners();
-  }
-
-  void updateDay(String day) {
-    selectedDay = day;
+  void selectEvent(String event) {
+    _selectedEvent = event;
     notifyListeners();
   }
 
@@ -39,6 +27,7 @@ class EventController with ChangeNotifier {
 
   Future<void> getEventList() async {
     _isEventLoading = true;
+    notifyListeners();
     _eventList = await _eventRepository.getAllEvents();
     _isEventLoading = false;
     notifyListeners();
@@ -74,29 +63,36 @@ class EventController with ChangeNotifier {
   }
 
   //! Update Event
-  Future<bool> updateEvent({
+  Future<void> updateEvent({
+    required BuildContext context,
     required String event_name,
     required File image,
     required String address,
     required List<String> days,
     required String description,
     required int event_category_id,
-    required String id,
+    required int id,
   }) async {
-    try {
-      final isUpdated = await _eventRepository.updateEvent(
-        event_name: event_name,
-        image: image,
-        address: address,
-        days: days,
-        description: description,
-        event_category_id: event_category_id,
-        id: id,
-      );
-      return isUpdated;
-    } catch (e) {
-      print('Error in updateEvent: $e');
-      return false;
+    context.loaderOverlay.show();
+
+    final isUpdated = await _eventRepository
+        .updateEvent(
+          event_name: event_name,
+          image: image,
+          address: address,
+          days: days,
+          description: description,
+          event_category_id: event_category_id,
+          id: id,
+        )
+        .whenComplete(getEventList);
+    context.loaderOverlay.hide();
+    if (isUpdated) {
+      showSnackbar(message: "Event updated successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
     }
   }
   //! Delete Event

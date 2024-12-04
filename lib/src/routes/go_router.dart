@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/all_events_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/update_category_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/pages/update_food_catagory.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/edit_food_item_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/food_item_detail_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
@@ -78,7 +84,9 @@ import 'package:flutter_application_copcup/src/features/user/profile/pages/profi
 import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/transaction_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
+import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
@@ -610,7 +618,7 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
           state: state,
-          child: ManageEventsPage(),
+          child: ManageEventsPage(event: state.extra as EventModel),
         ),
         path: '/${AppRoute.responsibleManageEventsPage}',
       ),
@@ -779,6 +787,54 @@ class MyAppRouter {
         },
         path: '/${AppRoute.foodCatagoryDetailPage}',
       ),
+      GoRoute(
+        name: AppRoute.updateFoodCatagoryPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: UpdateFoodCatagoryPage(
+              foodcatagory: state.extra as FoodCatagoryModel),
+        ),
+        path: '/${AppRoute.updateFoodCatagoryPage}',
+      ),
+      GoRoute(
+        name: AppRoute.editFoodItemPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: EditFoodItemPage(foodItem: state.extra as FoodItemModel),
+        ),
+        path: '/${AppRoute.editFoodItemPage}',
+      ),
+      GoRoute(
+        name: AppRoute.foodItemDetailPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: FoodItemDetailPage(fooditem: state.extra as FoodItemModel),
+        ),
+        path: '/${AppRoute.foodItemDetailPage}',
+      ),
+      GoRoute(
+        name: AppRoute.allEventsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AllEventPage(),
+        ),
+        path: '/${AppRoute.allEventsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.eventsDetailPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: EventDetailsPage(
+            eventModel: state.extra as EventModel,
+          ),
+        ),
+        path: '/${AppRoute.eventsDetailPage}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -884,7 +940,8 @@ class AppRoute {
   static const String addEventCatagoryPage = 'addEventCatagoryPage';
   //Food Item
   static const String createFoodItemPage = 'createFoodItemPage';
-
+  static const String editFoodItemPage = 'editFoodItemPage';
+  static const String foodItemDetailPage = 'foodItemDetailPage';
 // support Request
   static const String responsibleSupportRequestPage =
       'responsible-support-request-page';
@@ -902,10 +959,16 @@ class AppRoute {
   static const String responsibleotpVerificationEmailPage =
       'responsibleotpVerificationEmailPage';
   static const String responsiblechangePasswordPage = 'changePasswordPage';
+
+  // events
+  static const addEventsPage = 'addEventsPage';
+  static const allEventsPage = 'allEventsPage';
+  static const eventsDetailPage = 'eventsDetailPage';
   // add food catagory
   static const addFoodCatagoryPage = 'addFoodCatagoryPage';
   static const allFoodCatagoriesPage = 'allFoodCatagoriesPage';
   static const foodCatagoryDetailPage = 'foodCatagoryDetailPage';
+  static const updateFoodCatagoryPage = 'updateFoodCatagoryPage';
 // responsible profile section
   static const responsibleProfilePage = 'responsibleProfilePage';
   static const responsibleManageAccount = 'responsibleManageAccount';
@@ -913,7 +976,7 @@ class AppRoute {
   static const responsibleManageEventsPage = 'responsibleManageEventsPage';
   static const addSellerAccount = 'addSellerAccount';
   static const editSellerPage = 'editSellerPage';
-  static const addEventsPage = 'addEventsPage';
+
   static const selectBankTransfer = 'selectBankTransfer';
   static const topUpSimCardPage = 'topUpSimCardPage';
   static const topUpAmountPage = 'topUpAmountPage';

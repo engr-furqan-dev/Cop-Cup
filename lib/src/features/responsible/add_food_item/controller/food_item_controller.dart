@@ -30,8 +30,8 @@ class FoodItemController with ChangeNotifier {
   String? _selectedItem;
   String? get selectedItem => _selectedItem;
 
-  void selectCategory(String category) {
-    _selectedItem = category;
+  void selectItem(String item) {
+    _selectedItem = item;
     notifyListeners();
   }
 
@@ -80,7 +80,7 @@ class FoodItemController with ChangeNotifier {
     required BuildContext context,
     required String name,
     required File image,
-    required String id,
+    required int id,
     required int foodcategoryid,
     required int eventid,
     required int price,
@@ -91,18 +91,20 @@ class FoodItemController with ChangeNotifier {
   }) async {
     context.loaderOverlay.show();
 
-    final bool result = await _foodItemRepository.updateFoodItem(
-      name: name,
-      image: image,
-      id: id,
-      foodcategoryid: foodcategoryid,
-      eventid: eventid,
-      price: price,
-      is_alcoholic: is_alcoholic,
-      description: description,
-      start_time: start_time,
-      end_time: end_time,
-    );
+    final bool result = await _foodItemRepository
+        .updateFoodItem(
+          name: name,
+          image: image,
+          id: id,
+          foodcategoryid: foodcategoryid,
+          eventid: eventid,
+          price: price,
+          is_alcoholic: is_alcoholic,
+          description: description,
+          start_time: start_time,
+          end_time: end_time,
+        )
+        .whenComplete(getFoodItemList);
 
     context.loaderOverlay.hide();
     if (result) {
@@ -129,7 +131,6 @@ class FoodItemController with ChangeNotifier {
       notifyListeners();
     } else {
       showSnackbar(message: "Something went wrong", isError: true);
-
     }
   }
 }

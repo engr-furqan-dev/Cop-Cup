@@ -64,37 +64,34 @@ class FoodCatagoryRepository {
     }
   }
 
-  Future<bool> updateFoodCatagory(
-      {required String name, required File image, required String id}) async {
+  Future<bool> updateFoodCategory(
+      {required String name, required File image, required int id}) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
-
-      final data = {'category_name': name};
+      final data = {'category_name': name, '_method': 'put'};
       final response = await _apiHelper.postFileRequest(
-        authToken: token,
+        authToken: StaticData.accessToken,
         data: data,
         endpoint: "${ApiEndpoints.updateFoodCategory}/$id",
         file: image,
         key: 'image',
       );
 
-      // Log response details
       final responseBody = await response.stream.bytesToString();
       log('Response Status Code: ${response.statusCode}');
       log('Response Body: $responseBody');
 
-      if (response.statusCode == 201) {
-        print(response);
+      if (response.statusCode == 200) {
         return true;
       } else {
-        print(response.statusCode);
+        log('Failed to update catagory. Status Code: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      log('Error adding Event: $e');
+      log('Error updating catagory: $e');
       return false;
     }
   }

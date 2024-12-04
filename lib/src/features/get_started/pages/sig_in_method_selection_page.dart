@@ -132,7 +132,8 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 text: 'Responsible',
                                 onTap: () {
                                   context.pushNamed(
-                                      AppRoute.responsiblesignInPage);
+                                      AppRoute.responsiblesignInPage,
+                                      extra: 'email');
                                 }),
                             SizedBox(
                               height: 15,

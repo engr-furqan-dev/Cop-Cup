@@ -180,6 +180,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                       ),
                       buildMenuItem(
                         AppIcons.clipCircle,
+                        'All Events',
+                        () {
+                          context.pushNamed(AppRoute.allEventsPage);
+                        },
+                      ),
+                      buildMenuItem(
+                        AppIcons.clipCircle,
                         'Add Event Catagory',
                         () {
                           context.pushNamed(AppRoute.allEventCatagories);
