@@ -59,12 +59,12 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                   context.loaderOverlay.hide();
                   if (customer != null) {
                     print(customer);
+                    print(order.status);
                     sellerOrderDialog(
                       context: context,
                       order: order,
                       customer: customer,
-                      isAccepted:
-                          order.status != 'order confirm' ? true : false,
+                      isAccepted: order.status == 'In Progress' ? true : false,
                     );
                   }
                 },
