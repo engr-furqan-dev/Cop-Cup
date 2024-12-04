@@ -3,17 +3,9 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/all_orders_tab.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_review_bottomSheet.dart';
-
-import 'package:go_router/go_router.dart';
-import 'package:provider/provider.dart';
-
-import '../../home/model/seller_food_model.dart';
 
 class SellerAllOrderPage extends StatefulWidget {
   const SellerAllOrderPage({super.key});
@@ -45,11 +37,11 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      appBar: CustomAppBar(
-        title: "My Order",
-        onLeadingPressed: () {
-          context.pop();
-        },
+      appBar: AppBar(
+        title: Text("My Order"),
+        // onLeadingPressed: () {
+        //   context.pop();
+        // },
       ),
       body: Padding(
         padding: const EdgeInsets.all(13.0),

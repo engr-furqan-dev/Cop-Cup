@@ -28,11 +28,7 @@ sellerOrderDialog({
       return Center(
         child: Consumer<SellerOrderProvider>(
           builder: (context, value, child) => CustomContainer(
-            height: value.finishOrder == true
-                ? m.height * 0.68
-                : value.acceptOrder == true
-                    ? m.height * 0.6
-                    : m.height * 0.68,
+            height: m.height * 0.68,
             width: m.width * 0.9,
             borderRadius: 24,
             color: colorScheme(context).surface,
@@ -161,41 +157,28 @@ sellerOrderDialog({
                   SizedBox(
                     height: 10,
                   ),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.0,
-                    ),
-                    child: Column(
-                        children:
-                            List.generate(order.orderItems.length, (index) {
-                      final foodItem = order.orderItems[index];
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 5.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SizedBox(
-                              width: m.width / 6,
-                              child: Padding(
-                                padding: EdgeInsets.only(left: 10.0),
-                                child: Text(
-                                  foodItem.foodItemId.toString(),
-                                  // order.orderItems[index].foodItem,
-                                  textAlign: TextAlign.start,
-                                  style: textTheme(context).bodySmall?.copyWith(
-                                      color: colorScheme(context).onSurface,
-                                      fontWeight: FontWeight.w300),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: m.width / 6,
-                              child: Padding(
-                                padding: EdgeInsets.only(right: 5.0),
-                                child: Center(
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 10.0,
+                      ),
+                      child: Column(
+                          children:
+                              List.generate(order.orderItems.length, (index) {
+                        final foodItem = order.orderItems[index];
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(
+                                width: m.width / 6,
+                                child: Padding(
+                                  padding: EdgeInsets.only(left: 10.0),
                                   child: Text(
-                                    foodItem.quantity.toString(),
-                                    // order.orderItems[index].quantity.toString(),
+                                    foodItem.foodItemId.toString(),
+                                    // order.orderItems[index].foodItem,
+                                    textAlign: TextAlign.start,
                                     style: textTheme(context)
                                         .bodySmall
                                         ?.copyWith(
@@ -205,36 +188,60 @@ sellerOrderDialog({
                                   ),
                                 ),
                               ),
-                            ),
-                            SizedBox(
-                              width: m.width / 6,
-                              child: Center(
-                                child: Text(
-                                  foodItem.price,
-                                  // '\$${order.orderItems[index].price}',
-                                  style: textTheme(context).bodySmall?.copyWith(
-                                      color: colorScheme(context).onSurface,
-                                      fontWeight: FontWeight.w300),
+                              SizedBox(
+                                width: m.width / 6,
+                                child: Padding(
+                                  padding: EdgeInsets.only(right: 5.0),
+                                  child: Center(
+                                    child: Text(
+                                      foodItem.quantity.toString(),
+                                      // order.orderItems[index].quantity.toString(),
+                                      style: textTheme(context)
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w300),
+                                    ),
+                                  ),
                                 ),
                               ),
-                            ),
-                            SizedBox(
-                              width: m.width / 6,
-                              child: Center(
-                                child: Text(
-                                  (double.parse(foodItem.price) *
-                                          foodItem.quantity)
-                                      .toStringAsFixed(2),
-                                  style: textTheme(context).bodySmall?.copyWith(
-                                      color: colorScheme(context).onSurface,
-                                      fontWeight: FontWeight.w300),
+                              SizedBox(
+                                width: m.width / 6,
+                                child: Center(
+                                  child: Text(
+                                    foodItem.price,
+                                    // '\$${order.orderItems[index].price}',
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w300),
+                                  ),
                                 ),
                               ),
-                            )
-                          ],
-                        ),
-                      );
-                    })),
+                              SizedBox(
+                                width: m.width / 6,
+                                child: Center(
+                                  child: Text(
+                                    (double.parse(foodItem.price) *
+                                            foodItem.quantity)
+                                        .toStringAsFixed(2),
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w300),
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        );
+                      })),
+                    ),
                   ),
                   Padding(
                     padding:

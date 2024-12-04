@@ -85,4 +85,6 @@ class ApiEndpoints {
   static const String declineOrder = '$baseUrl/order/decline';
   static const String orderReady = '$baseUrl/order/ready';
   static const String orderLimit = '$baseUrl/order/setOrderLimit';
+  static const String targetOrder = '$baseUrl/order';
+  static const String cancelOrder = '$baseUrl/order';
 }
