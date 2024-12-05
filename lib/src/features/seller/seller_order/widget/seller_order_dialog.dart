@@ -176,7 +176,7 @@ sellerOrderDialog({
                                 child: Padding(
                                   padding: EdgeInsets.only(left: 10.0),
                                   child: Text(
-                                    foodItem.foodItemId.toString(),
+                                    foodItem.foodItem!.name!,
                                     // order.orderItems[index].foodItem,
                                     textAlign: TextAlign.start,
                                     style: textTheme(context)

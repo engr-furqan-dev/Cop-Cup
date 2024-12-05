@@ -140,7 +140,7 @@ class OrderItemModel {
   final String price;
   final DateTime createdAt;
   final DateTime updatedAt;
-  final dynamic foodItem;
+  final FoodItemModel? foodItem;
 
   OrderItemModel({
     required this.id,

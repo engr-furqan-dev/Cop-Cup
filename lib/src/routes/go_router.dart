@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/update_category_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/coupons/pages/seller_coupan_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/coupons/pages/seller_create_coupan_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
@@ -772,6 +774,24 @@ class MyAppRouter {
         path: '/${AppRoute.inbox}',
       ),
       GoRoute(
+        name: AppRoute.allCoupon,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: SellerCoupanPage(),
+        ),
+        path: '/${AppRoute.allCoupon}',
+      ),
+      GoRoute(
+        name: AppRoute.createCoupon,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: SellerCreateCoupanPage(),
+        ),
+        path: '/${AppRoute.createCoupon}',
+      ),
+      GoRoute(
         name: AppRoute.foodCatagoryDetailPage,
         builder: (context, state) {
           final foodcategory = state.extra as FoodCatagoryModel;
@@ -920,6 +940,9 @@ class AppRoute {
   static const selectSimCardServicPage = 'selectSimCardServicPage';
   static const transferMoneyVerifiedNumberPage =
       'transferMoneyVerifiedNumberPage';
+
+  static const allCoupon = 'all-coupan';
+  static const createCoupon = 'create-coupan';
 
   static const demoPage = 'demo-page';
 }

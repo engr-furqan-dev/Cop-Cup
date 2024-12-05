@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/user/payment/controller/
 
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CheckOutPage extends StatefulWidget {
   const CheckOutPage({super.key});
@@ -50,10 +52,10 @@ class _CheckOutPageState extends State<CheckOutPage> {
 
   @override
   void initState() {
+    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getAllCart();
     });
-    super.initState();
   }
 
   getAllCart() async {
@@ -89,8 +91,21 @@ class _CheckOutPageState extends State<CheckOutPage> {
                 children: [
                   Stack(children: [
                     ClipRRect(
-                      child: Image.network(
-                        'https://res.cloudinary.com/www-travelpakistani-com/image/upload/w_900,h_360,c_fill,g_auto,q_30,dpr_1.0,f_auto/blogs/qiimekxjpahkbzhoutwp.webp',
+                      child: CachedNetworkImage(
+                        imageUrl:
+                            provider.cartItemList.first.foodItem.event!.image,
+                        // 'https://res.cloudinary.com/www-travelpakistani-com/image/upload/w_900,h_360,c_fill,g_auto,q_30,dpr_1.0,f_auto/blogs/qiimekxjpahkbzhoutwp.webp',
+                        errorWidget: (context, url, error) => Container(
+                          color: Colors.grey.shade500,
+                        ),
+                        placeholder: (context, url) => Shimmer.fromColors(
+                            child: Container(
+                              height: 120,
+                              width: double.infinity,
+                            ),
+                            baseColor: Colors.grey.shade400,
+                            highlightColor: Colors.white),
+
                         height: 120,
                         width: double.infinity,
                         fit: BoxFit.cover,
@@ -130,7 +145,10 @@ class _CheckOutPageState extends State<CheckOutPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Cultural Event',
+                          Text(
+                              provider
+                                  .cartItemList.first.foodItem.event!.eventName,
+                              // : 'Cultural Event',
                               style: textTheme(context)
                                   .headlineMedium
                                   ?.copyWith(
@@ -344,6 +362,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                       ElevatedButton(
                         onPressed: () {
                           if (_formKey.currentState?.validate() ?? false) {
+                            // !provider.cartItemList.first.foodItem
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 content: Text(

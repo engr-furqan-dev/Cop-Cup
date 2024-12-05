@@ -270,6 +270,12 @@ class CustomTextFormField extends StatelessWidget {
         }
 
         break;
+      case ValidationType.field:
+        if (value == null || value.isEmpty) {
+          return 'Field is required';
+        }
+
+        break;
       case ValidationType.none:
       default:
         break;
@@ -309,4 +315,5 @@ enum ValidationType {
   address,
   description,
   title,
+  field,
 }

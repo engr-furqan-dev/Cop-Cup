@@ -408,7 +408,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                 }
                 final data = orderProvder.allOrders
                     .where(
-                      (order) => order.status == "order Placed",
+                      (order) => order.status == "Order placed",
                     )
                     .toList();
 

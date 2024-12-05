@@ -6,7 +6,7 @@ class EventModel {
   final String eventName;
   final int? eventCategoryId;
   final String address;
-  final List<String> days;
+  final List<String>? days;
   final String description;
   final String? createdAt;
   final String? updatedAt;
@@ -32,8 +32,9 @@ class EventModel {
       eventName: json['event_name'],
       eventCategoryId: json['event_category_id'],
       address: json['address'],
-      days: List<String>.from(
-          json['days']), // Decode the JSON array stored as a string
+      days: json['days'] != null
+          ? List<String>.from(json['days'])
+          : null, // Decode the JSON array stored as a string
       description: json['description'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
