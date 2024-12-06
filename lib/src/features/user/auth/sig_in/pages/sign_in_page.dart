@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
@@ -44,7 +43,7 @@ class _SignInPageState extends State<SignInPage> {
     await prefs.setString('userRole', "User");
     await prefs.setBool('isLoggedIn', true);
     print('Login state saved!');
-    context.pushNamed(AppRoute.userBottomNavBar);
+    context.pushReplacementNamed(AppRoute.userBottomNavBar);
   }
 
   @override
@@ -246,8 +245,7 @@ class _SignInPageState extends State<SignInPage> {
                         showSnackbar(message: 'Sucess$message');
                         Provider.of<UserDataProvider>(context, listen: false)
                             .getUsersData();
-                        saveLoginState();
-                        context.pushReplacementNamed(AppRoute.userBottomNavBar);
+                        await saveLoginState();
                       },
                       onError: (error) {
                         showSnackbar(message: error, isError: true);
