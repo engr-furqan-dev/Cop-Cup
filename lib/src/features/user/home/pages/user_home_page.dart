@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
@@ -27,6 +28,7 @@ class _UserHomePageState extends State<UserHomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
       getEvents();
+      getFavouriteEvents();
     });
 
     super.initState();
@@ -44,28 +46,15 @@ class _UserHomePageState extends State<UserHomePage> {
     print(provider.eventList);
   }
 
+  getFavouriteEvents() async {
+    final provider = Provider.of<FavouriteController>(context, listen: false);
+    await provider.getFavoritesList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final categoryProvider = Provider.of<CategoryProvider>(context);
-
-    // List<Event> events = [
-    //   Event(
-    //       title: 'Music Concert',
-    //       location: '1234 Market street,san Francisco',
-    //       imageurl:
-    //           'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg'),
-    //   Event(
-    //       title: 'Art Exhibition',
-    //       location: 'US 1234 Market street,san Francisco,',
-    //       imageurl:
-    //           'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg'),
-    //   Event(
-    //       title: 'Food Festival',
-    //       location: 'Los Angeles 1234 Market street',
-    //       imageurl:
-    //           'https://amazingfoodanddrink.com/wp-content/uploads/2022/10/a-vibrant-and-lively-outdoor-food-festival-scene-w-Im60X1KFQ12louNEI8Nj7g-2XGmCU7lRTqgxZsfmMQ7Pw.jpeg'),
-    // ];
 
     return Scaffold(
       appBar: AppBar(
@@ -354,6 +343,10 @@ class _UserHomePageState extends State<UserHomePage> {
                     child: CircularProgressIndicator(),
                   );
                 }
+                if (provider.eventList == null || provider.eventList.isEmpty) {
+                  return Center(child: Text("No events found"));
+                }
+
                 return ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),

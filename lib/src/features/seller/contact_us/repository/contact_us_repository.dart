@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 
@@ -11,6 +12,10 @@ class ContactUsRepositary {
     String name,
     String message,
   ) async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      throw Exception('Authorization token is missing or expired');
+    }
     try {
       final data = {
         'name': name,
@@ -21,6 +26,7 @@ class ContactUsRepositary {
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.contactUs,
         data: data,
+        authToken: token,
       );
 
       if (response.statusCode == 200) {

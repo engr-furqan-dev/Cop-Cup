@@ -1,24 +1,31 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ResponsibleSignInPage extends StatelessWidget {
-  ResponsibleSignInPage({super.key});
+  ResponsibleSignInPage({
+    super.key,
+  });
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-
+  final authcontroller = AuthController();
   Future<void> saveResponsibleLoginState() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setString('userRole', 'Responsible');
@@ -194,9 +201,31 @@ class ResponsibleSignInPage extends StatelessWidget {
                 text: 'Sign In',
                 height: 55,
                 onPressed: () {
+                  final overlay = context.loaderOverlay;
+
                   if (_formkey.currentState!.validate()) {
-                    // saveResponsibleLoginState();
-                    context.pushNamed(AppRoute.responsibleBottomBar);
+                    authcontroller.rememberMe
+                        ? TextInput.finishAutofillContext()
+                        : null;
+                    final overlay = context.loaderOverlay;
+
+                    overlay.show();
+                    authcontroller.loginUser(
+                      email: emailController.text.trim(),
+                      password: passwordController.text.trim(),
+                      onSuccess: (message) async {
+                        overlay.hide();
+                        showSnackbar(message: 'Sucess$message');
+                        Provider.of<UserDataProvider>(context, listen: false)
+                            .getUsersData();
+                        saveResponsibleLoginState();
+                        context.pushReplacementNamed(
+                            AppRoute.responsibleBottomBar);
+                      },
+                      onError: (error) {
+                        showSnackbar(message: error, isError: true);
+                      },
+                    );
                   }
                 },
                 backgroundColor: colorScheme(context).secondary,
@@ -221,7 +250,9 @@ class ResponsibleSignInPage extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.responsiblesignUpPage);
+                      context.pushNamed(
+                        AppRoute.responsiblesignUpPage,
+                      );
                     },
                     child: Text(
                       'Register here',

@@ -5,4 +5,3 @@ class Event {
 
   Event({required this.title, required this.location, required this.imageurl});
 }
-

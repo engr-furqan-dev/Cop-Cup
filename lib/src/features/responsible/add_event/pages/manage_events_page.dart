@@ -1,18 +1,27 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/image_picker_dialog.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/models/event_category_model.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../common/utils/validations.dart';
 
 class ManageEventsPage extends StatefulWidget {
-  const ManageEventsPage({super.key});
+  final EventModel event;
+  const ManageEventsPage({super.key, required this.event});
 
   @override
   State<ManageEventsPage> createState() => _ManageEventsPageState();
@@ -20,24 +29,74 @@ class ManageEventsPage extends StatefulWidget {
 
 class _ManageEventsPageState extends State<ManageEventsPage> {
   final ImagePicker _picker = ImagePicker();
-  final ValueNotifier<File?> _profileImageNotifier = ValueNotifier<File?>(null);
+  String? selectedCategory;
+  int? selectedCatgoryId;
+  String? selectedDay;
 
-  Future<void> _pickImage() async {
-    final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
+  List<EventCategoryModel> categories = [];
+  List<String> daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
-    if (pickedFile != null) {
-      _profileImageNotifier.value = File(pickedFile.path);
-    }
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEventsCategory();
+      print(categories.length);
+      eventname.text = widget.event.eventName;
+      eventDescription.text = widget.event.description.toString();
+      eventaddress.text = widget.event.address;
+    });
   }
 
-  final eventTitle = TextEditingController();
-  final eventType = TextEditingController();
-  final eventLocation = TextEditingController();
-  final eventDays = TextEditingController();
-  final eventDescriptiion = TextEditingController();
+  getEventsCategory() async {
+    final provider =
+        Provider.of<EventCategoryController>(context, listen: false);
+    await provider.getCategoryList();
+    setState(() {
+      categories = provider.eventCategoryList;
+      print(provider.eventCategoryList);
+    });
+  }
+
+  final eventname = TextEditingController();
+  final eventCatagory = TextEditingController();
+  final eventaddress = TextEditingController();
+  final eventOpeningDays = TextEditingController();
+  final eventDescription = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  XFile? _selectedImage;
+  Future<void> _showImagePickerDialog() async {
+    showDialog(
+      context: context,
+      builder: (context) => ImagePickerDialog(
+        onCameraTap: () async {
+          final pickedFile =
+              await _picker.pickImage(source: ImageSource.camera);
+          if (pickedFile != null) {
+            setState(() {
+              _selectedImage = pickedFile;
+            });
+          }
+          Navigator.pop(context);
+        },
+        onGalleryTap: () async {
+          final pickedFile =
+              await _picker.pickImage(source: ImageSource.gallery);
+          if (pickedFile != null) {
+            setState(() {
+              _selectedImage = pickedFile;
+            });
+          }
+          Navigator.pop(context);
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: "Manage Events",
@@ -56,19 +115,51 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR66M-AwWxkMvAvTtVEqKZt0pDXCyN8hbZWrQ&s',
-                      height: 180,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                    ),
+                    child: _selectedImage == null
+                        ? widget.event.image!.isNotEmpty
+                            ? Image.network(
+                                widget.event.image!,
+                                height: 180,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              )
+                            : Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Center(
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: SvgPicture.asset(
+                                        AppIcons.uploadIcon,
+                                        fit: BoxFit.fill,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  Text(
+                                    'Upload Icon',
+                                    style: textTheme(context)
+                                        .titleMedium
+                                        ?.copyWith(
+                                            fontSize: 16,
+                                            color:
+                                                colorScheme(context).onSurface),
+                                  ),
+                                ],
+                              )
+                        : Image.file(
+                            File(_selectedImage!.path),
+                            height: 180,
+                            width: double.infinity,
+                            fit: BoxFit.cover,
+                          ),
                   ),
                   Positioned(
                     top: 10,
                     right: 10,
                     child: GestureDetector(
                       onTap: () {
-                        _pickImage();
+                        _showImagePickerDialog();
                       },
                       child: Container(
                         padding: EdgeInsets.all(6),
@@ -78,8 +169,11 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                           borderRadius: BorderRadius.circular(12),
                           color: colorScheme(context).surface,
                         ),
-                        child: Icon(Icons.photo_outlined,
-                            color: colorScheme(context).primary, size: 20),
+                        child: Icon(
+                          Icons.photo_outlined,
+                          color: colorScheme(context).primary,
+                          size: 20,
+                        ),
                       ),
                     ),
                   ),
@@ -95,7 +189,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                     Validation.fieldValidation(value, 'Event Name'),
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: eventTitle,
+                controller: eventname,
                 filled: true,
                 fillColor: colorScheme(context).surface,
                 borderColor: colorScheme(context).onSurface.withOpacity(.10),
@@ -109,23 +203,48 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               SizedBox(
                 height: 25,
               ),
-              CustomTextFormField(
-                hint: 'Music',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Event Type'),
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: eventType,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 70,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                isDense: true,
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton(
+                    underline: SizedBox.shrink(),
+                    value: selectedCategory,
+                    hint: Text('Select Category'),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: categories.map((category) {
+                      return DropdownMenuItem(
+                        value: category.categoryName,
+                        child: Text(
+                          category.categoryName!,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedCategory = value;
+                        selectedCatgoryId = categories
+                            .firstWhere(
+                                (category) => category.categoryName == value)
+                            .id;
+                        log('$selectedCatgoryId');
+                      });
+                    },
+                  ),
+                ),
               ),
               SizedBox(
                 height: 25,
@@ -137,7 +256,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                     Validation.fieldValidation(value, 'Event Location'),
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: eventLocation,
+                controller: eventaddress,
                 filled: true,
                 fillColor: colorScheme(context).surface,
                 borderColor: colorScheme(context).onSurface.withOpacity(.10),
@@ -151,23 +270,43 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               SizedBox(
                 height: 25,
               ),
-              CustomTextFormField(
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Event Days'),
-                hint: 'Mon-Thu',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: eventDays,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 70,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                isDense: true,
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton<String>(
+                    underline: SizedBox.shrink(),
+                    value: selectedDay,
+                    hint: Text('Select Opening Day'),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: daysOfWeek.map((day) {
+                      return DropdownMenuItem<String>(
+                        value: day,
+                        child: Text(
+                          day,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedDay = value;
+                      });
+                    },
+                  ),
+                ),
               ),
               SizedBox(
                 height: 25,
@@ -180,7 +319,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                controller: eventDescriptiion,
+                controller: eventDescription,
                 filled: true,
                 fillColor: colorScheme(context).surface,
                 borderColor: colorScheme(context).onSurface.withOpacity(.10),
@@ -195,16 +334,34 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
               SizedBox(
                 height: 50,
               ),
-              CustomButton(
-                iconColor: colorScheme(context).secondary,
-                arrowCircleColor: colorScheme(context).surface,
-                text: 'Save Changes',
-                backgroundColor: colorScheme(context).secondary,
-                onPressed: () {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    context.pushNamed(AppRoute.responsibleBottomBar);
-                  }
-                },
+              Consumer<EventController>(
+                builder: (context, provider, child) => CustomButton(
+                  iconColor: colorScheme(context).secondary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  text: 'Save Changes',
+                  backgroundColor: colorScheme(context).secondary,
+                  onPressed: () {
+                    if (_formKey.currentState!.validate() &&
+                        _selectedImage != null) {
+                      final day = selectedDay;
+                      final id = selectedCatgoryId;
+                      provider.updateEvent(
+                          context: context,
+                          id: widget.event.id,
+                          event_name: eventname.text,
+                          image: File(_selectedImage!.path),
+                          address: eventaddress.text,
+                          days: [day!],
+                          description: eventDescription.text,
+                          event_category_id: id!);
+
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text("event updated successfully"),
+                        backgroundColor: colorScheme(context).secondary,
+                      ));
+                    }
+                  },
+                ),
               ),
             ],
           ),

@@ -75,8 +75,8 @@ class EventCategoryRepository {
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
-      final data = {'category_name': name};
-      final response = await _apiHelper.putFileRequest(
+      final data = {'category_name': name, '_method': 'put'};
+      final response = await _apiHelper.postFileRequest(
         authToken: StaticData.accessToken,
         data: data,
         endpoint: "${ApiEndpoints.updateEventCategory}/$id",
@@ -88,15 +88,14 @@ class EventCategoryRepository {
       log('Response Status Code: ${response.statusCode}');
       log('Response Body: $responseBody');
 
-      if (response.statusCode == 201) {
-        print(response);
+      if (response.statusCode == 200) {
         return true;
       } else {
-        print(response.statusCode);
+        log('Failed to update catagory. Status Code: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      log('Error adding Event: $e');
+      log('Error updating catagory: $e');
       return false;
     }
   }

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class ResponsibleManageAccountPage extends StatefulWidget {
   const ResponsibleManageAccountPage({super.key});
@@ -19,7 +20,31 @@ class ResponsibleManageAccountPage extends StatefulWidget {
 class _ResponsibleManageAccountPageState
     extends State<ResponsibleManageAccountPage> {
   @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getSeller();
+      getResponsible();
+    });
+
+    super.initState();
+  }
+
+  getSeller() async {
+    final provider = Provider.of<SellerAuthController>(context, listen: false);
+    await provider.getSellerList();
+    print(provider.allSellerList);
+  }
+
+  getResponsible() async {
+    final provider = Provider.of<SellerAuthController>(context, listen: false);
+    await provider.getResponsiblesList();
+    print(provider.allResponisbleList);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<SellerAuthController>(context);
+
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: "Manage Accounts",
@@ -27,54 +52,87 @@ class _ResponsibleManageAccountPageState
           context.pop();
         },
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'Seller Accounts',
-              style: textTheme(context).titleSmall?.copyWith(
-                  color: colorScheme(context).onSurface,
-                  fontWeight: FontWeight.w600),
-            ),
-            SizedBox(height: 10),
-            AccountCard(
-              name: 'Shayan Ahmad',
-              role: 'Seller',
-              selected: false,
-            ),
-            AccountCard(
-              name: 'Zohan Raza',
-              role: 'Seller',
-              selected: true,
-            ),
-            SizedBox(height: 20),
-            Text(
-              'Responsible Accounts',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            ),
-            SizedBox(height: 10),
-            AccountCard(
-              name: 'Shayan Ahmad',
-              role: 'Responsible',
-              selected: false,
-            ),
-            AccountCard(
-              name: 'Adnan Ali',
-              role: 'Responsible',
-              selected: false,
-            ),
-            Spacer(),
-            CustomButton(
-              text: 'Add Seller Account',
-              onPressed: () {
-                context.pushNamed(AppRoute.addSellerAccount);
-              },
-              backgroundColor: colorScheme(context).secondary,
-              iconColor: colorScheme(context).secondary,
-            ),
-          ],
+      body: RefreshIndicator(
+        onRefresh: () async {
+          await getSeller();
+          await getResponsible();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Seller Accounts',
+                style: textTheme(context).titleSmall?.copyWith(
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w600),
+              ),
+              SizedBox(height: 10),
+              Consumer<SellerAuthController>(
+                builder: (context, provider, child) {
+                  if (provider.isSelerLoading) {
+                    return CircularProgressIndicator();
+                  } else {
+                    return Container(
+                        height: 250,
+                        child: ListView.builder(
+                          itemCount: provider.allSellerList.length,
+                          itemBuilder: (context, index) {
+                            print(provider.allSellerList);
+
+                            final seller = provider.allSellerList[index];
+                            return AccountCard(
+                              name: seller.name,
+                              role: 'Seller',
+                              selected: false,
+                            );
+                          },
+                        ));
+                  }
+                },
+              ),
+              SizedBox(height: 20),
+              Text(
+                'Responsible Accounts',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 10),
+              Consumer<SellerAuthController>(
+                  builder: (context, provider, child) {
+                if (provider.isResponisbleLoading) {
+                  return Center(
+                    child: CircularProgressIndicator(),
+                  );
+                }
+                return Container(
+                  height: 200,
+                  child: ListView.builder(
+                    itemCount: provider.allResponisbleList.length,
+                    itemBuilder: (context, index) {
+                      print(provider.allResponisbleList);
+
+                      final responsible = provider.allResponisbleList[index];
+                      return AccountCard(
+                        name: responsible.name,
+                        role: 'Responsible',
+                        selected: false,
+                      );
+                    },
+                  ),
+                );
+              }),
+              Spacer(),
+              CustomButton(
+                text: 'Add Seller Account',
+                onPressed: () {
+                  context.pushNamed(AppRoute.addSellerAccount);
+                },
+                backgroundColor: colorScheme(context).secondary,
+                iconColor: colorScheme(context).secondary,
+              ),
+            ],
+          ),
         ),
       ),
     );

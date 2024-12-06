@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 
@@ -9,25 +10,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ResponsibleRepository {
   final ApiHelper _apiHelper = ApiHelper();
   Future<bool> registerResponsible(
-    String managerName,
-    String email,
     String companyName,
     String buinessType,
     String address,
     String phonenumber,
     String kbisnumber,
-    int userid,
   ) async {
     try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
       final data = {
-        'manager_name': managerName,
-        'email': email,
         'company_name': companyName,
         'business_type': buinessType,
         'phone_number': phonenumber,
         'address': address,
         'kbis_number': kbisnumber,
-        'userid': userid,
       };
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('data', json.encode(data));
@@ -36,9 +35,10 @@ class ResponsibleRepository {
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.addProfessionalAccount,
         data: data,
+        authToken: token,
       );
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 201) {
         log('Regsiter succesfully');
 
         return true;
@@ -48,6 +48,38 @@ class ResponsibleRepository {
       }
     } catch (e) {
       log('Error during registration: $e');
+      return false;
+    }
+  }
+
+  Future<bool> verifyOtp({
+    required String otpCode,
+    required String email,
+  }) async {
+    try {
+      final data = {
+        'pin': otpCode,
+        'email': email,
+      };
+
+      log('REQUEST DATA: $data');
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.professionalVerifyPin,
+        data: data,
+      );
+
+      log('RESPONSE STATUS CODE: ${response.statusCode}');
+      log('RESPONSE BODY: ${response.body}');
+
+      if (response.statusCode == 200) {
+        log('OTP verified successfully');
+        return true;
+      } else {
+        log('Failed to verify OTP: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Error verifying OTP: $e');
       return false;
     }
   }

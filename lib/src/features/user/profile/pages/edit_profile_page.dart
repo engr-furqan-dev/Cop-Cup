@@ -34,19 +34,6 @@ class EditProfilePage extends StatefulWidget {
 }
 
 class _EditProfilePageState extends State<EditProfilePage> {
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   final userDataProvider =
-  //       Provider.of<UserDataProvider>(context, listen: false);
-  //   userDataProvider.getUsersData().then((_) {
-  //     final user = userDataProvider.user;
-  //     name.text = user?.name ?? '';
-  //     email.text = user?.email ?? '';
-  //     phoneNumber.text = user?.contactNumber ?? '';
-  //   });
-  // }
-
   final name = TextEditingController();
   final email = TextEditingController();
   final phoneNumber = TextEditingController();
@@ -364,6 +351,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   return CustomButton(
                     text: 'Save Changes',
                     backgroundColor: colorScheme(context).primary,
+                    iconColor: colorScheme(context).primary,
                     onPressed: () async {
                       if (_formKey.currentState?.validate() ?? false) {
                         await userdataProvider.updateProfileControllerData(

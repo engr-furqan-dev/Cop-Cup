@@ -32,16 +32,13 @@ class EventModel {
       eventName: json['event_name'],
       eventCategoryId: json['event_category_id'],
       address: json['address'],
-      days: json['days'] != null
-          ? List<String>.from(json['days'])
-          : null, // Decode the JSON array stored as a string
+      days: json['days'] is List ? List<String>.from(json['days']) : [],
       description: json['description'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
     );
   }
 
-  // Method to convert an Event object to JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,
@@ -49,7 +46,7 @@ class EventModel {
       'event_name': eventName,
       'event_category_id': eventCategoryId,
       'address': address,
-      'days': jsonEncode(days), // Encode the List<String> to JSON format
+      'days': jsonEncode(days),
       'description': description,
       'created_at': createdAt,
       'updated_at': updatedAt,

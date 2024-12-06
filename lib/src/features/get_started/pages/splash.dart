@@ -14,32 +14,33 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Future<void> navigateBasedOnRole() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? userRole = prefs.getString('userRole');
+  // Future<void> navigateBasedOnRole() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   String? userRole = prefs.getString('userRole');
 
-    Future.delayed(
-      const Duration(seconds: 2),
-      () {
-        if (userRole == 'User') {
-          context.pushNamed(AppRoute.userBottomNavBar);
-        } else if (userRole == 'Seller') {
-          context.pushNamed(AppRoute.sellerBottomBar);
-        } else if (userRole == 'Responsible') {
-          context.pushNamed(AppRoute.responsibleBottomBar);
-        } else {
-          context.pushNamed(AppRoute.getStartedPage);
-        }
-      },
-    );
-  }
+  //   Future.delayed(
+  //     const Duration(seconds: 2),
+  //     () {
+  //       if (userRole == 'User') {
+  //         context.pushNamed(AppRoute.userBottomNavBar);
+  //       } else if (userRole == 'Seller') {
+  //         context.pushNamed(AppRoute.sellerBottomBar);
+  //       } else if (userRole == 'Responsible') {
+  //         context.pushNamed(AppRoute.responsibleBottomBar);
+  //       } else {
+  //         context.pushNamed(AppRoute.getStartedPage);
+  //       }
+  //     },
+  //   );
+  // }
 
   @override
   void initState() {
     Future.delayed(
       Duration(seconds: 4),
       () {
-        navigateBasedOnRole();
+        context.pushNamed(AppRoute.getStartedPage);
+        // navigateBasedOnRole();
       },
     );
     // if (StaticData.isLoggedIn) {

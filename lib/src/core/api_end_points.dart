@@ -2,6 +2,7 @@ class ApiEndpoints {
   static const String baseUrl = 'https://copcup.nextwys.com/api';
 
   static const String baseImageUrl = 'https://copcup.nextwys.com/public/';
+  static const int id = 1;
 
   /// ############################# [Auth] #############################
   static const String sendOtp = '$baseUrl/send-otp';
@@ -38,9 +39,16 @@ class ApiEndpoints {
   static const String addEvent = '$baseUrl/createEvent';
   static const String updateEvent = '$baseUrl/updateEvent';
   static const String deleteEvent = '$baseUrl/deleteEvent';
+  static const String events = '$baseUrl/events/';
+  static const String favorite = '/favorite';
+  static const String favourite = 'favorites';
+
+  static const String user = '$baseUrl/user/';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';
+  static const String sellerCreateBankAccount =
+      '$baseUrl/Accounts/storeAccount';
 
   /// ############################# [ Responsible Auth] #############################
 
@@ -48,6 +56,8 @@ class ApiEndpoints {
       '$baseUrl/add-professional-account';
   static const String professionalVerifyPin =
       '$baseUrl/verify-professional-pin';
+  static const String allSellers = '$baseUrl/allSellers';
+  static const String allProfessionals = '$baseUrl/allprofessionals';
 
   /// ############################# [Cart] #############################
   static const String addToCart = '$baseUrl/addToCart';
