@@ -79,7 +79,7 @@ class CustomDrawer extends StatelessWidget {
                   svgImage: AppIcons.timerIcon,
                   text: 'Add My Orders',
                   onTap: () {
-                    context.pushNamed(AppRoute.myOrderPage);
+                    context.pushNamed(AppRoute.allOrderPage);
                   },
                 ),
                 DrawerItem(

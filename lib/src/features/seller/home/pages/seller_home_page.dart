@@ -406,14 +406,19 @@ class _SellerHomePageState extends State<SellerHomePage> {
                     child: CircularProgressIndicator(),
                   );
                 }
-                final data = orderProvder.allOrders;
-                // .where(
-                //   (order) => order.status == "order place",
-                // );
+                final data = orderProvder.allOrders
+                    .where(
+                      (order) => order.status == "Order placed",
+                    )
+                    .toList();
 
                 if (data.isEmpty) {
-                  return Center(
-                    child: Text("no order found"),
+                  return SizedBox(
+                    height: 100,
+                    width: double.infinity,
+                    child: Center(
+                      child: Text("No Pending Order"),
+                    ),
                   );
                 }
 
@@ -446,9 +451,8 @@ class _SellerHomePageState extends State<SellerHomePage> {
                               context: context,
                               order: order,
                               customer: customer,
-                              isAccepted: order.status != 'order confirm'
-                                  ? true
-                                  : false,
+                              isAccepted:
+                                  order.status == 'In Progress' ? true : false,
                             );
                           }
                         },

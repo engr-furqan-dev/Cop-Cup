@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
@@ -27,6 +28,7 @@ class _UserHomePageState extends State<UserHomePage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
       getEvents();
+      getFavouriteEvents();
     });
 
     super.initState();
@@ -42,6 +44,11 @@ class _UserHomePageState extends State<UserHomePage> {
     final provider = Provider.of<EventController>(context, listen: false);
     await provider.getEventList();
     print(provider.eventList);
+  }
+
+  getFavouriteEvents() async {
+    final provider = Provider.of<FavouriteController>(context, listen: false);
+    await provider.getFavoritesList();
   }
 
   @override

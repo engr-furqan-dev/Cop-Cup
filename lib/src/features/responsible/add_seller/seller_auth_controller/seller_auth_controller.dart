@@ -1,10 +1,41 @@
+import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_repository/seller_auth_repository.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class SellerAuthController extends ChangeNotifier {
+  final ApiHelper _apiHelper = ApiHelper();
   final SellerAuthRepository sellerAuthRepository = SellerAuthRepository();
+  bool _isSellerLoading = false;
+  bool get isSelerLoading => _isSellerLoading;
+  //! Get All Sellers
+  List<UserProfessionalModel> _allSellerList = [];
+  List<UserProfessionalModel> get allSellerList => _allSellerList;
+
+  Future<void> getSellerList() async {
+    _isSellerLoading = true;
+    notifyListeners();
+    try {
+      _allSellerList = await sellerAuthRepository.getAllSeller();
+    } catch (error) {
+      print("Error fetching sellers: $error");
+      _allSellerList = [];
+    } finally {
+      _isSellerLoading = false;
+      notifyListeners();
+    }
+
+    print(_allSellerList);
+  }
+
   Future<void> registerSellerAccount({
     required String name,
     required String surname,
@@ -62,4 +93,91 @@ class SellerAuthController extends ChangeNotifier {
     }
   }
 
+  bool _isResponisbleLoading = false;
+  bool get isResponisbleLoading => _isResponisbleLoading;
+  //! Get All Responsible
+  List<UserProfessionalModel> _allResponisbleList = [];
+  List<UserProfessionalModel> get allResponisbleList => _allResponisbleList;
+
+  Future<void> getResponsiblesList() async {
+    _isResponisbleLoading = true;
+    notifyListeners();
+    _allResponisbleList = await sellerAuthRepository.getAllProfessionals();
+    _isResponisbleLoading = false;
+    notifyListeners();
+    print(_allResponisbleList);
+  }
+
+  // Future<void> updateSellerProfileControllerData(
+  //     {required BuildContext context,
+  //     required File profileimage,
+  //     required String name,
+  //     required String email,
+  //     required String password,
+  //     required int id}) async {
+  //   context.loaderOverlay.show();
+
+  //   final bool result = await sellerAuthRepository
+  //       .updateSellerProfileRepoData(
+  //         name: name,
+  //         profileImage: profileimage,
+  //         id: id,
+  //         email: email,
+  //         password: password,
+  //       )
+  //       .whenComplete(getUsersData);
+  //   if (result) {
+  //     context.loaderOverlay.hide();
+  //     showSnackbar(message: "user updated successfully");
+  //     notifyListeners();
+  //   } else {
+  //     context.loaderOverlay.hide();
+  //     showSnackbar(message: "somthing went wrong", isError: true);
+  //   }
+  // }
+
+  // UserProfessionalModel? _user;
+  // UserProfessionalModel? get user => _user;
+
+  // bool _isSellerUpdateLoading = false;
+  // bool get isSellerUpdateLoading => _isSellerUpdateLoading;
+  // Future<void> getUsersData() async {
+  //   _isSellerUpdateLoading = true;
+  //   notifyListeners();
+  //   log('fetching seller');
+  //   _user = await getUser();
+  //   if (_user != null) {
+  //     log('data fetched');
+  //   }
+  //   _isSellerUpdateLoading = false;
+  //   notifyListeners();
+  //   print(user);
+  // }
+
+  // Future<UserProfessionalModel?> getUser() async {
+  //   try {
+  //     final token = StaticData.accessToken;
+  //     if (token == null || token.isEmpty) {
+  //       throw Exception('Authorization token is missing or expired');
+  //     }
+
+  //     final response = await _apiHelper.getRequest(
+  //       endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
+  //       authToken: token,
+  //     );
+
+  //     if (response.statusCode == 200) {
+  //       final responseBody = jsonDecode(response.body);
+  //       _user = UserProfessionalModel.fromJson(responseBody['user']);
+
+  //       return _user;
+  //     } else {
+  //       log('Failed to get user: ${response.statusCode}');
+  //       return null;
+  //     }
+  //   } catch (e) {
+  //     log('Error fetching user list: $e');
+  //     return null;
+  //   }
+  // }
 }

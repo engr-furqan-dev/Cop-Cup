@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/repository/order_repository.dart';
-import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class SellerOrderProvider with ChangeNotifier {
@@ -25,21 +23,16 @@ class SellerOrderProvider with ChangeNotifier {
   Future<void> getAllOrders({
     required BuildContext context,
   }) async {
-    try {
-      _isAllOrdersLoading = true;
-      notifyListeners();
-      final result = await _orderRepository.getAllOrders();
-      print("order is $_allOrders");
-      if (result != []) {
-        _allOrders = result;
-      }
-    } catch (e) {
-      showSnackbar(message: e.toString(), isError: true);
-      print('Error in Fetching Cart Data: $e');
-    } finally {
-      _isAllOrdersLoading = false;
-      notifyListeners();
-    }
+    _isAllOrdersLoading = true;
+    notifyListeners();
+    final result = await _orderRepository.getAllOrders();
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (allOrdersList) => _allOrders = allOrdersList,
+    );
+
+    _isAllOrdersLoading = false;
+    notifyListeners();
   }
 
   //! Confirm Order
@@ -48,23 +41,22 @@ class SellerOrderProvider with ChangeNotifier {
     required int orderId,
     required String token,
   }) async {
-    try {
-      context.loaderOverlay.show();
-      notifyListeners();
-      final result =
-          await _orderRepository.confirmOrder(orderId: orderId, token: token);
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result =
+        await _orderRepository.confirmOrder(orderId: orderId, token: token);
 
-      if (result) {
-        showSnackbar(message: "order confirmed");
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        getAllOrders(context: context);
+        showSnackbar(message: success);
         Navigator.pop(context);
-      }
-    } catch (e) {
-      showSnackbar(message: e.toString(), isError: true);
-      print('Error in Confirm Order: $e');
-    } finally {
-      context.loaderOverlay.hide();
-      notifyListeners();
-    }
+      },
+    );
+
+    context.loaderOverlay.hide();
+    notifyListeners();
   }
 
   //! Decline Order
@@ -72,22 +64,21 @@ class SellerOrderProvider with ChangeNotifier {
     required BuildContext context,
     required int orderId,
   }) async {
-    try {
-      context.loaderOverlay.show();
-      notifyListeners();
-      final result = await _orderRepository.declineOrder(orderId: orderId);
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result = await _orderRepository.declineOrder(orderId: orderId);
 
-      if (result) {
-        showSnackbar(message: "Order Declined");
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        getAllOrders(context: context);
+        showSnackbar(message: success);
         Navigator.pop(context);
-      }
-    } catch (e) {
-      showSnackbar(message: e.toString(), isError: true);
-      print('Error in Confirm Order: $e');
-    } finally {
-      context.loaderOverlay.hide();
-      notifyListeners();
-    }
+      },
+    );
+
+    context.loaderOverlay.hide();
+    notifyListeners();
   }
 
   //! Order Ready
@@ -95,22 +86,20 @@ class SellerOrderProvider with ChangeNotifier {
     required BuildContext context,
     required int orderId,
   }) async {
-    try {
-      context.loaderOverlay.show();
-      notifyListeners();
-      final result = await _orderRepository.orderReady(orderId: orderId);
-
-      if (result) {
-        showSnackbar(message: "Order Ready");
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result = await _orderRepository.orderReady(orderId: orderId);
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        getAllOrders(context: context);
+        showSnackbar(message: success);
         Navigator.pop(context);
-      }
-    } catch (e) {
-      showSnackbar(message: e.toString(), isError: true);
-      print('Error in Order Ready: $e');
-    } finally {
-      context.loaderOverlay.hide();
-      notifyListeners();
-    }
+      },
+    );
+
+    context.loaderOverlay.hide();
+    notifyListeners();
   }
 
   //! Order Ready
@@ -119,37 +108,78 @@ class SellerOrderProvider with ChangeNotifier {
     required int orderLimit,
     required int eventId,
   }) async {
-    try {
-      context.loaderOverlay.show();
-      notifyListeners();
-      final result = await _orderRepository.orderLimit(
-          eventId: eventId, orderLimit: orderLimit);
-      print("result is $result");
-      if (result) {
-        showSnackbar(message: "Order Limit set successfully");
-        context.pop();
-      } else {}
-    } catch (e) {
-      showSnackbar(message: e.toString(), isError: true);
-      print('Error in Order Ready: $e');
-    } finally {
-      context.loaderOverlay.hide();
-      notifyListeners();
-    }
-  }
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result = await _orderRepository.orderLimit(
+        eventId: eventId, orderLimit: orderLimit);
 
-  //!
-  bool _acceptOrder = false;
-  bool get acceptOrder => _acceptOrder;
-  void acceptOrdertrue(boolValue) {
-    _acceptOrder = boolValue;
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        showSnackbar(message: success);
+        Navigator.pop(context);
+      },
+    );
+
+    context.loaderOverlay.hide();
     notifyListeners();
   }
 
-  bool _finishOrder = false;
-  bool get finishOrder => _finishOrder;
-  void finishOrderTrue(boolValue) {
-    _finishOrder = boolValue;
+  //! Target Order
+  Future<void> targetOrder({
+    required BuildContext context,
+    required int orderId,
+  }) async {
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result = await _orderRepository.targetOrder(orderId: orderId);
+
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        showSnackbar(message: success.toString());
+        Navigator.pop(context);
+      },
+    );
+
+    context.loaderOverlay.hide();
     notifyListeners();
   }
+
+  //! Cancel Order
+  Future<void> cancelOrder({
+    required BuildContext context,
+    required int orderId,
+  }) async {
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result = await _orderRepository.cancelOrder(orderId: orderId);
+    print("result is $result");
+
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        showSnackbar(message: success);
+        Navigator.pop(context);
+      },
+    );
+
+    context.loaderOverlay.hide();
+    notifyListeners();
+  }
+
+  // //!
+  // bool _acceptOrder = false;
+  // bool get acceptOrder => _acceptOrder;
+  // void acceptOrdertrue(boolValue) {
+  //   _acceptOrder = boolValue;
+  //   notifyListeners();
+  // }
+
+  // bool _finishOrder = false;
+  // bool get finishOrder => _finishOrder;
+  // void finishOrderTrue(boolValue) {
+  //   _finishOrder = boolValue;
+  //   notifyListeners();
+  // }
 }

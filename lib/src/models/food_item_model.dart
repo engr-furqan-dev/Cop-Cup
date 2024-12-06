@@ -1,3 +1,5 @@
+import 'package:flutter_application_copcup/src/models/event_model.dart';
+
 class FoodItemModel {
   final int? id;
   final String? name;
@@ -11,12 +13,13 @@ class FoodItemModel {
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final int isAlcoholic;
+  final EventModel? event;
 
   FoodItemModel({
     this.id,
     this.createdAt,
     this.updatedAt,
-
+    this.event,
     required this.name,
     required this.image,
     required this.foodCategoryId,
@@ -51,7 +54,9 @@ class FoodItemModel {
           ? DateTime.tryParse(json['updated_at'] as String)
           : null,
       isAlcoholic: json['is_alcoholic'] as int? ?? 0,
-
+      event: json['event'] != null
+          ? EventModel.fromJson(json['event'] as Map<String, dynamic>)
+          : null,
     );
   }
 
@@ -71,5 +76,4 @@ class FoodItemModel {
       'is_alcoholic': isAlcoholic,
     };
   }
-
 }

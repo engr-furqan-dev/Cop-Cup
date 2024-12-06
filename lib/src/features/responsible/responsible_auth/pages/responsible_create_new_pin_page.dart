@@ -9,7 +9,6 @@ import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.da
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
@@ -31,20 +30,6 @@ class _ResponsibleCreateNewPinPageState
   String otp = "";
   final ResponsibleAuthController responsibleAuthController =
       ResponsibleAuthController();
-  @override
-  void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      getUsers();
-    });
-
-    super.initState();
-  }
-
-  getUsers() async {
-    final provider = Provider.of<UserDataProvider>(context, listen: false);
-    await provider.getUsersData();
-    print(provider.user);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -95,13 +80,14 @@ class _ResponsibleCreateNewPinPageState
               SizedBox(
                 height: 130,
               ),
-              Consumer<UserDataProvider>(builder: (context, provider, child) {
+              Consumer<UserDataProvider>(
+                  builder: (context, userdataProvider, child) {
                 return CustomButton(
                   text: 'Continue',
                   onPressed: () {
                     if (otp.length == 4) {
                       responsibleAuthController.verifyOtp(
-                          email: provider.user!.email,
+                          email: userdataProvider.user!.email,
                           onSuccess: (message) {
                             log("Sucess$message");
                             context.pushNamed(AppRoute.responsiblesignInPage);

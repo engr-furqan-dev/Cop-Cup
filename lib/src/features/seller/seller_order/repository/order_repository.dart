@@ -5,19 +5,17 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
+import 'package:fpdart/fpdart.dart';
 
 class OrderRepository {
   ApiHelper _apiHelper = ApiHelper();
 
-  Future<List<OrderModel>> getAllOrders() async {
+  Future<Either<String, List<OrderModel>>> getAllOrders() async {
     print("token is ${StaticData.accessToken}");
     try {
       final response = await _apiHelper.getRequest(
         endpoint: ApiEndpoints.allOrders,
-
-        // authToken: StaticData.accessToken,
-        authToken:
-            "3|26ycKYeHDksdQT5D1xAzhIbHJufJWrGZcmR7JSiq48b2095a", //! A dummy toker, make sure to remove it
+        authToken: StaticData.accessToken,
       );
 
       if (response.statusCode == 200) {
@@ -25,19 +23,19 @@ class OrderRepository {
 
         final data = responseBody['data'] as List;
 
-        return data.map((e) => OrderModel.fromJson(e)).toList();
+        return Right(data.map((e) => OrderModel.fromJson(e)).toList());
       } else {
-        print("repository response is ${response.body}");
-        return [];
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
       }
     } catch (e) {
       log('Error fetching Orders: $e');
-      return [];
+      return Left('Error fetching Orders: $e');
     }
   }
 
   //! Confrim Order
-  Future<bool> confirmOrder({
+  Future<Either<String, String>> confirmOrder({
     required int orderId,
     required String token,
   }) async {
@@ -47,9 +45,7 @@ class OrderRepository {
         'token': token,
       };
       final response = await _apiHelper.postRequest(
-        // authToken: StaticData.accessToken,
-        authToken:
-            "3|26ycKYeHDksdQT5D1xAzhIbHJufJWrGZcmR7JSiq48b2095a", //! A dummy toker, make sure to remove it
+        authToken: StaticData.accessToken,
         data: data,
         endpoint: "${ApiEndpoints.confirmOrder}",
       );
@@ -58,19 +54,19 @@ class OrderRepository {
         final responseBody = jsonDecode(response.body);
         final message = responseBody['message'];
         print(response);
-        return true;
+        return Right(message);
       } else {
-        print(response.statusCode);
-        return false;
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
       }
     } catch (e) {
       log('Error Confirm Order: $e');
-      return false;
+      return Left('Error Confirm Order: $e');
     }
   }
 
   //! Decline Order
-  Future<bool> declineOrder({
+  Future<Either<String, String>> declineOrder({
     required int orderId,
   }) async {
     try {
@@ -78,9 +74,7 @@ class OrderRepository {
         'order_id': orderId,
       };
       final response = await _apiHelper.postRequest(
-        // authToken: StaticData.accessToken,
-        authToken:
-            "3|26ycKYeHDksdQT5D1xAzhIbHJufJWrGZcmR7JSiq48b2095a", //! A dummy toker, make sure to remove it
+        authToken: StaticData.accessToken,
         data: data,
         endpoint: "${ApiEndpoints.declineOrder}",
       );
@@ -89,26 +83,24 @@ class OrderRepository {
         final responseBody = jsonDecode(response.body);
         final message = responseBody['message'];
         print(response);
-        return true;
+        return Right(message);
       } else {
-        print(response.statusCode);
-        return false;
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
       }
     } catch (e) {
       log('Error Decline Order: $e');
-      return false;
+      return Left('Error Decline Order: $e');
     }
   }
 
   //! Order Ready
-  Future<bool> orderReady({
+  Future<Either<String, String>> orderReady({
     required int orderId,
   }) async {
     try {
       final response = await _apiHelper.postRequest(
-        // authToken: StaticData.accessToken,
-        authToken:
-            "3|26ycKYeHDksdQT5D1xAzhIbHJufJWrGZcmR7JSiq48b2095a", //! A dummy toker, make sure to remove it
+        authToken: StaticData.accessToken,
         // data: data,
         endpoint: "${ApiEndpoints.orderReady}/${orderId}",
       );
@@ -116,29 +108,30 @@ class OrderRepository {
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
         final message = responseBody['message'];
-        print(response);
-        return true;
+
+        return Right(message);
       } else {
-        print(response.statusCode);
-        return false;
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
       }
     } catch (e) {
       log('Error Ready Order: $e');
-      return false;
+      return Left('Error Ready Order: $e');
     }
   }
 
   //! Order Limit
-  Future<bool> orderLimit({
+  Future<Either<String, String>> orderLimit({
     required int orderLimit,
     required int eventId,
   }) async {
     try {
+      final data = {
+        'order_limit': orderLimit,
+      };
       final response = await _apiHelper.postRequest(
-        // authToken: StaticData.accessToken,
-        authToken:
-            "3|26ycKYeHDksdQT5D1xAzhIbHJufJWrGZcmR7JSiq48b2095a", //! A dummy toker, make sure to remove it
-        // data: data,
+        authToken: StaticData.accessToken,
+        data: data,
         endpoint: "${ApiEndpoints.orderLimit}/${eventId}",
       );
 
@@ -146,14 +139,66 @@ class OrderRepository {
         final responseBody = jsonDecode(response.body);
         final message = responseBody['message'];
         print(response);
-        return true;
+        return Right(message);
       } else {
-        print(response.statusCode);
-        return false;
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
       }
     } catch (e) {
       log('Error Order Limit: $e');
-      return false;
+      return Left('Error Order Limit: $e');
+    }
+  }
+
+  //! Target Order
+  Future<Either<String, List<OrderModel>>> targetOrder({
+    required int orderId,
+  }) async {
+    try {
+      final response = await _apiHelper.postRequest(
+        authToken: StaticData.accessToken,
+        // data: data,
+        endpoint: "${ApiEndpoints.targetOrder}/${orderId}",
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final data = responseBody['order'] as List;
+        print(response);
+        return Right(data.map((e) => OrderModel.fromJson(e)).toList());
+      } else {
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
+      }
+    } catch (e) {
+      log('Error Target Order: $e');
+      return Left('Error Target Order: $e');
+    }
+  }
+
+//! Cancel Order
+  Future<Either<String, String>> cancelOrder({
+    required int orderId,
+  }) async {
+    try {
+      final response = await _apiHelper.postRequest(
+        authToken: StaticData.accessToken,
+        // data: data,
+        endpoint: "${ApiEndpoints.targetOrder}/${orderId}/cancel",
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final message = responseBody['message'];
+        print(response);
+        return Right(message);
+      } else {
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
+      }
+    } catch (e) {
+      log('Error Target Order: $e');
+      return Left('Error Target Order: $e');
     }
   }
 

@@ -5,7 +5,6 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
-import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
@@ -177,109 +176,117 @@ class ResponsibleSignUpPage extends StatelessWidget {
                       kbisnumber: kbIs.text,
                       onSuccess: (message) async {
                         showSnackbar(message: 'Sucess$message');
-                        context.pushNamed(
-                          AppRoute.responsibleOtpCreateNewPin,
+                        showGeneralDialog(
+                          context: context,
+                          barrierDismissible: true,
+                          barrierLabel: MaterialLocalizations.of(context)
+                              .modalBarrierDismissLabel,
+                          barrierColor: Colors.black45,
+                          transitionDuration: const Duration(milliseconds: 200),
+                          pageBuilder: (BuildContext buildContext,
+                              Animation animation,
+                              Animation secondaryAnimation) {
+                            return Center(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: Colors.white,
+                                ),
+                                width: MediaQuery.of(context).size.width * 0.7,
+                                height:
+                                    MediaQuery.of(context).size.height * 0.3,
+                                padding: EdgeInsets.all(20),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Center(
+                                      child: Text(
+                                        'Alert!',
+                                        style: textTheme(context)
+                                            .titleLarge
+                                            ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .onSurface,
+                                                fontWeight: FontWeight.w600),
+                                      ),
+                                    ),
+                                    SizedBox(height: 20),
+                                    Center(
+                                      child: Text(
+                                        'Your account is in preview, You’ll receive an email when you are eligible for this.',
+                                        style: textTheme(context)
+                                            .bodySmall
+                                            ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .onSurface,
+                                                fontWeight: FontWeight.w400),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 30),
+                                    SizedBox(
+                                      width: size.width * 0.7,
+                                      height: size.height * 0.07,
+                                      child: ElevatedButton(
+                                        onPressed: () {},
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                              colorScheme(context).secondary,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(30.0),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            SizedBox(width: 20),
+                                            Text(
+                                              'Done',
+                                              style: textTheme(context)
+                                                  .bodySmall
+                                                  ?.copyWith(
+                                                      color:
+                                                          colorScheme(context)
+                                                              .surface,
+                                                      fontWeight:
+                                                          FontWeight.w600),
+                                            ),
+                                            CircleAvatar(
+                                              radius: 15,
+                                              backgroundColor:
+                                                  colorScheme(context).surface,
+                                              child: Icon(
+                                                Icons.arrow_forward,
+                                                color: colorScheme(context)
+                                                    .secondary,
+                                                size: 15.0,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
                         );
+
+                        Future.delayed(Duration(seconds: 4), () {
+                          Navigator.of(context).pop();
+                          context.pushReplacementNamed(
+                              AppRoute.responsibleOtpCreateNewPin);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                  'Your account request has been approved'),
+                              duration: Duration(seconds: 2),
+                            ),
+                          );
+                        });
                       },
-                      //   showGeneralDialog(
-                      //       context: context,
-                      //       barrierDismissible: true,
-                      //       barrierLabel: MaterialLocalizations.of(context)
-                      //           .modalBarrierDismissLabel,
-                      //       barrierColor: Colors.black45,
-                      //       transitionDuration:
-                      //           const Duration(milliseconds: 200),
-                      //       pageBuilder: (BuildContext buildContext,
-                      //           Animation animation,
-                      //           Animation secondaryAnimation) {
-                      //         return Center(
-                      //           child: Container(
-                      //             decoration: BoxDecoration(
-                      //               borderRadius: BorderRadius.circular(12),
-                      //               color: Colors.white,
-                      //             ),
-                      //             width:
-                      //                 MediaQuery.of(context).size.width * 0.7,
-                      //             height:
-                      //                 MediaQuery.of(context).size.height * 0.3,
-                      //             padding: EdgeInsets.all(20),
-                      //             child: Column(children: [
-                      //               Center(
-                      //                 child: Text('Alert!',
-                      //                     style: textTheme(context)
-                      //                         .titleLarge
-                      //                         ?.copyWith(
-                      //                             color: colorScheme(context)
-                      //                                 .onSurface,
-                      //                             fontWeight: FontWeight.w600)),
-                      //               ),
-                      //               SizedBox(
-                      //                 height: 20,
-                      //               ),
-                      //               Center(
-                      //                 child: Text(
-                      //                     'Your account is in preview, You’ll receive an email when you are eligible for this.',
-                      //                     style: textTheme(context)
-                      //                         .bodySmall
-                      //                         ?.copyWith(
-                      //                             color: colorScheme(context)
-                      //                                 .onSurface,
-                      //                             fontWeight: FontWeight.w400)),
-                      //               ),
-                      //               const SizedBox(height: 30),
-                      //               SizedBox(
-                      //                 width: size.width * 0.7,
-                      //                 height: size.height * 0.07,
-                      //                 child: ElevatedButton(
-                      //                   onPressed: () {
-                      //                     context.pushNamed(
-                      //                       AppRoute.responsibleOtpCreateNewPin,
-                      //                     );
-                      //                   },
-                      //                   style: ElevatedButton.styleFrom(
-                      //                     backgroundColor:
-                      //                         colorScheme(context).secondary,
-                      //                     shape: RoundedRectangleBorder(
-                      //                       borderRadius:
-                      //                           BorderRadius.circular(30.0),
-                      //                     ),
-                      //                   ),
-                      //                   child: Row(
-                      //                     mainAxisAlignment:
-                      //                         MainAxisAlignment.spaceBetween,
-                      //                     children: [
-                      //                       SizedBox(
-                      //                         width: 20,
-                      //                       ),
-                      //                       Text('Done',
-                      //                           style: textTheme(context)
-                      //                               .bodySmall
-                      //                               ?.copyWith(
-                      //                                   color:
-                      //                                       colorScheme(context)
-                      //                                           .surface,
-                      //                                   fontWeight:
-                      //                                       FontWeight.w600)),
-                      //                       CircleAvatar(
-                      //                         radius: 15,
-                      //                         backgroundColor:
-                      //                             colorScheme(context).surface,
-                      //                         child: Icon(
-                      //                           Icons.arrow_forward,
-                      //                           color: colorScheme(context)
-                      //                               .secondary,
-                      //                           size: 15.0,
-                      //                         ),
-                      //                       ),
-                      //                     ],
-                      //                   ),
-                      //                 ),
-                      //               ),
-                      //             ]),
-                      //           ),
-                      //         );
-                      //       });
-                      // },
                       onError: (error) {
                         showSnackbar(message: error, isError: true);
                       },

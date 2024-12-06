@@ -15,6 +15,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 
 class SellerContactUsPage extends StatelessWidget {
@@ -159,33 +160,38 @@ class SellerContactUsPage extends StatelessWidget {
                 SizedBox(
                   height: 30,
                 ),
-                CustomButton(
-                  height: 55,
-                  arrowCircleRadius: 22,
-                  text: 'Submit',
-                  onPressed: () async {
-                    if (_formkey.currentState!.validate()) {
-                      final contactUsController =
-                          context.read<ContactUsController>();
+                Consumer<ContactUsController>(
+                  builder: (context, provider, child) => CustomButton(
+                    height: 55,
+                    arrowCircleRadius: 22,
+                    text: 'Submit',
+                    onPressed: () async {
+                      if (_formkey.currentState!.validate()) {
+                        final overlay = context.loaderOverlay;
 
-                      contactUsController.contactUs(
-                        name: nameController.text,
-                        email: emailController.text,
-                        message: msgController.text,
-                        onSuccess: (message) async {
-                          showSnackbar(message: 'Sucess$message');
-                        },
-                        onError: (error) {
-                          showSnackbar(message: error, isError: true);
-                        },
-                      );
-                    }
-                  },
-                  iconColor: colorScheme(context).secondary,
-                  textColor: colorScheme(context).surface,
-                  arrowCircleColor: colorScheme(context).surface,
-                  backgroundColor: colorScheme(context).secondary,
-                  boxShadow: [BoxShadow()],
+                        overlay.show();
+
+                        provider.contactUs(
+                          name: nameController.text,
+                          email: emailController.text,
+                          message: msgController.text,
+                          onSuccess: (message) async {
+                            overlay.hide();
+                            showSnackbar(message: 'Sucess$message');
+                            context.pushNamed(AppRoute.sellerBottomBar);
+                          },
+                          onError: (error) {
+                            showSnackbar(message: error, isError: true);
+                          },
+                        );
+                      }
+                    },
+                    iconColor: colorScheme(context).secondary,
+                    textColor: colorScheme(context).surface,
+                    arrowCircleColor: colorScheme(context).surface,
+                    backgroundColor: colorScheme(context).secondary,
+                    boxShadow: [BoxShadow()],
+                  ),
                 ),
                 SizedBox(
                   height: 20,

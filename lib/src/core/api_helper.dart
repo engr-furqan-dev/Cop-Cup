@@ -137,22 +137,22 @@ class ApiHelper {
     log('Headers: $headers');
 
     try {
-      // Create a PUT request instead of POST
+      
       final request = MultipartRequest('PUT', Uri.parse(endpoint));
 
-      // Add any form data (fields)
+      
       if (data != null) {
         request.fields.addEntries(data.entries);
       }
       log('Request Fields: ${request.fields}');
 
-      // Add a single file (if provided)
+     
       if (file != null) {
         request.files.add(await MultipartFile.fromPath(key, file.path));
         log('Added single file: ${file.path}');
       }
 
-      // Add multiple files (if provided)
+     
       if (files != null) {
         for (int i = 0; i < files.length; i++) {
           final file = files[i];

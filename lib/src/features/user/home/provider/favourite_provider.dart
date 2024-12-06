@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 
 class FavoritesProvider with ChangeNotifier {
   final Set<String> _favoriteEvents = {};
@@ -17,4 +18,6 @@ class FavoritesProvider with ChangeNotifier {
   bool isFavorite(String eventTitle) {
     return _favoriteEvents.contains(eventTitle);
   }
+
+
 }

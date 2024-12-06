@@ -351,6 +351,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   return CustomButton(
                     text: 'Save Changes',
                     backgroundColor: colorScheme(context).primary,
+                    iconColor: colorScheme(context).primary,
                     onPressed: () async {
                       if (_formKey.currentState?.validate() ?? false) {
                         await userdataProvider.updateProfileControllerData(

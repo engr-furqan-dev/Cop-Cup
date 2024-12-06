@@ -21,6 +21,9 @@ class EventDetailsPage extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Event Details',
+        onLeadingPressed: () {
+          context.pop();
+        },
       ),
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,

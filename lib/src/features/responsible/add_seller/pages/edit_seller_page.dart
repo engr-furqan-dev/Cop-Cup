@@ -3,14 +3,20 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
-import 'package:flutter_application_copcup/src/common/utils/validations.dart';
+
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/constants/global_variable.dart';
@@ -23,27 +29,108 @@ class EditSellerPage extends StatefulWidget {
 }
 
 class _EditSellerPageState extends State<EditSellerPage> {
+  final name = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  final attributedEvent = TextEditingController();
+
+  final ImagePicker _picker = ImagePicker();
+  File? _selectedImage;
+  final TextEditingController _controller = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  Future<void> _cropImage(File imageFile) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imageFile.path,
+      compressFormat: ImageCompressFormat.jpg,
+      compressQuality: 100,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Theme.of(context).primaryColor,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.square,
+          lockAspectRatio: true,
+        ),
+        IOSUiSettings(
+          title: 'Crop Image',
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      setState(() {
+        _selectedImage = File(croppedFile.path);
+      });
+    }
+  }
+
+  Future<void> _showImagePickerDialog() async {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Select Image"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text("Take Photo"),
+              onTap: () async {
+                final pickedFile = await _picker.pickImage(
+                  source: ImageSource.camera,
+                );
+                if (pickedFile != null) {
+                  await _cropImage(File(pickedFile.path));
+                }
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo),
+              title: const Text("Choose from Gallery"),
+              onTap: () async {
+                final pickedFile = await _picker.pickImage(
+                  source: ImageSource.gallery,
+                );
+                if (pickedFile != null) {
+                  await _cropImage(File(pickedFile.path));
+                }
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  final AuthController authController = AuthController();
+  List<EventModel> events = [];
+  int? selectedEventId;
+  String? selectedEvent;
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEvents();
+    });
+    super.initState();
+  }
+
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    setState(() {
+      events = provider.eventList;
+      print(provider.eventList);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final name = TextEditingController();
-    final email = TextEditingController();
-    final password = TextEditingController();
-    final attributedEvent = TextEditingController();
-    final visibilityProvider =
+    final size = MediaQuery.of(context).size;
+    final _provider =
         Provider.of<PasswordVisibilityProvider>(context, listen: false);
-    final ImagePicker _picker = ImagePicker();
-    final ValueNotifier<File?> _profileImageNotifier =
-        ValueNotifier<File?>(null);
 
-    Future<void> _pickImage() async {
-      final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
-
-      if (pickedFile != null) {
-        _profileImageNotifier.value = File(pickedFile.path);
-      }
-    }
-
-    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: "Edit Seller Profile",
@@ -70,17 +157,13 @@ class _EditSellerPageState extends State<EditSellerPage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          ValueListenableBuilder<File?>(
-                            valueListenable: _profileImageNotifier,
-                            builder: (context, profileImage, child) {
-                              return CircleAvatar(
-                                radius: 50,
-                                backgroundImage: profileImage != null
-                                    ? FileImage(profileImage) as ImageProvider
-                                    : NetworkImage(
-                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s'), // Default image URL
-                              );
-                            },
+                          CircleAvatar(
+                            radius: 50,
+                            backgroundImage: _selectedImage == null
+                                ? NetworkImage(
+                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                  )
+                                : FileImage(_selectedImage!) as ImageProvider,
                           ),
                         ],
                       ),
@@ -90,7 +173,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                       right: 0,
                       child: GestureDetector(
                         onTap: () {
-                          _pickImage();
+                          _showImagePickerDialog();
                         },
                         child: Container(
                           padding: EdgeInsets.all(6),
@@ -212,49 +295,75 @@ class _EditSellerPageState extends State<EditSellerPage> {
               SizedBox(
                 height: 20,
               ),
-              CustomTextFormField(
-                hint: 'Attributed Event',
-                autoValidateMode: AutovalidateMode.onUserInteraction,
-                borderRadius: 12,
-                hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                validator: (value) =>
-                    Validation.fieldValidation(value, 'Attributed Event'),
-                controller: attributedEvent,
-                filled: true,
-                fillColor: colorScheme(context).surface,
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                height: 60,
-                focusBorderColor:
-                    colorScheme(context).onSurface.withOpacity(.10),
-                contentPadding:
-                    const EdgeInsets.symmetric(vertical: 23, horizontal: 20),
-                isDense: true,
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton(
+                    underline: SizedBox.shrink(),
+                    value: selectedEvent,
+                    hint: Text('Select Event'),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: events.map((event) {
+                      return DropdownMenuItem(
+                        value: event.eventName,
+                        child: Text(
+                          event.eventName,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedEvent = value;
+                        selectedEventId = events
+                            .firstWhere((event) => event.eventName == value)
+                            .id;
+                        print('$selectedEventId');
+                      });
+                    },
+                  ),
+                ),
               ),
               SizedBox(
                 height: 80,
               ),
-              CustomButton(
-                iconColor: colorScheme(context).secondary,
-                arrowCircleColor: colorScheme(context).surface,
-                text: 'Save Changes',
-                backgroundColor: colorScheme(context).secondary,
-                onPressed: () {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    context.pushNamed(AppRoute.responsibleBottomBar);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                          "Edit Seller Details succesfully",
-                          style: textTheme(context)
-                              .bodyLarge
-                              ?.copyWith(color: colorScheme(context).surface),
-                        ),
-                        backgroundColor: colorScheme(context).secondary,
-                      ),
-                    );
-                  }
-                },
-              ),
+              Consumer<SellerAuthController>(
+                  builder: (context, sellerauthcontroller, child) {
+                return CustomButton(
+                  iconColor: colorScheme(context).secondary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  text: 'Save Changes',
+                  backgroundColor: colorScheme(context).secondary,
+                  onPressed: () async {
+                    if (_formKey.currentState?.validate() ?? false) {
+                      // await sellerauthcontroller
+                      //     .updateSellerProfileControllerData(
+                      //   context: context,
+                      //   profileimage: _selectedImage!,
+                      //   name: name.text,
+                      //   email: email.text,
+                      //   password: _provider.password.text,
+                      //   id: sellerauthcontroller.user!.id,
+                      // );
+
+                      context.pushNamed(AppRoute.responsibleBottomBar);
+                    }
+                  },
+                );
+              }),
             ]),
           )),
     );
