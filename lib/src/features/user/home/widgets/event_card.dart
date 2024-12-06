@@ -35,21 +35,26 @@ class EventCard extends StatelessWidget {
             child: CircleAvatar(
               radius: 25,
               backgroundColor: colorScheme(context).surface.withOpacity(0.2),
-              child: GestureDetector(
-                onTap: () {
+              child: IconButton(
+                onPressed: () {
+                  if (favoritesController.isFavoritesLoading) return;
                   if (isFavorite) {
                     favoritesController.removeFavorite(
-                        context: context, eventId: event.id.toString());
+                        context: context, id: event.id.toString());
+                    favoritesController.isFavorite(event.id.toString());
                   } else {
                     favoritesController.addFavorite(
-                        context: context, eventId: event.id.toString());
+                        context: context, id: event.id.toString());
                   }
                 },
-                child: Icon(
-                  isFavorite ? Icons.favorite : Icons.favorite_outline,
-                  size: 23,
-                  color: Colors.white,
-                ),
+                icon: favoritesController.isFavoritesLoading
+                    ? CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2)
+                    : Icon(
+                        isFavorite ? Icons.favorite : Icons.favorite_outline,
+                        size: 23,
+                        color: Colors.white,
+                      ),
               ),
             ),
           ),

@@ -1,10 +1,15 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 class ResponsibleProfilePage extends StatefulWidget {
   const ResponsibleProfilePage({super.key});
@@ -14,11 +19,37 @@ class ResponsibleProfilePage extends StatefulWidget {
 }
 
 class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
+  // @override
+  // void initState() {
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     getUser();
+  //   });
+
+  //   super.initState();
+  // }
+
+  // getUser() async {
+  //   final provider = Provider.of<UserDataProvider>(context, listen: false);
+  //   await provider.getUsersData();
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
-        child: Stack(
+        child:
+            // Consumer<UserDataProvider>(builder: (context, provider, child) {
+            //   log(provider.user.toString());
+            //   log('${StaticData.userId}');
+
+            //   final user = provider.user;
+            //   log(user.toString());
+            //   log(user?.image.toString() ?? '');
+            //   if (user == null) {
+            //     return Center(child: CircularProgressIndicator());
+            //   }
+            //   return
+            Stack(
           children: [
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,6 +81,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             child: CircleAvatar(
                               radius: 42,
                               backgroundImage: NetworkImage(
+                                // user.image ??
                                 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
                               ),
                             ),
@@ -87,14 +119,16 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'CopCup',
+                        // user.image ?? '',
+                        'Cop Cup',
                         style: textTheme(context).headlineMedium?.copyWith(
                             color: colorScheme(context).onSurface,
                             fontSize: 24,
                             fontWeight: FontWeight.w600),
                       ),
                       Text(
-                        'copcupmanager@gmail.ac.in',
+                        'Copcup@123gmail.com',
+                        // user.email ?? '',
                         style: textTheme(context).labelMedium?.copyWith(
                             color: colorScheme(context).onSurface,
                             fontWeight: FontWeight.w500),
@@ -233,6 +267,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
             ),
           ],
         ),
+        // }),
       ),
     );
   }

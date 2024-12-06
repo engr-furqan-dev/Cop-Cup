@@ -1,15 +1,14 @@
 import 'dart:convert';
 import 'dart:developer';
-
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 
 class FavouritesRepository {
   ApiHelper _apiHelper = ApiHelper();
 
-  // Fetch all favorites for a user
-  Future<List<String>> getAllFavorites() async {
+  Future<List<EventModel>> getAllFavorites() async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
@@ -17,16 +16,18 @@ class FavouritesRepository {
       }
 
       final response = await _apiHelper.getRequest(
-        endpoint: ApiEndpoints.getAllFavorites,
+        endpoint: "${ApiEndpoints.user}${ApiEndpoints.favourite}",
         authToken: token,
       );
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
         final List data = responseBody['data'];
-
-        return data.map((e) => e['event_id'].toString()).toList();
+        log('fave event =${data}');
+        return data.map((e) => EventModel.fromJson(e)).toList();
       } else {
+        log("${ApiEndpoints.user}");
+        log("${ApiEndpoints.user}${ApiEndpoints.favourite}");
         log('Failed to get favorites: ${response.statusCode}');
         return [];
       }
@@ -36,19 +37,17 @@ class FavouritesRepository {
     }
   }
 
-  // Add event to favorites
-  Future<bool> addFavorite({required String eventId}) async {
+  Future<bool> addFavorite({required String id}) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
+      log("Adding favorite to endpoint: ${ApiEndpoints.events}/$id");
 
-      final data = {'event_id': eventId};
       final response = await _apiHelper.postRequest(
         authToken: token,
-        data: data,
-        endpoint: ApiEndpoints.addtoFavourite,
+        endpoint: "${ApiEndpoints.events}$id${ApiEndpoints.favorite}",
       );
 
       if (response.statusCode == 200) {
@@ -63,17 +62,16 @@ class FavouritesRepository {
     }
   }
 
-  Future<bool> removeFavorite({required String eventId}) async {
+  Future<bool> removeFavorite({required String id}) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
 
-      final data = {'event_id': eventId};
       final response = await _apiHelper.deleteRequest(
         authToken: token,
-        endpoint: ApiEndpoints.removeFromFavourite,
+        endpoint: "${ApiEndpoints.events}$id${ApiEndpoints.favorite}",
       );
 
       if (response.statusCode == 200) {

@@ -2,6 +2,7 @@ class ApiEndpoints {
   static const String baseUrl = 'https://copcup.nextwys.com/api';
 
   static const String baseImageUrl = 'https://copcup.nextwys.com/public/';
+  static const int id = 1;
 
   /// ############################# [Auth] #############################
   static const String sendOtp = '$baseUrl/send-otp';
@@ -38,9 +39,11 @@ class ApiEndpoints {
   static const String addEvent = '$baseUrl/createEvent';
   static const String updateEvent = '$baseUrl/updateEvent';
   static const String deleteEvent = '$baseUrl/deleteEvent';
-  static const String addtoFavourite = '$baseUrl/favorite';
-  static const String removeFromFavourite = '$baseUrl/favorite';
-  static const String getAllFavorites = '$baseUrl/user/favorites';
+  static const String events = '$baseUrl/events/';
+  static const String favorite = '/favorite';
+  static const String favourite = 'favorites';
+
+  static const String user = '$baseUrl/user/';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';

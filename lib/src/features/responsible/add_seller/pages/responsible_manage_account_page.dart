@@ -70,29 +70,28 @@ class _ResponsibleManageAccountPageState
               ),
               SizedBox(height: 10),
               Consumer<SellerAuthController>(
-                  builder: (context, provider, child) {
-                if (provider.isSelerLoading) {
-                  return Center(
-                    child: CircularProgressIndicator(),
-                  );
-                }
-                return Container(
-                  height: 200,
-                  child: ListView.builder(
-                    itemCount: provider.allSellerList.length,
-                    itemBuilder: (context, index) {
-                      print(provider.allSellerList);
+                builder: (context, provider, child) {
+                  if (provider.isSelerLoading) {
+                    return CircularProgressIndicator();
+                  } else {
+                    return Container(
+                        height: 250,
+                        child: ListView.builder(
+                          itemCount: provider.allSellerList.length,
+                          itemBuilder: (context, index) {
+                            print(provider.allSellerList);
 
-                      final seller = provider.allSellerList[index];
-                      return AccountCard(
-                        name: seller.name,
-                        role: 'Seller',
-                        selected: false,
-                      );
-                    },
-                  ),
-                );
-              }),
+                            final seller = provider.allSellerList[index];
+                            return AccountCard(
+                              name: seller.name,
+                              role: 'Seller',
+                              selected: false,
+                            );
+                          },
+                        ));
+                  }
+                },
+              ),
               SizedBox(height: 20),
               Text(
                 'Responsible Accounts',

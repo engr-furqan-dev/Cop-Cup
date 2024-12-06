@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
@@ -93,15 +94,22 @@ class SellerAuthRepository {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
-        final List data = responseBody['data'];
 
-        return data.map((e) => UserProfessionalModel.fromJson(e)).toList();
+        if (responseBody['status'] == 'success' &&
+            responseBody['data'] != null) {
+          final List data = responseBody['data'];
+
+          return data.map((e) => UserProfessionalModel.fromJson(e)).toList();
+        } else {
+          log('Error: Invalid data structure or empty data');
+          return [];
+        }
       } else {
-        log('Failed to get food categories: ${response.statusCode}');
+        log('Failed to get sellers. Status code: ${response.statusCode}');
         return [];
       }
     } catch (e) {
-      log('Error fetching food categories: $e');
+      log('Error fetching sellers: $e');
       return [];
     }
   }
@@ -124,12 +132,55 @@ class SellerAuthRepository {
 
         return data.map((e) => UserProfessionalModel.fromJson(e)).toList();
       } else {
-        log('Failed to get food categories: ${response.statusCode}');
+        log('Failed to get responsible: ${response.statusCode}');
         return [];
       }
     } catch (e) {
-      log('Error fetching food categories: $e');
+      log('Error fetching responsible: $e');
       return [];
     }
   }
+
+  // Future<bool> updateSellerProfileRepoData({
+  //   required File profileImage,
+  //   required int id,
+  //   required String name,
+  //   required String email,
+  //   required String password,
+  // }) async {
+  //   try {
+  //     final token = StaticData.accessToken;
+  //     if (token == null || token.isEmpty) {
+  //       throw Exception('Authorization token is missing or expired');
+  //     }
+
+  //     final data = {
+  //       'name': name,
+  //       'email': email,
+  //       'password': password,
+  //     };
+
+  //     final response = await _apiHelper.postFileRequest(
+  //       authToken: token,
+  //       data: data,
+  //       endpoint: "${ApiEndpoints.updateProfile}/$id",
+  //       file: profileImage,
+  //       key: 'image',
+  //     );
+
+  //     final responseBody = await response.stream.bytesToString();
+  //     log('Response Status Code: ${response.statusCode}');
+  //     log('Response Body: $responseBody');
+
+  //     if (response.statusCode == 200) {
+  //       return true;
+  //     } else {
+  //       log('Failed to update profile. Status Code: ${response.statusCode}');
+  //       return false;
+  //     }
+  //   } catch (e) {
+  //     log('Error updating profile: $e');
+  //     return false;
+  //   }
+  // }
 }

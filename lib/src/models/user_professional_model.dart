@@ -4,7 +4,7 @@ import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 
 class UserProfessionalModel {
   final int id;
-  final String? eventId;
+  final int? eventId;
   final String name;
   final String surName;
   final String email;
@@ -46,7 +46,7 @@ class UserProfessionalModel {
         ? list.map((abc) => Professional.fromJson(abc)).toList()
         : [];
     String image = json['image'] ??
-        'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg';
+        'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500';
     if (!image.contains('http')) {
       image = ApiEndpoints.baseImageUrl + image;
     }
@@ -59,17 +59,17 @@ class UserProfessionalModel {
       surName: json['sur_name'],
       email: json['email'],
       emailVerifiedAt: json['email_verified_at'],
-      contactNumber: json['contact_number'],
+      contactNumber: json['contact_number'] ?? '',
       image: image,
       pin: json['pin'] ?? '',
       pinExpiresAt: json['pin_expires_at'] ?? '',
       stripeAccountId: json['stripe_account_id'],
-      walletBalance: json['wallet_balance'],
+      walletBalance: json['wallet_balance'] ?? '',
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
-      roles: (json['roles'] as List)
+      roles: List<Role>.from((json['roles'] ?? [])
           .map((roleJson) => Role.fromJson(roleJson))
-          .toList(),
+          .toList()),
       professional: professional,
     );
   }

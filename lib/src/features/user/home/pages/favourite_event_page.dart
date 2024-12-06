@@ -1,12 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
+
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class FavoritesEventsPage extends StatelessWidget {
+class FavoritesEventsPage extends StatefulWidget {
+  const FavoritesEventsPage({super.key});
+
+  @override
+  State<FavoritesEventsPage> createState() => _FavoritesEventsPageState();
+}
+
+class _FavoritesEventsPageState extends State<FavoritesEventsPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getFavouriteEvents();
+    });
+  }
+
+  getFavouriteEvents() async {
+    final provider = Provider.of<FavouriteController>(context, listen: false);
+    await provider.getFavoritesList();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,20 +52,33 @@ class FavoritesEventsPage extends StatelessWidget {
                   fontWeight: FontWeight.w500),
             ),
             const SizedBox(height: 25),
-            Expanded(
-              child: GridView.builder(
+            Expanded(child: Consumer<FavouriteController>(
+                builder: (context, provider, child) {
+              if (provider.isFavoritesLoading) {
+                return Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+
+              return GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
                   childAspectRatio: 0.8,
                 ),
-                itemCount: events.length,
+                itemCount: provider.favoriteEvents.length,
                 itemBuilder: (context, index) {
-                  return EventCard(event: events[index]);
+                  final favevents = provider.favoriteEvents[index];
+                  if (provider.favoriteEvents.isEmpty) {
+                    return Center(
+                      child: Text("No fav events Found"),
+                    );
+                  }
+                  return EventCards(event: favevents);
                 },
-              ),
-            ),
+              );
+            })),
           ],
         ),
       ),
@@ -50,15 +86,15 @@ class FavoritesEventsPage extends StatelessWidget {
   }
 }
 
-class EventCard extends StatelessWidget {
-  final Event event;
+class EventCards extends StatelessWidget {
+  final EventModel event;
 
-  const EventCard({Key? key, required this.event}) : super(key: key);
+  const EventCards({Key? key, required this.event}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final favoritesProvider = Provider.of<FavoritesProvider>(context);
-    final isFavorite = favoritesProvider.isFavorite(event.title);
+    final favoritesController = Provider.of<FavouriteController>(context);
+    final isFavorite = favoritesController.isFavorite(event.id.toString());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -67,7 +103,9 @@ class EventCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(12),
               child: Image.network(
-                event.imageUrl,
+                event.image.startsWith('http')
+                    ? event.image
+                    : "${ApiEndpoints.baseImageUrl}${event.image}",
                 height: 120,
                 width: double.infinity,
                 fit: BoxFit.cover,
@@ -79,11 +117,12 @@ class EventCard extends StatelessWidget {
               child: CircleAvatar(
                 radius: 18,
                 backgroundColor: colorScheme(context).surface,
-                child: GestureDetector(
-                  onTap: () {
-                    favoritesProvider.toggleFavorite(event.title);
+                child: IconButton(
+                  onPressed: () {
+                    favoritesController.removeFavorite(
+                        context: context, id: event.id.toString());
                   },
-                  child: Icon(
+                  icon: Icon(
                     isFavorite ? Icons.favorite : Icons.favorite_outline,
                     size: 19,
                     color: Colors.red,
@@ -95,7 +134,7 @@ class EventCard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          event.title,
+          event.eventName,
           style: textTheme(context).titleSmall?.copyWith(
               color: colorScheme(context).primary, fontWeight: FontWeight.w500),
           textAlign: TextAlign.center,
@@ -112,50 +151,3 @@ class EventCard extends StatelessWidget {
     );
   }
 }
-
-class Event {
-  final String title;
-  final String description;
-  final String imageUrl;
-
-  Event(
-      {required this.title, required this.description, required this.imageUrl});
-}
-
-final List<Event> events = [
-  Event(
-    title: "Culture Fusion Fest",
-    description: "Lorem ipsum dolor sit amet, consectetur.",
-    imageUrl:
-        "https://www.bpmcdn.com/f/files/surrey/burns/july-2024/surrey-fusion-festival/20240720-surrey-fusion-festival-ab-0065.jpg;w=960;h=640;bgcolor=000000",
-  ),
-  Event(
-    title: "GreenTech Expo",
-    description: "Lorem ipsum dolor sit amet, consectetur.",
-    imageUrl:
-        "https://www.eurofresh-distribution.com/wp-content/uploads/2022/04/Greentech-179-scaled.jpg",
-  ),
-  Event(
-    title: "Visionary Ventures",
-    description: "Lorem ipsum dolor sit amet, consectetur.",
-    imageUrl:
-        "https://img.freepik.com/premium-photo/visionary-ventures-exploring-innovation_636537-99701.jpg",
-  ),
-  Event(
-    title: "Career Catalyst",
-    description: "Lorem ipsum dolor sit amet, consectetur.",
-    imageUrl: "https://i.ytimg.com/vi/UtO3T0idtRk/sddefault.jpg",
-  ),
-  Event(
-    title: "EcoFest Expo",
-    description: "Lorem ipsum dolor sit amet, consectetur.",
-    imageUrl:
-        "https://ecofest.org.nz/wp-content/uploads/2024/01/20230318_100025-1-1000x1333.jpg",
-  ),
-  Event(
-    title: "Culture Fusion Fest",
-    description: "Lorem ipsum dolor sit amet, consectetur.",
-    imageUrl:
-        "https://www.bpmcdn.com/f/files/surrey/burns/july-2024/surrey-fusion-festival/20240720-surrey-fusion-festival-ab-0065.jpg;w=960;h=640;bgcolor=000000",
-  ),
-];
