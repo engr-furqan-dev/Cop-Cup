@@ -6,7 +6,7 @@ class EventModel {
   final String eventName;
   final int? eventCategoryId;
   final String address;
-  final List<String> days;
+  final List<String>? days;
   final String description;
   final String? createdAt;
   final String? updatedAt;

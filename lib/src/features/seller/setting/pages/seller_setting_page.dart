@@ -166,6 +166,16 @@ class SellerSettingPage extends StatelessWidget {
                                 ),
                                 SettingRowWidget(
                                   ontap: () {
+                                    context.pushNamed(AppRoute.allCoupon);
+                                  },
+                                  iconImage: AppIcons.cuponIcon,
+                                  settingName: 'Coupons',
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                SettingRowWidget(
+                                  ontap: () {
                                     // context.goNamed(
                                     //     AppRoute.sellerTermAndConditionPage);
                                   },

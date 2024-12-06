@@ -27,6 +27,7 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/controller/seller_bank_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
+import 'package:flutter_application_copcup/src/features/seller/coupons/controller/coupon_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/delivery_charges/controller/delivery_charges_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
@@ -181,6 +182,9 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => SellerBankAccountController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => CouponController(),
       ),
     ],
     child: MyApp(),
