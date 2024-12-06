@@ -9,13 +9,12 @@ import 'package:loader_overlay/loader_overlay.dart';
 class CouponController with ChangeNotifier {
   final CouponsRepository _couponsRepository = CouponsRepository();
 
-  //! Get All Orders
+  //! Gel All Coupons Of Current Seller
   List<CouponModel> _couponsList = [];
   List<CouponModel> get couponsList => _couponsList;
   bool _isCouponLoading = false;
   bool get isCouponLoading => _isCouponLoading;
 
-  //! Gel All Coupons Of Current Seller
   Future<void> getAllCouponsOfSeller({
     required BuildContext context,
   }) async {
@@ -56,6 +55,27 @@ class CouponController with ChangeNotifier {
         getAllCouponsOfSeller(context: context);
         showSnackbar(message: success);
         context.pop();
+      },
+    );
+
+    context.loaderOverlay.hide();
+    notifyListeners();
+  }
+
+  //! Validate Coupon
+  Future<void> validateCoupon({
+    required BuildContext context,
+    required String couponCode,
+    required int sellerID,
+  }) async {
+    context.loaderOverlay.show();
+    notifyListeners();
+    final result = await _couponsRepository.validateCoupon(
+        sellerID: sellerID, couponCode: couponCode);
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (success) {
+        showSnackbar(message: success);
       },
     );
 

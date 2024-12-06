@@ -77,4 +77,36 @@ class CouponsRepository {
       return Left('Error Generating Coupan: $e');
     }
   }
+
+  //! Validate Coupon
+  Future<Either<String, String>> validateCoupon({
+    required int sellerID,
+    required String couponCode,
+  }) async {
+    print("token is ${StaticData.accessToken}");
+    try {
+      final data = {
+        "seller_id": sellerID,
+      };
+      final response = await _apiHelper.postRequest(
+        endpoint: "${ApiEndpoints.validateCoupon}/${couponCode}",
+        data: data,
+        authToken: StaticData.accessToken,
+      );
+
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final responseBody = jsonDecode(response.body);
+
+        final data = responseBody['message'];
+
+        return Right(data);
+      } else {
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
+      }
+    } catch (e) {
+      log('Error Generating Coupan: $e');
+      return Left('Error Generating Coupan: $e');
+    }
+  }
 }
