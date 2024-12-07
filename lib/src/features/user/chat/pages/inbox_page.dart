@@ -80,6 +80,7 @@ class _InboxPageState extends State<InboxPage> {
                 ),
                 SizedBox(height: 12),
                 ListView.builder(
+                  reverse: true,
                   shrinkWrap: true,
                   itemCount: provider.chatRooms!.data.length,
                   itemBuilder: (context, index) {
@@ -93,6 +94,7 @@ class _InboxPageState extends State<InboxPage> {
 
                     return ListTile(
                       onTap: () {
+                        provider.updateReceiver(newReceiver: receiver);
                         context.pushNamed(AppRoute.userChat, extra: chat.id);
                       },
                       contentPadding: EdgeInsets.all(0),

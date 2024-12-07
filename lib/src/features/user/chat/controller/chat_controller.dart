@@ -3,6 +3,8 @@ import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dar
 import 'package:flutter_application_copcup/src/features/user/chat/model/chat_room_model.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/model/messge_model.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/repository/chat_repository.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class ChatController with ChangeNotifier {
@@ -25,10 +27,11 @@ class ChatController with ChangeNotifier {
       members: members,
       type: type,
     );
-    result.fold(
-      (failure) => showSnackbar(message: failure, isError: true),
-      (success) => showSnackbar(message: success),
-    );
+    result.fold((failure) => showSnackbar(message: failure, isError: true),
+        (success) {
+      showSnackbar(message: success);
+      context.pushNamed(AppRoute.inbox);
+    });
     context.loaderOverlay.hide();
     notifyListeners();
   }
@@ -54,6 +57,12 @@ class ChatController with ChangeNotifier {
     notifyListeners();
   }
 
+  //! Receiver
+  ChatMemberModel? receiver;
+  void updateReceiver({required ChatMemberModel newReceiver}) {
+    receiver = newReceiver;
+  }
+
   //! Send Message
   Future<void> sendMessage({
     required BuildContext context,
@@ -66,7 +75,7 @@ class ChatController with ChangeNotifier {
         chatRoomID: chatRoomID, message: message);
     result.fold(
       (failure) => showSnackbar(message: failure, isError: true),
-      (success) => showSnackbar(message: success),
+      (success) => getAllMessages(chatRoomID: chatRoomID, context: context),
     );
 
     context.loaderOverlay.hide();
