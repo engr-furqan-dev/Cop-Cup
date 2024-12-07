@@ -83,12 +83,12 @@ class ApiEndpoints {
   static const String deliveryCharges = '$baseUrl/delivery-charges';
   static const String paymentSuccess = '$baseUrl/payment';
 
-  /// ############################# [Chat] #############################
-  static const String sendMessage = '$baseUrl/messages';
-  static const String GetMessage = '$baseUrl/messages';
-  static const String readAsMark = '$baseUrl/messages/mark-as-read';
-  static const String deleteMessage = '$baseUrl/messages/delete';
-  static const String fetchUserChats = '$baseUrl/';
+  // /// ############################# [Chat] #############################
+  // static const String sendMessage = '$baseUrl/messages';
+  // static const String GetMessage = '$baseUrl/messages';
+  // static const String readAsMark = '$baseUrl/messages/mark-as-read';
+  // static const String deleteMessage = '$baseUrl/messages/delete';
+  // static const String fetchUserChats = '$baseUrl/';
 
   /// ############################# [Order] #############################
   static const String allOrders = '$baseUrl/allOrders';
@@ -108,4 +108,13 @@ class ApiEndpoints {
   static const String createDeliveryCharges = '$baseUrl/delivery-charges';
   // static const String allcharges = '$baseUrl/delivery-charges';
   static const String deleteDeliveryCharges = '$baseUrl/delivery-charges/';
+
+  /// ############################# [Chats] #############################
+  static const String createChatRoom = '$baseUrl/createChatRoom';
+  static const String listChatRooms = '$baseUrl/listChatRooms';
+  static const String archiveChatRoom = '$baseUrl/archiveChatRoom';
+  static const String sendMessage = '$baseUrl/sendMessage';
+  static const String listMessages = '$baseUrl/listMessages';
+  static const String deleteMessage = '$baseUrl/deleteMessage';
+  static const String markAsRead = '$baseUrl/markAsRead';
 }

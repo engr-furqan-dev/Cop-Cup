@@ -40,6 +40,7 @@ import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/prov
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/radio_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
@@ -188,6 +189,9 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => DeliveryChargesController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ChatController(),
       ),
     ],
     child: MyApp(),

@@ -15,6 +15,7 @@ import 'package:flutter_application_copcup/src/features/seller/coupons/pages/sel
 import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/pages/all_delivery_charges_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/delivery_charges_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/pages/user_chat_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
@@ -936,6 +937,15 @@ class MyAppRouter {
         },
         path: '/${AppRoute.sellerResetPassword}',
       ),
+      GoRoute(
+        name: AppRoute.userChat,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: UserChatPage(chatRoomID: state.extra as int),
+        ),
+        path: '/${AppRoute.userChat}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -1088,6 +1098,7 @@ class AppRoute {
 
   static const allCoupon = 'all-coupan';
   static const createCoupon = 'create-coupan';
+  static const userChat = 'user-chat';
 
   static const createDeliveryCharges = 'createDeliveryCharges';
   static const allDeliveryCharges = 'all-Delivery-Charges';

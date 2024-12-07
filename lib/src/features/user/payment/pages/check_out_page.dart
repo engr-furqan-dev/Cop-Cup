@@ -2,8 +2,10 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/seller/coupons/controller/coupon_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/dashed_divider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
@@ -359,35 +361,33 @@ class _CheckOutPageState extends State<CheckOutPage> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      ElevatedButton(
-                        onPressed: () {
-                          if (_formKey.currentState?.validate() ?? false) {
-                            // !provider.cartItemList.first.foodItem
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  "Apply Coupon succesfully",
-                                  style: textTheme(context).bodyLarge?.copyWith(
-                                      color: colorScheme(context).surface),
-                                ),
-                                backgroundColor: colorScheme(context).primary,
-                              ),
-                            );
-                          }
-                        },
-                        child: Text(
-                          'Apply',
-                          style: textTheme(context).bodyLarge?.copyWith(
-                              color: colorScheme(context).surface,
-                              fontWeight: FontWeight.w500),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 14, horizontal: 24),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
+                      Consumer<CouponController>(
+                        builder: (context, provider, child) => ElevatedButton(
+                          onPressed: () {
+                            if (_formKey.currentState?.validate() ?? false) {
+                              final couponCode = _couponController.text.trim();
+                              // !provider.cartItemList.first.foodItem
+                              provider.validateCoupon(
+                                context: context,
+                                couponCode: couponCode,
+                                sellerID: StaticData.userId,
+                              );
+                            }
+                          },
+                          child: Text(
+                            'Apply',
+                            style: textTheme(context).bodyLarge?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w500),
                           ),
-                          backgroundColor: colorScheme(context).primary,
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 14, horizontal: 24),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            backgroundColor: colorScheme(context).primary,
+                          ),
                         ),
                       ),
                     ],

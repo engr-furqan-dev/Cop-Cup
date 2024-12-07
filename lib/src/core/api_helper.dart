@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:http/http.dart';
-import 'package:http/http.dart' as http;
 
 class ApiHelper {
   final Duration _timeoutDuration = const Duration(seconds: 30);
@@ -137,22 +136,18 @@ class ApiHelper {
     log('Headers: $headers');
 
     try {
-      
       final request = MultipartRequest('PUT', Uri.parse(endpoint));
 
-      
       if (data != null) {
         request.fields.addEntries(data.entries);
       }
       log('Request Fields: ${request.fields}');
 
-     
       if (file != null) {
         request.files.add(await MultipartFile.fromPath(key, file.path));
         log('Added single file: ${file.path}');
       }
 
-     
       if (files != null) {
         for (int i = 0; i < files.length; i++) {
           final file = files[i];
@@ -228,6 +223,7 @@ class ApiHelper {
 
   Future<Response> deleteRequest({
     required String endpoint,
+    Map<String, String>? data,
     String? authToken,
   }) async {
     Map<String, String> headers = {
@@ -238,9 +234,11 @@ class ApiHelper {
     log('REQUEST TO : $endpoint');
     log('Headers: $headers');
     try {
-      final Response response =
-          await delete(Uri.parse(endpoint), headers: headers)
-              .timeout(_timeoutDuration);
+      final Response response = await delete(
+        Uri.parse(endpoint),
+        headers: headers,
+        body: jsonEncode(data),
+      ).timeout(_timeoutDuration);
       return response;
     } catch (e, stackTrace) {
       log('Error while delete request: $e', stackTrace: stackTrace);
