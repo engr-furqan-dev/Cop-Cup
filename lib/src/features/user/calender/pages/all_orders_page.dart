@@ -80,7 +80,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
                 controller: _tabController,
                 children: [
                   AllOrdersTab(isUser: true),
-                  CompletedOrderTab(),
+                  CompletedOrderTab(isUser: true),
                   CancelledOrderTab(),
                 ],
               ),

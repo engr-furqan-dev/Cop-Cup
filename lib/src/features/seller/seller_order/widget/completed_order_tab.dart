@@ -2,14 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/review_bottom_sheet.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class CompletedOrderTab extends StatefulWidget {
-  const CompletedOrderTab({super.key});
+  final bool isUser;
+  const CompletedOrderTab({super.key, this.isUser = true});
 
   @override
   State<CompletedOrderTab> createState() => _CompletedOrderTabState();
@@ -241,21 +247,36 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                                       ),
                                     ),
                                   ),
-                                  Column(
-                                    children: [
-                                      Image.asset(
-                                        AppImages.messageImage,
-                                        height: 30,
-                                        width: 30,
-                                      ),
-                                      Text(
-                                        'Message',
-                                        style: TextStyle(
-                                            fontSize: 5,
-                                            color:
-                                                colorScheme(context).primary),
-                                      )
-                                    ],
+                                  Consumer<ChatController>(
+                                    builder: (context, chatProvider, child) {
+                                      return InkWell(
+                                        onTap: () {
+                                          print(provider
+                                              .allOrders.first.sellerId);
+                                          print(StaticData.userId);
+                                          chatProvider.createChatRoom(members: [
+                                            StaticData.userId,
+                                            provider.allOrders.first.sellerId,
+                                          ], type: "private", context: context);
+                                        },
+                                        child: Column(
+                                          children: [
+                                            Image.asset(
+                                              AppImages.messageImage,
+                                              height: 30,
+                                              width: 30,
+                                            ),
+                                            Text(
+                                              'Message',
+                                              style: TextStyle(
+                                                  fontSize: 5,
+                                                  color: colorScheme(context)
+                                                      .primary),
+                                            )
+                                          ],
+                                        ),
+                                      );
+                                    },
                                   )
                                 ]),
                           ],

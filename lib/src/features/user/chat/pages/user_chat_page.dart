@@ -35,10 +35,11 @@ class _UserChatPageState extends State<UserChatPage> {
     final provider = Provider.of<ChatController>(context, listen: false);
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       bottomNavigationBar: Container(
+        padding:
+            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         child: CustomTextFormField(
-          // borderColor: Colors.transparent,
-          // focusBorderColor: Colors.transparent,
           fillColor: Colors.transparent,
           controller: _controller,
           hint: "Enter message...",
@@ -65,7 +66,7 @@ class _UserChatPageState extends State<UserChatPage> {
         ),
       ),
       appBar: CustomAppBar(
-        title: "Name",
+        title: provider.receiver!.name,
         onLeadingPressed: () {
           context.pop();
         },
@@ -141,41 +142,65 @@ class _UserChatPageState extends State<UserChatPage> {
                         ),
                       ),
                     )
-                  : Align(
-                      alignment: Alignment.centerRight,
-                      child: Row(
+                  : Slidable(
+                      startActionPane: ActionPane(
+                        motion: ScrollMotion(),
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                                color: colorScheme(context).secondary,
-                                borderRadius: BorderRadius.circular(30)),
-                            child: Padding(
-                              padding: const EdgeInsets.all(4.0),
-                              child: SizedBox(
-                                  height: 25,
-                                  width: 25,
-                                  child: Image.asset(AppImages.userImage)),
-                            ),
-                          ),
-                          Container(
-                            margin: EdgeInsets.all(8.0),
-                            padding: EdgeInsets.all(12.0),
-                            decoration: BoxDecoration(
-                              color: Colors.black,
-                              borderRadius: BorderRadius.circular(10.0),
-                            ),
-                            child: SizedBox(
-                              width: 200,
-                              child: Text(
-                                softWrap: true,
-                                message.message!,
-                                style: textTheme(context).bodyLarge?.copyWith(
-                                    overflow: TextOverflow.visible,
-                                    color: colorScheme(context).surface),
-                              ),
-                            ),
+                          SlidableAction(
+                            autoClose: true,
+                            onPressed: (context) {
+                              deleteDialog(
+                                  provider: provider, message: message);
+                            },
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                            icon: Icons.delete_outline,
+                            // label: 'Delete',
                           ),
                         ],
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                  color: colorScheme(context).secondary,
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: Padding(
+                                padding: const EdgeInsets.all(4.0),
+                                child: SizedBox(
+                                    height: 25,
+                                    width: 25,
+                                    child: Image.asset(AppImages.userImage)),
+                              ),
+                            ),
+                            SizedBox(width: 6),
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth:
+                                    MediaQuery.of(context).size.width * 0.6,
+                              ),
+                              child: Container(
+                                padding: EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(12)),
+                                ),
+                                child: Text(
+                                  message.message!,
+                                  softWrap: true,
+                                  style: textTheme(context).bodyLarge?.copyWith(
+                                        color: colorScheme(context)
+                                            .surface, // Text color
+                                      ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     );
             },
@@ -235,13 +260,13 @@ class _UserChatPageState extends State<UserChatPage> {
                   .deleteMessage(
                     context: context,
                     messageId: message.id!,
-                    type: "for_all",
+                    type: "for_everyone",
                   )
                   .then(
                     (value) => Navigator.pop(context),
                   );
             },
-            child: Text("delete for all"),
+            child: Text("delete for everyone"),
           ),
         ],
       ),
