@@ -45,7 +45,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
   int? selectedEventId;
   String? selectedEvent;
   int selectedAlcoholType = 0;
-  final List<int> alcoholTypes = [0, 1];
+
   final _formKey = GlobalKey<FormState>();
   @override
   void initState() {

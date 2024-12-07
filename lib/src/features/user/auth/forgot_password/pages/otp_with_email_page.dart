@@ -1,13 +1,9 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
-
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
-import 'package:flutter_application_copcup/src/models/user_model.dart';
-
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';

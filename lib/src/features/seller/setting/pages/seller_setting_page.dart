@@ -30,13 +30,13 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getUser();
+      getSeller();
     });
 
     super.initState();
   }
 
-  getUser() async {
+  getSeller() async {
     final provider = Provider.of<SellerAuthController>(context, listen: false);
     await provider.getSellerData();
   }

@@ -1,7 +1,9 @@
 // ignore_for_file: unused_local_variable, unused_field
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
@@ -14,6 +16,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/constants/global_variable.dart';
 
@@ -34,30 +37,6 @@ class _EditSellerPageState extends State<EditSellerPage> {
   File? _selectedImage;
   final TextEditingController _controller = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  Future<void> _cropImage(File imageFile) async {
-    final croppedFile = await ImageCropper().cropImage(
-      sourcePath: imageFile.path,
-      compressFormat: ImageCompressFormat.jpg,
-      compressQuality: 100,
-      uiSettings: [
-        AndroidUiSettings(
-          toolbarTitle: 'Crop Image',
-          toolbarColor: Theme.of(context).primaryColor,
-          toolbarWidgetColor: Colors.white,
-          initAspectRatio: CropAspectRatioPreset.square,
-          lockAspectRatio: true,
-        ),
-        IOSUiSettings(
-          title: 'Crop Image',
-        ),
-      ],
-    );
-    if (croppedFile != null) {
-      setState(() {
-        _selectedImage = File(croppedFile.path);
-      });
-    }
-  }
 
   Future<void> _showImagePickerDialog() async {
     showDialog(
@@ -97,6 +76,31 @@ class _EditSellerPageState extends State<EditSellerPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _cropImage(File imageFile) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imageFile.path,
+      compressFormat: ImageCompressFormat.jpg,
+      compressQuality: 100,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Theme.of(context).primaryColor,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.square,
+          lockAspectRatio: true,
+        ),
+        IOSUiSettings(
+          title: 'Crop Image',
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      setState(() {
+        _selectedImage = File(croppedFile.path);
+      });
+    }
   }
 
   List<EventModel> events = [];
@@ -245,7 +249,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                     validationType: ValidationType.password,
                     borderRadius: 12,
                     hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                    controller: password,
+                    controller: visibilityProvider.password,
                     filled: true,
                     fillColor: colorScheme(context).surface,
                     borderColor:
@@ -343,20 +347,29 @@ class _EditSellerPageState extends State<EditSellerPage> {
                   text: 'Save Changes',
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () async {
+                    log(_provider.password.text);
+                    final overlay = context.loaderOverlay;
                     if (_formKey.currentState?.validate() ?? false) {
                       final eventid = selectedEventId;
+                      overlay.show();
                       await sellerauthcontroller
                           .updateSellerProfileControllerData(
                         eventid: eventid!,
                         context: context,
-                        profileimage: _selectedImage!,
+                        image: _selectedImage!,
                         name: name.text,
                         email: email.text,
                         password: _provider.password.text,
                         id: sellerauthcontroller.user!.id,
+                        onSuccess: (message) async {
+                          overlay.hide();
+                          showSnackbar(message: 'Sucess$message');
+                          context.pushNamed(AppRoute.responsibleBottomBar);
+                        },
+                        onError: (error) {
+                          showSnackbar(message: error, isError: true);
+                        },
                       );
-
-                      context.pushNamed(AppRoute.responsibleBottomBar);
                     }
                   },
                 );

@@ -4,7 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
-import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/location_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -27,8 +28,9 @@ class _UserHomePageState extends State<UserHomePage> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
+      Provider.of<LocationController>(context, listen: false)
+          .getCurrentLocation();
       getEvents();
-      getFavouriteEvents();
     });
 
     super.initState();
@@ -46,16 +48,11 @@ class _UserHomePageState extends State<UserHomePage> {
     print(provider.eventList);
   }
 
-  getFavouriteEvents() async {
-    final provider = Provider.of<FavouriteController>(context, listen: false);
-    await provider.getFavoritesList();
-  }
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final categoryProvider = Provider.of<CategoryProvider>(context);
-
+    final locationController = Provider.of<LocationController>(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: colorScheme(context).primary,
@@ -151,15 +148,21 @@ class _UserHomePageState extends State<UserHomePage> {
                                 thickness: 1,
                               ),
                             ),
-                            const Icon(Icons.location_on, color: Colors.grey),
+                            GestureDetector(
+                                onTap: () {
+                                  context.pushNamed(AppRoute.googleMapPage);
+                                },
+                                child: const Icon(Icons.location_on,
+                                    color: Colors.grey)),
                             Flexible(
                               child: Text(
-                                "New York, NYC",
+                                locationController.location,
                                 style: textTheme(context).labelSmall?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.3),
-                                    fontWeight: FontWeight.w400),
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.3),
+                                      fontWeight: FontWeight.w400,
+                                    ),
                               ),
                             ),
                             SizedBox(

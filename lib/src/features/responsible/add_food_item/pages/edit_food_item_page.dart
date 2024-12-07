@@ -540,7 +540,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                   height: 55,
                   iconColor: colorScheme(context).secondary,
                   backgroundColor: colorScheme(context).secondary,
-                  text: 'Create Item',
+                  text: 'Update Item',
                   onPressed: () {
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {
@@ -551,22 +551,24 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
 
                       Provider.of<FoodItemController>(context, listen: false)
                           .updateFoodItem(
-                              context: context,
-                              id: widget.foodItem.id!,
-                              name: itemName.text.trim(),
-                              image: File(_selectedImage!.path),
-                              foodcategoryid: id!,
-                              eventid: eventid!,
-                              price: int.parse(itemPrice.text.trim()),
-                              is_alcoholic: alcoholType,
-                              description: itemDescription.text.trim(),
-                              start_time: startTime!,
-                              end_time: endTime!);
+                        context: context,
+                        name: itemName.text.trim(),
+                        image: File(_selectedImage!.path),
+                        foodcategoryid: id!,
+                        eventid: eventid!,
+                        price: int.parse(itemPrice.text.trim()),
+                        is_alcoholic: alcoholType,
+                        description: itemDescription.text.trim(),
+                        start_time: startTime!,
+                        end_time: endTime!,
+                        id: widget.foodItem.id!,
+                      );
 
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                         content: Text("Item updated successfully"),
                         backgroundColor: colorScheme(context).secondary,
                       ));
+                      context.pushNamed(AppRoute.responsibleBottomBar);
                     }
                   },
                 ),
