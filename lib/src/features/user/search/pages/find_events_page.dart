@@ -264,7 +264,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
             child: TextField(
               controller: searchController,
               decoration: InputDecoration(
-                hintText:AppLocalizations.of(context)!.searchBarHint,
+                hintText: AppLocalizations.of(context)!.searchBarHint,
                 hintStyle: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface.withOpacity(0.3),
                       fontWeight: FontWeight.w700,

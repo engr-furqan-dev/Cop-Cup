@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/features/seller/delivery_charges/controller/delivery_charges_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/controller/delivery_charges_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/dashed_divider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';

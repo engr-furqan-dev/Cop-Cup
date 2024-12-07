@@ -21,7 +21,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SellerSigninPage extends StatelessWidget {
-  SellerSigninPage({super.key});
+  final String role;
+  SellerSigninPage({super.key, required this.role});
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
@@ -175,7 +176,10 @@ class SellerSigninPage extends StatelessWidget {
                   Spacer(),
                   TextButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.sellerCreatePin);
+                      context.pushNamed(AppRoute.sellerForgotPassword, extra: {
+                        'email': emailController.text,
+                        'role': role,
+                      });
                     },
                     child: Text(
                       'Forgot Password?',
@@ -193,7 +197,6 @@ class SellerSigninPage extends StatelessWidget {
                 text: 'Sign In',
                 height: 55,
                 onPressed: () {
-                  // saveSellerLoginState();
                   final overlay = context.loaderOverlay;
 
                   if (_formkey.currentState!.validate()) {

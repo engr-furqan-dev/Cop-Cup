@@ -6,9 +6,14 @@ import 'package:flutter_application_copcup/src/features/responsible/add_food_cat
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/edit_food_item_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/food_item_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/create_bank_account_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/forgot_password_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/otp_with_email_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/reset_password_page.dart';
 
 import 'package:flutter_application_copcup/src/features/seller/coupons/pages/seller_coupan_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/coupons/pages/seller_create_coupan_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/pages/all_delivery_charges_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/setting/pages/delivery_charges_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
@@ -42,9 +47,9 @@ import 'package:flutter_application_copcup/src/features/responsible/responsible_
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/top_up_sim_card_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_bank_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_transfer_money/pages/transfer_money_verified_number_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_create_passsword_page.dart';
+
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/seller_create_pin_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_signin_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_sigin/pages/seller_signin_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_bottom_nav_bar/pages/seller_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_category_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
@@ -257,8 +262,12 @@ class MyAppRouter {
 
       GoRoute(
         name: AppRoute.sellerSignIn,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SellerSigninPage()),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return SellerSigninPage(
+            role: data['role'] as String,
+          );
+        },
         path: '/${AppRoute.sellerSignIn}',
       ),
       GoRoute(
@@ -271,12 +280,7 @@ class MyAppRouter {
           );
         },
       ),
-      GoRoute(
-        name: AppRoute.sellerCreatePassword,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SellerCreatePasswordPage()),
-        path: '/${AppRoute.sellerCreatePassword}',
-      ),
+
       GoRoute(
         name: AppRoute.sellerHomePage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -555,11 +559,12 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.responsiblesignInPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: ResponsibleSignInPage(),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return ResponsibleSignInPage(
+            role: data['role'] as String,
+          );
+        },
         path: '/${AppRoute.responsiblesignInPage}',
       ),
       GoRoute(
@@ -709,22 +714,30 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.userProfilePage}',
       ),
+      //
       GoRoute(
         name: AppRoute.responsibleChangePasswordPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: ResponsibleChangePasswordPage(),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ResponsibleChangePasswordPage(
+            role: data['role'] as String,
+            email: data['email'] as String,
+            token: data['token'] as String,
+          );
+        },
         path: '/${AppRoute.responsibleChangePasswordPage}',
       ),
       GoRoute(
         name: AppRoute.responsibleotpVerificationEmailPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: ResponsibleOtpEmailPage(),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ResponsibleOtpEmailPage(
+            role: data['role'] as String,
+            email: data['email'] as String,
+          );
+        },
         path: '/${AppRoute.responsibleotpVerificationEmailPage}',
       ),
       GoRoute(
@@ -738,11 +751,14 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.responsibleforgotPasswordPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: ReponsibleOtpSendMethod(),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ReponsibleForgotPasswordPage(
+            email: data['email'] as String,
+            role: data['role'] as String,
+          );
+        },
         path: '/${AppRoute.responsibleforgotPasswordPage}',
       ),
       GoRoute(
@@ -864,6 +880,61 @@ class MyAppRouter {
           child: CreateSellerBankAccount(),
         ),
         path: '/${AppRoute.createSellerBankAccount}',
+      ),
+      GoRoute(
+        name: AppRoute.createDeliveryCharges,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: DeliveryChargesPage(),
+        ),
+        path: '/${AppRoute.createDeliveryCharges}',
+      ),
+      GoRoute(
+        name: AppRoute.allDeliveryCharges,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AllDeliveryChargesPage(),
+        ),
+        path: '/${AppRoute.allDeliveryCharges}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerForgotPassword,
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return SellerForgotPasswordPage(
+            email: data['email'] as String,
+            role: data['role'] as String,
+          );
+        },
+        path: '/${AppRoute.sellerForgotPassword}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerSendOtpWithEmail,
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return SellerOtpWithEmailPage(
+            role: data['role'] as String,
+            email: data['email'] as String,
+          );
+        },
+        path: '/${AppRoute.sellerSendOtpWithEmail}',
+      ),
+      GoRoute(
+        name: AppRoute.sellerResetPassword,
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return SellerResetPasswordPage(
+            role: data['role'] as String,
+            email: data['email'] as String,
+            token: data['token'] as String,
+          );
+        },
+        path: '/${AppRoute.sellerResetPassword}',
       ),
     ],
     errorPageBuilder: (context, state) {
@@ -1018,5 +1089,12 @@ class AppRoute {
   static const allCoupon = 'all-coupan';
   static const createCoupon = 'create-coupan';
 
+  static const createDeliveryCharges = 'createDeliveryCharges';
+  static const allDeliveryCharges = 'all-Delivery-Charges';
   static const demoPage = 'demo-page';
+
+  //seller forgot password
+  static const sellerForgotPassword = 'sellerForgotPassword';
+  static const sellerSendOtpWithEmail = 'sellerSendOtpWithEmail';
+  static const sellerResetPassword = 'sellerResetPassword';
 }

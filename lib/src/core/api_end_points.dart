@@ -38,7 +38,7 @@ class ApiEndpoints {
   static const String allEvents = '$baseUrl/allEvents';
   static const String addEvent = '$baseUrl/createEvent';
   static const String updateEvent = '$baseUrl/updateEvent';
-  static const String deleteEvent = '$baseUrl/deleteEvent';
+  static const String deleteEvent = '$baseUrl/deleteEvent/';
   static const String events = '$baseUrl/events/';
   static const String favorite = '/favorite';
   static const String favourite = 'favorites';
@@ -73,6 +73,7 @@ class ApiEndpoints {
   /// ############################# [Seller] #############################
   static const String addSellerAccount = '$baseUrl/add-seller-account';
   static const String verifySellerPin = '$baseUrl/verify-seller-pin';
+  static const String editSellerProfile = '$baseUrl/edit-seller-account';
   // static const String removeFromCart = '$baseUrl/removeFromCart';
 
   /// ############################# [Payment] #############################
@@ -102,4 +103,9 @@ class ApiEndpoints {
   static const String generateCoupon = '$baseUrl/coupons/generate';
   static const String validateCoupon = '$baseUrl/coupons/validate';
   static const String allCouponsOfSeller = '$baseUrl/coupons/seller';
+
+  /// ############################# [DeliveryCharges] #############################
+  static const String createDeliveryCharges = '$baseUrl/delivery-charges';
+  // static const String allcharges = '$baseUrl/delivery-charges';
+  static const String deleteDeliveryCharges = '$baseUrl/delivery-charges/';
 }

@@ -5,13 +5,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/style.dart';
 
 class ResponsibleOtpEmailPage extends StatefulWidget {
-  const ResponsibleOtpEmailPage({super.key});
+  final String email;
+  final String role;
+  const ResponsibleOtpEmailPage({
+    super.key,
+    required this.email,
+    required this.role,
+  });
 
   @override
   State<ResponsibleOtpEmailPage> createState() =>
@@ -20,6 +27,7 @@ class ResponsibleOtpEmailPage extends StatefulWidget {
 
 class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
   OtpFieldController otpFieldController = OtpFieldController();
+  final authcontroller = AuthController();
   String otpEnter = "";
   @override
   Widget build(BuildContext context) {
@@ -47,9 +55,9 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
             OTPTextField(
               obscureText: true,
               controller: otpFieldController,
-              length: 4,
+              length: 6,
               width: MediaQuery.of(context).size.width,
-              fieldWidth: 75,
+              fieldWidth: 45,
               isDense: false,
               outlineBorderRadius: 12,
               spaceBetween: 6,
@@ -72,17 +80,36 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
               arrowCircleColor: colorScheme(context).surface,
               text: 'Verify',
               backgroundColor: colorScheme(context).secondary,
-              onPressed: () {
-                if (otpEnter.length == 4) {
-                  context.pushNamed(AppRoute.responsibleChangePasswordPage);
-                } else {
-                  log("Invalid OTP: Please enter a 4-digit code.");
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text("Please enter a 4-digit OTP."),
-                      backgroundColor: colorScheme(context).error,
-                    ),
+              onPressed: () async {
+                if (otpEnter.length == 6) {
+                  await authcontroller.verifyOtpforgotPassword(
+                    email: widget.email,
+                    token: otpEnter,
+                    context: context,
+                    onError: (error) {
+                      log("OTP Verification Failed: $error");
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("Invalid OTP: Please try again."),
+                          backgroundColor: colorScheme(context).error,
+                        ),
+                      );
+                    },
+                    onSuccess: (message) {
+                      log("OTP Verification Success: $message");
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(message),
+                          backgroundColor: colorScheme(context).primary,
+                        ),
+                      );
+                      context.pushNamed(AppRoute.responsiblechangePasswordPage,
+                          extra: {
+                            'email': widget.email,
+                            'token': otpEnter,
+                            'role': widget.role
+                          });
+                    },
                   );
                 }
               },

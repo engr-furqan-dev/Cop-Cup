@@ -122,8 +122,14 @@ class EventRepository {
 
   Future<bool> deleteEvent({required String id}) async {
     try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
       final response = await _apiHelper.deleteRequest(
-        endpoint: "${ApiEndpoints.deleteEvent}/$id",
+        endpoint: "${ApiEndpoints.deleteEvent}$id",
+        authToken: token,
       );
 
       if (response.statusCode == 200) {

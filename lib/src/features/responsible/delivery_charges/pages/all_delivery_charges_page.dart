@@ -1,0 +1,222 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/controller/delivery_charges_controller.dart';
+
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+class AllDeliveryChargesPage extends StatefulWidget {
+  const AllDeliveryChargesPage({super.key});
+
+  @override
+  State<AllDeliveryChargesPage> createState() => _AllDeliveryChargesPageState();
+}
+
+class _AllDeliveryChargesPageState extends State<AllDeliveryChargesPage> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getDelieveryCharges(context);
+    });
+  }
+
+  getDelieveryCharges(BuildContext context) async {
+    final provider =
+        Provider.of<DeliveryChargesController>(context, listen: false);
+    await provider.getDeliveryCharges(context: context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    return Scaffold(
+      appBar: ResponsibleAppBar(
+        title: "All Delivery Charges",
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(10),
+        child: Column(
+          children: [
+            Consumer<DeliveryChargesController>(
+                builder: (context, provider, child) {
+              if (provider.isLoading) {
+                return Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+
+              return ListView.builder(
+                shrinkWrap: true,
+                itemCount: provider.deliveryChargesList.length,
+                itemBuilder: (context, index) {
+                  final deliverycharges = provider.deliveryChargesList[index];
+                  if (provider.deliveryChargesList.isEmpty) {
+                    return Center(
+                      child: Text("No Delivery Charges Found"),
+                    );
+                  }
+
+                  return Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Container(
+                          height: size.height * 0.15,
+                          width: double.infinity,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    "Seller Id",
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).secondary),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    deliverycharges.sellerId.toString(),
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                  SizedBox(
+                                    width: 170,
+                                  ),
+                                  IconButton(
+                                      onPressed: () {
+                                        provider.deleteDeliveryCharges(
+                                            context: context,
+                                            id: deliverycharges.id.toString());
+                                      },
+                                      icon: Icon(
+                                        Icons.delete,
+                                        color: colorScheme(context).secondary,
+                                      )),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "Base Delivery Fee",
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).secondary),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    deliverycharges.baseDeliveryFee,
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "Delivery_per_km",
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).secondary),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    deliverycharges.deliveryPerKm,
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "Minimum_order_fee",
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).secondary),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    deliverycharges.minimumOrderFee,
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    "Free_delivery_threshold",
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).secondary),
+                                  ),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                  Text(
+                                    deliverycharges.freeDeliveryThreshold,
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+}

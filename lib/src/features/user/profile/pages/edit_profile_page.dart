@@ -106,8 +106,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
     }
   }
 
-  final AuthController authController = AuthController();
-
   @override
   Widget build(BuildContext context) {
     final countryPickerProvider = Provider.of<CountryPickerProvider>(

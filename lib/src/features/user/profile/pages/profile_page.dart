@@ -211,20 +211,20 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.changePasswordPage);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.lockIcon,
-                    title: AppLocalizations.of(context)!.changePasswordTitle,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
-                    ),
-                  ),
-                ),
+                // GestureDetector(
+                //   onTap: () {
+                //     context.pushNamed(AppRoute.changePasswordPage);
+                //   },
+                //   child: SettingsOption(
+                //     imagesvg: AppIcons.lockIcon,
+                //     title: AppLocalizations.of(context)!.changePasswordTitle,
+                //     trailing: Icon(
+                //       Icons.arrow_forward,
+                //       color: colorScheme(context).primary,
+                //       size: 18,
+                //     ),
+                //   ),
+                // ),
                 GestureDetector(
                   onTap: () {
                     _showDeleteBottomSheet(context);

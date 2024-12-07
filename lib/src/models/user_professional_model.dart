@@ -39,37 +39,39 @@ class UserProfessionalModel {
     required this.professional,
   });
 
-  // fromJson method
   factory UserProfessionalModel.fromJson(Map<String, dynamic> json) {
+    // Handle the 'professional' field being null or missing
     List<dynamic> list = json['professional'] ?? [];
     List<Professional> professional = list.isNotEmpty
         ? list.map((abc) => Professional.fromJson(abc)).toList()
         : [];
+
+    // Handle the 'image' field being null or missing
     String image = json['image'] ??
         'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500';
     if (!image.contains('http')) {
       image = ApiEndpoints.baseImageUrl + image;
     }
+
     log(image);
 
     return UserProfessionalModel(
-      id: json['id'],
+      id: json['id'] ?? 0,
       eventId: json['event_id'],
-      name: json['name'],
-      surName: json['sur_name'],
-      email: json['email'],
+      name: json['name'] ?? '',
+      surName: json['sur_name'] ?? '',
+      email: json['email'] ?? '',
       emailVerifiedAt: json['email_verified_at'],
       contactNumber: json['contact_number'] ?? '',
       image: image,
       pin: json['pin'] ?? '',
       pinExpiresAt: json['pin_expires_at'] ?? '',
-      stripeAccountId: json['stripe_account_id'],
+      stripeAccountId: json['stripe_account_id'] ?? '',
       walletBalance: json['wallet_balance'] ?? '',
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-      roles: List<Role>.from((json['roles'] ?? [])
-          .map((roleJson) => Role.fromJson(roleJson))
-          .toList()),
+      createdAt: json['created_at'] ?? '',
+      updatedAt: json['updated_at'] ?? '',
+      roles: List<Role>.from(
+          (json['roles'] ?? []).map((roleJson) => Role.fromJson(roleJson))),
       professional: professional,
     );
   }
