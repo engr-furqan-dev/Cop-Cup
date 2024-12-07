@@ -40,13 +40,13 @@ class UserProfessionalModel {
   });
 
   factory UserProfessionalModel.fromJson(Map<String, dynamic> json) {
-    // Handle the 'professional' field being null or missing
+    
     List<dynamic> list = json['professional'] ?? [];
     List<Professional> professional = list.isNotEmpty
         ? list.map((abc) => Professional.fromJson(abc)).toList()
         : [];
 
-    // Handle the 'image' field being null or missing
+    
     String image = json['image'] ??
         'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500';
     if (!image.contains('http')) {

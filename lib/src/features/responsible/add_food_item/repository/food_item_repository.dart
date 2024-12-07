@@ -84,16 +84,16 @@ class FoodItemRepository {
   }
 
   Future<bool> updateFoodItem({
+    required int id,
     required String name,
     required File image,
-    required int id,
+    required int foodcategoryid,
+    required int eventid,
     required int price,
     required int is_alcoholic,
     required String description,
     required String start_time,
     required String end_time,
-    required int foodcategoryid,
-    required int eventid,
   }) async {
     try {
       final token = StaticData.accessToken;
