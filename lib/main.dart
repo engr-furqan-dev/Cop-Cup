@@ -190,7 +190,6 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => ChatController(),
       ),
-      
     ],
     child: MyApp(),
   ));
