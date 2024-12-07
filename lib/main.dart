@@ -188,11 +188,9 @@ Future<void> main() async {
         create: (_) => CouponController(),
       ),
       ChangeNotifierProvider(
-        create: (_) => DeliveryChargesController(),
-      ),
-      ChangeNotifierProvider(
         create: (_) => ChatController(),
       ),
+      
     ],
     child: MyApp(),
   ));
