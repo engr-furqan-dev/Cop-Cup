@@ -26,7 +26,7 @@ class TermsConditionPage extends StatelessWidget {
                 AppLocalizations.of(context)!.userResponsibilitiesTitle,
                 style: textTheme(context).titleMedium?.copyWith(
                     color: colorScheme(context).onSurface,
-                    fontWeight: FontWeight.w600),
+                    fontWeight: FontWeight.w700),
               ),
             ),
             SizedBox(
@@ -50,7 +50,7 @@ class TermsConditionPage extends StatelessWidget {
                 AppLocalizations.of(context)!.dataPrivacyTitle,
                 style: textTheme(context).titleMedium?.copyWith(
                     color: colorScheme(context).onSurface,
-                    fontWeight: FontWeight.w600),
+                    fontWeight: FontWeight.w700),
               ),
             ),
             SizedBox(
@@ -74,7 +74,7 @@ class TermsConditionPage extends StatelessWidget {
                 AppLocalizations.of(context)!.conditionsTitle,
                 style: textTheme(context).titleMedium?.copyWith(
                     color: colorScheme(context).onSurface,
-                    fontWeight: FontWeight.w600),
+                    fontWeight: FontWeight.w700),
               ),
             ),
             SizedBox(

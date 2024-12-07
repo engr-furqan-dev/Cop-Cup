@@ -11,7 +11,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_event/co
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -103,7 +103,6 @@ class _EditSellerPageState extends State<EditSellerPage> {
     );
   }
 
-  final AuthController authController = AuthController();
   List<EventModel> events = [];
   int? selectedEventId;
   String? selectedEvent;
@@ -349,15 +348,17 @@ class _EditSellerPageState extends State<EditSellerPage> {
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () async {
                     if (_formKey.currentState?.validate() ?? false) {
-                      // await sellerauthcontroller
-                      //     .updateSellerProfileControllerData(
-                      //   context: context,
-                      //   profileimage: _selectedImage!,
-                      //   name: name.text,
-                      //   email: email.text,
-                      //   password: _provider.password.text,
-                      //   id: sellerauthcontroller.user!.id,
-                      // );
+                      final eventid = selectedEventId;
+                      await sellerauthcontroller
+                          .updateSellerProfileControllerData(
+                        eventid: eventid!,
+                        context: context,
+                        profileimage: _selectedImage!,
+                        name: name.text,
+                        email: email.text,
+                        password: _provider.password.text,
+                        id: sellerauthcontroller.user!.id,
+                      );
 
                       context.pushNamed(AppRoute.responsibleBottomBar);
                     }

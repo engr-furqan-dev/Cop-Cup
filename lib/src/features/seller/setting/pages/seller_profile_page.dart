@@ -1,17 +1,40 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-class SellerProfilePage extends StatelessWidget {
+class SellerProfilePage extends StatefulWidget {
   const SellerProfilePage({super.key});
+
+  @override
+  State<SellerProfilePage> createState() => _SellerProfilePageState();
+}
+
+class _SellerProfilePageState extends State<SellerProfilePage> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getUser();
+    });
+
+    super.initState();
+  }
+
+  getUser() async {
+    final provider = Provider.of<UserDataProvider>(context, listen: false);
+    await provider.getUsersData();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,180 +49,231 @@ class SellerProfilePage extends StatelessWidget {
       body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.0),
-          child: Column(
-            children: [
-              SizedBox(
-                height: 10,
-              ),
-              Consumer<SellerSettingProvider>(
-                builder: (context, value, child) => Stack(
-                  alignment: Alignment.bottomRight,
-                  children: [
-                    Container(
-                      height: 100,
-                      width: 100,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                              color: colorScheme(context).secondary,
-                              width: 1.5)),
-                      child: Center(
-                        child: Container(
-                          height: 90,
-                          width: 90,
-                          decoration: BoxDecoration(
+          child:
+              Consumer<UserDataProvider>(builder: (context, provider, child) {
+            log(provider.user.toString());
+            log('${StaticData.userId}');
+
+            final user = provider.user;
+            log(user.toString());
+            log(user?.image.toString() ?? '');
+            if (user == null) {
+              return Center(child: CircularProgressIndicator());
+            }
+            return Column(
+              children: [
+                SizedBox(
+                  height: 10,
+                ),
+                Consumer<SellerSettingProvider>(
+                  builder: (context, value, child) => Stack(
+                    alignment: Alignment.bottomRight,
+                    children: [
+                      Container(
+                        height: 100,
+                        width: 100,
+                        decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            image: DecorationImage(
-                                image: value.profilePmageFile != null
-                                    ? FileImage(value.profilePmageFile!)
-                                    : AssetImage(AppImages.sellerUser),
-                                fit: BoxFit.cover),
-                            // border: Border.all(
-                            //   color: colorScheme(context).secondary,
-                            //   width: 2,
-                            // ),
+                            border: Border.all(
+                                color: colorScheme(context).secondary,
+                                width: 1.5)),
+                        child: Center(
+                          child: Container(
+                            height: 90,
+                            width: 90,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              image: DecorationImage(
+                                  image: value.profilePmageFile != null
+                                      ? FileImage(value.profilePmageFile!)
+                                      : AssetImage(AppImages.sellerUser),
+                                  fit: BoxFit.cover),
+                              // border: Border.all(
+                              //   color: colorScheme(context).secondary,
+                              //   width: 2,
+                              // ),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    CustomContainer(
-                      onTap: () {
-                        showModalBottomSheet(
-                          context: context,
-                          shape: Border.all(),
-                          builder: (context) => CustomContainer(
-                              height: m.height * 0.2,
-                              color: colorScheme(context).surface,
-                              child: Column(
-                                children: [
-                                  SizedBox(
-                                    height: 20,
-                                  ),
-                                  Text(
-                                    'Pick Image ',
-                                    style: textTheme(context)
-                                        .titleSmall
-                                        ?.copyWith(
-                                            color:
-                                                colorScheme(context).onSurface),
-                                  ),
-                                  SizedBox(
-                                    height: 20,
-                                  ),
-                                  Column(
-                                    children: List.generate(2, (index) {
-                                      return Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            value
-                                                .selectProfileImageIndex(index);
-                                            value.pickImageFromGalleryProfile();
-                                            Navigator.pop(context);
-                                          },
-                                          child: Row(
-                                            children: [
-                                              SizedBox(
-                                                width: 30,
-                                              ),
-                                              index == 0
-                                                  ? Icon(
-                                                      Icons.camera_alt_outlined)
-                                                  : SvgPicture.asset(
-                                                      AppIcons.galleryIcon,
-                                                      color:
-                                                          colorScheme(context)
-                                                              .onSurface,
-                                                    ),
-                                              SizedBox(
-                                                width: 20,
-                                              ),
-                                              Text(
+                      CustomContainer(
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            shape: Border.all(),
+                            builder: (context) => CustomContainer(
+                                height: m.height * 0.2,
+                                color: colorScheme(context).surface,
+                                child: Column(
+                                  children: [
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Text(
+                                      'Pick Image ',
+                                      style: textTheme(context)
+                                          .titleSmall
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface),
+                                    ),
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Column(
+                                      children: List.generate(2, (index) {
+                                        return Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              value.selectProfileImageIndex(
+                                                  index);
+                                              value
+                                                  .pickImageFromGalleryProfile();
+                                              Navigator.pop(context);
+                                            },
+                                            child: Row(
+                                              children: [
+                                                SizedBox(
+                                                  width: 30,
+                                                ),
                                                 index == 0
-                                                    ? 'Camera'
-                                                    : 'Gallery',
-                                                style: textTheme(context)
-                                                    .titleSmall
-                                                    ?.copyWith(
+                                                    ? Icon(Icons
+                                                        .camera_alt_outlined)
+                                                    : SvgPicture.asset(
+                                                        AppIcons.galleryIcon,
                                                         color:
                                                             colorScheme(context)
-                                                                .onSurface),
-                                              ),
-                                            ],
+                                                                .onSurface,
+                                                      ),
+                                                SizedBox(
+                                                  width: 20,
+                                                ),
+                                                Text(
+                                                  index == 0
+                                                      ? 'Camera'
+                                                      : 'Gallery',
+                                                  style: textTheme(context)
+                                                      .titleSmall
+                                                      ?.copyWith(
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .onSurface),
+                                                ),
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      );
-                                    }),
-                                  ),
-                                ],
-                              )),
-                        );
-                      },
-                      height: 30,
-                      width: 30,
-                      borderRadius: 8,
-                      borderColor: colorScheme(context).secondary,
-                      borderWidth: 2,
-                      child: Center(
-                          child: SvgPicture.asset(
-                        AppIcons.galleryIcon,
-                        height: 13,
-                      )),
-                      color: colorScheme(context).surface,
-                    )
-                  ],
+                                        );
+                                      }),
+                                    ),
+                                  ],
+                                )),
+                          );
+                        },
+                        height: 30,
+                        width: 30,
+                        borderRadius: 8,
+                        borderColor: colorScheme(context).secondary,
+                        borderWidth: 2,
+                        child: Center(
+                            child: SvgPicture.asset(
+                          AppIcons.galleryIcon,
+                          height: 13,
+                        )),
+                        color: colorScheme(context).surface,
+                      )
+                    ],
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: 8,
-              ),
-              Text(
-                'James S. Hernandez',
-                style: textTheme(context)
-                    .titleLarge
-                    ?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
-              ),
-              SizedBox(
-                height: 5,
-              ),
-              Text(
-                'hernandex.redial@gmail.ac.in',
-                style: textTheme(context).titleLarge?.copyWith(
-                    color: AppColor.appGreyColor,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              CustomContainer(
-                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                borderRadius: 100,
-                color: colorScheme(context).secondary,
-                child: Text(
-                  'View Profile',
-                  style: textTheme(context).bodySmall?.copyWith(
-                      fontSize: 9, color: colorScheme(context).surface),
+                SizedBox(
+                  height: 8,
                 ),
-              ),
-              SizedBox(
-                height: 40,
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'General information',
-                  style: textTheme(context).titleMedium?.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 18,
-                      letterSpacing: 0.2),
+                Text(
+                  user.name,
+                  style: textTheme(context)
+                      .titleLarge
+                      ?.copyWith(fontSize: 20, fontWeight: FontWeight.w600),
                 ),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Consumer<SellerSettingProvider>(
-                builder: (context, value, child) => CustomContainer(
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  user.email,
+                  style: textTheme(context).titleLarge?.copyWith(
+                      color: AppColor.appGreyColor,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                CustomContainer(
+                  padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                  borderRadius: 100,
+                  color: colorScheme(context).secondary,
+                  child: Text(
+                    'View Profile',
+                    style: textTheme(context).bodySmall?.copyWith(
+                        fontSize: 9, color: colorScheme(context).surface),
+                  ),
+                ),
+                SizedBox(
+                  height: 40,
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'General information',
+                    style: textTheme(context).titleMedium?.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 18,
+                        letterSpacing: 0.2),
+                  ),
+                ),
+                SizedBox(
+                  height: 20,
+                ),
+                Consumer<SellerSettingProvider>(
+                  builder: (context, value, child) => CustomContainer(
+                    borderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    borderRadius: 12,
+                    height: 60,
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 10,
+                        ),
+                        CircleAvatar(
+                            backgroundColor: AppColor.settingIconColor,
+                            radius: 20,
+                            child: Center(
+                                child: SvgPicture.asset(
+                              AppIcons.fillBellIcon,
+                              height: 15,
+                            ))),
+                        SizedBox(
+                          width: 15,
+                        ),
+                        Text('Notifications',
+                            style: textTheme(context).bodyMedium?.copyWith(
+                                color: AppColor.appGreyColor,
+                                fontWeight: FontWeight.w600)),
+                        Spacer(),
+                        CustomSwitch(
+                          value: value.settingSwitch,
+                          onChanged: (val) {
+                            value.settingSwitchToggle();
+                          },
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  height: 15,
+                ),
+                CustomContainer(
                   borderColor: colorScheme(context).onSurface.withOpacity(.10),
                   borderRadius: 12,
                   height: 60,
@@ -209,64 +283,27 @@ class SellerProfilePage extends StatelessWidget {
                         width: 10,
                       ),
                       CircleAvatar(
-                          backgroundColor: AppColor.settingIconColor,
-                          radius: 20,
-                          child: Center(
-                              child: SvgPicture.asset(
-                            AppIcons.fillBellIcon,
-                            height: 15,
-                          ))),
+                        backgroundColor: AppColor.settingIconColor,
+                        radius: 20,
+                        child: Center(
+                            child: SvgPicture.asset(
+                          AppIcons.notificationLanguageIcon,
+                          height: 15,
+                        )),
+                      ),
                       SizedBox(
                         width: 15,
                       ),
-                      Text('Notifications',
+                      Text('Language',
                           style: textTheme(context).bodyMedium?.copyWith(
                               color: AppColor.appGreyColor,
                               fontWeight: FontWeight.w600)),
-                      Spacer(),
-                      CustomSwitch(
-                        value: value.settingSwitch,
-                        onChanged: (val) {
-                          value.settingSwitchToggle();
-                        },
-                      )
                     ],
                   ),
-                ),
-              ),
-              SizedBox(
-                height: 15,
-              ),
-              CustomContainer(
-                borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                borderRadius: 12,
-                height: 60,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 10,
-                    ),
-                    CircleAvatar(
-                      backgroundColor: AppColor.settingIconColor,
-                      radius: 20,
-                      child: Center(
-                          child: SvgPicture.asset(
-                        AppIcons.notificationLanguageIcon,
-                        height: 15,
-                      )),
-                    ),
-                    SizedBox(
-                      width: 15,
-                    ),
-                    Text('Language',
-                        style: textTheme(context).bodyMedium?.copyWith(
-                            color: AppColor.appGreyColor,
-                            fontWeight: FontWeight.w600)),
-                  ],
-                ),
-              )
-            ],
-          ),
+                )
+              ],
+            );
+          }),
         ),
       ),
     );

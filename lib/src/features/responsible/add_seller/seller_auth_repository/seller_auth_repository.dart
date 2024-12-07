@@ -141,46 +141,48 @@ class SellerAuthRepository {
     }
   }
 
-  // Future<bool> updateSellerProfileRepoData({
-  //   required File profileImage,
-  //   required int id,
-  //   required String name,
-  //   required String email,
-  //   required String password,
-  // }) async {
-  //   try {
-  //     final token = StaticData.accessToken;
-  //     if (token == null || token.isEmpty) {
-  //       throw Exception('Authorization token is missing or expired');
-  //     }
+  Future<bool> updateSellerProfileRepoData({
+    required File profileImage,
+    required int id,
+    required String name,
+    required String email,
+    required String password,
+    required int eventid,
+  }) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
 
-  //     final data = {
-  //       'name': name,
-  //       'email': email,
-  //       'password': password,
-  //     };
+      final data = {
+        'name': name,
+        'email': email,
+        'password': password,
+        'event_id': eventid.toString(),
+      };
 
-  //     final response = await _apiHelper.postFileRequest(
-  //       authToken: token,
-  //       data: data,
-  //       endpoint: "${ApiEndpoints.updateProfile}/$id",
-  //       file: profileImage,
-  //       key: 'image',
-  //     );
+      final response = await _apiHelper.putFileRequest(
+        authToken: token,
+        data: data,
+        endpoint: "${ApiEndpoints.editSellerProfile}/$id",
+        file: profileImage,
+        key: 'image',
+      );
 
-  //     final responseBody = await response.stream.bytesToString();
-  //     log('Response Status Code: ${response.statusCode}');
-  //     log('Response Body: $responseBody');
+      final responseBody = await response.stream.bytesToString();
+      log('Response Status Code: ${response.statusCode}');
+      log('Response Body: $responseBody');
 
-  //     if (response.statusCode == 200) {
-  //       return true;
-  //     } else {
-  //       log('Failed to update profile. Status Code: ${response.statusCode}');
-  //       return false;
-  //     }
-  //   } catch (e) {
-  //     log('Error updating profile: $e');
-  //     return false;
-  //   }
-  // }
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        log('Failed to update seller profile. Status Code: ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      log('Error updating profile: $e');
+      return false;
+    }
+  }
 }

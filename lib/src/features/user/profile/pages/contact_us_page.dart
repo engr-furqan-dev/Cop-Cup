@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:provider/provider.dart';
 
 class ContactUsPage extends StatelessWidget {
   const ContactUsPage({super.key});
@@ -163,27 +167,34 @@ class ContactUsPage extends StatelessWidget {
                 SizedBox(
                   height: 40,
                 ),
-                CustomButton(
-                  iconColor: colorScheme(context).primary,
-                  arrowCircleColor: colorScheme(context).surface,
-                  text: AppLocalizations.of(context)!.submitButton,
-                  backgroundColor: colorScheme(context).primary,
-                  onPressed: () {
-                    if (_formKey.currentState?.validate() ?? false) {
-                      context.pushNamed(AppRoute.userBottomNavBar);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            " Message submitted succesfully",
-                            style: textTheme(context)
-                                .bodyLarge
-                                ?.copyWith(color: colorScheme(context).surface),
-                          ),
-                          backgroundColor: colorScheme(context).secondary,
-                        ),
-                      );
-                    }
-                  },
+                Consumer<ContactUsController>(
+                  builder: (context, provider, child) => CustomButton(
+                    iconColor: colorScheme(context).primary,
+                    arrowCircleColor: colorScheme(context).surface,
+                    text: AppLocalizations.of(context)!.submitButton,
+                    backgroundColor: colorScheme(context).primary,
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        final overlay = context.loaderOverlay;
+
+                        overlay.show();
+
+                        provider.contactUs(
+                          name: name.text,
+                          email: email.text,
+                          message: message.text,
+                          onSuccess: (message) async {
+                            overlay.hide();
+                            showSnackbar(message: 'Sucess$message');
+                            context.pushNamed(AppRoute.sellerBottomBar);
+                          },
+                          onError: (error) {
+                            showSnackbar(message: error, isError: true);
+                          },
+                        );
+                      }
+                    },
+                  ),
                 ),
               ]),
             ))));

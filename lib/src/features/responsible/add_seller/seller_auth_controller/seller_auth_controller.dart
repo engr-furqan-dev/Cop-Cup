@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_repository/seller_auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
@@ -108,76 +109,101 @@ class SellerAuthController extends ChangeNotifier {
     print(_allResponisbleList);
   }
 
-  // Future<void> updateSellerProfileControllerData(
-  //     {required BuildContext context,
-  //     required File profileimage,
-  //     required String name,
-  //     required String email,
-  //     required String password,
-  //     required int id}) async {
-  //   context.loaderOverlay.show();
+  UserProfessionalModel? _user;
+  bool _isLoading = false;
+  String? _errorMessage;
 
-  //   final bool result = await sellerAuthRepository
-  //       .updateSellerProfileRepoData(
-  //         name: name,
-  //         profileImage: profileimage,
-  //         id: id,
-  //         email: email,
-  //         password: password,
-  //       )
-  //       .whenComplete(getUsersData);
-  //   if (result) {
-  //     context.loaderOverlay.hide();
-  //     showSnackbar(message: "user updated successfully");
-  //     notifyListeners();
-  //   } else {
-  //     context.loaderOverlay.hide();
-  //     showSnackbar(message: "somthing went wrong", isError: true);
-  //   }
-  // }
+  UserProfessionalModel? get user => _user;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
 
-  // UserProfessionalModel? _user;
-  // UserProfessionalModel? get user => _user;
+  bool _isUserLoading = false;
+  bool get isUserLoading => _isUserLoading;
 
-  // bool _isSellerUpdateLoading = false;
-  // bool get isSellerUpdateLoading => _isSellerUpdateLoading;
-  // Future<void> getUsersData() async {
-  //   _isSellerUpdateLoading = true;
-  //   notifyListeners();
-  //   log('fetching seller');
-  //   _user = await getUser();
-  //   if (_user != null) {
-  //     log('data fetched');
-  //   }
-  //   _isSellerUpdateLoading = false;
-  //   notifyListeners();
-  //   print(user);
-  // }
+  //! Get All Users
 
-  // Future<UserProfessionalModel?> getUser() async {
-  //   try {
-  //     final token = StaticData.accessToken;
-  //     if (token == null || token.isEmpty) {
-  //       throw Exception('Authorization token is missing or expired');
-  //     }
+Future<void> getSellerData() async {
+    _isUserLoading = true;
+    notifyListeners();
+    log('fetching seller');
+    _user = await getSeller();
+    if (_user != null) {
+      log('data fetched');
+    }
+    _isUserLoading = false;
+    notifyListeners();
+    print(user);
+  }
 
-  //     final response = await _apiHelper.getRequest(
-  //       endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
-  //       authToken: token,
-  //     );
+  Future<void> updateSellerProfileControllerData(
+      {required BuildContext context,
+      required File profileimage,
+      required String name,
+      required String email,
+      required String password,
+      required int eventid,
+      required int id}) async {
+    context.loaderOverlay.show();
 
-  //     if (response.statusCode == 200) {
-  //       final responseBody = jsonDecode(response.body);
-  //       _user = UserProfessionalModel.fromJson(responseBody['user']);
+    final bool result = await sellerAuthRepository
+        .updateSellerProfileRepoData(
+          name: name,
+          profileImage: profileimage,
+          id: id,
+          email: email,
+          password: password,
+          eventid: eventid,
+        )
+        .whenComplete(getSellerData);
+    if (result) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "seller updated successfully");
+      notifyListeners();
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
+    }
+  }
 
-  //       return _user;
-  //     } else {
-  //       log('Failed to get user: ${response.statusCode}');
-  //       return null;
-  //     }
-  //   } catch (e) {
-  //     log('Error fetching user list: $e');
-  //     return null;
-  //   }
-  // }
+  Future<UserProfessionalModel?> getSeller() async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> responseBody = jsonDecode(response.body);
+
+        log('Raw Response: $responseBody');
+
+        if (responseBody.containsKey('user')) {
+          final userData = responseBody['user'];
+
+          List<Role> roles = (userData['roles'] as List<dynamic>?)
+                  ?.map((json) => Role.fromJson(json))
+                  .toList() ??
+              [];
+
+          final user = UserProfessionalModel.fromJson(userData);
+
+          return user;
+        } else {
+          log('No user data found in the response');
+          return null;
+        }
+      } else {
+        log('Failed to get seller: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      log('Error fetching user data: $e');
+      return null;
+    }
+  }
 }

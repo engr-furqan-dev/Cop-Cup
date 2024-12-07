@@ -5,9 +5,9 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/model/seller_food_model.dart';
+
 import 'package:flutter_application_copcup/src/features/user/calender/model/event_detail_model.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/widgets/drink_items.dart';
+
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_catagory.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_item_card.dart';
 import 'package:flutter_svg/flutter_svg.dart';

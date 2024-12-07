@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/model/stock_model.dart';
 
 class SellerHomeProvider with ChangeNotifier {
   bool _switchToggle = false;

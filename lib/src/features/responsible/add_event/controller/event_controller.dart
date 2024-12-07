@@ -97,13 +97,17 @@ class EventController with ChangeNotifier {
   }
   //! Delete Event
 
-  Future<bool> deleteEvent({required String id}) async {
-    try {
-      final isDeleted = await _eventRepository.deleteEvent(id: id);
-      return isDeleted;
-    } catch (e) {
-      print('Error in deleteEvent: $e');
-      return false;
+  Future<void> deleteEvent(
+      {required String id, required BuildContext context}) async {
+    final bool isDeleted = await _eventRepository.deleteEvent(id: id);
+    if (isDeleted) {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "event deleted successfully");
+      notifyListeners();
+      context.pop(true);
+    } else {
+      context.loaderOverlay.hide();
+      showSnackbar(message: "somthing went wrong", isError: true);
     }
   }
 }

@@ -1,24 +1,36 @@
 // ignore_for_file: unused_local_variable
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleChangePasswordPage extends StatelessWidget {
-  const ResponsibleChangePasswordPage({super.key});
+  final String email;
+  final String token;
+  final String role;
+  const ResponsibleChangePasswordPage(
+      {super.key,
+      required this.email,
+      required this.token,
+      required this.role});
 
   @override
   Widget build(BuildContext context) {
-    final visibilityProvider =
+    final authcontroller = AuthController();
+    final Visibility =
         Provider.of<PasswordVisibilityProvider>(context, listen: false);
+
     final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
     return Scaffold(
       appBar: CustomAppBar(
@@ -34,7 +46,7 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
-              "Old Password",
+              "New Password",
               style: textTheme(context).titleSmall?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w500),
@@ -46,7 +58,7 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
               builder: (context, visibilityProvider, child) {
                 return CustomTextFormField(
                   obscureText: visibilityProvider.isOldPasswordObscured,
-                  hint: 'Old Password',
+                  hint: AppLocalizations.of(context)!.oldPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.password,
                   borderRadius: 12,
@@ -96,7 +108,7 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
               height: 30,
             ),
             Text(
-              "New Password",
+              "Re-enter Password",
               style: textTheme(context).titleSmall?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w500),
@@ -108,7 +120,7 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
               builder: (context, visibilityProvider, child) {
                 return CustomTextFormField(
                   obscureText: visibilityProvider.isNewPasswordObscured,
-                  hint: 'New Password',
+                  hint: AppLocalizations.of(context)!.newPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.password,
                   borderRadius: 12,
@@ -154,154 +166,56 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
                 );
               },
             ),
-            const SizedBox(
-              height: 30,
-            ),
-            Text(
-              "Re-enter Password",
-              style: textTheme(context).titleSmall?.copyWith(
-                  color: colorScheme(context).onSurface,
-                  fontWeight: FontWeight.w500),
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-            Consumer<PasswordVisibilityProvider>(
-              builder: (context, visibilityProvider, child) {
-                return CustomTextFormField(
-                  obscureText: visibilityProvider.isConfirmPasswordObscured,
-                  hint: 'Confirm Password',
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validationType: ValidationType.password,
-                  borderRadius: 12,
-                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: visibilityProvider.reEnterPassword,
-                  filled: true,
-                  fillColor: colorScheme(context).surface,
-                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                  height: 60,
-                  focusBorderColor:
-                      colorScheme(context).onSurface.withOpacity(.10),
-                  contentPadding:
-                      const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
-                  prefixIcon: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: SvgPicture.asset(
-                      AppIcons.lockIcon,
-                      height: 19,
-                    ),
-                  ),
-                  suffixIcon: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: GestureDetector(
-                      onTap: () {
-                        visibilityProvider.toggleConfirmPasswordVisibility();
-                      },
-                      child: visibilityProvider.isConfirmPasswordObscured
-                          ? Icon(
-                              Icons.visibility_off_outlined,
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.8),
-                            )
-                          : Icon(
-                              Icons.visibility_outlined,
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.8),
-                            ),
-                    ),
-                  ),
-                  isDense: true,
-                );
-              },
-            ),
             const SizedBox(height: 100),
             CustomButton(
-              iconColor: colorScheme(context).primary,
+              iconColor: colorScheme(context).secondary,
               arrowCircleColor: colorScheme(context).surface,
               text: 'Change Password',
               backgroundColor: colorScheme(context).secondary,
-              onPressed: () {
+              onPressed: () async {
                 if (_formKey.currentState?.validate() ?? false) {
-                  showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return Dialog(
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                        ),
-                        child: Container(
-                          height: 380,
-                          width: 320,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Center(
-                                child: Image.asset(
-                                  AppImages.successOtpImage,
-                                  height: 142,
-                                  width: 139,
-                                ),
-                              ),
-                              Text(
-                                "Congratulations",
-                                style: textTheme(context).titleLarge?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.8),
-                                      fontSize: 24,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                              ),
-                              SizedBox(height: 20),
-                              Text(
-                                "Your Account is Ready to Use. You will be",
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              Text(
-                                "redirected to the Home Page in a Few",
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              Text(
-                                "Seconds.",
-                                style: textTheme(context).bodyMedium?.copyWith(
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.7),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              SizedBox(height: 20),
-                              SpinKitFadingCircle(
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.6),
-                                size: 50.0,
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  );
+                  if (Visibility.newPassword.text !=
+                      Visibility.oldPassword.text) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Passwords do not match')),
+                    );
+                    return;
+                  }
 
-                  Future.delayed(Duration(seconds: 4), () {
-                    context.pop(context);
-                    context
-                        .pushReplacementNamed(AppRoute.responsiblesignInPage);
-                  });
+                  final overlay = context.loaderOverlay;
+                  overlay.show();
+                  context.pushNamed(AppRoute.responsiblesignInPage,
+                      extra: {'role': role});
+                  try {
+                    await authcontroller.resetPassword(
+                      email: email,
+                      token: token,
+                      newPassword: Visibility.newPassword.text,
+                      context: context,
+                      onSuccess: (message) {
+                        overlay.hide();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(message)),
+                        );
+                        context.pushNamed(AppRoute.responsiblesignInPage,
+                            extra: {'role': role});
+                      },
+                      onError: (error) {
+                        overlay.hide();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(error)),
+                        );
+                      },
+                    );
+                  } catch (e) {
+                    overlay.hide();
+                    log('Unexpected error: $e');
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                          content:
+                              Text('An error occurred. Please try again.')),
+                    );
+                  }
                 }
               },
             ),

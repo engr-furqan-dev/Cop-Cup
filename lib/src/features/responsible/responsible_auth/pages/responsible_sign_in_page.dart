@@ -19,7 +19,9 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ResponsibleSignInPage extends StatelessWidget {
+  final String role;
   ResponsibleSignInPage({
+    required this.role,
     super.key,
   });
 
@@ -183,7 +185,11 @@ class ResponsibleSignInPage extends StatelessWidget {
                   Spacer(),
                   TextButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.responsibleforgotPasswordPage);
+                      context.pushNamed(AppRoute.responsibleforgotPasswordPage,
+                          extra: {
+                            'email': emailController.text,
+                            'role': role,
+                          });
                     },
                     child: Text(
                       'Forgot Password?',

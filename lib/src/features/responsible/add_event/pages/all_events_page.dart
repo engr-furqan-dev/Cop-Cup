@@ -94,6 +94,20 @@ class _AllEventPageState extends State<AllEventPage> {
                             ),
                           ),
                           Positioned(
+                            top: 10,
+                            left: 290,
+                            child: IconButton(
+                                onPressed: () {
+                                  provider.deleteEvent(
+                                      context: context,
+                                      id: events.id.toString());
+                                },
+                                icon: Icon(
+                                  Icons.delete,
+                                  color: colorScheme(context).surface,
+                                )),
+                          ),
+                          Positioned(
                             bottom: 10,
                             left: 20,
                             child: Column(

@@ -122,7 +122,8 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'Seller',
                                 onTap: () {
-                                  context.pushNamed(AppRoute.sellerSignIn);
+                                  context.pushNamed(AppRoute.sellerSignIn,
+                                      extra: {"role": "seller"});
                                 }),
                             SizedBox(
                               height: 15,
@@ -133,7 +134,7 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 onTap: () {
                                   context.pushNamed(
                                       AppRoute.responsiblesignInPage,
-                                      extra: 'email');
+                                      extra: {"role": "professional"});
                                 }),
                             SizedBox(
                               height: 15,
