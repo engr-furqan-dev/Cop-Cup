@@ -217,6 +217,13 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     iconImage: AppIcons.shoppingCartIcon,
                                     settingName: 'Delivery Charges',
                                   ),
+                                  SettingRowWidget(
+                                    ontap: () {
+                                      context.pushNamed(AppRoute.inbox);
+                                    },
+                                    iconImage: AppIcons.emailIcon,
+                                    settingName: 'Messages',
+                                  ),
                                   // SettingRowWidget(
                                   //   ontap: () {
                                   //     // context.goNamed(

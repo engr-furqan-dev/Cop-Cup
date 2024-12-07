@@ -182,17 +182,17 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
-                                    'Chicken Karahi',
-                                    style: textTheme(context)
-                                        .titleMedium
-                                        ?.copyWith(
-                                            color:
-                                                colorScheme(context).onSurface,
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: 16,
-                                            letterSpacing: 0.0),
-                                  ),
+                                  // Text(
+                                  //   'Chicken Karahi',
+                                  //   style: textTheme(context)
+                                  //       .titleMedium
+                                  //       ?.copyWith(
+                                  //           color:
+                                  //               colorScheme(context).onSurface,
+                                  //           fontWeight: FontWeight.w600,
+                                  //           fontSize: 16,
+                                  //           letterSpacing: 0.0),
+                                  // ),
                                   CustomContainer(
                                       borderRadius: 100,
                                       padding: EdgeInsets.symmetric(
@@ -222,14 +222,17 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                               Row(
                                 children: [
                                   Text(
-                                    "Seller: M.Arslan",
+                                    DateFormat("dd MMM,hh:mm a")
+                                        .format(order.createdAt),
+                                    // '29 Nov,01:20',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: textTheme(context)
-                                        .bodySmall
+                                        .labelSmall
                                         ?.copyWith(
-                                            color: colorScheme(context)
-                                                .onSurface
-                                                .withOpacity(0.5),
-                                            fontWeight: FontWeight.w400),
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w500),
                                   ),
                                 ],
                               ),
@@ -252,17 +255,6 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                     ),
                                     Column(
                                       children: [
-                                        Text(
-                                          DateFormat("dd MMM,hh:mm a")
-                                              .format(order.createdAt),
-                                          // '29 Nov,01:20',
-                                          style: textTheme(context)
-                                              .labelSmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface,
-                                                  fontWeight: FontWeight.w500),
-                                        ),
                                         Text(
                                           'OrderID:${order.id}',
                                           style: textTheme(context)

@@ -45,7 +45,7 @@ class ChatRoomsModel {
       nextPageUrl: json['next_page_url'] as String?,
       path: json['path'] as String,
       perPage: json['per_page'] as int,
-      prevPageUrl: json['prev_page_url'] as String?,
+      prevPageUrl: json['prev_page_url'] as String? ?? null,
       to: json['to'] as int,
       total: json['total'] as int,
     );
@@ -88,7 +88,7 @@ class SingleChatRoomModel {
 
 class ChatMemberModel {
   final int id;
-  final String? eventId;
+  final int? eventId;
   final String name;
   final String? surName;
   final String email;
@@ -128,7 +128,7 @@ class ChatMemberModel {
   factory ChatMemberModel.fromJson(Map<String, dynamic> json) {
     return ChatMemberModel(
       id: json['id'] as int,
-      eventId: json['event_id'] as String?,
+      eventId: json['event_id'] as int?,
       name: json['name'] as String,
       surName: json['sur_name'] as String?,
       email: json['email'] as String,
