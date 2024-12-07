@@ -1,17 +1,13 @@
-// ignore_for_file: unused_local_variable
-
+// ignore_for_file: unused_local_variable, unused_field
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
-
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
-
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';

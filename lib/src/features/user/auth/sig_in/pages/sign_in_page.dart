@@ -44,7 +44,7 @@ class _SignInPageState extends State<SignInPage> {
     await prefs.setString('userRole', "User");
     await prefs.setBool('isLoggedIn', true);
     print('Login state saved!');
-    context.pushNamed(AppRoute.userBottomNavBar);
+    context.pushReplacementNamed(AppRoute.userBottomNavBar);
   }
 
   @override
@@ -246,8 +246,7 @@ class _SignInPageState extends State<SignInPage> {
                         showSnackbar(message: 'Sucess$message');
                         Provider.of<UserDataProvider>(context, listen: false)
                             .getUsersData();
-                        saveLoginState();
-                        context.pushReplacementNamed(AppRoute.userBottomNavBar);
+                        await saveLoginState();
                       },
                       onError: (error) {
                         showSnackbar(message: error, isError: true);
