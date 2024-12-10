@@ -160,9 +160,10 @@ class SellerAuthRepository {
         'email': email,
         'password': password,
         'event_id': eventid.toString(),
+        '_method': 'put',
       };
 
-      final response = await _apiHelper.putFileRequest(
+      final response = await _apiHelper.postFileRequest(
         authToken: token,
         data: data,
         endpoint: "${ApiEndpoints.editSellerProfile}/$id",
