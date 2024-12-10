@@ -98,14 +98,14 @@ class _CheckOutPageState extends State<CheckOutPage> {
                             provider.cartItemList.first.foodItem.event!.image,
                         // 'https://res.cloudinary.com/www-travelpakistani-com/image/upload/w_900,h_360,c_fill,g_auto,q_30,dpr_1.0,f_auto/blogs/qiimekxjpahkbzhoutwp.webp',
                         errorWidget: (context, url, error) => Container(
-                          color: Colors.grey.shade500,
+                          color: colorScheme(context).surface,
                         ),
                         placeholder: (context, url) => Shimmer.fromColors(
                             child: Container(
                               height: 120,
                               width: double.infinity,
                             ),
-                            baseColor: Colors.grey.shade400,
+                            baseColor: colorScheme(context).surface,
                             highlightColor: Colors.white),
 
                         height: 120,

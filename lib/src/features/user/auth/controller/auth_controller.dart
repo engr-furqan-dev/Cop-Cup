@@ -10,6 +10,8 @@ import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();
@@ -240,7 +242,9 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-  Future<void> logout(BuildContext context) async {
+  Future<void> logout(
+    BuildContext context,
+  ) async {
     print('Logging out...');
 
     bool success = await _repository.logout();
@@ -251,7 +255,7 @@ class AuthController extends ChangeNotifier {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Logout successful')),
       );
-      Navigator.pop(context);
+      context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Logout failed. Please try again.')),

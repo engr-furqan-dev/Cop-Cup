@@ -64,69 +64,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               Consumer<PasswordVisibilityProvider>(
                 builder: (context, visibilityProvider, child) {
                   return CustomTextFormField(
-                    obscureText: visibilityProvider.isOldPasswordObscured,
-                    hint: AppLocalizations.of(context)!.oldPasswordLabel,
-                    autoValidateMode: AutovalidateMode.onUserInteraction,
-                    validationType: ValidationType.password,
-                    borderRadius: 12,
-                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                    controller: visibilityProvider.oldPassword,
-                    filled: true,
-                    fillColor: colorScheme(context).surface,
-                    borderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
-                    height: 60,
-                    focusBorderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 20, horizontal: 10),
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: SvgPicture.asset(
-                        AppIcons.lockIcon,
-                        height: 19,
-                      ),
-                    ),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: GestureDetector(
-                        onTap: () {
-                          visibilityProvider.toggleOldPasswordVisibility();
-                        },
-                        child: visibilityProvider.isOldPasswordObscured
-                            ? Icon(
-                                Icons.visibility_off_outlined,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.8),
-                              )
-                            : Icon(
-                                Icons.visibility_outlined,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.8),
-                              ),
-                      ),
-                    ),
-                    isDense: true,
-                  );
-                },
-              ),
-              const SizedBox(
-                height: 30,
-              ),
-              Text(
-                AppLocalizations.of(context)!.newPasswordLabel,
-                style: textTheme(context).titleSmall?.copyWith(
-                    color: colorScheme(context).onSurface,
-                    fontWeight: FontWeight.w500),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Consumer<PasswordVisibilityProvider>(
-                builder: (context, visibilityProvider, child) {
-                  return CustomTextFormField(
                     obscureText: visibilityProvider.isNewPasswordObscured,
                     hint: AppLocalizations.of(context)!.newPasswordLabel,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -178,6 +115,69 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               const SizedBox(
                 height: 30,
               ),
+              Text(
+                AppLocalizations.of(context)!.confirmPasswordLabel,
+                style: textTheme(context).titleSmall?.copyWith(
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w500),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Consumer<PasswordVisibilityProvider>(
+                builder: (context, visibilityProvider, child) {
+                  return CustomTextFormField(
+                    obscureText: visibilityProvider.isConfirmPasswordObscured,
+                    hint: AppLocalizations.of(context)!.confirmPasswordLabel,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    validationType: ValidationType.password,
+                    borderRadius: 12,
+                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                    controller: visibilityProvider.reEnterPassword,
+                    filled: true,
+                    fillColor: colorScheme(context).surface,
+                    borderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    height: 60,
+                    focusBorderColor:
+                        colorScheme(context).onSurface.withOpacity(.10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        vertical: 20, horizontal: 10),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: SvgPicture.asset(
+                        AppIcons.lockIcon,
+                        height: 19,
+                      ),
+                    ),
+                    suffixIcon: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: GestureDetector(
+                        onTap: () {
+                          visibilityProvider.toggleConfirmPasswordVisibility();
+                        },
+                        child: visibilityProvider.isConfirmPasswordObscured
+                            ? Icon(
+                                Icons.visibility_off_outlined,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                              )
+                            : Icon(
+                                Icons.visibility_outlined,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                              ),
+                      ),
+                    ),
+                    isDense: true,
+                  );
+                },
+              ),
+              const SizedBox(
+                height: 30,
+              ),
               const SizedBox(height: 100),
               CustomButton(
                 iconColor: colorScheme(context).primary,
@@ -187,7 +187,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                 onPressed: () async {
                   if (_formKey.currentState?.validate() ?? false) {
                     if (Visibility.newPassword.text !=
-                        Visibility.oldPassword.text) {
+                        Visibility.reEnterPassword.text) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text('Passwords do not match')),
                       );
@@ -196,8 +196,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
 
                     final overlay = context.loaderOverlay;
                     overlay.show();
-                    context.pushNamed(AppRoute.signInPage,
-                        extra: {'role': widget.role});
+
                     try {
                       await authcontroller.resetPassword(
                         email: widget.email,
@@ -209,7 +208,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(content: Text(message)),
                           );
-                          context.pushNamed(AppRoute.signInPage,
+                          context.pushReplacementNamed(AppRoute.signInPage,
                               extra: {'role': widget.role});
                         },
                         onError: (error) {

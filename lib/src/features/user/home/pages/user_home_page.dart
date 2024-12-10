@@ -1,13 +1,17 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/location_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -26,14 +30,13 @@ class UserHomePage extends StatefulWidget {
 class _UserHomePageState extends State<UserHomePage> {
   @override
   void initState() {
+    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
       Provider.of<LocationController>(context, listen: false)
           .getCurrentLocation();
       getEvents();
     });
-
-    super.initState();
   }
 
   getEventsCategory() async {
@@ -78,10 +81,22 @@ class _UserHomePageState extends State<UserHomePage> {
               onTap: () {
                 context.pushNamed(AppRoute.userProfilePage);
               },
-              child: CircleAvatar(
-                backgroundImage: NetworkImage(
-                    'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
-              ),
+              child: Consumer<UserDataProvider>(
+                  builder: (context, provider, child) {
+                log(provider.user.toString());
+                log('${StaticData.userId}');
+
+                final user = provider.user;
+                log(user.toString());
+                log(user?.image.toString() ?? '');
+                if (user == null) {
+                  return Center(child: CircularProgressIndicator());
+                }
+                return CircleAvatar(
+                  backgroundImage: NetworkImage(user.image ??
+                      'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+                );
+              }),
             ),
           )
         ],

@@ -39,10 +39,12 @@ class EventCatagoryDetailPage extends StatelessWidget {
               height: 200,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: colorScheme(context).secondary,
+                color: colorScheme(context).surface,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Image.network(category.image!, fit: BoxFit.cover),
+              child: Image.network(
+                category.image!,
+              ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 15),

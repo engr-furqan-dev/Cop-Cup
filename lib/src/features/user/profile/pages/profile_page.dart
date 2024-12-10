@@ -452,9 +452,8 @@ void _showLogoutBottomSheet(BuildContext context) {
                     width: size.width * 0.48,
                     height: size.height * 0.07,
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         provider.logout(context);
-                        context.pushNamed(AppRoute.sigInMethodSelectionPage);
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorScheme(context).primary,

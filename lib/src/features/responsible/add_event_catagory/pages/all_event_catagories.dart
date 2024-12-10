@@ -72,7 +72,7 @@ class _AllEventCatagoriesState extends State<AllEventCatagories> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             CustomContainer(
-                              height: 65,
+                              height: 60,
                               onTap: () async {
                                 provider.selectCategory(category.categoryName!);
                                 final result = await context.pushNamed(
@@ -91,7 +91,6 @@ class _AllEventCatagoriesState extends State<AllEventCatagories> {
                                   ? colorScheme(context).secondary
                                   : AppColor.categoryColor,
                               child: CachedNetworkImage(
-                                fit: BoxFit.cover,
                                 imageUrl: "${category.image}",
                                 width: double.infinity,
                                 placeholder: (context, url) =>
