@@ -74,7 +74,9 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
               child: TabBarView(
                 controller: _tabController,
                 children: [
-                  AllOrdersTab(),
+                  AllOrdersTab(
+                    isUser: false,
+                  ),
                   CompletedOrderTab(),
                   CancelledOrderTab(),
                 ],

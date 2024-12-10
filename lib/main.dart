@@ -49,6 +49,7 @@ import 'package:flutter_application_copcup/src/features/user/profile/provider/us
 import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -62,9 +63,16 @@ Future<void> main() async {
   );
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  // NotificationService.initialize();
+
+  final NotificationService notificationService = NotificationService();
+  await notificationService.initialize();
+  await notificationService.requestPermission();
+  await notificationService.enableAutoInit();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  LocalNotificationService.initialize();
   runApp(MultiProvider(
     providers: [
       ChangeNotifierProvider(
@@ -199,10 +207,10 @@ Future<void> main() async {
   ));
 }
 
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  print("Handling a background message: ${message.messageId}");
-}
+// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+//   await Firebase.initializeApp();
+//   print("Handling a background message: ${message.messageId}");
+// }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -239,4 +247,29 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  int notificationId = generateRandomId();
+  const AndroidNotificationDetails androidPlatformChannelSpecifics =
+      AndroidNotificationDetails(
+    'your_channel_id',
+    'your_channel_name',
+    importance: Importance.max,
+    priority: Priority.high,
+    showWhen: true,
+    playSound: true,
+    sound: RawResourceAndroidNotificationSound('notification_sound'),
+  );
+
+  const NotificationDetails platformChannelSpecifics =
+      NotificationDetails(android: androidPlatformChannelSpecifics);
+
+  await FlutterLocalNotificationsPlugin().show(
+    notificationId,
+    message.notification?.title,
+    message.notification?.body,
+    platformChannelSpecifics,
+    payload: 'item x',
+  );
 }

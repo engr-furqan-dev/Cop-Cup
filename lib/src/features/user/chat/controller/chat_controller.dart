@@ -57,7 +57,7 @@ class ChatController with ChangeNotifier {
     notifyListeners();
   }
 
-  //! Receiver
+  // Receiver
   ChatMemberModel? receiver;
   void updateReceiver({required ChatMemberModel newReceiver}) {
     receiver = newReceiver;
