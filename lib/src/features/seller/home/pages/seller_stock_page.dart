@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -39,6 +40,25 @@ class _SellerStockPageState extends State<SellerStockPage> {
     'Pet Supplies',
     'More'
   ];
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getFoodCategory();
+      getFoodItems();
+    });
+    super.initState();
+  }
+
+  getFoodCategory() async {
+    final provider =
+        Provider.of<FoodCatagoryController>(context, listen: false);
+    await provider.getFoodCategoryList();
+  }
+
+  getFoodItems() async {
+    final provider = Provider.of<FoodItemController>(context, listen: false);
+    await provider.getFoodItemList();
+  }
 
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
@@ -237,20 +257,9 @@ class _SellerStockPageState extends State<SellerStockPage> {
                     return Stack(
                       children: [
                         CustomContainer(
-                          onTap: () async {
-                            provider.selectItem(foodItem.name!);
-                            final result = await context.pushNamed(
-                              AppRoute.foodItemDetailPage,
-                              extra: foodItem,
-                            );
-                            print(result);
-                            if (result == true) {
-                              await provider.getFoodItemList();
-                            }
+                          onTap: () {
+                            showStockDialog(context);
                           },
-                          // onTap: () {
-                          //   // showStockDialog(context);
-                          // },
                           height: 235,
                           color: colorScheme(context).surface,
                           boxShadow: [

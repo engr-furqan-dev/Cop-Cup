@@ -8,8 +8,8 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -25,15 +25,15 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getUser();
+      getSeller();
     });
 
     super.initState();
   }
 
-  getUser() async {
-    final provider = Provider.of<UserDataProvider>(context, listen: false);
-    await provider.getUsersData();
+  getSeller() async {
+    final provider = Provider.of<SellerAuthController>(context, listen: false);
+    await provider.getSellerData();
   }
 
   @override
@@ -49,8 +49,8 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
       body: Center(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 15.0),
-          child:
-              Consumer<UserDataProvider>(builder: (context, provider, child) {
+          child: Consumer<SellerAuthController>(
+              builder: (context, provider, child) {
             log(provider.user.toString());
             log('${StaticData.userId}');
 
@@ -86,7 +86,7 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
                               image: DecorationImage(
                                   image: value.profilePmageFile != null
                                       ? FileImage(value.profilePmageFile!)
-                                      : AssetImage(AppImages.sellerUser),
+                                      : AssetImage(user.image ?? ''),
                                   fit: BoxFit.cover),
                               // border: Border.all(
                               //   color: colorScheme(context).secondary,

@@ -67,7 +67,7 @@ class _AllDeliveryChargesPageState extends State<AllDeliveryChargesPage> {
                       child: Padding(
                         padding: const EdgeInsets.all(12.0),
                         child: Container(
-                          height: size.height * 0.15,
+                          height: size.height * 0.2,
                           width: double.infinity,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

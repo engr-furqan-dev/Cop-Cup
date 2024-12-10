@@ -184,7 +184,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                     return DropdownMenuItem<int>(
                                       value: value,
                                       child: Text(
-                                        "$value kg",
+                                        "$value km",
                                         style: textTheme(context)
                                             .bodySmall
                                             ?.copyWith(

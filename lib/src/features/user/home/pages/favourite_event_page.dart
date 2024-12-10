@@ -59,7 +59,11 @@ class _FavoritesEventsPageState extends State<FavoritesEventsPage> {
                   child: CircularProgressIndicator(),
                 );
               }
-
+              if (provider.favoriteEvents.isEmpty) {
+                return const Center(
+                  child: Text("No favorite events found."),
+                );
+              }
               return GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
@@ -101,12 +105,12 @@ class EventCards extends StatelessWidget {
         Stack(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(20),
               child: Image.network(
                 event.image.startsWith('http')
                     ? event.image
                     : "${ApiEndpoints.baseImageUrl}${event.image}",
-                height: 120,
+                height: 110,
                 width: double.infinity,
                 fit: BoxFit.cover,
               ),
@@ -146,6 +150,8 @@ class EventCards extends StatelessWidget {
               color: colorScheme(context).onSurface.withOpacity(0.4),
               fontWeight: FontWeight.w300),
           textAlign: TextAlign.center,
+          maxLines: 4,
+          overflow: TextOverflow.ellipsis,
         ),
       ],
     );
