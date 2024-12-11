@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/controller/delivery_charges_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/dashed_divider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
@@ -161,12 +162,13 @@ class _MyCartPageState extends State<MyCartPage> {
                             CircleAvatar(
                               radius: 25,
                               backgroundImage: CachedNetworkImageProvider(
-                                food.image ??
+                                "${ApiEndpoints.baseImageUrl}${food.image}" ??
                                     'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
                               ),
                               child: CachedNetworkImage(
-                                imageUrl: food.image ??
-                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                imageUrl:
+                                    "${ApiEndpoints.baseImageUrl}${food.image}" ??
+                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
                                 imageBuilder: (context, imageProvider) =>
                                     CircleAvatar(
                                   radius: 50,

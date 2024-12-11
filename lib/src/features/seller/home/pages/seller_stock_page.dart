@@ -196,7 +196,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                           borderRadius: 12,
                           width: 85,
                           onTap: () {
-                            context.pushNamed(AppRoute.sellerCategoryPage);
+                            context.pushNamed(AppRoute.allFoodCatagoriesPage);
                           },
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -342,8 +342,19 @@ class _SellerStockPageState extends State<SellerStockPage> {
                                       Row(
                                         children: [
                                           GestureDetector(
-                                            onTap: () {
-                                              // context.pushNamed(AppRoute.editFoodItemPage,extra: );
+                                            onTap: () async {
+                                              provider
+                                                  .selectItem(foodItem.name!);
+                                              final result =
+                                                  await context.pushNamed(
+                                                AppRoute.foodItemDetailPage,
+                                                extra: foodItem,
+                                              );
+                                              print(result);
+                                              if (result == true) {
+                                                await provider
+                                                    .getFoodItemList();
+                                              }
                                             },
                                             child: Container(
                                               height: 20,

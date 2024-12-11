@@ -261,17 +261,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                     return Stack(
                       children: [
                         CustomContainer(
-                          onTap: () async {
-                            provider.selectItem(foodItem.name!);
-                            final result = await context.pushNamed(
-                              AppRoute.foodItemDetailPage,
-                              extra: foodItem,
-                            );
-                            print(result);
-                            if (result == true) {
-                              await provider.getFoodItemList();
-                            }
-                          },
+                          onTap: () async {},
                           // onTap: () {
                           //   // showStockDialog(context);
                           // },
@@ -357,8 +347,19 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                                       Row(
                                         children: [
                                           GestureDetector(
-                                            onTap: () {
-                                              // context.pushNamed(AppRoute.editFoodItemPage,extra: );
+                                            onTap: () async {
+                                              provider
+                                                  .selectItem(foodItem.name!);
+                                              final result =
+                                                  await context.pushNamed(
+                                                AppRoute.foodItemDetailPage,
+                                                extra: foodItem,
+                                              );
+                                              print(result);
+                                              if (result == true) {
+                                                await provider
+                                                    .getFoodItemList();
+                                              }
                                             },
                                             child: Container(
                                               height: 20,

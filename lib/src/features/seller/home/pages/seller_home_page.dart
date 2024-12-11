@@ -248,12 +248,21 @@ class _SellerHomePageState extends State<SellerHomePage> {
                         ),
                         Spacer(),
                         Consumer<SellerHomeProvider>(
-                            builder: (context, value, child) => CustomSwitch(
-                                  value: value.switchToggle,
-                                  onChanged: (p0) {
-                                    value.updateSwitchStatus();
-                                  },
-                                ))
+                          builder: (context, value, child) => CustomSwitch(
+                            value: value.switchToggle,
+                            onChanged: (p0) {
+                              value.updateSwitchStatus();
+
+                              if (p0) {
+                                context.pushReplacementNamed(
+                                    AppRoute.responsibleBottomBar);
+                              } else {
+                                context.pushReplacementNamed(
+                                    AppRoute.sellerBottomBar);
+                              }
+                            },
+                          ),
+                        ),
                       ],
                     ),
                   ),

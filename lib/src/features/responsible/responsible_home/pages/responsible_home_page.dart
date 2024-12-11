@@ -200,6 +200,13 @@ class ResponsibleHomePage extends StatelessWidget {
                                   value: value.switchToggle,
                                   onChanged: (p0) {
                                     value.updateSwitchStatus();
+                                    if (p0) {
+                                      context.pushReplacementNamed(
+                                          AppRoute.sellerBottomBar);
+                                    } else {
+                                      context.pushReplacementNamed(
+                                          AppRoute.responsibleBottomBar);
+                                    }
                                   },
                                 ))
                       ],
