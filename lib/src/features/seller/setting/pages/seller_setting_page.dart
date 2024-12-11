@@ -142,6 +142,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     iconImage: AppIcons.bellIcon,
                                     settingName: 'Notifications',
                                   ),
+
                                   // SizedBox(
                                   //   height: 10,
                                   // ),
@@ -153,9 +154,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   //         AppRoute.sellerContactUsPage);
                                   //   },
                                   // ),
-                                  SizedBox(
-                                    height: 10,
-                                  ),
+                                  SizedBox(),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
                                     settingName: 'Contact Us',

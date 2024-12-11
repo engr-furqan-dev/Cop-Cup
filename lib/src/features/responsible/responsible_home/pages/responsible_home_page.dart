@@ -1,11 +1,15 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -22,360 +26,398 @@ class ResponsibleHomePage extends StatelessWidget {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                SizedBox(
-                  height: m.height * 0.3,
-                  child: Column(
-                    children: [
-                      Container(
-                        height: m.height * 0.27,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            color: colorScheme(context).secondary,
-                            borderRadius: BorderRadius.vertical(
-                                bottom: Radius.circular(50))),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: 10),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  GestureDetector(
-                                    onTap: () {
-                                      context.pushNamed(
-                                          AppRoute.notificationsPage);
-                                    },
-                                    child: Container(
-                                      height: 35,
-                                      width: 35,
-                                      child: Center(
-                                          child: SvgPicture.asset(
-                                              AppIcons.bellIcon)),
-                                      decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                              color:
-                                                  colorScheme(context).surface,
-                                              width: 2)),
-                                    ),
-                                  ),
-                                  SizedBox(width: 8),
-                                  GestureDetector(
-                                    onTap: () {
-                                      context.pushNamed(
-                                          AppRoute.responsibleProfilePage);
-                                    },
-                                    child: Container(
-                                      height: 35,
-                                      width: 35,
-                                      child: Center(
-                                          child: Image.asset(
-                                              AppImages.sellerUser)),
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
+        child: Consumer<UserDataProvider>(builder: (context, provider, child) {
+          log(provider.user.toString());
+          log('${StaticData.userId}');
+
+          final user = provider.user;
+          log(user.toString());
+          log(user?.image.toString() ?? '');
+          if (user == null) {
+            return Center(child: CircularProgressIndicator());
+          }
+          return Column(
+            children: [
+              Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  SizedBox(
+                    height: m.height * 0.3,
+                    child: Column(
+                      children: [
+                        Container(
+                          height: m.height * 0.27,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                              color: colorScheme(context).secondary,
+                              borderRadius: BorderRadius.vertical(
+                                  bottom: Radius.circular(50))),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 15.0, vertical: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        context.pushNamed(
+                                            AppRoute.notificationsPage);
+                                      },
+                                      child: Container(
+                                        height: 35,
+                                        width: 35,
+                                        child: Center(
+                                            child: SvgPicture.asset(
+                                                AppIcons.bellIcon)),
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                                color: colorScheme(context)
+                                                    .surface,
+                                                width: 2)),
                                       ),
                                     ),
-                                  )
-                                ],
-                              ),
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 8.0),
-                                child: Text(
-                                  'Hey Sayef!',
-                                  style: textTheme(context)
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontSize: 16,
-                                          color: colorScheme(context).surface),
+                                    SizedBox(width: 8),
+                                    GestureDetector(
+                                      onTap: () {
+                                        context.pushNamed(
+                                            AppRoute.responsibleProfilePage);
+                                      },
+                                      child: Container(
+                                        height: 35,
+                                        width: 35,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: ClipOval(
+                                          child: Image.network(
+                                            user.image ?? '',
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
                                 ),
-                              ),
-                              Text(
-                                'Explore things as\n Responsible!',
-                                style: textTheme(context)
-                                    .headlineLarge
-                                    ?.copyWith(
-                                        color: colorScheme(context).surface,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 28),
-                              ),
-                            ],
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: RichText(
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'Hey ',
+                                          style: textTheme(context)
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: 16,
+                                                color: colorScheme(context)
+                                                    .surface,
+                                              ),
+                                        ),
+                                        TextSpan(
+                                          text: '${user.name} !',
+                                          style: textTheme(context)
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: 16,
+                                                color: colorScheme(context)
+                                                    .surface,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Text(
+                                  'Explore things as\n Responsible!',
+                                  style: textTheme(context)
+                                      .headlineLarge
+                                      ?.copyWith(
+                                          color: colorScheme(context).surface,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 28),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: CustomContainer(
-                    boxShadow: [
-                      BoxShadow(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(.10),
-                          offset: Offset(0, 3),
-                          blurRadius: 12)
-                    ],
-                    child: CustomTextFormField(
-                      fillColor: colorScheme(context).surface,
-                      borderRadius: 15,
-                      hint: 'Select Event',
-                      hintColor: AppColor.appGreyColor.withOpacity(.5),
-                      suffixIcon: Icon(Icons.keyboard_arrow_down_outlined),
-                      contentPadding:
-                          EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                      ],
                     ),
                   ),
-                )
-              ],
-            ),
-            SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: CustomContainer(
-                height: 53,
-                color: colorScheme(context).surface,
-                borderColor: AppColor.appGreyColor.withOpacity(.2),
-                borderRadius: 9,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 0.0),
-                  child: Row(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Text(
-                          'Switch to Seller Mode',
-                          style: textTheme(context).bodySmall?.copyWith(
-                              color: AppColor.appGreyColor.withOpacity(.8),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600),
-                        ),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: CustomContainer(
+                      boxShadow: [
+                        BoxShadow(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(.10),
+                            offset: Offset(0, 3),
+                            blurRadius: 12)
+                      ],
+                      child: CustomTextFormField(
+                        fillColor: colorScheme(context).surface,
+                        borderRadius: 15,
+                        hint: 'Select Event',
+                        hintColor: AppColor.appGreyColor.withOpacity(.5),
+                        suffixIcon: Icon(Icons.keyboard_arrow_down_outlined),
+                        contentPadding:
+                            EdgeInsets.symmetric(vertical: 15, horizontal: 10),
                       ),
-                      Spacer(),
-                      Consumer<SellerHomeProvider>(
-                          builder: (context, value, child) => CustomSwitch(
-                                value: value.switchToggle,
-                                onChanged: (p0) {
-                                  value.updateSwitchStatus();
-                                },
-                              ))
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: 10),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: CustomContainer(
-                        height: 110,
-                        borderRadius: 8,
-                        color: AppColor.appYellow,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 12.0, top: 4),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Align(
-                                    alignment: Alignment.topRight,
-                                    child:
-                                        SvgPicture.asset(AppIcons.clipCircle)),
-                              ),
-                              Text(
-                                '₹ 2,698',
-                                style: textTheme(context).titleLarge?.copyWith(
-                                      color: colorScheme(context).surface,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              SizedBox(height: 8),
-                              Text(
-                                'Today’s Registrations',
-                                style: textTheme(context).titleLarge?.copyWith(
-                                      color: colorScheme(context).surface,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 14,
-                                    ),
-                              )
-                            ],
-                          ),
-                        )),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: CustomContainer(
-                        height: 110,
-                        borderRadius: 8,
-                        color: AppColor.greenish,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 12.0, top: 4),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Align(
-                                    alignment: Alignment.topRight,
-                                    child: SvgPicture.asset(
-                                        AppIcons.clipSecondCircle)),
-                              ),
-                              Text(
-                                '12',
-                                style: textTheme(context).titleLarge?.copyWith(
-                                      color: colorScheme(context).surface,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                              ),
-                              SizedBox(height: 8),
-                              Text(
-                                'Today’s Registrations',
-                                style: textTheme(context).titleLarge?.copyWith(
-                                      color: colorScheme(context).surface,
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 14,
-                                    ),
-                              )
-                            ],
-                          ),
-                        )),
+                    ),
                   )
                 ],
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Revenue this week',
-                    style: textTheme(context).titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme(context).onSurface.withOpacity(0.4),
-                        fontSize: 14),
-                  ),
-                  Text(
-                    'Registrations this week',
-                    style: textTheme(context).titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme(context).onSurface.withOpacity(0.4),
-                        fontSize: 14),
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
-                children: [
-                  RichText(
-                      text: TextSpan(children: [
-                    TextSpan(
-                      text: '₹ 10,000',
-                      style: textTheme(context).titleLarge?.copyWith(
-                            color: colorScheme(context).onSurface,
-                            fontWeight: FontWeight.w700,
+              SizedBox(height: 30),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: CustomContainer(
+                  height: 53,
+                  color: colorScheme(context).surface,
+                  borderColor: AppColor.appGreyColor.withOpacity(.2),
+                  borderRadius: 9,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 0.0),
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 8.0),
+                          child: Text(
+                            'Switch to Seller Mode',
+                            style: textTheme(context).bodySmall?.copyWith(
+                                color: AppColor.appGreyColor.withOpacity(.8),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600),
                           ),
-                    ),
-                    TextSpan(
-                      text: '/12000',
-                      style: textTheme(context).titleLarge?.copyWith(
-                            color: AppColor.appGreyColor.withOpacity(.6),
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                          ),
-                    ),
-                  ])),
-                  SizedBox(width: 30),
-                  RichText(
-                      text: TextSpan(children: [
-                    TextSpan(
-                      text: '60',
-                      style: textTheme(context).titleLarge?.copyWith(
-                            color: colorScheme(context).onSurface,
-                            fontWeight: FontWeight.w700,
-                          ),
-                    ),
-                    TextSpan(
-                      text: '/75',
-                      style: textTheme(context).titleLarge?.copyWith(
-                            color: AppColor.appGreyColor.withOpacity(.6),
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                          ),
-                    ),
-                  ])),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 40,
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: SizedBox(
-                height: 100,
-                child: LineChart(
-                  LineChartData(
-                    gridData: FlGridData(
-                      show: true,
-                      drawVerticalLine: true,
-                      getDrawingHorizontalLine: (value) => FlLine(
-                        color: Colors.grey.withOpacity(0.2),
-                        strokeWidth: 1,
-                      ),
-                      getDrawingVerticalLine: (value) => FlLine(
-                        color: Colors.grey.withOpacity(0.2),
-                        strokeWidth: 1,
-                      ),
-                    ),
-                    titlesData: FlTitlesData(show: false),
-                    borderData: FlBorderData(show: false),
-                    lineBarsData: [
-                      LineChartBarData(
-                        spots: [
-                          FlSpot(0, 3),
-                          FlSpot(1, 1),
-                          FlSpot(2, 4),
-                          FlSpot(3, 2),
-                          FlSpot(4, 6),
-                          FlSpot(5, 4),
-                          FlSpot(6, 5),
-                        ],
-                        isCurved: true,
-                        color: Colors.blueAccent,
-                        barWidth: 3,
-                        dotData: FlDotData(
-                          show: true,
-                          checkToShowDot: (spot, barData) {
-                            return spot == FlSpot(4, 6);
-                          },
                         ),
-                        belowBarData: BarAreaData(
-                          show: true,
-                          color: Colors.blue.withOpacity(0.2),
-                        ),
-                      ),
-                    ],
+                        Spacer(),
+                        Consumer<SellerHomeProvider>(
+                            builder: (context, value, child) => CustomSwitch(
+                                  value: value.switchToggle,
+                                  onChanged: (p0) {
+                                    value.updateSwitchStatus();
+                                  },
+                                ))
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
+              SizedBox(height: 10),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CustomContainer(
+                          height: 110,
+                          borderRadius: 8,
+                          color: AppColor.appYellow,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 12.0, top: 4),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Align(
+                                      alignment: Alignment.topRight,
+                                      child: SvgPicture.asset(
+                                          AppIcons.clipCircle)),
+                                ),
+                                Text(
+                                  '₹ 2,698',
+                                  style:
+                                      textTheme(context).titleLarge?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  'Today’s Registrations',
+                                  style:
+                                      textTheme(context).titleLarge?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 14,
+                                          ),
+                                )
+                              ],
+                            ),
+                          )),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: CustomContainer(
+                          height: 110,
+                          borderRadius: 8,
+                          color: AppColor.greenish,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 12.0, top: 4),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Align(
+                                      alignment: Alignment.topRight,
+                                      child: SvgPicture.asset(
+                                          AppIcons.clipSecondCircle)),
+                                ),
+                                Text(
+                                  '12',
+                                  style:
+                                      textTheme(context).titleLarge?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  'Today’s Registrations',
+                                  style:
+                                      textTheme(context).titleLarge?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 14,
+                                          ),
+                                )
+                              ],
+                            ),
+                          )),
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Revenue this week',
+                      style: textTheme(context).titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.4),
+                          fontSize: 14),
+                    ),
+                    Text(
+                      'Registrations this week',
+                      style: textTheme(context).titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.4),
+                          fontSize: 14),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Row(
+                  children: [
+                    RichText(
+                        text: TextSpan(children: [
+                      TextSpan(
+                        text: '₹ 10,000',
+                        style: textTheme(context).titleLarge?.copyWith(
+                              color: colorScheme(context).onSurface,
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                      TextSpan(
+                        text: '/12000',
+                        style: textTheme(context).titleLarge?.copyWith(
+                              color: AppColor.appGreyColor.withOpacity(.6),
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                            ),
+                      ),
+                    ])),
+                    SizedBox(width: 30),
+                    RichText(
+                        text: TextSpan(children: [
+                      TextSpan(
+                        text: '60',
+                        style: textTheme(context).titleLarge?.copyWith(
+                              color: colorScheme(context).onSurface,
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                      TextSpan(
+                        text: '/75',
+                        style: textTheme(context).titleLarge?.copyWith(
+                              color: AppColor.appGreyColor.withOpacity(.6),
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                            ),
+                      ),
+                    ])),
+                  ],
+                ),
+              ),
+              SizedBox(
+                height: 40,
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: SizedBox(
+                  height: 100,
+                  child: LineChart(
+                    LineChartData(
+                      gridData: FlGridData(
+                        show: true,
+                        drawVerticalLine: true,
+                        getDrawingHorizontalLine: (value) => FlLine(
+                          color: Colors.grey.withOpacity(0.2),
+                          strokeWidth: 1,
+                        ),
+                        getDrawingVerticalLine: (value) => FlLine(
+                          color: Colors.grey.withOpacity(0.2),
+                          strokeWidth: 1,
+                        ),
+                      ),
+                      titlesData: FlTitlesData(show: false),
+                      borderData: FlBorderData(show: false),
+                      lineBarsData: [
+                        LineChartBarData(
+                          spots: [
+                            FlSpot(0, 3),
+                            FlSpot(1, 1),
+                            FlSpot(2, 4),
+                            FlSpot(3, 2),
+                            FlSpot(4, 6),
+                            FlSpot(5, 4),
+                            FlSpot(6, 5),
+                          ],
+                          isCurved: true,
+                          color: Colors.blueAccent,
+                          barWidth: 3,
+                          dotData: FlDotData(
+                            show: true,
+                            checkToShowDot: (spot, barData) {
+                              return spot == FlSpot(4, 6);
+                            },
+                          ),
+                          belowBarData: BarAreaData(
+                            show: true,
+                            color: Colors.blue.withOpacity(0.2),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        }),
       ),
     );
   }
