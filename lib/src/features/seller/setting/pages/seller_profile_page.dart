@@ -86,7 +86,7 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
                               image: DecorationImage(
                                   image: value.profilePmageFile != null
                                       ? FileImage(value.profilePmageFile!)
-                                      : AssetImage(user.image ?? ''),
+                                      : NetworkImage(user.image ?? ''),
                                   fit: BoxFit.cover),
                               // border: Border.all(
                               //   color: colorScheme(context).secondary,

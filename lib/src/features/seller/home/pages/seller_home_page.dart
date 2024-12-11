@@ -1,12 +1,16 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_order_dialog.dart';
@@ -41,518 +45,558 @@ class _SellerHomePageState extends State<SellerHomePage> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Stack(
-              alignment: Alignment.bottomCenter,
-              children: [
-                SizedBox(
-                  height: m.height * 0.37,
-                  child: Column(
-                    children: [
-                      Container(
-                        height: m.height * 0.34,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                            color: colorScheme(context).secondary,
-                            borderRadius: BorderRadius.vertical(
-                                bottom: Radius.circular(50))),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 10),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                height: 10,
-                              ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  GestureDetector(
-                                    onTap: () {
-                                      context.pushNamed(
-                                          AppRoute.sellerNotificationPage);
-                                    },
-                                    child: Container(
-                                      height: 40,
-                                      width: 40,
-                                      child: Center(
-                                          child: SvgPicture.asset(
-                                              AppIcons.bellIcon)),
-                                      decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          border: Border.all(
-                                              color:
-                                                  colorScheme(context).surface,
-                                              width: 2)),
-                                    ),
-                                  ),
-                                  SizedBox(
-                                    width: 8,
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      context.pushNamed(
-                                          AppRoute.sellerProfilePage);
-                                    },
-                                    child: Container(
-                                      height: 40,
-                                      width: 40,
-                                      child: Center(
-                                          child: Image.asset(
-                                              AppImages.sellerUser)),
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    vertical: 10.0, horizontal: 8),
-                                child: Text(
-                                  'Hey Sayef!',
-                                  style: textTheme(context)
-                                      .titleMedium
-                                      ?.copyWith(
-                                          color: colorScheme(context).surface),
-                                ),
-                              ),
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 8.0),
-                                child: Text(
-                                  'What you wanna \nto do as Seller?',
-                                  style: textTheme(context)
-                                      .headlineLarge
-                                      ?.copyWith(
-                                        color: colorScheme(context).surface,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 28,
-                                      ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: CustomContainer(
-                    boxShadow: [
-                      BoxShadow(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(.10),
-                          offset: Offset(0, 3),
-                          blurRadius: 12)
-                    ],
-                    child: CustomTextFormField(
-                      fillColor: colorScheme(context).surface,
-                      borderRadius: 15,
-                      hint: 'Search for..',
-                      hintColor: AppColor.appGreyColor.withOpacity(.5),
-                      prefixIcon: Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: SvgPicture.asset(AppIcons.searchIcon),
-                      ),
-                      suffixIcon: SizedBox(
-                        width: 55,
-                        height: 40,
-                        child: Center(
-                          child: CustomContainer(
-                            height: 39,
-                            width: 39,
-                            borderRadius: 10,
-                            color: colorScheme(context).secondary,
-                            child: Center(
-                                child: SvgPicture.asset(
-                              AppIcons.moreIcon,
-                              height: 22,
-                            )),
-                          ),
-                        ),
-                      ),
-                      contentPadding: EdgeInsets.symmetric(vertical: 20),
-                    ),
-                  ),
-                )
-              ],
-            ),
-            SizedBox(
-              height: 30,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: CustomContainer(
-                height: 53,
-                color: colorScheme(context).surface,
-                borderColor: AppColor.appGreyColor.withOpacity(.2),
-                borderRadius: 9,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 0.0),
-                  child: Row(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 8.0,
-                        ),
-                        child: Text(
-                          'Switch to Responsible Mode',
-                          style: textTheme(context).bodySmall?.copyWith(
-                              color: AppColor.appGreyColor.withOpacity(.8),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                      Spacer(),
-                      Consumer<SellerHomeProvider>(
-                          builder: (context, value, child) => CustomSwitch(
-                                value: value.switchToggle,
-                                onChanged: (p0) {
-                                  value.updateSwitchStatus();
-                                },
-                              ))
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
-              child: Row(
+        child:
+            Consumer<SellerAuthController>(builder: (context, provider, child) {
+          log(provider.user.toString());
+          log('${StaticData.userId}');
+
+          final user = provider.user;
+          log(user.toString());
+          log(user?.image.toString() ?? '');
+          if (user == null) {
+            return Center(child: CircularProgressIndicator());
+          }
+          return Column(
+            children: [
+              Stack(
+                alignment: Alignment.bottomCenter,
                 children: [
-                  CustomContainer(
-                    height: 144,
-                    borderRadius: 8,
-                    padding: EdgeInsets.symmetric(horizontal: 8),
-                    color: AppColor.aliceBlueColor,
+                  SizedBox(
+                    height: m.height * 0.37,
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          '10',
-                          style: textTheme(context).displaySmall?.copyWith(
-                              color: colorScheme(context).onSurface,
-                              fontWeight: FontWeight.w700),
-                        ),
-                        Text(
-                          'Orders Taken',
-                          style: textTheme(context).displaySmall?.copyWith(
-                                color: AppColor.appGreyColor
-                                    .withOpacity(.6), //Color(0xff97919B),
-                                fontWeight: FontWeight.w700,
-                                fontSize: 16,
-                              ),
-                        ),
-                        Text(
-                          'by me',
-                          style: textTheme(context).displaySmall?.copyWith(
-                              color: AppColor.appGreyColor.withOpacity(.6),
-                              fontWeight: FontWeight.w400,
-                              fontSize: 16),
+                        Container(
+                          height: m.height * 0.34,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                              color: colorScheme(context).secondary,
+                              borderRadius: BorderRadius.vertical(
+                                  bottom: Radius.circular(50))),
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 15.0, vertical: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        context.pushNamed(
+                                            AppRoute.sellerNotificationPage);
+                                      },
+                                      child: Container(
+                                        height: 40,
+                                        width: 40,
+                                        child: Center(
+                                            child: SvgPicture.asset(
+                                                AppIcons.bellIcon)),
+                                        decoration: BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                                color: colorScheme(context)
+                                                    .surface,
+                                                width: 2)),
+                                      ),
+                                    ),
+                                    SizedBox(
+                                      width: 8,
+                                    ),
+                                    GestureDetector(
+                                      onTap: () {
+                                        context.pushNamed(
+                                            AppRoute.sellerProfilePage);
+                                      },
+                                      child: Container(
+                                        height: 40,
+                                        width: 40,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: ClipOval(
+                                          child: Image.network(
+                                            user.image ?? '',
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                                Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8.0),
+                                  child: RichText(
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'Heyyyyyy ',
+                                          style: textTheme(context)
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: 16,
+                                                color: colorScheme(context)
+                                                    .surface,
+                                              ),
+                                        ),
+                                        TextSpan(
+                                          text: '${user.name} !',
+                                          style: textTheme(context)
+                                              .titleMedium
+                                              ?.copyWith(
+                                                fontSize: 16,
+                                                color: colorScheme(context)
+                                                    .surface,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8.0),
+                                  child: Text(
+                                    'What you wanna \nto do as Seller?',
+                                    style: textTheme(context)
+                                        .headlineLarge
+                                        ?.copyWith(
+                                          color: colorScheme(context).surface,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 28,
+                                        ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(
-                    width: 8,
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CustomContainer(
-                          height: 67,
-                          width: m.width * 0.53,
-                          borderRadius: 8,
-                          color: AppColor.lightGreenColor,
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 12.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  '5+',
-                                  style: textTheme(context)
-                                      .titleLarge
-                                      ?.copyWith(
-                                        color: colorScheme(context).onSurface,
-                                        fontWeight: FontWeight.w700,
-                                      ),
-                                ),
-                                RichText(
-                                    text: TextSpan(children: [
-                                  TextSpan(
-                                    text: 'Orders Taken',
-                                    style:
-                                        textTheme(context).titleLarge?.copyWith(
-                                              color: AppColor.appGreyColor
-                                                  .withOpacity(.6),
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 14,
-                                            ),
-                                  ),
-                                  TextSpan(
-                                    text: ' by someone',
-                                    style:
-                                        textTheme(context).titleLarge?.copyWith(
-                                              color: AppColor.appGreyColor
-                                                  .withOpacity(.6),
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 14,
-                                            ),
-                                  ),
-                                ])),
-                              ],
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: CustomContainer(
+                      boxShadow: [
+                        BoxShadow(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(.10),
+                            offset: Offset(0, 3),
+                            blurRadius: 12)
+                      ],
+                      child: CustomTextFormField(
+                        fillColor: colorScheme(context).surface,
+                        borderRadius: 15,
+                        hint: 'Search for..',
+                        hintColor: AppColor.appGreyColor.withOpacity(.5),
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: SvgPicture.asset(AppIcons.searchIcon),
+                        ),
+                        suffixIcon: SizedBox(
+                          width: 55,
+                          height: 40,
+                          child: Center(
+                            child: CustomContainer(
+                              height: 39,
+                              width: 39,
+                              borderRadius: 10,
+                              color: colorScheme(context).secondary,
+                              child: Center(
+                                  child: SvgPicture.asset(
+                                AppIcons.moreIcon,
+                                height: 22,
+                              )),
                             ),
-                          )),
-                      SizedBox(
-                        height: 8,
+                          ),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(vertical: 20),
                       ),
-                      CustomContainer(
-                          height: 67,
-                          // padding: EdgeInsets.symmetric(horizontal: 10),
-                          width: m.width * 0.53,
-                          borderRadius: 8,
-                          color: AppColor.peachColor.withOpacity(.4),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 12.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  '6+',
-                                  style: textTheme(context)
-                                      .titleLarge
-                                      ?.copyWith(
-                                        color: colorScheme(context).onSurface,
-                                        fontWeight: FontWeight.w700,
-                                      ),
+                    ),
+                  )
+                ],
+              ),
+              SizedBox(
+                height: 30,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: CustomContainer(
+                  height: 53,
+                  color: colorScheme(context).surface,
+                  borderColor: AppColor.appGreyColor.withOpacity(.2),
+                  borderRadius: 9,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 0.0),
+                    child: Row(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.0,
+                          ),
+                          child: Text(
+                            'Switch to Responsible Mode',
+                            style: textTheme(context).bodySmall?.copyWith(
+                                color: AppColor.appGreyColor.withOpacity(.8),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        Spacer(),
+                        Consumer<SellerHomeProvider>(
+                            builder: (context, value, child) => CustomSwitch(
+                                  value: value.switchToggle,
+                                  onChanged: (p0) {
+                                    value.updateSwitchStatus();
+                                  },
+                                ))
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Row(
+                  children: [
+                    CustomContainer(
+                      height: 144,
+                      borderRadius: 8,
+                      padding: EdgeInsets.symmetric(horizontal: 8),
+                      color: AppColor.aliceBlueColor,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '10',
+                            style: textTheme(context).displaySmall?.copyWith(
+                                color: colorScheme(context).onSurface,
+                                fontWeight: FontWeight.w700),
+                          ),
+                          Text(
+                            'Orders Taken',
+                            style: textTheme(context).displaySmall?.copyWith(
+                                  color: AppColor.appGreyColor
+                                      .withOpacity(.6), //Color(0xff97919B),
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 16,
                                 ),
-                                Text(
-                                  'Orders on Waiting',
-                                  style:
-                                      textTheme(context).titleLarge?.copyWith(
+                          ),
+                          Text(
+                            'by me',
+                            style: textTheme(context).displaySmall?.copyWith(
+                                color: AppColor.appGreyColor.withOpacity(.6),
+                                fontWeight: FontWeight.w400,
+                                fontSize: 16),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      width: 8,
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CustomContainer(
+                            height: 67,
+                            width: m.width * 0.53,
+                            borderRadius: 8,
+                            color: AppColor.lightGreenColor,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 12.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    '5+',
+                                    style: textTheme(context)
+                                        .titleLarge
+                                        ?.copyWith(
+                                          color: colorScheme(context).onSurface,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                  RichText(
+                                      text: TextSpan(children: [
+                                    TextSpan(
+                                      text: 'Orders Taken',
+                                      style: textTheme(context)
+                                          .titleLarge
+                                          ?.copyWith(
                                             color: AppColor.appGreyColor
                                                 .withOpacity(.6),
                                             fontWeight: FontWeight.w700,
                                             fontSize: 14,
                                           ),
-                                )
-                              ],
-                            ),
-                          ))
-                    ],
-                  )
-                ],
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Pending Orders',
-                    style: textTheme(context).titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.naviBlueColor,
-                        fontSize: 16),
-                  ),
-                  CustomContainer(
-                    height: 30,
-                    // width: 180,
-                    padding: EdgeInsets.symmetric(horizontal: 5),
-                    borderColor: AppColor.appGreyColor.withOpacity(.6),
-                    borderRadius: 100,
-                    child: Row(
-                      children: [
-                        Text(
-                          'Store by: Oldest to Nearest',
-                          style: textTheme(context).bodySmall?.copyWith(
-                              letterSpacing: 0,
-                              fontSize: 11,
-                              color: AppColor.appGreyColor.withOpacity(.6)),
-                        ),
-                        Icon(
-                          Icons.keyboard_arrow_down_outlined,
-                          color: AppColor.appGreyColor.withOpacity(.6),
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            ),
-            Consumer<SellerOrderProvider>(
-              builder: (context, orderProvder, child) {
-                if (orderProvder.isAllOrdersLoading) {
-                  return Center(
-                    child: CircularProgressIndicator(),
-                  );
-                }
-                final data = orderProvder.allOrders
-                    .where(
-                      (order) => order.status == "Order placed",
-                    )
-                    .toList();
-
-                if (data.isEmpty) {
-                  return SizedBox(
-                    height: 100,
-                    width: double.infinity,
-                    child: Center(
-                      child: Text("No Pending Order"),
-                    ),
-                  );
-                }
-
-                return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: GridView.builder(
-                    itemCount: data.length,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisExtent: 245,
-                      mainAxisSpacing: 16,
-                      crossAxisSpacing: 16,
-                    ),
-                    itemBuilder: (context, index) {
-                      final order = data[index];
-                      return CustomContainer(
-                        onTap: () async {
-                          context.loaderOverlay.show();
-                          final userProvider = Provider.of<UserDataProvider>(
-                              context,
-                              listen: false);
-                          final customer = await userProvider.getUserById(
-                              userId: order.userId);
-                          context.loaderOverlay.hide();
-                          if (customer != null) {
-                            print(customer);
-                            sellerOrderDialog(
-                              context: context,
-                              order: order,
-                              customer: customer,
-                              isAccepted:
-                                  order.status == 'In Progress' ? true : false,
-                            );
-                          }
-                        },
-                        color: colorScheme(context).surface,
-                        boxShadow: [
-                          BoxShadow(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(.25),
-                              offset: Offset(0, 1),
-                              blurRadius: 2)
-                        ],
-                        borderColor: AppColor.appGreyColor.withOpacity(.02),
-                        borderRadius: 24,
-                        child: Column(
-                          children: [
-                            ClipRRect(
-                                borderRadius: BorderRadius.vertical(
-                                    top: Radius.circular(24)),
-                                child: CachedNetworkImage(
-                                  imageUrl: 'not available',
-                                  height: 137,
-                                  fit: BoxFit.cover,
-                                  errorWidget: (context, url, error) =>
-                                      Icon(Icons.image_outlined),
-                                  placeholder: (context, url) => Center(
-                                    child: CircularProgressIndicator(),
-                                  ),
-                                )),
-                            Expanded(
-                              child: CustomContainer(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: 5, horizontal: 8),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      order.id.toString(),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: textTheme(context)
-                                          .bodyMedium
-                                          ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface,
-                                              fontWeight: FontWeight.w600),
                                     ),
-                                    Text(
-                                      "address N/A",
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                    TextSpan(
+                                      text: ' by someone',
                                       style: textTheme(context)
-                                          .bodyMedium
+                                          .titleLarge
                                           ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface
-                                                  .withOpacity(.5),
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 10),
-                                    ),
-                                    Spacer(),
-                                    // SizedBox(height: 10),
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            'Cancel',
-                                            style: textTheme(context)
-                                                .bodyMedium
-                                                ?.copyWith(
-                                                    color: colorScheme(context)
-                                                        .onSurface
-                                                        .withOpacity(.5),
-                                                    fontSize: 13),
+                                            color: AppColor.appGreyColor
+                                                .withOpacity(.6),
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
                                           ),
-                                          CustomContainer(
-                                            borderRadius: 50,
-                                            color:
-                                                colorScheme(context).secondary,
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 1.5),
-                                            child: Text('Accept',
-                                                style: textTheme(context)
-                                                    .bodyMedium
-                                                    ?.copyWith(
-                                                        color:
-                                                            colorScheme(context)
-                                                                .surface,
-                                                        fontSize: 13)),
-                                          )
-                                        ])
-                                  ],
+                                    ),
+                                  ])),
+                                ],
+                              ),
+                            )),
+                        SizedBox(
+                          height: 8,
+                        ),
+                        CustomContainer(
+                            height: 67,
+                            // padding: EdgeInsets.symmetric(horizontal: 10),
+                            width: m.width * 0.53,
+                            borderRadius: 8,
+                            color: AppColor.peachColor.withOpacity(.4),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 12.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    '6+',
+                                    style: textTheme(context)
+                                        .titleLarge
+                                        ?.copyWith(
+                                          color: colorScheme(context).onSurface,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                  ),
+                                  Text(
+                                    'Orders on Waiting',
+                                    style:
+                                        textTheme(context).titleLarge?.copyWith(
+                                              color: AppColor.appGreyColor
+                                                  .withOpacity(.6),
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 14,
+                                            ),
+                                  )
+                                ],
+                              ),
+                            ))
+                      ],
+                    )
+                  ],
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Pending Orders',
+                      style: textTheme(context).titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.naviBlueColor,
+                          fontSize: 16),
+                    ),
+                    CustomContainer(
+                      height: 30,
+                      // width: 180,
+                      padding: EdgeInsets.symmetric(horizontal: 5),
+                      borderColor: AppColor.appGreyColor.withOpacity(.6),
+                      borderRadius: 100,
+                      child: Row(
+                        children: [
+                          Text(
+                            'Store by: Oldest to Nearest',
+                            style: textTheme(context).bodySmall?.copyWith(
+                                letterSpacing: 0,
+                                fontSize: 11,
+                                color: AppColor.appGreyColor.withOpacity(.6)),
+                          ),
+                          Icon(
+                            Icons.keyboard_arrow_down_outlined,
+                            color: AppColor.appGreyColor.withOpacity(.6),
+                          )
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+              ),
+              Consumer<SellerOrderProvider>(
+                builder: (context, orderProvder, child) {
+                  if (orderProvder.isAllOrdersLoading) {
+                    return Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                  final data = orderProvder.allOrders
+                      .where(
+                        (order) => order.status == "Order placed",
+                      )
+                      .toList();
+
+                  if (data.isEmpty) {
+                    return SizedBox(
+                      height: 100,
+                      width: double.infinity,
+                      child: Center(
+                        child: Text("No Pending Order"),
+                      ),
+                    );
+                  }
+
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
+                    child: GridView.builder(
+                      itemCount: data.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        mainAxisExtent: 245,
+                        mainAxisSpacing: 16,
+                        crossAxisSpacing: 16,
+                      ),
+                      itemBuilder: (context, index) {
+                        final order = data[index];
+                        return CustomContainer(
+                          onTap: () async {
+                            context.loaderOverlay.show();
+                            final userProvider = Provider.of<UserDataProvider>(
+                                context,
+                                listen: false);
+                            final customer = await userProvider.getUserById(
+                                userId: order.userId);
+                            context.loaderOverlay.hide();
+                            if (customer != null) {
+                              print(customer);
+                              sellerOrderDialog(
+                                context: context,
+                                order: order,
+                                customer: customer,
+                                isAccepted: order.status == 'In Progress'
+                                    ? true
+                                    : false,
+                              );
+                            }
+                          },
+                          color: colorScheme(context).surface,
+                          boxShadow: [
+                            BoxShadow(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(.25),
+                                offset: Offset(0, 1),
+                                blurRadius: 2)
+                          ],
+                          borderColor: AppColor.appGreyColor.withOpacity(.02),
+                          borderRadius: 24,
+                          child: Column(
+                            children: [
+                              ClipRRect(
+                                  borderRadius: BorderRadius.vertical(
+                                      top: Radius.circular(24)),
+                                  child: CachedNetworkImage(
+                                    imageUrl: 'not available',
+                                    height: 137,
+                                    fit: BoxFit.cover,
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.image_outlined),
+                                    placeholder: (context, url) => Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  )),
+                              Expanded(
+                                child: CustomContainer(
+                                  padding: EdgeInsets.symmetric(
+                                      vertical: 5, horizontal: 8),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        order.id.toString(),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: textTheme(context)
+                                            .bodyMedium
+                                            ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .onSurface,
+                                                fontWeight: FontWeight.w600),
+                                      ),
+                                      Text(
+                                        "address N/A",
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: textTheme(context)
+                                            .bodyMedium
+                                            ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .onSurface
+                                                    .withOpacity(.5),
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 10),
+                                      ),
+                                      Spacer(),
+                                      // SizedBox(height: 10),
+                                      Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              'Cancel',
+                                              style: textTheme(context)
+                                                  .bodyMedium
+                                                  ?.copyWith(
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface
+                                                              .withOpacity(.5),
+                                                      fontSize: 13),
+                                            ),
+                                            CustomContainer(
+                                              borderRadius: 50,
+                                              color: colorScheme(context)
+                                                  .secondary,
+                                              padding: EdgeInsets.symmetric(
+                                                  horizontal: 10,
+                                                  vertical: 1.5),
+                                              child: Text('Accept',
+                                                  style: textTheme(context)
+                                                      .bodyMedium
+                                                      ?.copyWith(
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .surface,
+                                                          fontSize: 13)),
+                                            )
+                                          ])
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                );
-              },
-            )
-          ],
-        ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              )
+            ],
+          );
+        }),
       ),
     );
   }
