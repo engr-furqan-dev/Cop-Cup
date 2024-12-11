@@ -951,7 +951,6 @@ class MyAppRouter {
         path: '/${AppRoute.userChat}',
       ),
       GoRoute(
-<<<<<<< HEAD
         name: AppRoute.adminLoginPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
@@ -977,7 +976,8 @@ class MyAppRouter {
           child: AdminDashboard(),
         ),
         path: '/${AppRoute.adminDashboard}',
-=======
+      ),
+      GoRoute(
         name: AppRoute.googleMapPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
@@ -985,7 +985,6 @@ class MyAppRouter {
           child: GoogleMapPage(),
         ),
         path: '/${AppRoute.googleMapPage}',
->>>>>>> c149095f58ec79f97632aa42f81a5548013ebfd3
       ),
     ],
     errorPageBuilder: (context, state) {
@@ -1150,13 +1149,11 @@ class AppRoute {
   static const sellerSendOtpWithEmail = 'sellerSendOtpWithEmail';
   static const sellerResetPassword = 'sellerResetPassword';
 
-<<<<<<< HEAD
-//_________________________________Admin Home Page
+  //_________________________________Admin Home Page
   static const adminLoginPage = 'AdminLoginPage';
   static const adminOtpVerifiedPage = 'adminOtpVerifiedPage';
   static const adminDashboard = 'adminDashboard';
-=======
+
   /// google map
   static const googleMapPage = 'googleMapPage';
->>>>>>> c149095f58ec79f97632aa42f81a5548013ebfd3
 }
