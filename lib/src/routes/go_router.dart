@@ -19,6 +19,7 @@ import 'package:flutter_application_copcup/src/features/responsible/delivery_cha
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/delivery_charges_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/user_chat_page.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/google_map.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
@@ -950,6 +951,7 @@ class MyAppRouter {
         path: '/${AppRoute.userChat}',
       ),
       GoRoute(
+<<<<<<< HEAD
         name: AppRoute.adminLoginPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
@@ -975,6 +977,15 @@ class MyAppRouter {
           child: AdminDashboard(),
         ),
         path: '/${AppRoute.adminDashboard}',
+=======
+        name: AppRoute.googleMapPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: GoogleMapPage(),
+        ),
+        path: '/${AppRoute.googleMapPage}',
+>>>>>>> c149095f58ec79f97632aa42f81a5548013ebfd3
       ),
     ],
     errorPageBuilder: (context, state) {
@@ -1139,8 +1150,13 @@ class AppRoute {
   static const sellerSendOtpWithEmail = 'sellerSendOtpWithEmail';
   static const sellerResetPassword = 'sellerResetPassword';
 
+<<<<<<< HEAD
 //_________________________________Admin Home Page
   static const adminLoginPage = 'AdminLoginPage';
   static const adminOtpVerifiedPage = 'adminOtpVerifiedPage';
   static const adminDashboard = 'adminDashboard';
+=======
+  /// google map
+  static const googleMapPage = 'googleMapPage';
+>>>>>>> c149095f58ec79f97632aa42f81a5548013ebfd3
 }

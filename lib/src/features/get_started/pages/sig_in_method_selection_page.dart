@@ -75,7 +75,7 @@ class SigInMethodSelectionPage extends StatelessWidget {
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
-              height: size.height * 0.08,
+              height: size.height * 0.09,
               child: ElevatedButton(
                 onPressed: () {
                   showModalBottomSheet(
@@ -163,7 +163,7 @@ class SigInMethodSelectionPage extends StatelessWidget {
                           fontWeight: FontWeight.w600),
                     ),
                     CircleAvatar(
-                      radius: 22,
+                      radius: 23,
                       backgroundColor: colorScheme(context).primary,
                       child: Icon(
                         Icons.arrow_forward,

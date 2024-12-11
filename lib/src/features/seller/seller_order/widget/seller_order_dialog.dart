@@ -23,7 +23,7 @@ sellerOrderDialog({
   return showDialog(
     context: context,
     builder: (context) {
-      print("order data is ${order.orderItems.first.price}");
+      // print("order data is ${order.orderItems.first.price}");
 
       return Center(
         child: Consumer<SellerOrderProvider>(

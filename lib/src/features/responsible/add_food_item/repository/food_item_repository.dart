@@ -84,16 +84,16 @@ class FoodItemRepository {
   }
 
   Future<bool> updateFoodItem({
+    required int id,
     required String name,
     required File image,
-    required int id,
+    required int foodcategoryid,
+    required int eventid,
     required int price,
     required int is_alcoholic,
     required String description,
     required String start_time,
     required String end_time,
-    required int foodcategoryid,
-    required int eventid,
   }) async {
     try {
       final token = StaticData.accessToken;
@@ -110,12 +110,11 @@ class FoodItemRepository {
         'end_time': end_time,
         'event_id': eventid.toString(),
         'foodcategory_id': foodcategoryid.toString(),
-        '_method': 'put',
       };
 
       log('Request Data: $data');
 
-      final response = await _apiHelper.postFileRequest(
+      final response = await _apiHelper.putFileRequest(
         authToken: token,
         data: data,
         endpoint: "${ApiEndpoints.updateFoodItem}/$id",
@@ -127,7 +126,7 @@ class FoodItemRepository {
       log('Response Status Code: ${response.statusCode}');
       log('Response Body: $responseBody');
 
-      if (response.statusCode == 200 || response.statusCode == 204) {
+      if (response.statusCode == 201 || response.statusCode == 204) {
         log('Food item updated successfully');
         return true;
       } else {

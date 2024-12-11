@@ -4,7 +4,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
-import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
@@ -122,7 +121,7 @@ class SellerAuthController extends ChangeNotifier {
 
   //! Get All Users
 
-Future<void> getSellerData() async {
+  Future<void> getSellerData() async {
     _isUserLoading = true;
     notifyListeners();
     log('fetching seller');
@@ -135,33 +134,34 @@ Future<void> getSellerData() async {
     print(user);
   }
 
-  Future<void> updateSellerProfileControllerData(
-      {required BuildContext context,
-      required File profileimage,
-      required String name,
-      required String email,
-      required String password,
-      required int eventid,
-      required int id}) async {
+  Future<void> updateSellerProfileControllerData({
+    required BuildContext context,
+    required File image,
+    required String name,
+    required String email,
+    required String password,
+    required int eventid,
+    required int id,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+  }) async {
     context.loaderOverlay.show();
 
     final bool result = await sellerAuthRepository
         .updateSellerProfileRepoData(
           name: name,
-          profileImage: profileimage,
+          profileImage: image,
           id: id,
           email: email,
           password: password,
           eventid: eventid,
         )
         .whenComplete(getSellerData);
+    context.loaderOverlay.hide();
     if (result) {
-      context.loaderOverlay.hide();
-      showSnackbar(message: "seller updated successfully");
-      notifyListeners();
+      onSuccess('updated seller profile successful for $email');
     } else {
-      context.loaderOverlay.hide();
-      showSnackbar(message: "somthing went wrong", isError: true);
+      onError('updated seller profile failed for $email');
     }
   }
 

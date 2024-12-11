@@ -167,11 +167,11 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             context.pushNamed(AppRoute.responsibleSalesReport);
                           },
                         ),
-                        buildMenuItem(
-                          AppIcons.circleQuestionIcon,
-                          'Setting',
-                          () {},
-                        ),
+                        // buildMenuItem(
+                        //   AppIcons.circleQuestionIcon,
+                        //   'Setting',
+                        //   () {},
+                        // ),
                         // buildMenuItem(
                         //   AppIcons.circleQuestionIcon,
                         //   'Payement Methods',
@@ -215,40 +215,40 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           },
                         ),
                         SizedBox(height: 20),
-                        GestureDetector(
-                          onTap: () {},
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16),
-                                child: SvgPicture.asset(
-                                  AppIcons.languageXaIcon,
-                                  height: 14,
-                                  width: 14,
-                                  color: colorScheme(context).onSurface,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 90),
-                                child: Text(
-                                  'Language',
-                                  style: textTheme(context).bodyLarge?.copyWith(
-                                      color: colorScheme(context).onSurface,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 30),
-                                child: Text(
-                                  'English (US)',
-                                  style: TextStyle(color: Colors.blue),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                        // GestureDetector(
+                        //   onTap: () {},
+                        //   child: Row(
+                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //     crossAxisAlignment: CrossAxisAlignment.start,
+                        //     children: [
+                        //       Padding(
+                        //         padding: const EdgeInsets.only(left: 16),
+                        //         child: SvgPicture.asset(
+                        //           AppIcons.languageXaIcon,
+                        //           height: 14,
+                        //           width: 14,
+                        //           color: colorScheme(context).onSurface,
+                        //         ),
+                        //       ),
+                        //       Padding(
+                        //         padding: const EdgeInsets.only(right: 90),
+                        //         child: Text(
+                        //           'Language',
+                        //           style: textTheme(context).bodyLarge?.copyWith(
+                        //               color: colorScheme(context).onSurface,
+                        //               fontWeight: FontWeight.w700),
+                        //         ),
+                        //       ),
+                        //       Padding(
+                        //         padding: const EdgeInsets.only(right: 30),
+                        //         child: Text(
+                        //           'English (US)',
+                        //           style: TextStyle(color: Colors.blue),
+                        //         ),
+                        //       ),
+                        //     ],
+                        //   ),
+                        // ),
                       ],
                     ),
                   )

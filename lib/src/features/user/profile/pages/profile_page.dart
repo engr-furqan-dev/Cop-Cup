@@ -1,6 +1,5 @@
 // ignore_for_file: unused_element
 import 'dart:developer';
-import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -15,7 +14,6 @@ import 'package:flutter_application_copcup/src/features/user/profile/widgets/set
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../seller/setting/provider/seller_setting_provider.dart';
@@ -454,9 +452,8 @@ void _showLogoutBottomSheet(BuildContext context) {
                     width: size.width * 0.48,
                     height: size.height * 0.07,
                     child: ElevatedButton(
-                      onPressed: () {
+                      onPressed: () async {
                         provider.logout(context);
-                        context.pushNamed(AppRoute.sigInMethodSelectionPage);
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorScheme(context).primary,

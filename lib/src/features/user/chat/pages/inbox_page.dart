@@ -17,12 +17,14 @@ class InboxPage extends StatefulWidget {
 }
 
 class _InboxPageState extends State<InboxPage> {
+  List<SingleChatRoomModel> filteredChatList = [];
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<ChatController>(context, listen: false);
       provider.getChatRooms(context: context);
+      // filteredChatList = provider.chatRooms.data;
     });
   }
 
@@ -58,6 +60,14 @@ class _InboxPageState extends State<InboxPage> {
             child: Column(
               children: [
                 SearchBar(
+                  onChanged: (value) {
+                    setState(() {
+                      final filter = provider.receiver!.name
+                          .toLowerCase()
+                          .contains(value.toLowerCase());
+                      print(filter);
+                    });
+                  },
                   elevation: WidgetStatePropertyAll(0),
                   backgroundColor: WidgetStatePropertyAll(Colors.grey.shade200),
                   shape: WidgetStatePropertyAll(
@@ -80,6 +90,7 @@ class _InboxPageState extends State<InboxPage> {
                 ),
                 SizedBox(height: 12),
                 ListView.builder(
+                  reverse: true,
                   shrinkWrap: true,
                   itemCount: provider.chatRooms!.data.length,
                   itemBuilder: (context, index) {
@@ -93,6 +104,7 @@ class _InboxPageState extends State<InboxPage> {
 
                     return ListTile(
                       onTap: () {
+                        provider.updateReceiver(newReceiver: receiver);
                         context.pushNamed(AppRoute.userChat, extra: chat.id);
                       },
                       contentPadding: EdgeInsets.all(0),

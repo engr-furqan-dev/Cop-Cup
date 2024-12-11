@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
@@ -26,11 +27,11 @@ class SellerSigninPage extends StatelessWidget {
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  Future<void> saveSellerLoginState() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('userRole', 'Seller');
-    await prefs.setBool('isLoggedIn', true);
-  }
+  // Future<void> saveSellerLoginState() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   await prefs.setString('userRole', 'Seller');
+  //   await prefs.setBool('isLoggedIn', true);
+  // }
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   final authcontroller = AuthController();
@@ -212,9 +213,10 @@ class SellerSigninPage extends StatelessWidget {
                       onSuccess: (message) async {
                         overlay.hide();
                         showSnackbar(message: 'Sucess$message');
-                        Provider.of<UserDataProvider>(context, listen: false)
-                            .getUsersData();
-                        saveSellerLoginState();
+                        Provider.of<SellerAuthController>(context,
+                                listen: false)
+                            .getSellerData();
+
                         context.pushReplacementNamed(AppRoute.sellerBottomBar);
                       },
                       onError: (error) {

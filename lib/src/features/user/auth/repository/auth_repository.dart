@@ -285,20 +285,10 @@ class AuthRepositary {
       );
 
       if (response.statusCode == 200) {
-        final prefs = await SharedPreferences.getInstance();
-
-        await prefs.remove(StaticData.accessToken);
-
-        String? tokenAfterRemoval = prefs.getString(StaticData.accessToken);
-        if (tokenAfterRemoval == null) {
-          print('Token removed successfully');
-          return true;
-        } else {
-          print('Failed to remove token');
-          return false;
-        }
+        log('Logout successfully');
+        return true;
       } else {
-        print('Logout failed with status code: ${response.statusCode}');
+        log('Request failed with status ${response.statusCode}');
         return false;
       }
     } catch (e) {

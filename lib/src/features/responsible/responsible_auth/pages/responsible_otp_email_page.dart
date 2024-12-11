@@ -97,18 +97,18 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
                     },
                     onSuccess: (message) {
                       log("OTP Verification Success: $message");
+                      context.pushNamed(AppRoute.responsibleChangePasswordPage,
+                          extra: {
+                            'email': widget.email,
+                            'token': otpEnter,
+                            'role': widget.role
+                          });
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(message),
                           backgroundColor: colorScheme(context).primary,
                         ),
                       );
-                      context.pushNamed(AppRoute.responsiblechangePasswordPage,
-                          extra: {
-                            'email': widget.email,
-                            'token': otpEnter,
-                            'role': widget.role
-                          });
                     },
                   );
                 }

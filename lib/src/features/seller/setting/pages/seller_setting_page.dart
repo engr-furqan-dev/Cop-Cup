@@ -30,13 +30,13 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getUser();
+      getSeller();
     });
 
     super.initState();
   }
 
-  getUser() async {
+  getSeller() async {
     final provider = Provider.of<SellerAuthController>(context, listen: false);
     await provider.getSellerData();
   }
@@ -142,6 +142,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     iconImage: AppIcons.bellIcon,
                                     settingName: 'Notifications',
                                   ),
+
                                   // SizedBox(
                                   //   height: 10,
                                   // ),
@@ -153,9 +154,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   //         AppRoute.sellerContactUsPage);
                                   //   },
                                   // ),
-                                  SizedBox(
-                                    height: 10,
-                                  ),
+                                  SizedBox(),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
                                     settingName: 'Contact Us',
@@ -216,6 +215,13 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     },
                                     iconImage: AppIcons.shoppingCartIcon,
                                     settingName: 'Delivery Charges',
+                                  ),
+                                  SettingRowWidget(
+                                    ontap: () {
+                                      context.pushNamed(AppRoute.inbox);
+                                    },
+                                    iconImage: AppIcons.emailIcon,
+                                    settingName: 'Messages',
                                   ),
                                   // SettingRowWidget(
                                   //   ontap: () {
