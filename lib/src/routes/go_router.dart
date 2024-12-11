@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_login_page.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_otp_verified.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/dashboard/page/admin_dashboard.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/all_events_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/update_category_page.dart';
@@ -113,7 +116,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.splashScreen}',
+    initialLocation: '/${AppRoute.adminDashboard}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -946,6 +949,33 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.userChat}',
       ),
+      GoRoute(
+        name: AppRoute.adminLoginPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AdminLoginPage(),
+        ),
+        path: '/${AppRoute.adminLoginPage}',
+      ),
+      GoRoute(
+        name: AppRoute.adminOtpVerifiedPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AdminOtpVerifiedPage(),
+        ),
+        path: '/${AppRoute.adminOtpVerifiedPage}',
+      ),
+      GoRoute(
+        name: AppRoute.adminDashboard,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AdminDashboard(),
+        ),
+        path: '/${AppRoute.adminDashboard}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -1108,4 +1138,9 @@ class AppRoute {
   static const sellerForgotPassword = 'sellerForgotPassword';
   static const sellerSendOtpWithEmail = 'sellerSendOtpWithEmail';
   static const sellerResetPassword = 'sellerResetPassword';
+
+//_________________________________Admin Home Page
+  static const adminLoginPage = 'AdminLoginPage';
+  static const adminOtpVerifiedPage = 'adminOtpVerifiedPage';
+  static const adminDashboard = 'adminDashboard';
 }
