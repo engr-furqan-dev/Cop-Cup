@@ -1,5 +1,8 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
 
+import 'dart:developer';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -13,13 +16,11 @@ import 'package:flutter_application_copcup/src/features/responsible/add_seller/s
 
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class SellerSigninPage extends StatelessWidget {
   final String role;
@@ -216,7 +217,9 @@ class SellerSigninPage extends StatelessWidget {
                         Provider.of<SellerAuthController>(context,
                                 listen: false)
                             .getSellerData();
-
+                        String? fcmToken =
+                            await FirebaseMessaging.instance.getToken();
+                        log('FcmToken${fcmToken}');
                         context.pushReplacementNamed(AppRoute.sellerBottomBar);
                       },
                       onError: (error) {

@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/seller/coupons/controller/coupon_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/dashed_divider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
@@ -95,8 +96,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                     ClipRRect(
                       child: CachedNetworkImage(
                         imageUrl:
-                            provider.cartItemList.first.foodItem.event!.image,
-                        // 'https://res.cloudinary.com/www-travelpakistani-com/image/upload/w_900,h_360,c_fill,g_auto,q_30,dpr_1.0,f_auto/blogs/qiimekxjpahkbzhoutwp.webp',
+                            "${ApiEndpoints.baseImageUrl}${provider.cartItemList.first.foodItem.event!.image}",
                         errorWidget: (context, url, error) => Container(
                           color: colorScheme(context).surface,
                         ),
@@ -107,7 +107,6 @@ class _CheckOutPageState extends State<CheckOutPage> {
                             ),
                             baseColor: colorScheme(context).surface,
                             highlightColor: Colors.white),
-
                         height: 120,
                         width: double.infinity,
                         fit: BoxFit.cover,
@@ -167,8 +166,9 @@ class _CheckOutPageState extends State<CheckOutPage> {
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(
-                      'Lorem ipsum is a placeholder text commonly used in the design and publishing industry. '
-                      'It helps to fill a space on a page to give an idea of how the final text will look.',
+                      provider.cartItemList.first.foodItem.event!.description ??
+                          'Lorem ipsum is a placeholder text commonly used in the design and publishing industry. '
+                              'It helps to fill a space on a page to give an idea of how the final text will look.',
                       style: textTheme(context).labelSmall?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontSize: 10,
@@ -232,7 +232,8 @@ class _CheckOutPageState extends State<CheckOutPage> {
                             children: [
                               CircleAvatar(
                                 radius: 25,
-                                backgroundImage: NetworkImage(food.image!),
+                                backgroundImage: NetworkImage(
+                                    '${ApiEndpoints.baseImageUrl}${food.image}'),
                               ),
                               const SizedBox(width: 7),
                               Expanded(

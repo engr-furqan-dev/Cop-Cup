@@ -1,5 +1,8 @@
 // ignore_for_file: override_on_non_overriding_member, unused_local_variable
 
+import 'dart:developer';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -247,6 +250,9 @@ class _SignInPageState extends State<SignInPage> {
                         Provider.of<UserDataProvider>(context, listen: false)
                             .getUsersData();
                         await saveLoginState();
+                        String? fcmToken =
+                            await FirebaseMessaging.instance.getToken();
+                        log('FcmToken${fcmToken}');
                       },
                       onError: (error) {
                         showSnackbar(message: error, isError: true);

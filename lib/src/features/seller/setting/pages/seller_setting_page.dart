@@ -139,22 +139,23 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                       context.pushNamed(
                                           AppRoute.sellerNotificationPage);
                                     },
-                                    iconImage: AppIcons.bellIcon,
+                                    iconImage: AppIcons.notificationIcon,
                                     settingName: 'Notifications',
                                   ),
-
-                                  // SizedBox(
-                                  //   height: 10,
-                                  // ),
-                                  // SettingRowWidget(
-                                  //   iconImage: AppIcons.sellerProfileOutline,
-                                  //   settingName: 'Personal data management',
-                                  //   ontap: () {
-                                  //     context.pushNamed(
-                                  //         AppRoute.sellerContactUsPage);
-                                  //   },
-                                  // ),
-                                  SizedBox(),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  SettingRowWidget(
+                                    iconImage: AppIcons.sellerProfileOutline,
+                                    settingName: 'Personal data management',
+                                    ontap: () {
+                                      context.pushNamed(
+                                          AppRoute.sellerContactUsPage);
+                                    },
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
                                     settingName: 'Contact Us',
@@ -177,12 +178,12 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   SizedBox(
                                     height: 10,
                                   ),
-                                  // SettingRowWidget(
-                                  //   // ontap: () {
-                                  //   // },
-                                  //   iconImage: AppIcons.sellerApplicationIcon,
-                                  //   settingName: 'Application theme management',
-                                  // ),
+                                  SettingRowWidget(
+                                    // ontap: () {
+                                    // },
+                                    iconImage: AppIcons.sellerApplicationIcon,
+                                    settingName: 'Application theme management',
+                                  ),
                                   SizedBox(
                                     height: 10,
                                   ),
@@ -204,7 +205,6 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     iconImage: AppIcons.cuponIcon,
                                     settingName: 'Coupons',
                                   ),
-
                                   SizedBox(
                                     height: 10,
                                   ),
@@ -216,6 +216,9 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     iconImage: AppIcons.shoppingCartIcon,
                                     settingName: 'Delivery Charges',
                                   ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
                                   SettingRowWidget(
                                     ontap: () {
                                       context.pushNamed(AppRoute.inbox);
@@ -223,14 +226,17 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     iconImage: AppIcons.emailIcon,
                                     settingName: 'Messages',
                                   ),
-                                  // SettingRowWidget(
-                                  //   ontap: () {
-                                  //     // context.goNamed(
-                                  //     //     AppRoute.sellerTermAndConditionPage);
-                                  //   },
-                                  //   iconImage: AppIcons.sellerPrivacyIcon,
-                                  //   settingName: 'Privacy',
-                                  // ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  SettingRowWidget(
+                                    ontap: () {
+                                      // context.goNamed(
+                                      //     AppRoute.sellerTermAndConditionPage);
+                                    },
+                                    iconImage: AppIcons.sellerPrivacyIcon,
+                                    settingName: 'Privacy',
+                                  ),
                                   SizedBox(
                                     height: 10,
                                   ),
@@ -243,7 +249,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     settingName: 'FAQS',
                                   ),
                                   SizedBox(
-                                    height: 20,
+                                    height: 10,
                                   ),
                                   Align(
                                     alignment: Alignment.centerLeft,
