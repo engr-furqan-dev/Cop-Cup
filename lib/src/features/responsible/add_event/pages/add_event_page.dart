@@ -334,6 +334,9 @@ class _AddEventPageState extends State<AddEventPage> {
                           event_category_id: id!);
 
                       if (success) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Event created Succesfully")),
+                        );
                         context.pushNamed(AppRoute.responsibleBottomBar);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(

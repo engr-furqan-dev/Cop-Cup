@@ -1,6 +1,5 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
 import 'dart:developer';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -43,6 +42,13 @@ class _SellerHomePageState extends State<SellerHomePage> {
     final provider = Provider.of<SellerHomeProvider>(context);
     final orderProvider = Provider.of<SellerOrderProvider>(context);
     var m = MediaQuery.of(context).size;
+    int ordersInProgressCount = orderProvider.allOrders
+        .where((order) => order.status == 'In Progress')
+        .length;
+
+    int ordersWaitingCount = orderProvider.allOrders
+        .where((order) => order.status == 'Order placed')
+        .length;
     return Scaffold(
       body: SingleChildScrollView(
         child:
@@ -284,7 +290,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            '10',
+                            orderProvider.allOrders.length.toString(),
                             style: textTheme(context).displaySmall?.copyWith(
                                 color: colorScheme(context).onSurface,
                                 fontWeight: FontWeight.w700),
@@ -326,7 +332,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    '5+',
+                                    ordersInProgressCount.toString(),
                                     style: textTheme(context)
                                         .titleLarge
                                         ?.copyWith(
@@ -378,7 +384,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Text(
-                                    '6+',
+                                    ordersWaitingCount.toString(),
                                     style: textTheme(context)
                                         .titleLarge
                                         ?.copyWith(

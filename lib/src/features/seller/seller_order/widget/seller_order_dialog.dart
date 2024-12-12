@@ -19,12 +19,9 @@ sellerOrderDialog({
   final m = MediaQuery.of(context).size;
   List<String> itemList = ['items', 'Quantity', 'price/Item', 'Total'];
 
-  // print("customer is ${customer.image}");
   return showDialog(
     context: context,
     builder: (context) {
-      // print("order data is ${order.orderItems.first.price}");
-
       return Center(
         child: Consumer<SellerOrderProvider>(
           builder: (context, value, child) => CustomContainer(

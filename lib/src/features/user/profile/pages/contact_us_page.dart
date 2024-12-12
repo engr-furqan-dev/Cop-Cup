@@ -186,7 +186,7 @@ class ContactUsPage extends StatelessWidget {
                           onSuccess: (message) async {
                             overlay.hide();
                             showSnackbar(message: 'Sucess$message');
-                            context.pushNamed(AppRoute.sellerBottomBar);
+                            context.pushNamed(AppRoute.userBottomNavBar);
                           },
                           onError: (error) {
                             showSnackbar(message: error, isError: true);
