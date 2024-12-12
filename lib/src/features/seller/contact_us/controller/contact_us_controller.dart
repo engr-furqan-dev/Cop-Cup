@@ -13,8 +13,6 @@ class ContactUsController extends ChangeNotifier {
     required Function(String error) onError,
   }) async {
     try {
-      log('Starting registration for: $email');
-
       final bool isSucess = await _repository.contactUs(
         email,
         email,
@@ -22,12 +20,12 @@ class ContactUsController extends ChangeNotifier {
       );
 
       if (isSucess) {
-        onSuccess('Registration successful for $email');
+        onSuccess('contact us successfully for $email');
       } else {
-        onError('Registration failed for $email');
+        onError('Contact us failed failed for $email');
       }
     } catch (e) {
-      log('Error in AuthController: $e');
+      log('Error in contact us: $e');
       onError('An unexpected error occurred: $e');
     }
   }

@@ -4,12 +4,10 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/review_bottom_sheet.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 

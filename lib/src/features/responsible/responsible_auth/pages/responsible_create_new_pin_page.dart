@@ -90,7 +90,8 @@ class _ResponsibleCreateNewPinPageState
                           email: userdataProvider.user!.email,
                           onSuccess: (message) {
                             log("Sucess$message");
-                            context.pushNamed(AppRoute.responsiblesignInPage,
+                            context.pushReplacementNamed(
+                                AppRoute.responsiblesignInPage,
                                 extra: {
                                   'role': 'professional',
                                 });

@@ -28,7 +28,6 @@ class _TrackOrderState extends State<TrackOrder> {
       if (provider.allOrders.isEmpty) {
         provider.getAllOrders(context: context);
       }
-      print('QR Code Path: ${provider.allOrders.first.qrCodePath}');
     });
   }
 

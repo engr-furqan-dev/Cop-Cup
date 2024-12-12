@@ -4,16 +4,45 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-class SellerMaximumOrderPage extends StatelessWidget {
-  SellerMaximumOrderPage({super.key});
+class SellerMaximumOrderPage extends StatefulWidget {
+  const SellerMaximumOrderPage({super.key});
+
+  @override
+  State<SellerMaximumOrderPage> createState() => _SellerMaximumOrderPageState();
+}
+
+class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
   TextEditingController orderLimitController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
+  int? selectedEventId;
+  String? selectedEvent;
+  List<EventModel> events = [];
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    setState(() {
+      events = provider.eventList;
+      print(provider.eventList);
+    });
+  }
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEvents();
+    });
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Maximum Order Limit',
@@ -77,6 +106,51 @@ class SellerMaximumOrderPage extends StatelessWidget {
                 filled: true,
               ),
               SizedBox(
+                height: 20,
+              ),
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton(
+                    underline: SizedBox.shrink(),
+                    value: selectedEvent,
+                    hint: Text('Select Event'),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: events.map((event) {
+                      return DropdownMenuItem(
+                        value: event.eventName,
+                        child: Text(
+                          event.eventName,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedEvent = value;
+                        selectedEventId = events
+                            .firstWhere((event) => event.eventName == value)
+                            .id;
+                        print('$selectedEventId');
+                      });
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(
                 height: 70,
               ),
               Consumer<SellerOrderProvider>(
@@ -85,10 +159,11 @@ class SellerMaximumOrderPage extends StatelessWidget {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       final String limit = orderLimitController.text.trim();
+                      final eventid = selectedEventId;
                       provider.orderLimit(
                         context: context,
                         orderLimit: int.parse(limit),
-                        eventId: 1,
+                        eventId: eventid!,
                       );
                     }
                   },

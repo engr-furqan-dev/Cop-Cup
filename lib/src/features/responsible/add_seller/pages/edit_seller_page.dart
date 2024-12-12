@@ -364,9 +364,11 @@ class _EditSellerPageState extends State<EditSellerPage> {
                         onSuccess: (message) async {
                           overlay.hide();
                           showSnackbar(message: 'Sucess$message');
+
                           context.pushNamed(AppRoute.responsibleBottomBar);
                         },
                         onError: (error) {
+                          log('${sellerauthcontroller.user!.id}');
                           showSnackbar(message: error, isError: true);
                         },
                       );

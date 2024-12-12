@@ -110,11 +110,12 @@ class FoodItemRepository {
         'end_time': end_time,
         'event_id': eventid.toString(),
         'foodcategory_id': foodcategoryid.toString(),
+        '_method': "put",
       };
 
       log('Request Data: $data');
 
-      final response = await _apiHelper.putFileRequest(
+      final response = await _apiHelper.postFileRequest(
         authToken: token,
         data: data,
         endpoint: "${ApiEndpoints.updateFoodItem}/$id",

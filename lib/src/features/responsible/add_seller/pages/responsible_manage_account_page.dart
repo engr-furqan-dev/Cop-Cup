@@ -168,7 +168,7 @@ class AccountCard extends StatelessWidget {
         children: [
           CircleAvatar(
               radius: 19,
-              backgroundColor: colorScheme(context).primary,
+              backgroundColor: colorScheme(context).secondary,
               child: SvgPicture.asset(
                 AppIcons.profileInActiveIcon,
                 height: 17,

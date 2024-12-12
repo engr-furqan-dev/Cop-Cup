@@ -311,7 +311,9 @@ class ResponsibleSignUpPage extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () {
-                      context.pushNamed(AppRoute.responsiblesignInPage);
+                      context.pushNamed(AppRoute.responsiblesignInPage, extra: {
+                        'role': 'professional',
+                      });
                     },
                     child: Text(
                       ' Login',
