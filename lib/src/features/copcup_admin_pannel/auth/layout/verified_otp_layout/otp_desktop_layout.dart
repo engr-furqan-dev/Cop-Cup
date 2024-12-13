@@ -6,6 +6,8 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
@@ -125,6 +127,8 @@ class OtpDesktopLayoutPage extends StatelessWidget {
                                   borderRadius: 100,
                                   onTap: () {
                                     if (pinCode.length == 4) {
+                                      context
+                                          .pushNamed(AppRoute.adminDashboard);
                                       log('Validation complete');
                                     } else {
                                       showSnackbar(

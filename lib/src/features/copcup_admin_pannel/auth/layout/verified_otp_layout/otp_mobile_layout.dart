@@ -6,6 +6,9 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/layout/login_layout/desktop_login_layout.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
@@ -123,6 +126,7 @@ class OtpMobileLayoutPage extends StatelessWidget {
                                 onTap: () {
                                   if (pinCode.length == 4) {
                                     log('Validation complete');
+                                    context.pushNamed(AppRoute.adminDashboard);
                                   } else {
                                     showSnackbar(
                                         message:

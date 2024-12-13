@@ -7,16 +7,21 @@ class AppColor {
   static Color appGreenColor = const Color(0xff167F71);
   static Color switchColor = const Color(0xff6262628F);
   static Color aliceBlueColor = const Color(0xffF7FCFE);
+  static Color adminIconColor = const Color(0xff5E6E7D);
+  static Color adminUnreadMsgColor = const Color(0xff027BFF);
   static Color lightGreenColor = const Color(0xffE1FFE7);
   static Color naviBlueColor = const Color(0xff202244);
+  static Color adminTextFieldColor = const Color(0xffE9E9E9);
   static Color kellyGreen = const Color(0xff28B446);
   static Color settingIconColor = const Color(0xffe7e7e7);
   static Color textFieldHintColor = const Color(0xffE4E4E4);
   static Color greenish = const Color(0xff10B981);
   static Color purpleShade = const Color(0xffc7bfe1);
+  static Color chatBorderColor = const Color(0xffEAECEF);
   static Color adminTextColor = const Color(0xff171717);
   static Color adminBorderColor = const Color(0xff12375C);
-
+  static Color adminSettingColor = const Color(0xff4C535F);
+  static Color adminChatShadowColor = const Color(0xffBDC7C726);
   static Color orderBarColor = const Color(0xfff4f4f4);
   static Color lightOrange = const Color(0xffE95322);
   static Color rolESelectionColor = const Color(0xffe2e2e2);

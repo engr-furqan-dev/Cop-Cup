@@ -25,7 +25,7 @@ class MobileDashboardLayout extends StatelessWidget {
             children: [
               SizedBox(height: 10),
               Text(
-                'Welcome to the Dashboard tablet',
+                'Welcome to the Dashboard',
                 style: textTheme(context).titleMedium?.copyWith(
                       fontSize: m.width * 0.045,
                       fontWeight: FontWeight.w600,
@@ -50,7 +50,7 @@ class MobileDashboardLayout extends StatelessWidget {
                       TextSpan(
                         text: ' Total Amount',
                         style: textTheme(context).titleMedium?.copyWith(
-                              fontSize: m.width * 0.025,
+                              fontSize: m.width * 0.03,
                               color: colorScheme(context).onSurface,
                             ),
                       )
@@ -139,166 +139,155 @@ class MobileDashboardLayout extends StatelessWidget {
               ),
               GraphWidget(
                 amountAndTimeSize: m.width * 0.02,
-                mainTextSize: m.width * 0.025,
+                mainTextSize: m.width * 0.03,
               ),
               SizedBox(
                 height: 10,
               ),
-              Center(
-                child: Text(
-                  'Graphical Representation',
-                  style: textTheme(context).titleMedium?.copyWith(
-                        color: colorScheme(context).onSurface,
-                        fontSize: m.width * 0.045,
+              Text(
+                'Graphical Representation',
+                style: textTheme(context).titleMedium?.copyWith(
+                      color: colorScheme(context).onSurface,
+                      fontSize: m.width * 0.045,
+                    ),
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              CustomContainer(
+                height: m.height * 0.3,
+                color: colorScheme(context).surface,
+                borderRadius: 8,
+                borderColor: colorScheme(context).onSurface.withOpacity(.1),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 10,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: Text(
+                        'Revenue Comparison',
+                        style: TextStyle(
+                            fontSize: m.width * 0.03,
+                            fontWeight: FontWeight.w600),
                       ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: GestureDetector(
+                        onTap: () {
+                          // Navigator.push(
+                          //     context,
+                          //     MaterialPageRoute(
+                          //       builder: (context) =>
+                          //           CircularChartWidget(),
+                          //     ));
+                          log('message');
+                        },
+                        child: Text(
+                          'Amount',
+                          style: textTheme(context).bodySmall?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(.5),
+                              fontSize: m.width * 0.022),
+                        ),
+                      ),
+                    ),
+                    Spacer(),
+                    LinearGraph(
+                      height: m.height * 0.22,
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5.0),
+                          child: Text(
+                            'Time',
+                            style: textTheme(context).bodySmall?.copyWith(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(.5),
+
+                                // fontWeight: FontWeight.w600,
+                                fontSize: m.width * 0.022),
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
                 ),
               ),
               SizedBox(
                 height: 10,
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CustomContainer(
-                    height: m.height * 0.3,
-                    width: m.width * 0.47,
-                    color: colorScheme(context).surface,
-                    borderRadius: 8,
-                    borderColor: colorScheme(context).onSurface.withOpacity(.1),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                          child: Text(
-                            'Revenue Comparison',
-                            style: TextStyle(
-                                fontSize: m.width * 0.025,
-                                fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                          child: GestureDetector(
-                            onTap: () {
-                              // Navigator.push(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //       builder: (context) =>
-                              //           CircularChartWidget(),
-                              //     ));
-                              log('message');
-                            },
-                            child: Text(
-                              'Amount',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(.5),
-                                  fontSize: m.width * 0.022),
-                            ),
-                          ),
-                        ),
-                        Spacer(),
-                        LinearGraph(
-                          height: m.height * 0.22,
-                        ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 15.0),
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 5.0),
-                              child: Text(
-                                'Time',
-                                style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(.5),
-
-                                    // fontWeight: FontWeight.w600,
-                                    fontSize: m.width * 0.022),
-                              ),
-                            ),
-                          ),
-                        )
-                      ],
+              CustomContainer(
+                height: m.height * 0.3,
+                color: colorScheme(context).surface,
+                borderRadius: 8,
+                borderColor: colorScheme(context).onSurface.withOpacity(.1),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 10,
                     ),
-                  ),
-                  CustomContainer(
-                    height: m.height * 0.3,
-                    width: m.width * 0.47,
-                    color: colorScheme(context).surface,
-                    borderRadius: 8,
-                    borderColor: colorScheme(context).onSurface.withOpacity(.1),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                          child: Text(
-                            'Distribution by Establishment',
-                            style: TextStyle(
-                                fontSize: m.width * 0.025,
-                                fontWeight: FontWeight.w600),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                          child: GestureDetector(
-                            onTap: () {
-                              // Navigator.push(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //       builder: (context) =>
-                              //           CircularChartWidget(),
-                              //     ));
-                              log('message');
-                            },
-                            child: Text(
-                              'Amount',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(.5),
-                                  fontSize: m.width * 0.022),
-                            ),
-                          ),
-                        ),
-                        Spacer(),
-                        CircularChartWidget(
-                          height: m.height * 0.22,
-                        ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 15.0, vertical: 5),
-                            child: Text(
-                              'Establishment',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(.5),
-                                  fontSize: m.width * 0.022),
-                            ),
-                          ),
-                        )
-                      ],
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: Text(
+                        'Distribution by Establishment',
+                        style: TextStyle(
+                            fontSize: m.width * 0.03,
+                            fontWeight: FontWeight.w600),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 50,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: GestureDetector(
+                        onTap: () {
+                          // Navigator.push(
+                          //     context,
+                          //     MaterialPageRoute(
+                          //       builder: (context) =>
+                          //           CircularChartWidget(),
+                          //     ));
+                          log('message');
+                        },
+                        child: Text(
+                          'Amount',
+                          style: textTheme(context).bodySmall?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(.5),
+                              fontSize: m.width * 0.022),
+                        ),
+                      ),
+                    ),
+                    Spacer(),
+                    CircularChartWidget(
+                      height: m.height * 0.22,
+                    ),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15.0, vertical: 5),
+                        child: Text(
+                          'Establishment',
+                          style: textTheme(context).bodySmall?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(.5),
+                              fontSize: m.width * 0.022),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
               ),
             ],
           ),

@@ -145,7 +145,7 @@ class DesktopDashboardPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 CustomContainer(
-                  height: m.height * 0.35,
+                  height: m.height * 0.42,
                   width: m.width * 0.4,
                   color: colorScheme(context).surface,
                   borderRadius: 8,
@@ -187,7 +187,9 @@ class DesktopDashboardPage extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      LinearGraph(),
+                      LinearGraph(
+                        height: m.height * 0.28,
+                      ),
                       Align(
                         alignment: Alignment.centerRight,
                         child: Padding(
@@ -211,7 +213,7 @@ class DesktopDashboardPage extends StatelessWidget {
                   ),
                 ),
                 CustomContainer(
-                  height: m.height * 0.35,
+                  height: m.height * 0.42,
                   width: m.width * 0.4,
                   color: colorScheme(context).surface,
                   borderRadius: 8,
@@ -254,7 +256,9 @@ class DesktopDashboardPage extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      CircularChartWidget(),
+                      CircularChartWidget(
+                        height: m.height * 0.28,
+                      ),
                       Align(
                         alignment: Alignment.centerRight,
                         child: Padding(

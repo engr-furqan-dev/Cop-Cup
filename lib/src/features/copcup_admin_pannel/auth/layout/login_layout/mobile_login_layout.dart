@@ -22,7 +22,6 @@ class MobileLoginLayoutPage extends StatelessWidget {
   @override
   final _formKey = GlobalKey<FormState>();
   Widget build(BuildContext context) {
-    // final provider=Provider.of<AdminAuthController>(context);
     var m = MediaQuery.of(context).size;
     return Scaffold(
         body: CustomContainer(
@@ -103,7 +102,6 @@ class MobileLoginLayoutPage extends StatelessWidget {
                           focusBorderColor:
                               colorScheme(context).surface.withOpacity(.35),
                           borderRadius: 8,
-                          // inputColor: ,
                           textStyle: textTheme(context).bodySmall?.copyWith(
                               color: colorScheme(context).surface,
                               fontSize: 16),
@@ -181,11 +179,6 @@ class MobileLoginLayoutPage extends StatelessWidget {
                             autoValidateMode:
                                 AutovalidateMode.onUserInteraction,
                             validationType: ValidationType.password,
-                            // validator: (val) {
-                            //   if (val!.isEmpty) {
-                            //     return 'Enter the email';
-                            //   }
-                            // },
                             isDense: true,
                             controller: passwordCtrl,
                             contentPadding: EdgeInsets.symmetric(
@@ -196,7 +189,6 @@ class MobileLoginLayoutPage extends StatelessWidget {
                             focusBorderColor:
                                 colorScheme(context).surface.withOpacity(.35),
                             borderRadius: 8,
-                            // inputColor: ,
                             textStyle: textTheme(context).bodySmall?.copyWith(
                                 color: colorScheme(context).surface,
                                 fontSize: 16),
@@ -234,7 +226,6 @@ class MobileLoginLayoutPage extends StatelessWidget {
                                         },
                                         height: m.width * 0.025,
                                         width: m.width * 0.025,
-                                        // borderRadius: 4,
                                         color: colorScheme(context).surface,
                                         child: value.checkBoxIndex[index]
                                             ? SizedBox()

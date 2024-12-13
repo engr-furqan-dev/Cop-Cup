@@ -88,7 +88,6 @@ class TabletLoginLayout extends StatelessWidget {
                           ),
                           CustomTextFormField(
                             validationType: ValidationType.email,
-
                             errorTextStyle:
                                 textTheme(context).titleMedium?.copyWith(
                                       color: colorScheme(context).error,
@@ -98,7 +97,6 @@ class TabletLoginLayout extends StatelessWidget {
                             controller: emailCtrl,
                             autoValidateMode:
                                 AutovalidateMode.onUserInteraction,
-
                             contentPadding: EdgeInsets.symmetric(
                                 horizontal: 10, vertical: m.width * 0.0135),
                             isDense: true,
@@ -108,7 +106,6 @@ class TabletLoginLayout extends StatelessWidget {
                             focusBorderColor:
                                 colorScheme(context).surface.withOpacity(.35),
                             borderRadius: m.width * 0.01,
-                            // inputColor: ,
                             textStyle: textTheme(context).bodySmall?.copyWith(
                                 color: colorScheme(context).surface,
                                 fontSize: m.width * 0.015),
@@ -198,7 +195,6 @@ class TabletLoginLayout extends StatelessWidget {
                               focusBorderColor:
                                   colorScheme(context).surface.withOpacity(.35),
                               borderRadius: m.width * 0.01,
-                              // inputColor: ,
                               textStyle: textTheme(context).bodySmall?.copyWith(
                                   color: colorScheme(context).surface,
                                   fontSize: m.width * 0.015),
@@ -238,7 +234,6 @@ class TabletLoginLayout extends StatelessWidget {
                                           },
                                           height: m.width * 0.015,
                                           width: m.width * 0.015,
-                                          // borderRadius: 4,
                                           color: colorScheme(context).surface,
                                           child: value.checkBoxIndex[index]
                                               ? SizedBox()

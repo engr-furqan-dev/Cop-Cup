@@ -59,22 +59,22 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await SharedPrefHelper.getInitialValue();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  SystemChrome.setPreferredOrientations(
-      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await SharedPrefHelper.getInitialValue();
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
+  // SystemChrome.setPreferredOrientations(
+  //     [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  // // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  // // NotificationService.initialize();
+
+  // final NotificationService notificationService = NotificationService();
+  // await notificationService.initialize();
+  // await notificationService.requestPermission();
+  // await notificationService.enableAutoInit();
   // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-
-  // NotificationService.initialize();
-
-  final NotificationService notificationService = NotificationService();
-  await notificationService.initialize();
-  await notificationService.requestPermission();
-  await notificationService.enableAutoInit();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   runApp(MultiProvider(
     providers: [
@@ -90,6 +90,9 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => AuthController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => AdminAuthController(),
       ),
       ChangeNotifierProvider(create: (_) => ManageUserController()),
       ChangeNotifierProvider(
@@ -115,6 +118,12 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => SellerOrderProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => AdminDashboardController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ManageUserController(),
       ),
       ChangeNotifierProvider(
         create: (_) => ResponsibleTransferProvider(),

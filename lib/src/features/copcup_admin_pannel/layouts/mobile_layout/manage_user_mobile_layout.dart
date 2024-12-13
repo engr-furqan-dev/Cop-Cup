@@ -31,25 +31,28 @@ class ManageUserMobileLayout extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Manage User',
-                        style: textTheme(context).bodyMedium?.copyWith(
-                            color: colorScheme(context).onSurface,
-                            fontSize: m.width * 0.03,
-                            fontWeight: FontWeight.w600),
-                      ),
-                      Text(
-                        'Administer and oversee user accounts and privileges within the platform.',
-                        style: textTheme(context).bodyMedium?.copyWith(
-                            color:
-                                colorScheme(context).onSurface.withOpacity(.5),
-                            fontSize: m.width * 0.02,
-                            fontWeight: FontWeight.w400),
-                      ),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Manage User',
+                          style: textTheme(context).bodyMedium?.copyWith(
+                              color: colorScheme(context).onSurface,
+                              fontSize: m.width * 0.035,
+                              fontWeight: FontWeight.w600),
+                        ),
+                        Text(
+                          'Administer and oversee user accounts and privileges within the platform.',
+                          style: textTheme(context).bodyMedium?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(.5),
+                              fontSize: m.width * 0.025,
+                              fontWeight: FontWeight.w400),
+                        ),
+                      ],
+                    ),
                   ),
                   Align(
                     alignment: Alignment.centerRight,
@@ -64,7 +67,7 @@ class ManageUserMobileLayout extends StatelessWidget {
                         'Add User',
                         style: textTheme(context).bodySmall?.copyWith(
                             color: colorScheme(context).surface,
-                            fontSize: m.width * 0.02,
+                            fontSize: m.width * 0.025,
                             fontWeight: FontWeight.w500),
                       ),
                     ),
@@ -90,7 +93,7 @@ class ManageUserMobileLayout extends StatelessWidget {
                         'Users',
                         style: textTheme(context).bodySmall?.copyWith(
                             color: colorScheme(context).onSurface,
-                            fontSize: m.width * 0.025,
+                            fontSize: m.width * 0.035,
                             fontWeight: FontWeight.w600),
                       ),
                       Icon(
@@ -104,96 +107,95 @@ class ManageUserMobileLayout extends StatelessWidget {
               Container(
                 height: m.height * 0.3,
                 decoration: BoxDecoration(
-                    border: Border.all(
-                      color: colorScheme(context).onSurface.withOpacity(.06),
-                    ),
-                    borderRadius:
-                        BorderRadius.vertical(bottom: Radius.circular(12))),
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.06),
+                  ),
+                  borderRadius:
+                      BorderRadius.vertical(bottom: Radius.circular(12)),
+                ),
                 child: SingleChildScrollView(
-                  child: Consumer<ManageUserController>(
-                    builder: (context, value, child) => DataTable(
-                      headingRowColor: WidgetStateProperty.all(
-                        colorScheme(context).surface,
-                      ),
-                      headingRowHeight: 40,
-                      dataRowHeight: rowHeight,
-                      columnSpacing: 0,
-                      columns: [
-                        _buildHeaderCell(
-                            'Name', m.width * 0.32, context, false),
-                        _buildHeaderCell('Level', width * 0.2, context, false),
-                        _buildHeaderCell('Account Created Data', width * 0.33,
-                            context, false),
-                        _buildHeaderCell(
-                            'Role Created Data', width * 0.2, context, false),
-                        _buildHeaderCell('Action', width * 0.2, context, false),
-                      ],
-                      rows: manageuserList.map((list) {
-                        int index = manageuserList.indexOf(list);
-                        return DataRow(
-                          cells: [
-                            DataCell(Row(
-                              children: [
-                                CircleAvatar(
-                                    radius: 15, child: Image.asset(list.image)),
-                                SizedBox(
-                                  width: 5,
-                                ),
-                                SizedBox(
-                                  width: m.width * 0.22,
-                                  child: Text(
-                                    list.name,
-                                    style: textTheme(context)
-                                        .labelMedium
-                                        ?.copyWith(
+                  scrollDirection: Axis.horizontal,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical, // Vertical scrolling
+                    child: Consumer<ManageUserController>(
+                      builder: (context, value, child) => DataTable(
+                        headingRowColor: WidgetStateProperty.all(
+                            colorScheme(context).surface),
+                        headingRowHeight: 40,
+                        dataRowHeight: rowHeight,
+                        columnSpacing: 0,
+                        columns: [
+                          _buildHeaderCell(
+                              'Name', m.width * 0.32, context, false),
+                          _buildHeaderCell(
+                              'Level', width * 0.2, context, false),
+                          _buildHeaderCell('Account Created Data', width * 0.33,
+                              context, false),
+                          _buildHeaderCell(
+                              'Role Created Data', width * 0.2, context, false),
+                          _buildHeaderCell(
+                              'Action', width * 0.2, context, false),
+                        ],
+                        rows: manageuserList.map((list) {
+                          int index = manageuserList.indexOf(list);
+                          return DataRow(
+                            cells: [
+                              DataCell(Row(
+                                children: [
+                                  CircleAvatar(
+                                      radius: 15,
+                                      child: Image.asset(list.image)),
+                                  SizedBox(width: 5),
+                                  SizedBox(
+                                    width: m.width * 0.22,
+                                    child: Text(
+                                      list.name,
+                                      style: textTheme(context)
+                                          .labelMedium
+                                          ?.copyWith(
                                             color:
                                                 colorScheme(context).onSurface,
                                             fontSize: 12,
-                                            fontWeight: FontWeight.w400),
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                    ),
                                   ),
-                                ),
-                              ],
-                            )),
-                            DataCell(Text(
-                              list.level,
-                              style: textTheme(context).labelMedium?.copyWith(
-                                  color: colorScheme(context).onSurface,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w400),
-                            )),
-                            DataCell(
-                              Text(
+                                ],
+                              )),
+                              DataCell(Text(
+                                list.level,
+                                style: textTheme(context).labelMedium?.copyWith(
+                                      color: colorScheme(context).onSurface,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                              )),
+                              DataCell(Text(
                                 list.accountCreated,
                                 style: textTheme(context).labelMedium?.copyWith(
-                                    color: colorScheme(context).onSurface,
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w400),
-                              ),
-                            ),
-                            DataCell(Text(
-                              list.roleCreated,
-                              style: textTheme(context).labelMedium?.copyWith(
-                                  color: colorScheme(context).onSurface,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w400),
-                            )),
-                            DataCell(Row(
-                              children: [
-                                SvgPicture.asset(
-                                  AppIcons.adminEditIcon,
-                                  height: 15,
-                                  color: colorScheme(context).onSurface,
-                                ),
-                                SizedBox(
-                                  width: 15,
-                                ),
-                                InkWell(
+                                      color: colorScheme(context).onSurface,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                              )),
+                              DataCell(Text(
+                                list.roleCreated,
+                                style: textTheme(context).labelMedium?.copyWith(
+                                      color: colorScheme(context).onSurface,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                              )),
+                              DataCell(Row(
+                                children: [
+                                  SvgPicture.asset(AppIcons.adminEditIcon,
+                                      height: 15,
+                                      color: colorScheme(context).onSurface),
+                                  SizedBox(width: 15),
+                                  InkWell(
                                     onTap: () {
                                       value.removeListIndex(
                                           manageuserList, index);
-                                      // setState(() {
-                                      //   manageuserList.removeAt(index);
-                                      // });
                                       log('message');
                                     },
                                     child: SvgPicture.asset(
@@ -202,12 +204,14 @@ class ManageUserMobileLayout extends StatelessWidget {
                                       color: colorScheme(context)
                                           .onSurface
                                           .withOpacity(.5),
-                                    )),
-                              ],
-                            )),
-                          ],
-                        );
-                      }).toList(),
+                                    ),
+                                  ),
+                                ],
+                              )),
+                            ],
+                          );
+                        }).toList(),
+                      ),
                     ),
                   ),
                 ),
@@ -222,7 +226,7 @@ class ManageUserMobileLayout extends StatelessWidget {
                   style: textTheme(context).bodyMedium?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w700,
-                      fontSize: m.width * 0.03),
+                      fontSize: m.width * 0.035),
                 ),
               ),
               Align(
@@ -232,7 +236,7 @@ class ManageUserMobileLayout extends StatelessWidget {
                   style: textTheme(context).bodyMedium?.copyWith(
                       color: colorScheme(context).onSurface.withOpacity(.5),
                       fontWeight: FontWeight.w400,
-                      fontSize: m.width * 0.02),
+                      fontSize: m.width * 0.025),
                 ),
               ),
               SizedBox(
@@ -254,7 +258,7 @@ class ManageUserMobileLayout extends StatelessWidget {
                         'Account Requests',
                         style: textTheme(context).bodySmall?.copyWith(
                             color: colorScheme(context).onSurface,
-                            fontSize: m.width * 0.025,
+                            fontSize: m.width * 0.035,
                             fontWeight: FontWeight.w600),
                       ),
                       Icon(
@@ -274,100 +278,111 @@ class ManageUserMobileLayout extends StatelessWidget {
                     borderRadius:
                         BorderRadius.vertical(bottom: Radius.circular(12))),
                 child: SingleChildScrollView(
-                  child: DataTable(
-                    headingRowColor: WidgetStateProperty.all(
-                      colorScheme(context).surface,
-                    ),
-                    headingRowHeight: 40,
-                    dataRowHeight: rowHeight,
-                    columnSpacing: 0,
-                    columns: [
-                      _buildHeaderCell('Name', m.width * 0.32, context, false),
-                      _buildHeaderCell(
-                          'Establishment', width * 0.25, context, false),
-                      _buildHeaderCell(
-                          'Account Created Data', width * 0.3, context, false),
-                      _buildHeaderCell('Action', width * 0.2, context, true),
-                    ],
-                    rows: manageuserList.map((list) {
-                      int index = manageuserList.indexOf(list);
-                      return DataRow(
-                        cells: [
-                          DataCell(Row(
-                            children: [
-                              CircleAvatar(
-                                  radius: 15, child: Image.asset(list.image)),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              SizedBox(
-                                width: m.width * 0.22,
-                                child: Text(
-                                  list.name,
-                                  style: textTheme(context)
-                                      .labelMedium
-                                      ?.copyWith(
-                                          color: colorScheme(context).onSurface,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400),
+                  scrollDirection: Axis.horizontal,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: DataTable(
+                      headingRowColor: WidgetStateProperty.all(
+                        colorScheme(context).surface,
+                      ),
+                      headingRowHeight: 40,
+                      dataRowHeight: rowHeight,
+                      columnSpacing: 0,
+                      columns: [
+                        _buildHeaderCell(
+                            'Name', m.width * 0.35, context, false),
+                        _buildHeaderCell(
+                            'Establishment', width * 0.3, context, false),
+                        _buildHeaderCell('Account Created Data', width * 0.3,
+                            context, false),
+                        _buildHeaderCell('Action', width * 0.45, context, true),
+                      ],
+                      rows: manageuserList.map((list) {
+                        int index = manageuserList.indexOf(list);
+                        return DataRow(
+                          cells: [
+                            DataCell(Row(
+                              children: [
+                                CircleAvatar(
+                                    radius: 15, child: Image.asset(list.image)),
+                                SizedBox(
+                                  width: 10,
                                 ),
-                              ),
-                            ],
-                          )),
-                          DataCell(Text(
-                            'XYZCompany',
-                            style: textTheme(context).labelMedium?.copyWith(
-                                color: colorScheme(context).onSurface,
-                                fontSize: 10,
-                                fontWeight: FontWeight.w400),
-                          )),
-                          DataCell(
-                            Text(
-                              list.accountCreated,
+                                SizedBox(
+                                  width: m.width * 0.22,
+                                  child: Text(
+                                    list.name,
+                                    style: textTheme(context)
+                                        .labelMedium
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w400),
+                                  ),
+                                ),
+                              ],
+                            )),
+                            DataCell(Text(
+                              'XYZCompany',
                               style: textTheme(context).labelMedium?.copyWith(
                                   color: colorScheme(context).onSurface,
                                   fontSize: 10,
                                   fontWeight: FontWeight.w400),
+                            )),
+                            DataCell(
+                              Text(
+                                list.accountCreated,
+                                style: textTheme(context).labelMedium?.copyWith(
+                                    color: colorScheme(context).onSurface,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w400),
+                              ),
                             ),
-                          ),
-                          DataCell(Row(
-                            children: [
-                              CustomContainer(
-                                color: colorScheme(context).surface,
-                                borderRadius: 100,
-                                borderColor: colorScheme(context).secondary,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 5),
-                                child: Text(
-                                  'Reject',
-                                  style: textTheme(context).bodySmall?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: colorScheme(context).secondary,
-                                      fontSize: 14),
+                            DataCell(Row(
+                              children: [
+                                CustomContainer(
+                                  color: colorScheme(context).surface,
+                                  borderRadius: 100,
+                                  borderColor: colorScheme(context).secondary,
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 5),
+                                  child: Text(
+                                    'Reject',
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                            color:
+                                                colorScheme(context).secondary,
+                                            fontSize: 14),
+                                  ),
                                 ),
-                              ),
-                              SizedBox(
-                                width: 15,
-                              ),
-                              CustomContainer(
-                                color: colorScheme(context).secondary,
-                                borderRadius: 100,
-                                borderColor: colorScheme(context).secondary,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 5),
-                                child: Text(
-                                  'Accept',
-                                  style: textTheme(context).bodySmall?.copyWith(
-                                      color: colorScheme(context).surface,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14),
+                                SizedBox(
+                                  width: 15,
                                 ),
-                              ),
-                            ],
-                          )),
-                        ],
-                      );
-                    }).toList(),
+                                CustomContainer(
+                                  color: colorScheme(context).secondary,
+                                  borderRadius: 100,
+                                  borderColor: colorScheme(context).secondary,
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 20, vertical: 5),
+                                  child: Text(
+                                    'Accept',
+                                    style: textTheme(context)
+                                        .bodySmall
+                                        ?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 14),
+                                  ),
+                                ),
+                              ],
+                            )),
+                          ],
+                        );
+                      }).toList(),
+                    ),
                   ),
                 ),
               ),

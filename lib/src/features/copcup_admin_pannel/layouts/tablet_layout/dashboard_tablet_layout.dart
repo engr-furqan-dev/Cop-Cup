@@ -15,9 +15,6 @@ class DashboardTabletLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return Expanded(
-      // color: Colors.blue,
-      // width: m.width * 0.74,
-      // height: m.height,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: SingleChildScrollView(
@@ -25,7 +22,7 @@ class DashboardTabletLayout extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Welcome to the Dashboard tablet',
+                'Welcome to the Dashboard ',
                 style: textTheme(context).titleMedium?.copyWith(
                       fontSize: m.width * 0.025,
                       color: colorScheme(context).onSurface,
@@ -92,9 +89,6 @@ class DashboardTabletLayout extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // SizedBox(
-                    //   width: m.width * 0.01,
-                    // ),
                   ],
                 ),
               ),
@@ -155,7 +149,7 @@ class DashboardTabletLayout extends StatelessWidget {
                 child: Row(
                   children: [
                     CustomContainer(
-                      height: m.height * 0.345,
+                      height: m.height * 0.4,
                       width: m.width * 0.355,
                       color: colorScheme(context).surface,
                       borderRadius: 8,
@@ -182,12 +176,6 @@ class DashboardTabletLayout extends StatelessWidget {
                                 const EdgeInsets.symmetric(horizontal: 10.0),
                             child: GestureDetector(
                               onTap: () {
-                                // Navigator.push(
-                                //     context,
-                                //     MaterialPageRoute(
-                                //       builder: (context) =>
-                                //           CircularChartWidget(),
-                                //     ));
                                 log('message');
                               },
                               child: Text(
@@ -201,7 +189,9 @@ class DashboardTabletLayout extends StatelessWidget {
                             ),
                           ),
                           Spacer(),
-                          LinearGraph(),
+                          LinearGraph(
+                            height: m.height * 0.23,
+                          ),
                           Align(
                             alignment: Alignment.centerRight,
                             child: Padding(
@@ -216,8 +206,6 @@ class DashboardTabletLayout extends StatelessWidget {
                                       color: colorScheme(context)
                                           .onSurface
                                           .withOpacity(.5),
-
-                                      // fontWeight: FontWeight.w600,
                                       fontSize: m.width * 0.015),
                                 ),
                               ),
@@ -230,7 +218,7 @@ class DashboardTabletLayout extends StatelessWidget {
                       width: 8,
                     ),
                     CustomContainer(
-                      height: m.height * 0.35,
+                      height: m.height * 0.4,
                       width: m.width * 0.355,
                       color: colorScheme(context).surface,
                       borderRadius: 8,
@@ -257,12 +245,6 @@ class DashboardTabletLayout extends StatelessWidget {
                                 const EdgeInsets.symmetric(horizontal: 10.0),
                             child: GestureDetector(
                               onTap: () {
-                                // Navigator.push(
-                                //     context,
-                                //     MaterialPageRoute(
-                                //       builder: (context) =>
-                                //           CircularChartWidget(),
-                                //     ));
                                 log('message');
                               },
                               child: Text(

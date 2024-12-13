@@ -44,18 +44,19 @@ Widget richText(context, double fontsize) {
 
 String? passWordValidation(value) {
   if (value == null || value.trim().isEmpty) {
-    return 'Please enter your password'; // Message for empty password
+    return 'Please enter your password';
   }
   if (value.length < 8) {
-    return 'Use 8 or more characters with a mix of letters, numbers & symbols'; // Message for minimum length
+    return 'Use 8 or more characters with a mix of letters, numbers & symbols';
   }
   if (!RegExp(r'[A-Z]').hasMatch(value)) {
-    return 'Use 8 or more characters with a mix of letters, numbers & symbols'; // Message for missing uppercase
+    return 'Use 8 or more characters with a mix of letters, numbers & symbols';
   }
   if (!RegExp(r'[a-z]').hasMatch(value)) {
-    return 'Use 8 or more characters with a mix of letters, numbers & symbols'; // Message for missing lowercase
+    return 'Use 8 or more characters with a mix of letters, numbers & symbols';
   }
   if (!RegExp(r'[0-9]').hasMatch(value)) {
-    return 'Use 8 or more characters with a mix of letters, numbers & symbols'; // Message for missing number
+    return 'Use 8 or more characters with a mix of letters, numbers & symbols';
   }
+  return null;
 }

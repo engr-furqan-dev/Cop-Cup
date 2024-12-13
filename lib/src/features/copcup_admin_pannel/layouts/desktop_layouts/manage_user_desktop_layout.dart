@@ -21,7 +21,7 @@ class ManageUserDesktopLayoutPage extends StatelessWidget {
     const rowHeight = 50.0;
 
     return Container(
-      width: m.width * 0.82,
+      width: m.width * 0.81,
       margin: EdgeInsets.only(right: 15),
       child: SingleChildScrollView(
         child: Column(
@@ -187,9 +187,6 @@ class ManageUserDesktopLayoutPage extends StatelessWidget {
                                   onTap: () {
                                     value.removeListIndex(
                                         manageuserList, index);
-                                    // setState(() {
-                                    //   manageuserList.removeAt(index);
-                                    // });
                                     log('message');
                                   },
                                   child: SvgPicture.asset(

@@ -84,10 +84,19 @@ class AppImages {
   static const String moreImage = 'assets/images/more.png';
   static const String sellerAvatar = 'assets/images/seller_bg.png';
   static const String appLogoImageLargen = 'assets/images/app_logo_largen.png';
+
+  static String adminStarIcon = 'assets/images/admin_star_icon.png';
+  static String adminGiftIcon = 'assets/images/admin_gift_icon.png';
 }
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String adminViewIcon = 'assets/icons/admin_view_icon.svg';
+  static String adminEmailIcon = 'assets/icons/admin_email_icon.svg';
+  static String audioCallIcon = 'assets/icons/audio_call_icon.svg';
+
+  static String videoCallIcon = 'assets/icons/video_call_icon.svg';
+  static String adminGalleryIcon = 'assets/icons/admin_gallery_icon.svg';
   static String adminEditIcon = 'assets/icons/admin_edit_icon.svg';
   static String adminDeleteIcon = 'assets/icons/admin_delete_icon.svg';
 

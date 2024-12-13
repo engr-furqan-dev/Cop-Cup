@@ -1,22 +1,20 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/desktop_layouts/manage_user_desktop_layout.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/model/manage_user_model.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/provider/manage_user_provider.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/desktop_layouts/desktop_dashboard_page.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/desktop_layouts/desktop_setting_layouts.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/desktop_layouts/desktop_support_page.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/desktop_layouts/manage_user_desktop_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
+// ignore: must_be_immutable
 class DashboardDesktopLayoutPage extends StatelessWidget {
   DashboardDesktopLayoutPage({super.key});
 
-  @override
   List<String> inActiveIcons = [
     AppIcons.inActiveDashboard,
     AppIcons.adminUserManagement,
@@ -43,7 +41,7 @@ class DashboardDesktopLayoutPage extends StatelessWidget {
     'Settings',
     'Logout'
   ];
-
+  @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     var height = MediaQuery.of(context).size.height;
@@ -87,7 +85,13 @@ class DashboardDesktopLayoutPage extends StatelessWidget {
           ),
           navigationProvider.currentIndex == 0
               ? DesktopDashboardPage()
-              : ManageUserDesktopLayoutPage()
+              : navigationProvider.currentIndex == 1
+                  ? ManageUserDesktopLayoutPage()
+                  : navigationProvider.currentIndex == 2
+                      ? DesktopSupportPage()
+                      : navigationProvider.currentIndex == 3
+                          ? Expanded(child: DesktopSettingLayouts())
+                          : SizedBox()
         ],
       ),
     );

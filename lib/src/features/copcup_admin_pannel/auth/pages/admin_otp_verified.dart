@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/resp
 import 'package:otp_text_field/otp_field.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 
+// ignore: must_be_immutable
 class AdminOtpVerifiedPage extends StatelessWidget {
   AdminOtpVerifiedPage({super.key});
 
@@ -13,7 +14,6 @@ class AdminOtpVerifiedPage extends StatelessWidget {
   TextEditingController passwordCtrl = TextEditingController();
   OtpFieldController otpFieldController = OtpFieldController();
 
-  final _formKey = GlobalKey<FormState>();
   String pinCode = "";
   @override
   Widget build(BuildContext context) {

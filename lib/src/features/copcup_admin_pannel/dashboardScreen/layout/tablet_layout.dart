@@ -5,13 +5,15 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/tablet_layout/dashboard_tablet_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/tablet_layout/manage_user_tablet_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/tablet_layout/tablet_setting.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/tablet_layout/tablet_support_page.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 
+// ignore: must_be_immutable
 class TabletLayouts extends StatelessWidget {
   TabletLayouts({super.key});
 
-  @override
   List<String> inActiveIcons = [
     AppIcons.inActiveDashboard,
     AppIcons.adminUserManagement,
@@ -36,8 +38,9 @@ class TabletLayouts extends StatelessWidget {
     'Support',
     'Settings',
     'Settings',
-    'Tablet'
+    'Logout'
   ];
+  @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
 
@@ -80,7 +83,13 @@ class TabletLayouts extends StatelessWidget {
             ),
             navigationProvider.currentIndex == 0
                 ? DashboardTabletLayout()
-                : ManageUserTabletLayout()
+                : navigationProvider.currentIndex == 1
+                    ? ManageUserTabletLayout()
+                    : navigationProvider.currentIndex == 2
+                        ? TabletSupportPage()
+                        : navigationProvider.currentIndex == 3
+                            ? Expanded(child: TabletSettingLayout())
+                            : SizedBox()
           ],
         ),
       ),

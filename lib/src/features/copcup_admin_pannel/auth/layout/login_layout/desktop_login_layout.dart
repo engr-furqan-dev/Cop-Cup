@@ -19,9 +19,8 @@ class DesktopLoginLayoutPage extends StatelessWidget {
   TextEditingController emailCtrl = TextEditingController();
   TextEditingController passwordCtrl = TextEditingController();
 
-  @override
   final _formKey = GlobalKey<FormState>();
-
+  @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return Scaffold(
@@ -104,17 +103,14 @@ class DesktopLoginLayoutPage extends StatelessWidget {
                                       fontWeight: FontWeight.w400,
                                       fontSize: m.width * .01,
                                     ),
-
                             isDense: true,
                             controller: emailCtrl,
-
                             fillColor: Colors.transparent,
                             borderColor:
                                 colorScheme(context).surface.withOpacity(.35),
                             focusBorderColor:
                                 colorScheme(context).surface.withOpacity(.35),
                             borderRadius: 12,
-                            // inputColor: ,
                             cursorColor: colorScheme(context).surface,
                             filled: true,
                           ),
@@ -193,7 +189,6 @@ class DesktopLoginLayoutPage extends StatelessWidget {
                                       fontWeight: FontWeight.w400,
                                       fontSize: m.width * .01,
                                     ),
-
                             isDense: true,
                             controller: passwordCtrl,
                             fillColor: Colors.transparent,
@@ -202,8 +197,6 @@ class DesktopLoginLayoutPage extends StatelessWidget {
                             focusBorderColor:
                                 colorScheme(context).surface.withOpacity(.35),
                             borderRadius: 12,
-                            // inputColor: ,
-
                             cursorColor: colorScheme(context).surface,
                             filled: true,
                           ),
