@@ -231,7 +231,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                     child: CircularProgressIndicator(),
                   );
                 } else if (provider.foodCategoryList.isEmpty) {
-                  return Center(child: Text("no category available"));
+                  return Center(child: Text("No category available"));
                 }
 
                 return LayoutBuilder(
@@ -240,44 +240,82 @@ class _EventDetailPageState extends State<EventDetailPage> {
                     double itemWidth = 90;
                     int itemsThatFit = (availableWidth / itemWidth).floor();
 
-                    // Add a "More" item if the list overflows
-                    bool showMore =
+                    // State to track whether "More" is clicked
+                    final isExpanded =
+                        context.watch<FoodCatagoryController>().isExpanded;
+                    final showMore =
                         provider.foodCategoryList.length > itemsThatFit;
-                    int visibleItems =
-                        showMore ? itemsThatFit - 1 : itemsThatFit;
 
-                    return Wrap(
-                      spacing: 8.0, // Spacing between items
+                    // Adjust number of visible items based on state
+                    int visibleItems = isExpanded
+                        ? provider.foodCategoryList.length
+                        : showMore
+                            ? itemsThatFit - 0
+                            : itemsThatFit;
+
+                    return Column(
                       children: [
-                        ...List.generate(
-                          visibleItems.clamp(
-                              0, provider.foodCategoryList.length),
-                          (index) {
-                            final category = provider.foodCategoryList[index];
-                            return FoodCategoryIcon(
-                              label: category.categoryName!,
-                              imageurl: category.image!,
-                            );
-                          },
-                        ),
-                        if (showMore)
-                          GestureDetector(
-                            onTap: () {},
-                            child: Container(
-                              height: 75,
-                              width: 75,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.3),
+                        Wrap(
+                          spacing: 8.0,
+                          children: [
+                            ...List.generate(
+                              visibleItems.clamp(
+                                  0, provider.foodCategoryList.length),
+                              (index) {
+                                final category =
+                                    provider.foodCategoryList[index];
+                                return FoodCategoryIcon(
+                                  label: category.categoryName!,
+                                  imageurl: category.image!,
+                                );
+                              },
+                            ),
+                            if (showMore && !isExpanded)
+                              GestureDetector(
+                                onTap: () {
+                                  provider.toggleExpanded();
+                                },
+                                child: Column(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    Container(
+                                      height: 75,
+                                      width: 75,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(
+                                          color: colorScheme(context)
+                                              .onSurface
+                                              .withOpacity(0.3),
+                                        ),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: ClipRRect(
+                                        borderRadius:
+                                            BorderRadius.circular(100),
+                                        child: Image.asset(
+                                          AppImages.moreImage,
+                                        ),
+                                      ),
+                                    ),
+                                    Text("More"),
+                                  ],
                                 ),
-                                shape: BoxShape.circle,
                               ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(100),
-                                child: Image.asset(
-                                  AppImages.moreImage,
+                          ],
+                        ),
+                        if (isExpanded)
+                          GestureDetector(
+                            onTap: () {
+                              provider.toggleExpanded();
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 8.0),
+                              child: Text(
+                                "Show Less",
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.primary,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                             ),

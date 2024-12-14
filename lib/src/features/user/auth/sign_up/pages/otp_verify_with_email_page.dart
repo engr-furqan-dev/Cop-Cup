@@ -193,7 +193,6 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
                         );
 
                         Future.delayed(Duration(seconds: 6), () {
-                          context.pop(context);
                           context
                               .pushReplacementNamed(AppRoute.userBottomNavBar);
                         });

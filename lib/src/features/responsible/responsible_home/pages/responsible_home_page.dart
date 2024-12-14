@@ -42,11 +42,11 @@ class ResponsibleHomePage extends StatelessWidget {
                 alignment: Alignment.bottomCenter,
                 children: [
                   SizedBox(
-                    height: m.height * 0.3,
+                    height: m.height * 0.35,
                     child: Column(
                       children: [
                         Container(
-                          height: m.height * 0.27,
+                          height: m.height * 0.32,
                           width: double.infinity,
                           decoration: BoxDecoration(
                               color: colorScheme(context).secondary,
@@ -246,7 +246,7 @@ class ResponsibleHomePage extends StatelessWidget {
                                 ),
                                 SizedBox(height: 8),
                                 Text(
-                                  'Today’s Registrations',
+                                  'Today’s Revenue',
                                   style:
                                       textTheme(context).titleLarge?.copyWith(
                                             color: colorScheme(context).surface,

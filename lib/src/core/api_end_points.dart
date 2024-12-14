@@ -13,7 +13,7 @@ class ApiEndpoints {
   static const String passwordReset = '$baseUrl/password/reset';
   static const String verifyResetOtp = '$baseUrl//verify-reset-otp';
   static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
-
+  static const String firebaseLogin = '$baseUrl/firebase-login';
   static const String updateProfile = '$baseUrl/updateProfile';
 
   /// ############################# [food catgory] #############################
@@ -45,6 +45,7 @@ class ApiEndpoints {
   static const String getAllRecentSearches = '$baseUrl/allRecentSearches';
   static const String getMostPopularEvent = '$baseUrl/getMostPopularEvents';
   static const String getMostRecentEvents = '$baseUrl/getMostRecentEvents';
+  static const String getlatestOrders = '$baseUrl/latestOrder';
   static const String details = '$baseUrl/details';
   static const String events = '$baseUrl/events/';
   static const String favorite = '/favorite';

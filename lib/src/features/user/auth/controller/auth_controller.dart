@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -258,6 +259,39 @@ class AuthController extends ChangeNotifier {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Logout failed. Please try again.')),
       );
+    }
+  }
+
+  User? _users;
+
+  User? get users => _users;
+
+  Future<void> signInWithGoogle(BuildContext context) async {
+    try {
+      _users = await _repository.signInWithGoogle();
+
+      if (_users != null) {
+        final String? token = await _users?.getIdToken(true);
+        if (token != null) {
+          await _repository.loginWithFirebaseAPI(token);
+          log('Tokenid $token');
+        } else {
+          throw Exception('Failed to retrieve Firebase token.');
+        }
+      } else {
+        throw Exception('Google sign-in failed. User is null.');
+      }
+    } catch (e) {
+      print('Error during Google sign-in: $e');
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text('Something went wrong during sign-in. Please try again.'),
+        ),
+      );
+    } finally {
+      notifyListeners();
     }
   }
 }

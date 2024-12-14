@@ -10,6 +10,12 @@ import 'package:loader_overlay/loader_overlay.dart';
 
 class FoodCatagoryController with ChangeNotifier {
   FoodCatagoryRepository _foodCategoryRepository = FoodCatagoryRepository();
+  bool isExpanded = false;
+
+  void toggleExpanded() {
+    isExpanded = !isExpanded;
+    notifyListeners();
+  }
 
   bool _isFoodCategoryLoading = false;
   bool get isFoodCategoryLoading => _isFoodCategoryLoading;

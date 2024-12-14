@@ -1,11 +1,13 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
@@ -294,6 +296,63 @@ class AuthRepositary {
     } catch (e) {
       print('Error during logout: $e');
       return false;
+    }
+  }
+
+  final FirebaseAuth _auth = FirebaseAuth.instance;
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
+  Future<User?> signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount? googleSignInAccount =
+          await _googleSignIn.signIn();
+
+      if (googleSignInAccount != null) {
+        final GoogleSignInAuthentication googleSignInAuthentication =
+            await googleSignInAccount.authentication;
+
+        final AuthCredential credential = GoogleAuthProvider.credential(
+          accessToken: googleSignInAuthentication.accessToken,
+          idToken: googleSignInAuthentication.idToken,
+        );
+
+        final UserCredential userCredential =
+            await _auth.signInWithCredential(credential);
+
+        return userCredential.user;
+      }
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'account-exists-with-different-credential') {
+        throw Exception('Account exists with a different credential');
+      } else if (e.code == 'invalid-credential') {
+        throw Exception('Invalid credential');
+      }
+    } catch (e) {
+      throw Exception('Google Sign-In failed: ${e.toString()}');
+    }
+    return null;
+  }
+
+  Future<void> loginWithFirebaseAPI(String firebaseToken) async {
+    try {
+      final token = firebaseToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.firebaseLogin,
+        data: {'id_token': token},
+        authToken: firebaseToken,
+      );
+
+      if (response.statusCode == 200) {
+        log('Response$response');
+        log('Firebase login successful: ${response.body}');
+      } else {
+        throw Exception(
+            'Failed to log in with Firebase: ${response.statusCode}');
+      }
+    } catch (e) {
+      throw Exception('API call failed: ${e.toString()}');
     }
   }
 }

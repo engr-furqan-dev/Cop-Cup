@@ -117,7 +117,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
               height: 20,
             ),
             SizedBox(
-              height: 80,
+              height: 95,
               width: double.infinity,
               child: Consumer<FoodCatagoryController>(
                 builder: (context, provider, child) {
@@ -195,32 +195,39 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                           },
                         ),
                       ),
+                      SizedBox(
+                        width: 8,
+                      ),
                       if (!provider.isFoodCategoryLoading)
-                        CustomContainer(
-                          width: 75,
-                          onTap: () {
-                            context.pushNamed(AppRoute.allFoodCatagoriesPage);
-                          },
-                          child: Column(
-                            children: [
-                              Expanded(
-                                child: Icon(
-                                  Icons.more_horiz_outlined,
-                                  size: 35,
-                                ),
+                        Column(
+                          children: [
+                            CustomContainer(
+                              height: 73,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.05),
+                              borderRadius: 12,
+                              width: 85,
+                              onTap: () {
+                                context
+                                    .pushNamed(AppRoute.allFoodCatagoriesPage);
+                              },
+                              child: Icon(
+                                Icons.more_horiz_outlined,
+                                size: 35,
                               ),
-                              Text(
-                                "More",
-                                textAlign: TextAlign.center,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: textTheme(context).labelLarge?.copyWith(
-                                    letterSpacing: 0.2,
-                                    fontSize: 12,
-                                    color: colorScheme(context).onSurface),
-                              )
-                            ],
-                          ),
+                            ),
+                            Text(
+                              "More",
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme(context).labelLarge?.copyWith(
+                                  letterSpacing: 0.2,
+                                  fontSize: 12,
+                                  color: colorScheme(context).onSurface),
+                            )
+                          ],
                         )
                     ],
                   );
