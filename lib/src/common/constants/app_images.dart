@@ -1,5 +1,12 @@
 class AppImages {
+  //__________________Admin Images_________________
+  static String adminVerifiedOtpImage =
+      'assets/images/admin_verified_otp_image.png';
+  static String adminLoginImage = 'assets/images/admin_login_image.png';
+
   static String appLogo = 'assets/images/app_logo.png';
+  static String copcupLogo = 'assets/images/copcup_logo.png';
+
   static String splashImage = 'assets/images/splash.png';
   static String getStartedImage = 'assets/images/get_started.png';
   static String userImage = 'assets/images/user.png';
@@ -77,10 +84,22 @@ class AppImages {
   static const String moreImage = 'assets/images/more.png';
   static const String sellerAvatar = 'assets/images/seller_bg.png';
   static const String appLogoImageLargen = 'assets/images/app_logo_largen.png';
+
+  static String adminStarIcon = 'assets/images/admin_star_icon.png';
+  static String adminGiftIcon = 'assets/images/admin_gift_icon.png';
 }
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String adminViewIcon = 'assets/icons/admin_view_icon.svg';
+  static String adminEmailIcon = 'assets/icons/admin_email_icon.svg';
+  static String audioCallIcon = 'assets/icons/audio_call_icon.svg';
+
+  static String videoCallIcon = 'assets/icons/video_call_icon.svg';
+  static String adminGalleryIcon = 'assets/icons/admin_gallery_icon.svg';
+  static String adminEditIcon = 'assets/icons/admin_edit_icon.svg';
+  static String adminDeleteIcon = 'assets/icons/admin_delete_icon.svg';
+
   static String galleryIcon = 'assets/icons/gallery_icon.svg';
   static String visaIcon = 'assets/icons/visa_logo.svg';
   static String masterCardIcon = 'assets/icons/master_card_logo.svg';
@@ -182,6 +201,18 @@ class AppIcons {
       'assets/icons/circle_question_icon.svg';
   static const String boxIcon = 'assets/icons/box_icon.svg';
   static const String shoppingCartIcon = 'assets/icons/shopping_cart_icon.svg';
+//____________________________Admin__________________
+  static const String adminLogoutIcon = 'assets/icons/admin_logout.svg';
+  static const String adminSettingIcon = 'assets/icons/admin_setting.svg';
+  static const String adimmSupportIcon = 'assets/icons/adimm_support.svg';
+  static const String adminUserManagement =
+      'assets/icons/admin_user_management.svg';
+  static const String adminDashboard = 'assets/icons/admin_dashboard.svg';
+
+  static String activeUserIcon = 'assets/icons/active_user_icon.svg';
+  static String activeSupportIcon = 'assets/icons/active_support_icon.svg';
+  static String activeSettingIcon = 'assets/icons/active_setting_icon.svg';
+  static String inActiveDashboard = 'assets/icons/in_active_dashboard.svg';
 }
 
 class AppLottieImage {
