@@ -16,6 +16,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_seller/s
 
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -245,47 +246,22 @@ class SellerSigninPage extends StatelessWidget {
               SizedBox(
                 height: 20,
               ),
-              Column(
-                children: List.generate(2, (index) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10.0),
-                    child: CustomContainer(
-                      onTap: () {},
-                      height: 50,
-                      width: MediaQuery.of(context).size.width * 1,
-                      borderColor: AppColor.appGreyColor.withOpacity(.3),
-                      borderRadius: 30,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.0),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            SvgPicture.asset(
-                              index == 0
-                                  ? AppIcons.googleIcon
-                                  : AppIcons.appleIcon,
-                              height: 20,
-                            ),
-                            Text(
-                              index == 0
-                                  ? 'Continue with Google'
-                                  : 'Continue with Apple',
-                              style: textTheme(context).bodyMedium?.copyWith(
-                                    color: AppColor.appGreyColor,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                            ),
-                            SizedBox(
-                              width: 0,
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-              )
+              CustomSigInButton(
+                svgIconPath: AppIcons.googleIcon,
+                text: 'Continue with Google',
+                onPressed: () async {
+                  authcontroller.signInWithGoogle(context);
+                  // context.pushReplacementNamed(AppRoute.sellerBottomBar);
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomSigInButton(
+                svgIconPath: AppIcons.appleIcon,
+                text: 'Continue with Apple',
+                onPressed: () {},
+              ),
             ],
           ),
         ),

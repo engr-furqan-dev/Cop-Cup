@@ -1,4 +1,7 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
+import 'dart:developer';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -28,11 +31,11 @@ class ResponsibleSignInPage extends StatelessWidget {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final authcontroller = AuthController();
-  Future<void> saveResponsibleLoginState() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('userRole', 'Responsible');
-    await prefs.setBool('isLoggedIn', true);
-  }
+  // Future<void> saveResponsibleLoginState() async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   await prefs.setString('userRole', 'Responsible');
+  //   await prefs.setBool('isLoggedIn', true);
+  // }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -224,7 +227,10 @@ class ResponsibleSignInPage extends StatelessWidget {
                         showSnackbar(message: 'Sucess$message');
                         Provider.of<UserDataProvider>(context, listen: false)
                             .getUsersData();
-                        saveResponsibleLoginState();
+                        // saveResponsibleLoginState();
+                        String? fcmToken =
+                            await FirebaseMessaging.instance.getToken();
+                        log('FcmToken${fcmToken}');
                         context.pushReplacementNamed(
                             AppRoute.responsibleBottomBar);
                       },

@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/most_popular_events_model.dart';
 import 'package:flutter_application_copcup/src/models/recent_search_model.dart';
@@ -68,6 +69,36 @@ class SearchEventRepository {
       }
     } catch (e) {
       log('Error fetching recent searches: $e');
+      rethrow;
+    }
+  }
+
+  Future<OrderModel> getLatestOrder() async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      throw Exception('Authorization token is missing or expired');
+    }
+
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getlatestOrders,
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseBody = json.decode(response.body);
+
+        if (responseBody.containsKey('order') &&
+            responseBody['order'] is Map<String, dynamic>) {
+          return OrderModel.fromJson(responseBody['order']);
+        } else {
+          throw Exception('The "order" field is missing or invalid');
+        }
+      } else {
+        throw Exception('Failed to fetch the latest order: ${response.body}');
+      }
+    } catch (e) {
+      log('Error fetching the latest order: $e');
       rethrow;
     }
   }

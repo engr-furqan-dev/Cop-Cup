@@ -75,7 +75,7 @@ class _ResponsibleManageAccountPageState
                     return CircularProgressIndicator();
                   } else {
                     return Container(
-                        height: 280,
+                        height: 160,
                         child: ListView.builder(
                           itemCount: provider.allSellerList.length,
                           itemBuilder: (context, index) {

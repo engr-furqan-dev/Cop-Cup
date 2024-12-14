@@ -27,19 +27,6 @@ class _SellerStockPageState extends State<SellerStockPage> {
   TextEditingController searchController = TextEditingController();
 
   @override
-  List<String> categoryListImage = [
-    AppImages.convenienceImage,
-    AppImages.alcholImage,
-    AppImages.petSuppliesImage,
-    AppImages.petSuppliesImage,
-  ];
-
-  List<String> categoryListName = [
-    'Convenience',
-    'Alcohol',
-    'Pet Supplies',
-    'More'
-  ];
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -66,7 +53,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
       appBar: CustomAppBar(
         title: "Stock",
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(
           children: [
@@ -111,7 +98,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
               height: 20,
             ),
             SizedBox(
-              height: 80,
+              height: 90,
               width: double.infinity,
               child: Consumer<FoodCatagoryController>(
                 builder: (context, provider, child) {
@@ -189,34 +176,39 @@ class _SellerStockPageState extends State<SellerStockPage> {
                           },
                         ),
                       ),
+                      SizedBox(
+                        width: 8,
+                      ),
                       if (!provider.isFoodCategoryLoading)
-                        CustomContainer(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.05),
-                          borderRadius: 12,
-                          width: 85,
-                          onTap: () {
-                            context.pushNamed(AppRoute.allFoodCatagoriesPage);
-                          },
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Icon(
+                        Column(
+                          children: [
+                            CustomContainer(
+                              height: 73,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.05),
+                              borderRadius: 12,
+                              width: 85,
+                              onTap: () {
+                                context
+                                    .pushNamed(AppRoute.allFoodCatagoriesPage);
+                              },
+                              child: Icon(
                                 Icons.more_horiz_outlined,
                                 size: 35,
                               ),
-                              Text(
-                                "More",
-                                textAlign: TextAlign.center,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: textTheme(context).labelLarge?.copyWith(
-                                    letterSpacing: 0.2,
-                                    fontSize: 12,
-                                    color: colorScheme(context).onSurface),
-                              )
-                            ],
-                          ),
+                            ),
+                            Text(
+                              "More",
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme(context).labelLarge?.copyWith(
+                                  letterSpacing: 0.2,
+                                  fontSize: 12,
+                                  color: colorScheme(context).onSurface),
+                            )
+                          ],
                         )
                     ],
                   );

@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:provider/provider.dart';
 
 class SellerLogOutDialogue extends StatelessWidget {
   const SellerLogOutDialogue({super.key});
-  Future<void> logoutSeller(BuildContext context) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
-    context.pushNamed(AppRoute.sigInMethodSelectionPage);
-  }
+  // Future<void> logoutSeller(BuildContext context) async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   await prefs.clear();
+  //   context.pushNamed(AppRoute.sigInMethodSelectionPage);
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -73,42 +71,43 @@ class SellerLogOutDialogue extends StatelessWidget {
                   ),
                 ),
               ),
-              CustomContainer(
-                onTap: () {
-                  logoutSeller(context);
-                  Navigator.pop(context);
-                },
-                height: 45,
-                width: 170,
-                color: colorScheme(context).secondary,
-                borderRadius: 100,
-                borderColor: colorScheme(context).secondary,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 5.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(),
-                      Text(
-                        'Yes Logout',
-                        style: textTheme(context)
-                            .titleSmall
-                            ?.copyWith(color: colorScheme(context).surface),
-                      ),
-                      CircleAvatar(
-                        radius: 16,
-                        backgroundColor: colorScheme(context).surface,
-                        child: Center(
-                          child: Icon(
-                            Icons.arrow_forward,
-                            color: colorScheme(context).secondary,
+              Consumer<AuthController>(
+                  builder: (context, provider, child) => CustomContainer(
+                        onTap: () {
+                          provider.logout(context);
+                          // logoutSeller(context);
+                          // Navigator.pop(context);
+                        },
+                        height: 45,
+                        width: 170,
+                        color: colorScheme(context).secondary,
+                        borderRadius: 100,
+                        borderColor: colorScheme(context).secondary,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 5.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(),
+                              Text(
+                                'Yes Logout',
+                                style: textTheme(context).titleSmall?.copyWith(
+                                    color: colorScheme(context).surface),
+                              ),
+                              CircleAvatar(
+                                radius: 16,
+                                backgroundColor: colorScheme(context).surface,
+                                child: Center(
+                                  child: Icon(
+                                    Icons.arrow_forward,
+                                    color: colorScheme(context).secondary,
+                                  ),
+                                ),
+                              )
+                            ],
                           ),
                         ),
-                      )
-                    ],
-                  ),
-                ),
-              )
+                      )),
             ],
           )
         ],

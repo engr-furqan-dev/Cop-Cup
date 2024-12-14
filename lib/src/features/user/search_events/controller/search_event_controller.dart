@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 
 import 'package:flutter_application_copcup/src/features/user/search_events/repository/search_event_repository.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
@@ -26,6 +27,27 @@ class SearchEventController with ChangeNotifier {
     _isEventLoading = false;
     notifyListeners();
     print(_eventList);
+  }
+
+  bool _isLatestOrderLoading = false;
+  bool get isLatestOrderloading => _isLatestOrderLoading;
+  OrderModel? _latestOrder;
+  OrderModel? get latestOrder => _latestOrder;
+
+  Future<void> gettheLatestOrder() async {
+    _isLatestOrderLoading = true;
+    notifyListeners();
+
+    try {
+      _latestOrder = await searchEventRepository.getLatestOrder();
+      print(_latestOrder);
+    } catch (e) {
+      print('Error fetching the latest order: $e');
+      _latestOrder = null;
+    } finally {
+      _isLatestOrderLoading = false;
+      notifyListeners();
+    }
   }
 
   Future<void> searchEvents({
