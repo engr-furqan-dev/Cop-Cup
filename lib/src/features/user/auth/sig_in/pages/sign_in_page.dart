@@ -64,13 +64,8 @@ class _SignInPageState extends State<SignInPage> {
         user = userCredential.user;
       } on FirebaseAuthException catch (e) {
         if (e.code == 'account-exists-with-different-credential') {
-          // handle the error here
-        } else if (e.code == 'invalid-credential') {
-          // handle the error here
-        }
-      } catch (e) {
-        // handle the error here
-      }
+        } else if (e.code == 'invalid-credential') {}
+      } catch (e) {}
     }
 
     return user;

@@ -66,8 +66,8 @@ class ApiHelper {
       if (files != null) {
         for (int i = 0; i < files.length; i++) {
           final file = files[i];
-          request.files.add(await MultipartFile.fromPath(
-              '$key[$i]', file.path)); // Add each file with index
+          request.files
+              .add(await MultipartFile.fromPath('$key[$i]', file.path));
           log('Added file from list: ${file.path}');
         }
       }

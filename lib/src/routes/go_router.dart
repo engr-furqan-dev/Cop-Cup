@@ -86,7 +86,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/pages/prod
 import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/all_catagories_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/favourite_event_page.dart';
-import 'package:flutter_application_copcup/src/features/user/home/pages/search_page.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/pages/search_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';

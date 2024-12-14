@@ -46,6 +46,8 @@ import 'package:flutter_application_copcup/src/features/user/home/provider/catag
 import 'package:flutter_application_copcup/src/features/user/home/provider/favourite_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/repository/search_event_repository.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -200,6 +202,9 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => LocationController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => SearchEventController(),
       ),
     ],
     child: MyApp(),

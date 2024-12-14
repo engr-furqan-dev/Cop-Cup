@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage({super.key});
@@ -14,48 +16,19 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-  List<String> recentSearches = [
-    'Event Party Night',
-    'Live Music Events',
-    'Concerts Near Me',
-    'Weekend Events',
-  ];
-  List<String> filteredSearches = [];
-  TextEditingController searchController = TextEditingController();
-
   @override
   void initState() {
     super.initState();
-    filteredSearches = recentSearches;
-    searchController.addListener(() {
-      filterSearchResults(searchController.text);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<SearchEventController>(context, listen: false)
+          .fetchRecentSearches();
     });
   }
 
-  void filterSearchResults(String query) {
-    if (query.isEmpty) {
-      setState(() {
-        filteredSearches = recentSearches;
-      });
-    } else {
-      setState(() {
-        filteredSearches = recentSearches
-            .where((item) => item.toLowerCase().contains(query.toLowerCase()))
-            .toList();
-      });
-    }
-  }
-
-  void deleteSearchItem(String item) {
-    setState(() {
-      recentSearches.remove(item);
-      filteredSearches = recentSearches;
-    });
-  }
-
+  final searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    final search = TextEditingController();
+    final searchEventController = Provider.of<SearchEventController>(context);
     return Scaffold(
         appBar: CustomAppBar(
           title: AppLocalizations.of(context)!.searchHere,
@@ -105,24 +78,30 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                         ),
                       ),
-                      Container(
-                          height: 40,
-                          width: 45,
-                          decoration: BoxDecoration(
-                            color: colorScheme(context).primary,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                AppIcons.filterIcon,
-                                height: 20,
-                                width: 20,
-                              ),
-                            ],
-                          )),
+                      GestureDetector(
+                        onTap: () {
+                          final query = searchController.text.trim();
+                          searchEventController.searchEvents(eventName: query);
+                        },
+                        child: Container(
+                            height: 40,
+                            width: 45,
+                            decoration: BoxDecoration(
+                              color: colorScheme(context).primary,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SvgPicture.asset(
+                                  AppIcons.filterIcon,
+                                  height: 20,
+                                  width: 20,
+                                ),
+                              ],
+                            )),
+                      ),
                     ],
                   ),
                 ),
@@ -139,7 +118,9 @@ class _SearchPageState extends State<SearchPage> {
                           color: colorScheme(context).onSurface),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        searchEventController.fetchAllRecentSearches();
+                      },
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -157,38 +138,46 @@ class _SearchPageState extends State<SearchPage> {
                   ],
                 ),
                 SizedBox(height: 10),
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: filteredSearches.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 15.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            filteredSearches[index],
-                            style: textTheme(context).titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.6)),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              deleteSearchItem(filteredSearches[index]);
-                            },
-                            child: Icon(Icons.close,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.6)),
-                          ),
-                        ],
+                searchEventController.isLoading
+                    ? const Center(child: CircularProgressIndicator())
+                    : ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: searchEventController.recentSearches.length,
+                        itemBuilder: (context, index) {
+                          final search =
+                              searchEventController.recentSearches[index];
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 15.0),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  search.eventName,
+                                  style: textTheme(context)
+                                      .titleSmall
+                                      ?.copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          color: colorScheme(context)
+                                              .onSurface
+                                              .withOpacity(0.6)),
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    searchEventController.deleteRecentSearches(
+                                        id: search.eventId.toString(),
+                                        context: context);
+                                  },
+                                  child: Icon(Icons.close,
+                                      color: colorScheme(context)
+                                          .onSurface
+                                          .withOpacity(0.6)),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
               ]),
             )));
   }

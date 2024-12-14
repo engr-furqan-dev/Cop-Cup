@@ -39,6 +39,13 @@ class ApiEndpoints {
   static const String addEvent = '$baseUrl/createEvent';
   static const String updateEvent = '$baseUrl/updateEvent';
   static const String deleteEvent = '$baseUrl/deleteEvent/';
+  static const String searchEvent = '$baseUrl/searchEvents';
+  static const String getRecentSearches = '$baseUrl/getRecentSearches';
+  static const String deleteRecentSearches = '$baseUrl/deleteRecentSearches';
+  static const String getAllRecentSearches = '$baseUrl/allRecentSearches';
+  static const String getMostPopularEvent = '$baseUrl/getMostPopularEvents';
+  static const String getMostRecentEvents = '$baseUrl/getMostRecentEvents';
+  static const String details = '$baseUrl/details';
   static const String events = '$baseUrl/events/';
   static const String favorite = '/favorite';
   static const String favourite = 'favorites';
@@ -78,17 +85,7 @@ class ApiEndpoints {
 
   /// ############################# [Payment] #############################
   static const String makePayment = '$baseUrl/payment-intent/create';
-
-  /// ############################# [Delivery Charges] #############################
-  static const String deliveryCharges = '$baseUrl/delivery-charges';
   static const String paymentSuccess = '$baseUrl/payment';
-
-  // /// ############################# [Chat] #############################
-  // static const String sendMessage = '$baseUrl/messages';
-  // static const String GetMessage = '$baseUrl/messages';
-  // static const String readAsMark = '$baseUrl/messages/mark-as-read';
-  // static const String deleteMessage = '$baseUrl/messages/delete';
-  // static const String fetchUserChats = '$baseUrl/';
 
   /// ############################# [Order] #############################
   static const String allOrders = '$baseUrl/allOrders';
@@ -106,7 +103,7 @@ class ApiEndpoints {
 
   /// ############################# [DeliveryCharges] #############################
   static const String createDeliveryCharges = '$baseUrl/delivery-charges';
-  // static const String allcharges = '$baseUrl/delivery-charges';
+  static const String deliveryCharges = '$baseUrl/delivery-charges';
   static const String deleteDeliveryCharges = '$baseUrl/delivery-charges/';
 
   /// ############################# [Chats] #############################
