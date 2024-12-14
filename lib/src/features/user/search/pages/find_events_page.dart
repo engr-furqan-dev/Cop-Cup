@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/features/user/search/models/event_model.dart';
 
-import 'package:flutter_application_copcup/src/features/user/search/widgets/search_event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/section_header.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
+
 import 'package:flutter_svg/svg.dart';
 
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import '../models/event.dart';
+import 'package:provider/provider.dart';
 
 class FindEventsPage extends StatefulWidget {
   @override
@@ -18,110 +18,22 @@ class FindEventsPage extends StatefulWidget {
 
 class _FindEventsPageState extends State<FindEventsPage> {
   final TextEditingController searchController = TextEditingController();
-  late EventsModel eventsModel;
-  final ValueNotifier<List<Event>> filteredAroundMe =
-      ValueNotifier<List<Event>>([]);
-  final ValueNotifier<List<Event>> filteredPopular =
-      ValueNotifier<List<Event>>([]);
-  final ValueNotifier<List<Event>> filteredLastOrders =
-      ValueNotifier<List<Event>>([]);
 
   @override
   void initState() {
     super.initState();
-    eventsModel = EventsModel(
-      aroundMeEvents: [
-        Event(
-          title: 'Music Concert',
-          location: '1234 Market Street',
-          imageurl:
-              'https://images.pexels.com/photos/2263436/pexels-photo-2263436.jpeg?cs=srgb&dl=pexels-teddy-2263436.jpg&fm=jpg',
-        ),
-        Event(
-          title: 'Art Exhibition',
-          location: 'US 1234 Market Street',
-          imageurl:
-              'https://2.imimg.com/data2/ER/MF/MY-3995939/art-exhibit-500x500.jpg',
-        ),
-      ],
-      popularEvents: [
-        Event(
-          title: 'Taste of City',
-          location: '1234 Market Street, San Francisco',
-          imageurl:
-              'https://s3-media0.fl.yelpcdn.com/bphoto/sXOauFmJ7iEpJTFliZu2Aw/348s.jpg',
-        ),
-        Event(
-          title: 'City Marathon',
-          location: 'US 1234 Market Street, San Francisco',
-          imageurl:
-              'https://marathontours.com/wp-content/uploads/2023/03/UANYCH-Photo-4-scaled.jpg',
-        ),
-      ],
-      lastOrders: [
-        Event(
-          title: 'Concert',
-          location: '1234 Market Street, San Francisco',
-          imageurl:
-              'https://www.visitphilly.com/wp-content/uploads/2024/03/the-mann-center-concert-photo-by-snicole-for-the-mann-2200x1237px.jpg',
-        ),
-        Event(
-          title: 'Picnic Area',
-          location: 'US 1234 Market Street, San Francisco',
-          imageurl:
-              'https://tourld.com/wp-content/uploads/2023/01/ezgif.com-gif-maker-2023-01-07T121212.274-1024x576.webp',
-        ),
-      ],
-    );
-
-    filteredAroundMe.value = eventsModel.aroundMeEvents;
-    filteredPopular.value = eventsModel.popularEvents;
-    filteredLastOrders.value = eventsModel.lastOrders;
-
-    searchController.addListener(_filterEvents);
-  }
-
-  @override
-  void dispose() {
-    searchController.removeListener(_filterEvents);
-    searchController.dispose();
-    filteredAroundMe.dispose();
-    filteredPopular.dispose();
-    filteredLastOrders.dispose();
-    super.dispose();
-  }
-
-  void _filterEvents() {
-    final query = searchController.text.toLowerCase();
-
-    if (query.isEmpty) {
-      filteredAroundMe.value = eventsModel.aroundMeEvents;
-      filteredPopular.value = eventsModel.popularEvents;
-      filteredLastOrders.value = eventsModel.lastOrders;
-    } else {
-      filteredAroundMe.value = eventsModel.aroundMeEvents
-          .where((event) =>
-              event.title.toLowerCase().contains(query) ||
-              event.location.toLowerCase().contains(query))
-          .toList();
-
-      filteredPopular.value = eventsModel.popularEvents
-          .where((event) =>
-              event.title.toLowerCase().contains(query) ||
-              event.location.toLowerCase().contains(query))
-          .toList();
-
-      filteredLastOrders.value = eventsModel.lastOrders
-          .where((event) =>
-              event.title.toLowerCase().contains(query) ||
-              event.location.toLowerCase().contains(query))
-          .toList();
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<SearchEventController>(context, listen: false)
+          .fetchMostPopularEvents();
+      Provider.of<SearchEventController>(context, listen: false)
+          .getMostRecentEventList();
+    });
   }
 
   final ValueNotifier<int> selectedKg = ValueNotifier<int>(1);
   @override
   Widget build(BuildContext context) {
+    final searchEventController = Provider.of<SearchEventController>(context);
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.findEventsTitle,
@@ -206,29 +118,235 @@ class _FindEventsPageState extends State<FindEventsPage> {
                 ],
               ),
               SizedBox(height: 10),
-              ValueListenableBuilder<List<Event>>(
-                valueListenable: filteredAroundMe,
-                builder: (context, events, _) {
-                  return buildEventList(events, context);
-                },
-              ),
+              searchEventController.isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : SizedBox(
+                      height: 230,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: searchEventController.eventList.length,
+                        itemBuilder: (context, index) {
+                          final event = searchEventController.eventList[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Padding(
+                              padding: const EdgeInsets.all(2.0),
+                              child: Container(
+                                width: 170,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.1),
+                                      spreadRadius: 2,
+                                      blurRadius: 5,
+                                      offset: Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.only(
+                                        topLeft: Radius.circular(15),
+                                        topRight: Radius.circular(15),
+                                      ),
+                                      child: Image.network(
+                                        event.image,
+                                        height: 137,
+                                        width: 177,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            event.eventName,
+                                            style: textTheme(context)
+                                                .bodyLarge
+                                                ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface
+                                                      .withOpacity(0.9),
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            event.address,
+                                            style: textTheme(context)
+                                                .labelSmall
+                                                ?.copyWith(
+                                                  fontSize: 10,
+                                                  color: colorScheme(context)
+                                                      .onSurface
+                                                      .withOpacity(0.4),
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Align(
+                                      alignment: Alignment.bottomRight,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: 8.0, bottom: 8.0),
+                                        child: CircleAvatar(
+                                          radius: 12,
+                                          backgroundColor: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                          child: Icon(
+                                            Icons.arrow_forward,
+                                            color: Colors.white,
+                                            size: 14,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
               SizedBox(height: 20),
               SectionHeader(
                 title: AppLocalizations.of(context)!.mostPopularSectionTitle,
               ),
               SizedBox(height: 10),
-              buildEventList(eventsModel.popularEvents, context),
+              searchEventController.isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : SizedBox(
+                      height: 230,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: searchEventController.popularEvents.length,
+                        itemBuilder: (context, index) {
+                          final event =
+                              searchEventController.popularEvents[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 10),
+                            child: Padding(
+                              padding: const EdgeInsets.all(2.0),
+                              child: Container(
+                                width: 170,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.1),
+                                      spreadRadius: 2,
+                                      blurRadius: 5,
+                                      offset: Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.only(
+                                        topLeft: Radius.circular(15),
+                                        topRight: Radius.circular(15),
+                                      ),
+                                      child: Image.network(
+                                        event.imageUrl,
+                                        height: 137,
+                                        width: 177,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            event.eventName,
+                                            style: textTheme(context)
+                                                .bodyLarge
+                                                ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface
+                                                      .withOpacity(0.9),
+                                                  fontWeight: FontWeight.w600,
+                                                ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            event.address,
+                                            style: textTheme(context)
+                                                .labelSmall
+                                                ?.copyWith(
+                                                  fontSize: 10,
+                                                  color: colorScheme(context)
+                                                      .onSurface
+                                                      .withOpacity(0.4),
+                                                  fontWeight: FontWeight.w400,
+                                                ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Align(
+                                      alignment: Alignment.bottomRight,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: 8.0, bottom: 8.0),
+                                        child: CircleAvatar(
+                                          radius: 12,
+                                          backgroundColor: Theme.of(context)
+                                              .colorScheme
+                                              .primary,
+                                          child: Icon(
+                                            Icons.arrow_forward,
+                                            color: Colors.white,
+                                            size: 14,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
               SizedBox(height: 20),
               SectionHeader(
                 title: AppLocalizations.of(context)!.lastOrdersSectionTitle,
               ),
               SizedBox(height: 10),
-              ValueListenableBuilder<List<Event>>(
-                valueListenable: filteredLastOrders,
-                builder: (context, events, _) {
-                  return buildEventList(events, context);
-                },
-              ),
+              // ValueListenableBuilder<List<Event>>(
+              //   valueListenable: filteredLastOrders,
+              //   builder: (context, events, _) {
+              //     return buildEventList(events, context);
+              //   },
+              // ),
             ],
           ),
         ),
@@ -289,33 +407,6 @@ class _FindEventsPageState extends State<FindEventsPage> {
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget buildEventList(List<Event> events, BuildContext context) {
-    if (events.isEmpty) {
-      return Center(
-        child: Text(
-          AppLocalizations.of(context)!.noEventsFoundMessage,
-          style: textTheme(context).bodyLarge?.copyWith(
-                color: colorScheme(context).onSurface.withOpacity(0.6),
-              ),
-        ),
-      );
-    }
-    return SizedBox(
-      height: 230,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: events.length,
-        itemBuilder: (context, index) {
-          final event = events[index];
-          return Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: SearchEventCard(event: event),
-          );
-        },
       ),
     );
   }

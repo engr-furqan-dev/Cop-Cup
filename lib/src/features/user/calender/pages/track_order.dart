@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
@@ -8,7 +7,6 @@ import 'package:flutter_application_copcup/src/features/user/calender/widgets/or
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_buton.dart';
 
@@ -130,9 +128,9 @@ class _TrackOrderState extends State<TrackOrder> {
                                     color: Colors.white,
                                   ),
                                   width:
-                                      MediaQuery.of(context).size.width * 0.9,
+                                      MediaQuery.of(context).size.width * 0.95,
                                   height:
-                                      MediaQuery.of(context).size.height * 0.45,
+                                      MediaQuery.of(context).size.height * 0.55,
                                   padding: EdgeInsets.all(10),
                                   child: Column(
                                       mainAxisAlignment:
@@ -157,7 +155,9 @@ class _TrackOrderState extends State<TrackOrder> {
                                                         fontWeight:
                                                             FontWeight.w600)),
                                             IconButton(
-                                              onPressed: () {},
+                                              onPressed: () {
+                                                Navigator.of(context).pop();
+                                              },
                                               icon: Icon(
                                                 Icons.close,
                                                 color: colorScheme(context)
@@ -189,7 +189,9 @@ class _TrackOrderState extends State<TrackOrder> {
                                           height: 10,
                                         ),
                                         Center(
-                                          child: Text('HFKHF8458JFKS',
+                                          child: Text(
+                                              provider.allOrders.first
+                                                  .confirmationToken,
                                               style: textTheme(context)
                                                   .titleSmall
                                                   ?.copyWith(
@@ -215,7 +217,17 @@ class _TrackOrderState extends State<TrackOrder> {
                                         ),
                                         SizedBox(
                                           height: 5,
-                                        )
+                                        ),
+                                        Text(
+                                            "The QR code is personal.do not share it anyone.sharing this code may resultin unauthorizes to your order",
+                                            style: textTheme(context)
+                                                .labelSmall
+                                                ?.copyWith(
+                                                    color: colorScheme(context)
+                                                        .error,
+                                                    fontSize: 8,
+                                                    fontWeight:
+                                                        FontWeight.w500))
                                       ]),
                                 ),
                               );

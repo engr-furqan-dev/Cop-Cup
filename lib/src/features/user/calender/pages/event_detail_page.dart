@@ -236,10 +236,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
 
                 return LayoutBuilder(
                   builder: (context, constraints) {
-                    // Determine the maximum number of items that can fit in a row
                     double availableWidth = constraints.maxWidth;
-                    double itemWidth =
-                        90; // Approximate width of each category item
+                    double itemWidth = 90;
                     int itemsThatFit = (availableWidth / itemWidth).floor();
 
                     // Add a "More" item if the list overflows
@@ -264,9 +262,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                         ),
                         if (showMore)
                           GestureDetector(
-                            onTap: () {
-                              // Handle "More" action (e.g., navigate to a full list)
-                            },
+                            onTap: () {},
                             child: Container(
                               height: 75,
                               width: 75,
