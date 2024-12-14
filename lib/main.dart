@@ -7,6 +7,9 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/provider/manage_user_provider.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
@@ -57,22 +60,22 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await SharedPrefHelper.getInitialValue();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  SystemChrome.setPreferredOrientations(
-      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  // WidgetsFlutterBinding.ensureInitialized();
+  // await SharedPrefHelper.getInitialValue();
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
+  // SystemChrome.setPreferredOrientations(
+  //     [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  // // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  // // NotificationService.initialize();
+
+  // final NotificationService notificationService = NotificationService();
+  // await notificationService.initialize();
+  // await notificationService.requestPermission();
+  // await notificationService.enableAutoInit();
   // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
-
-  // NotificationService.initialize();
-
-  final NotificationService notificationService = NotificationService();
-  await notificationService.initialize();
-  await notificationService.requestPermission();
-  await notificationService.enableAutoInit();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   runApp(MultiProvider(
     providers: [
@@ -89,6 +92,10 @@ Future<void> main() async {
       ChangeNotifierProvider(
         create: (_) => AuthController(),
       ),
+      ChangeNotifierProvider(
+        create: (_) => AdminAuthController(),
+      ),
+      ChangeNotifierProvider(create: (_) => ManageUserController()),
       ChangeNotifierProvider(
         create: (_) => FoodCategoryProvider(),
       ),
@@ -112,6 +119,12 @@ Future<void> main() async {
       ),
       ChangeNotifierProvider(
         create: (_) => SellerOrderProvider(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => AdminDashboardController(),
+      ),
+      ChangeNotifierProvider(
+        create: (_) => ManageUserController(),
       ),
       ChangeNotifierProvider(
         create: (_) => ResponsibleTransferProvider(),

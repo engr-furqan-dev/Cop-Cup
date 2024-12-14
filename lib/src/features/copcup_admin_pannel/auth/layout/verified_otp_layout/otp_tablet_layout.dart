@@ -1,0 +1,176 @@
+import 'package:flutter/material.dart';
+import 'dart:developer';
+import 'dart:ui';
+
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
+import 'package:otp_text_field/otp_text_field.dart';
+import 'package:otp_text_field/style.dart';
+
+class OtpTabletLayoutPage extends StatelessWidget {
+  OtpTabletLayoutPage({super.key});
+  TextEditingController emailCtrl = TextEditingController();
+  TextEditingController passwordCtrl = TextEditingController();
+  OtpFieldController otpFieldController = OtpFieldController();
+
+  final _formKey = GlobalKey<FormState>();
+  String pinCode = "";
+  @override
+  Widget build(BuildContext context) {
+    var m = MediaQuery.of(context).size;
+    return Scaffold(
+      body: Column(
+        children: [
+          CustomContainer(
+            height: m.height,
+            width: m.width,
+            image: DecorationImage(
+                image: AssetImage(AppImages.adminLoginImage),
+                fit: BoxFit.cover),
+            child: Center(
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                    child: CustomContainer(
+                      width: m.width * 0.45,
+                      padding:
+                          EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                      borderRadius: 24,
+                      margin: EdgeInsets.only(right: 50),
+                      color: colorScheme(context).surface.withOpacity(.15),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                        child: SingleChildScrollView(
+                          child: Form(
+                            key: _formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Text(
+                                  'OTP Verification tablet',
+                                  style:
+                                      textTheme(context).titleMedium?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: m.width * .018,
+                                          ),
+                                ),
+                                SizedBox(
+                                  height: 10,
+                                ),
+                                Text(
+                                  'We sent a reset link to your email,\nenter 4 digit code that mentioned in the email',
+                                  style:
+                                      textTheme(context).titleMedium?.copyWith(
+                                            color: colorScheme(context)
+                                                .surface
+                                                .withOpacity(.8),
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: m.width * .012,
+                                          ),
+                                ),
+                                SizedBox(
+                                  height: 20,
+                                ),
+                                OTPTextField(
+                                  obscureText: true,
+                                  controller: otpFieldController,
+                                  length: 4,
+                                  width: MediaQuery.of(context).size.width,
+                                  fieldWidth: m.width * 0.07,
+                                  isDense: false,
+                                  outlineBorderRadius: 12,
+                                  spaceBetween: 6,
+                                  contentPadding: EdgeInsets.symmetric(
+                                      vertical: m.width * 0.002, horizontal: 0),
+                                  style: TextStyle(
+                                    fontSize: 17,
+                                    color: colorScheme(context).surface,
+                                  ),
+                                  textFieldAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  otpFieldStyle: OtpFieldStyle(
+                                    enabledBorderColor:
+                                        colorScheme(context).surface,
+                                    borderColor: colorScheme(context).surface,
+                                    focusBorderColor:
+                                        colorScheme(context).surface,
+                                    errorBorderColor:
+                                        colorScheme(context).error,
+                                    disabledBorderColor:
+                                        colorScheme(context).surface,
+                                    backgroundColor: Colors.transparent,
+                                  ),
+                                  fieldStyle: FieldStyle.box,
+                                  onChanged: (pin) {
+                                    pinCode = pin;
+                                    log("Current PIN: $pin");
+                                  },
+                                  onCompleted: (pin) {
+                                    pinCode = pin;
+                                    log("Completed: $pin");
+                                  },
+                                ),
+                                SizedBox(
+                                  height: 40,
+                                ),
+                                CustomContainer(
+                                  borderRadius: 100,
+                                  onTap: () {
+                                    if (pinCode.length == 4) {
+                                      context
+                                          .pushNamed(AppRoute.adminDashboard);
+                                      log('Validation complete');
+                                    } else {
+                                      showSnackbar(
+                                          message:
+                                              "Please enter a valid 4-digit OTP.",
+                                          isError: true);
+                                    }
+                                  },
+                                  width: m.width * 0.17,
+                                  color: colorScheme(context).secondary,
+                                  padding: EdgeInsets.symmetric(vertical: 10),
+                                  child: Center(
+                                    child: Text(
+                                      'Verify',
+                                      style: textTheme(context)
+                                          .titleMedium
+                                          ?.copyWith(
+                                            color: colorScheme(context).surface,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: m.width * .015,
+                                          ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 8,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
