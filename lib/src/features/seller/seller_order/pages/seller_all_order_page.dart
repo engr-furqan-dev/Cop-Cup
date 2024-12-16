@@ -35,7 +35,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("My Order"),
+        title: Text("My Orders"),
         // onLeadingPressed: () {
         //   context.pop();
         // },

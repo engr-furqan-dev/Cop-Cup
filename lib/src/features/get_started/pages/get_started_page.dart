@@ -24,7 +24,7 @@ class GetStartedPage extends StatelessWidget {
                   fit: BoxFit.cover),
             ),
             child: Padding(
-              padding: const EdgeInsets.only(top: 300),
+              padding: const EdgeInsets.only(top: 295),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,

@@ -51,7 +51,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Stock",
+        title: "Stocks",
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -190,8 +190,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                               borderRadius: 12,
                               width: 85,
                               onTap: () {
-                                context
-                                    .pushNamed(AppRoute.allFoodCatagoriesPage);
+                                context.pushNamed(AppRoute.sellerCategoryPage);
                               },
                               child: Icon(
                                 Icons.more_horiz_outlined,

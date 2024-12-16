@@ -72,10 +72,10 @@ class SellerForgotPasswordPage extends StatelessWidget {
                 height: 70,
               ),
               CustomButton(
-                iconColor: colorScheme(context).primary,
+                iconColor: colorScheme(context).secondary,
                 arrowCircleColor: colorScheme(context).surface,
                 text: AppLocalizations.of(context)!.continueButton,
-                backgroundColor: colorScheme(context).primary,
+                backgroundColor: colorScheme(context).secondary,
                 onPressed: () async {
                   if (provider.validateInput(context)) {
                     if (provider.selectedOption == 'email') {
@@ -129,7 +129,7 @@ class SellerForgotPasswordPage extends StatelessWidget {
           borderRadius: BorderRadius.circular(29),
           border: Border.all(
             color: isSelected
-                ? colorScheme(context).primary
+                ? colorScheme(context).secondary
                 : colorScheme(context).onSurface.withOpacity(0.15),
           ),
         ),
@@ -141,7 +141,7 @@ class SellerForgotPasswordPage extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: colorScheme(context).primary,
+                  color: colorScheme(context).secondary,
                   width: 3,
                 ),
               ),
@@ -153,7 +153,7 @@ class SellerForgotPasswordPage extends StatelessWidget {
                     height: 17,
                     width: 17,
                     AppIcons.emailIcon,
-                    color: colorScheme(context).primary,
+                    color: colorScheme(context).secondary,
                   ),
                 ],
               ),

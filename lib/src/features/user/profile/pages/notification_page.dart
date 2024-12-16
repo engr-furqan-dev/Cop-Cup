@@ -11,7 +11,7 @@ class NotificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.notificationTitle,
+        title: 'Notifications',
         onLeadingPressed: () {
           context.pop();
         },

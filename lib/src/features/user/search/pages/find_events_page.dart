@@ -15,8 +15,6 @@ class FindEventsPage extends StatefulWidget {
 }
 
 class _FindEventsPageState extends State<FindEventsPage> {
-  final TextEditingController searchController = TextEditingController();
-
   @override
   void initState() {
     super.initState();
@@ -455,6 +453,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
   }
 
   Widget _buildSearchBar(BuildContext context) {
+    final TextEditingController searchController = TextEditingController();
     final searchEventController = Provider.of<SearchEventController>(context);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -495,10 +494,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
           GestureDetector(
             onTap: () {
               final query = searchController.text.trim();
-              searchEventController.searchEvents(
-                eventName: query,
-                address: query,
-              );
+              searchEventController.searchEvents(eventName: query);
             },
             child: Container(
               height: 40,

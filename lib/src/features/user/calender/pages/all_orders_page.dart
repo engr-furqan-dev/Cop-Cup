@@ -36,7 +36,7 @@ class _AllOrdersPageState extends State<AllOrdersPage>
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: "My Order",
+        title: "My Orders",
         onLeadingPressed: () {
           context.pop();
         },
