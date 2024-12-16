@@ -276,7 +276,9 @@ class _SignInPageState extends State<SignInPage> {
                 svgIconPath: AppIcons.googleIcon,
                 text: 'Continue with Google',
                 onPressed: () async {
-                  authcontroller.signInWithGoogle(context);
+                  authcontroller.signInWithGoogle(
+                    context,
+                  );
                   context.pushReplacementNamed(AppRoute.userBottomNavBar);
                 },
               ),

@@ -192,7 +192,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           SizedBox(
                             width: 15,
                           ),
-                          Text(AppLocalizations.of(context)!.notificationTitle,
+                          Text('Notifications',
                               style: textTheme(context).bodyMedium?.copyWith(
                                   color: AppColor.appGreyColor,
                                   fontWeight: FontWeight.w600)),
@@ -243,7 +243,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   },
                   child: SettingsOption(
                     imagesvg: AppIcons.profileInActiveIcon,
-                    title: AppLocalizations.of(context)!.transactionOption,
+                    title: 'Transactions',
                     trailing: Icon(
                       Icons.arrow_forward,
                       color: colorScheme(context).primary,
@@ -257,7 +257,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   },
                   child: SettingsOption(
                     imagesvg: AppIcons.termsConditionIcon,
-                    title: AppLocalizations.of(context)!.termsConditionOption,
+                    title: 'Terms and Conditions',
                     trailing: Icon(
                       Icons.arrow_forward,
                       color: colorScheme(context).primary,

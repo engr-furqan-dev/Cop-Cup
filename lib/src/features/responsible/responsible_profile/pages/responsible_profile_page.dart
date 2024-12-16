@@ -133,7 +133,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         SizedBox(height: 30),
                         buildMenuItem(
                           AppIcons.profileInActiveIcon,
-                          'Manage Account',
+                          'Manage Accounts',
                           () {
                             context
                                 .pushNamed(AppRoute.responsibleManageAccount);

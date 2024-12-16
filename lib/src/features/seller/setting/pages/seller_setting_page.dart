@@ -78,7 +78,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                               child: Column(
                                 children: [
                                   SizedBox(
-                                    height: 60,
+                                    height: 70,
                                   ),
                                   Text(
                                     user.name ?? '',
@@ -338,7 +338,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                       alignment: Alignment.bottomRight,
                       children: [
                         CircleAvatar(
-                          radius: 50,
+                          radius: 40,
                           backgroundImage: CachedNetworkImageProvider(
                             user.image ??
                                 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
