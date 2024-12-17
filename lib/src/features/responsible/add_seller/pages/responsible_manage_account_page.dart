@@ -1,13 +1,19 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../common/constants/static_data.dart';
 
 class ResponsibleManageAccountPage extends StatefulWidget {
   const ResponsibleManageAccountPage({super.key});
@@ -36,9 +42,10 @@ class _ResponsibleManageAccountPageState
   }
 
   getResponsible() async {
-    final provider = Provider.of<SellerAuthController>(context, listen: false);
-    await provider.getResponsiblesList();
-    print(provider.allResponisbleList);
+    final provider =
+        Provider.of<ResponsibleAuthController>(context, listen: false);
+    await provider.getProfessionalData();
+    print(provider.professional);
   }
 
   @override
@@ -98,30 +105,24 @@ class _ResponsibleManageAccountPageState
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 10),
-              Consumer<SellerAuthController>(
-                  builder: (context, provider, child) {
-                if (provider.isResponisbleLoading) {
-                  return Center(
-                    child: CircularProgressIndicator(),
-                  );
-                }
-                return Container(
-                  height: 160,
-                  child: ListView.builder(
-                    itemCount: provider.allResponisbleList.length,
-                    itemBuilder: (context, index) {
-                      print(provider.allResponisbleList);
+              Consumer<ResponsibleAuthController>(
+                builder: (context, provider, child) {
+                  log(provider.professional.toString());
+                  log('${StaticData.userId}');
 
-                      final responsible = provider.allResponisbleList[index];
-                      return AccountCard(
-                        name: responsible.name,
-                        role: 'Responsible',
-                        selected: false,
-                      );
-                    },
-                  ),
-                );
-              }),
+                  final professional = provider.professional;
+                  log(professional.toString());
+                  log(professional?.image.toString() ?? '');
+                  if (professional == null) {
+                    return Center(child: CircularProgressIndicator());
+                  }
+                  return AccountCard(
+                    name: professional.name,
+                    role: 'Responsible',
+                    selected: false,
+                  );
+                },
+              ),
               Spacer(),
               CustomButton(
                 text: 'Add Seller Account',

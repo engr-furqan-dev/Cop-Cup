@@ -36,12 +36,12 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Form(
           key: _formKey,
-          child:
-              Consumer<SellerAuthController>(builder: (context, seller, child) {
-            log(seller.user.toString());
+          child: Consumer<SellerAuthController>(
+              builder: (context, sellerData, child) {
+            log(sellerData.seller.toString());
             log('${StaticData.userId}');
 
-            final user = seller.user;
+            final user = sellerData.seller;
             log(user.toString());
             log(user?.image.toString() ?? '');
             if (user == null) {
@@ -113,7 +113,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
 
                         provider.orderLimit(
                           context: context,
-                          eventId: seller.user!.eventId!,
+                          eventId: sellerData.seller!.eventId!,
                           orderLimit: int.parse(limit),
                         );
                       }

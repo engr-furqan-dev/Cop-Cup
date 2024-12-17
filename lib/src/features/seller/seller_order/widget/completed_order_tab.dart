@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/review_bottom_sheet.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
@@ -47,6 +48,7 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
               child: CircularProgressIndicator(),
             );
           }
+
           final data = provider.allOrders
               .where(
                 (order) => order.status == "Ready for Pickup",
@@ -86,7 +88,7 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
                           child: Image.network(
-                            'https://mudgeerabaspices.com.au/wp-content/uploads/kashmiri-almond-korma-recipe.png',
+                            '${ApiEndpoints.baseImageUrl}${order.orderItems.first.foodItem!.image!}',
                             width: 85,
                             height: 75,
                             fit: BoxFit.cover,
@@ -101,7 +103,7 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Chicken Qorma',
+                                  order.orderItems.first.foodItem!.name!,
                                   style: textTheme(context)
                                       .titleSmall
                                       ?.copyWith(
@@ -111,8 +113,9 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                                           letterSpacing: 0.0),
                                 ),
                                 Text(
-                                  DateFormat("dd MMM,hh:mm a")
+                                  DateFormat("dd MMM, hh:mm a")
                                       .format(order.createdAt),
+
                                   // '29 Nov, 01:20 pm ',
                                   style: textTheme(context)
                                       .labelSmall

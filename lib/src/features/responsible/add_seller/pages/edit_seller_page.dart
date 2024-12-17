@@ -110,6 +110,13 @@ class _EditSellerPageState extends State<EditSellerPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final user =
+          Provider.of<SellerAuthController>(context, listen: false).seller;
+      if (user != null) {
+        name.text = user.name ?? '';
+        email.text = user.email ?? '';
+        _controller.text = user.contactNumber ?? '';
+      }
       getEvents();
     });
     super.initState();
@@ -360,7 +367,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                         name: name.text,
                         email: email.text,
                         password: _provider.password.text,
-                        id: sellerauthcontroller.user!.id,
+                        id: sellerauthcontroller.seller!.id,
                         onSuccess: (message) async {
                           overlay.hide();
                           showSnackbar(message: 'Sucess$message');
@@ -368,7 +375,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                           context.pushNamed(AppRoute.responsibleBottomBar);
                         },
                         onError: (error) {
-                          log('${sellerauthcontroller.user!.id}');
+                          log('${sellerauthcontroller.seller!.id}');
                           showSnackbar(message: error, isError: true);
                         },
                       );

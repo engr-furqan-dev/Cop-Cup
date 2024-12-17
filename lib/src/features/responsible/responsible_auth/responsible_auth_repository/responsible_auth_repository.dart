@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -81,6 +82,44 @@ class ResponsibleRepository {
     } catch (e) {
       log('Error verifying OTP: $e');
       return false;
+    }
+  }
+
+  UserProfessionalModel? _user;
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  UserProfessionalModel? get user => _user;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
+
+  bool _isUserLoading = false;
+  bool get isUserLoading => _isUserLoading;
+
+  Future<UserProfessionalModel?> getProfessionalDetail() async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.professionalDetails,
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        _user = UserProfessionalModel.fromJson(responseBody['data']);
+
+        return _user;
+      } else {
+        log('Failed to get professional details: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      log('Error fetching details of professional: $e');
+      return null;
     }
   }
 }

@@ -27,6 +27,7 @@ class ApiEndpoints {
   static const String allFoodItem = '$baseUrl/all-food-items';
   static const String deleteFoodItem = '$baseUrl/delete-food-item';
   static const String updateFoodItem = '$baseUrl/update-food-item';
+  static const String searchFoodItem = '$baseUrl/search/food';
 
   /// ############################# [Event Categories] #############################
   static const String allEventsCategory = '$baseUrl/all-event-categories';
@@ -50,6 +51,8 @@ class ApiEndpoints {
   static const String events = '$baseUrl/events/';
   static const String favorite = '/favorite';
   static const String favourite = 'favorites';
+  static const String setUserLocation = '$baseUrl/setLocation';
+  static const String nearbyEvents = 'nearby';
 
   static const String user = '$baseUrl/user/';
 
@@ -66,6 +69,7 @@ class ApiEndpoints {
       '$baseUrl/verify-professional-pin';
   static const String allSellers = '$baseUrl/allSellers';
   static const String allProfessionals = '$baseUrl/allprofessionals';
+  static const String professionalDetails = '$baseUrl/professionalDetail';
 
   /// ############################# [Cart] #############################
   static const String addToCart = '$baseUrl/addToCart';

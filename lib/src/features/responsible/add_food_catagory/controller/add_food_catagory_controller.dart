@@ -65,7 +65,7 @@ class FoodCatagoryController with ChangeNotifier {
       showSnackbar(message: "category added successfully");
       notifyListeners();
       getFoodCategoryList();
-      // context.pop(true);
+      context.pop(true);
     } else {
       context.loaderOverlay.hide();
       showSnackbar(message: "somthing went wrong", isError: true);

@@ -266,14 +266,14 @@ class AuthController extends ChangeNotifier {
 
   User? get users => _users;
 
-  Future<void> signInWithGoogle(BuildContext context) async {
+  Future<void> signInWithGoogle(BuildContext context, String role) async {
     try {
       _users = await _repository.signInWithGoogle();
 
       if (_users != null) {
         final String? token = await _users?.getIdToken(true);
         if (token != null) {
-          await _repository.loginWithFirebaseAPI(token);
+          await _repository.loginWithFirebaseAPI(token, role);
           log('Tokenid $token');
         } else {
           throw Exception('Failed to retrieve Firebase token.');

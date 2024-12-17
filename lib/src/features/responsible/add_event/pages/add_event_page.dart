@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/home/controller/location_controller.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -40,6 +41,8 @@ class _AddEventPageState extends State<AddEventPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
       print(categories.length);
+      Provider.of<LocationController>(context, listen: false)
+          .getCurrentLocation();
     });
   }
 
@@ -93,7 +96,9 @@ class _AddEventPageState extends State<AddEventPage> {
   Widget build(BuildContext context) {
     final eventCatagoryProvider =
         Provider.of<EventCategoryController>(context, listen: false);
+    final locationController = Provider.of<LocationController>(context);
     final size = MediaQuery.of(context).size;
+    eventaddress.text = locationController.location;
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: "Add Event",
@@ -319,7 +324,7 @@ class _AddEventPageState extends State<AddEventPage> {
                   onPressed: () async {
                     if (_formKey.currentState?.validate() ?? false) {
                       final eventName = eventname.text;
-                      final eventAddress = eventaddress.text;
+                      final eventAddress = locationController.location;
                       final eventDays = eventOpeningDays.text.split(',');
                       final eventDescriptionText = eventDescription.text;
 

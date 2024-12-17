@@ -1,11 +1,19 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
-import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_repository/responsible_auth_repository.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 
 class ResponsibleAuthController extends ChangeNotifier {
   final ResponsibleRepository _repository = ResponsibleRepository();
+  bool _isProfessionalLoading = false;
+  bool get isProfessionalLoading => _isProfessionalLoading;
+  UserProfessionalModel? _professional;
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  UserProfessionalModel? get professional => _professional;
+  bool get isLoading => _isLoading;
+  String? get errorMessage => _errorMessage;
   Future<void> registerresponsible({
     required BuildContext context,
     required String companyName,
@@ -54,5 +62,18 @@ class ResponsibleAuthController extends ChangeNotifier {
     } catch (e) {
       onError('Error: ${e.toString()}');
     }
+  }
+
+  Future<void> getProfessionalData() async {
+    _isProfessionalLoading = true;
+    notifyListeners();
+    log('fetching professional');
+    _professional = await _repository.getProfessionalDetail();
+    if (_professional != null) {
+      log('data fetched');
+    }
+    _isProfessionalLoading = false;
+    notifyListeners();
+    print(_professional);
   }
 }

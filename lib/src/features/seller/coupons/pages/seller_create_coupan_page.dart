@@ -48,6 +48,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                 hint: "Enter amount",
                 keyboardType: TextInputType.number,
                 validationType: ValidationType.field,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
               ),
               SizedBox(height: 20),
               Text(
@@ -61,6 +62,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                 keyboardType: TextInputType.number,
                 hint: "Enter perentage",
                 validationType: ValidationType.field,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
               ),
               SizedBox(height: 20),
               Text(
@@ -90,6 +92,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                     borderColor: Colors.grey.shade300,
                     hint: "Valid from",
                     validationType: ValidationType.field,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                   ),
                 ),
               ),
@@ -108,7 +111,6 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                     lastDate: DateTime(2100),
                   );
                   if (selectedDate != null) {
-                    // Format the selected date if needed
                     lastDateController.text =
                         "${selectedDate.toLocal()}".split(' ')[0];
                   }
@@ -120,6 +122,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                     borderColor: Colors.grey.shade300,
                     hint: "Valid until",
                     validationType: ValidationType.field,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
                   ),
                 ),
               ),
@@ -133,6 +136,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                 controller: limitController,
                 keyboardType: TextInputType.number,
                 borderColor: Colors.grey.shade300,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
                 hint: "Enter limit",
                 validationType: ValidationType.field,
               ),
