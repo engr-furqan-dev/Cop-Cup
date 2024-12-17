@@ -3,7 +3,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../constants/static_data.dart';
 
-const String isSellerOnboardedText = 'isSellerOnboarded';
 const String accessTokenText = 'access_token';
 const String userIdText = 'userId';
 
@@ -58,6 +57,11 @@ class SharedPrefHelper {
   static Future<void> saveAccessToken(String token) async {
     await saveString(accessTokenText, token);
     StaticData.accessToken = token;
+  }
+
+  static Future<void> remove(String key) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(key);
   }
 
   static Future<void> saveUserId(int userId) async {

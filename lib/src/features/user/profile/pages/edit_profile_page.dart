@@ -36,7 +36,6 @@ class EditProfilePage extends StatefulWidget {
 class _EditProfilePageState extends State<EditProfilePage> {
   final name = TextEditingController();
   final email = TextEditingController();
-  final phoneNumber = TextEditingController();
   final ImagePicker _picker = ImagePicker();
   File? _selectedImage;
   final TextEditingController _controller = TextEditingController();
@@ -103,6 +102,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
       setState(() {
         _selectedImage = File(croppedFile.path);
       });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    final user = Provider.of<UserDataProvider>(context, listen: false).user;
+    if (user != null) {
+      name.text = user.name ?? '';
+      email.text = user.email ?? '';
+      _controller.text = user.contactNumber ?? '';
     }
   }
 
@@ -227,6 +237,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       colorScheme(context).onSurface.withOpacity(.10),
                   contentPadding:
                       const EdgeInsets.symmetric(vertical: 23, horizontal: 10),
+                  isEnabled: false,
+                  customDecoration: InputDecoration(
+                      disabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(.10)))),
                 ),
                 SizedBox(height: 20),
                 Consumer<PasswordVisibilityProvider>(

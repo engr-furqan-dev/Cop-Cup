@@ -1,8 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 
 import 'package:flutter_application_copcup/src/features/user/search_events/repository/search_event_repository.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
+import 'package:flutter_application_copcup/src/models/near_by_event_response.dart';
 import 'package:flutter_application_copcup/src/models/recent_search_model.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
@@ -118,6 +121,28 @@ class SearchEventController with ChangeNotifier {
       _recentSearches = await searchEventRepository.getAllRecentSearches();
     } catch (e) {
       debugPrint('Error fetching all recent searches: $e');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  List<Event> _eventsResponse = [];
+  List<Event> get eventsResponse => _eventsResponse;
+  String _status = 'Fetching events...';
+  String get status => _status;
+  Future<void> fetchNearbyEvents() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      log('Fetching nearby events...');
+      _eventsResponse = await searchEventRepository.getNearbyEvents();
+      log('Fetched ${_eventsResponse.length} events. --------');
+      _status = "Nearby events fetched successfully.";
+    } catch (e) {
+      log('Error fetching events: $e');
+      _status = "Failed to fetch nearby events: $e";
     } finally {
       _isLoading = false;
       notifyListeners();

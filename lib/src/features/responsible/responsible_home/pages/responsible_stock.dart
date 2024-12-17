@@ -56,9 +56,10 @@ class _SellerStockPageState extends State<ResponsibleStock> {
   }
 
   Widget build(BuildContext context) {
+    final fooditem = Provider.of<FoodItemController>(context, listen: false);
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: 'Stock',
+        title: 'Stocks',
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -83,20 +84,26 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                   child: Transform.scale(
                       scale: 0.8, child: SvgPicture.asset(AppIcons.searchIcon)),
                 ),
-                suffixIcon: SizedBox(
-                  width: 40,
-                  height: 30,
-                  child: Center(
-                    child: CustomContainer(
-                      height: 35,
-                      width: 35,
-                      borderRadius: 10,
-                      color: colorScheme(context).secondary,
-                      child: Center(
-                          child: SvgPicture.asset(
-                        AppIcons.moreIcon,
-                        height: 16,
-                      )),
+                suffixIcon: GestureDetector(
+                  onTap: () {
+                    final query = searchController.text.trim();
+                    fooditem.searchFood(query);
+                  },
+                  child: SizedBox(
+                    width: 40,
+                    height: 30,
+                    child: Center(
+                      child: CustomContainer(
+                        height: 35,
+                        width: 35,
+                        borderRadius: 10,
+                        color: colorScheme(context).secondary,
+                        child: Center(
+                            child: SvgPicture.asset(
+                          AppIcons.filterIcon,
+                          height: 16,
+                        )),
+                      ),
                     ),
                   ),
                 ),
@@ -418,7 +425,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                             ],
                           ),
                         ),
-                        index == 1
+                        index == 10
                             ? Container(
                                 color: colorScheme(context)
                                     .surface

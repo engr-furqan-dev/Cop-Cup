@@ -1,8 +1,10 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/repository/food_item_repository.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -131,6 +133,29 @@ class FoodItemController with ChangeNotifier {
       notifyListeners();
     } else {
       showSnackbar(message: "Something went wrong", isError: true);
+    }
+  }
+
+  List<FoodItemModel> _foodItems = [];
+  List<FoodCatagoryModel> _foodCategories = [];
+
+  List<FoodItemModel> get foodItems => _foodItems;
+  List<FoodCatagoryModel> get foodCategories => _foodCategories;
+
+  Future<void> searchFood(String query) async {
+    try {
+      final Map<String, dynamic> response =
+          await _foodItemRepository.searchFood(query);
+
+      _foodItems = response['food_items'] ?? [];
+      _foodCategories = response['food_categories'] ?? [];
+
+      log(' length item: ${_foodItems.length}');
+      log(' length itecateg: ${_foodCategories.length}');
+
+      notifyListeners();
+    } catch (e) {
+      throw Exception('Error: $e');
     }
   }
 }

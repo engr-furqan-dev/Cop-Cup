@@ -2,8 +2,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -14,24 +16,24 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  // Future<void> navigateBasedOnRole() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   String? userRole = prefs.getString('userRole');
-
-  //   Future.delayed(
-  //     const Duration(seconds: 2),
-  //     () {
-  //       if (userRole == 'User') {
-  //         context.pushNamed(AppRoute.userBottomNavBar);
-  //       } else if (userRole == 'Seller') {
-  //         context.pushNamed(AppRoute.sellerBottomBar);
-  //       } else if (userRole == 'Responsible') {
-  //         context.pushNamed(AppRoute.responsibleBottomBar);
-  //       } else {
-  //         context.pushNamed(AppRoute.getStartedPage);
+  // Future<void> _navigateToNextScreen() async {
+  //   Future.delayed(const Duration(milliseconds: 2500), () {
+  //     if (StaticData.isFirstTime) {
+  //       context.pushReplacementNamed(AppRoute.getStartedPage);
+  //     } else if (StaticData.isLoggedIn) {
+  //       if (StaticData.isUser) {
+  //         context.pushReplacementNamed(AppRoute.userBottomNavBar);
   //       }
-  //     },
-  //   );
+  //       if (StaticData.isSeller) {
+  //         context.pushReplacementNamed(AppRoute.sellerBottomBar);
+  //       } else {
+  //         context.pushReplacementNamed(AppRoute.responsibleBottomBar);
+  //       }
+  //     } else {
+  //       context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
+  //     }
+  //     context.loaderOverlay.hide();
+  //   });
   // }
 
   @override
@@ -40,18 +42,10 @@ class _SplashScreenState extends State<SplashScreen> {
       Duration(seconds: 4),
       () {
         context.pushNamed(AppRoute.getStartedPage);
-        // navigateBasedOnRole();
+        // _navigateToNextScreen();
       },
     );
-    // if (StaticData.isLoggedIn) {
-    //   WidgetsBinding.instance.addPostFrameCallback((_) {
-    //     context.pushNamed(AppRoute.responsibleBottomBar);
-    //   });
-    // } else {
-    //   WidgetsBinding.instance.addPostFrameCallback((_) {
-    //     context.pushNamed(AppRoute.getStartedPage);
-    //   });
-    // }
+
     super.initState();
   }
 

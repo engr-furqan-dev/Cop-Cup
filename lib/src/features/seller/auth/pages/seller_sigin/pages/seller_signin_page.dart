@@ -250,7 +250,7 @@ class SellerSigninPage extends StatelessWidget {
                 svgIconPath: AppIcons.googleIcon,
                 text: 'Continue with Google',
                 onPressed: () async {
-                  authcontroller.signInWithGoogle(context);
+                  authcontroller.signInWithGoogle(context, 'seller');
                   // context.pushReplacementNamed(AppRoute.sellerBottomBar);
                 },
               ),

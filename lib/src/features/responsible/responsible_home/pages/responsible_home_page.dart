@@ -7,19 +7,45 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 
-class ResponsibleHomePage extends StatelessWidget {
-  ResponsibleHomePage({super.key});
+class ResponsibleHomePage extends StatefulWidget {
+  const ResponsibleHomePage({super.key});
 
+  @override
+  State<ResponsibleHomePage> createState() => _ResponsibleHomePageState();
+}
+
+class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
   final List<String> itemList = ['items', 'Quantity', 'price/Item', 'Total'];
+  List<EventModel> events = [];
+  int? selectedEventId;
+  String? selectedEvent;
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEvents();
+    });
+    super.initState();
+  }
+
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    setState(() {
+      events = provider.eventList;
+      print(provider.eventList);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -154,19 +180,44 @@ class ResponsibleHomePage extends StatelessWidget {
                     child: CustomContainer(
                       boxShadow: [
                         BoxShadow(
-                            color:
-                                colorScheme(context).onSurface.withOpacity(.10),
-                            offset: Offset(0, 3),
-                            blurRadius: 12)
+                          color:
+                              colorScheme(context).onSurface.withOpacity(.10),
+                          offset: Offset(0, 3),
+                          blurRadius: 12,
+                        )
                       ],
-                      child: CustomTextFormField(
-                        fillColor: colorScheme(context).surface,
-                        borderRadius: 15,
-                        hint: 'Select Event',
-                        hintColor: AppColor.appGreyColor.withOpacity(.5),
-                        suffixIcon: Icon(Icons.keyboard_arrow_down_outlined),
-                        contentPadding:
-                            EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: colorScheme(context).surface,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: DropdownButtonFormField<String>(
+                          value: selectedEvent,
+                          decoration: InputDecoration(
+                            hintText: 'Select Event',
+                            hintStyle: TextStyle(
+                                color: AppColor.appGreyColor.withOpacity(.5)),
+                            contentPadding: EdgeInsets.symmetric(
+                                vertical: 15, horizontal: 10),
+                            // suffixIcon:
+                            //     Icon(Icons.keyboard_arrow_down_outlined),
+                            border: InputBorder.none,
+                          ),
+                          items: events.map((event) {
+                            return DropdownMenuItem<String>(
+                              value: event.eventName,
+                              child: Text(event.eventName),
+                            );
+                          }).toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              selectedEvent = value;
+                              selectedEventId = events
+                                  .firstWhere((e) => e.eventName == value)
+                                  .id;
+                            });
+                          },
+                        ),
                       ),
                     ),
                   )

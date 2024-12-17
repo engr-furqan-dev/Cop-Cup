@@ -19,8 +19,12 @@ class UserProfessionalModel {
   final String updatedAt;
   final List<Role> roles;
   final List<Professional> professional;
+  final String latitude;
+  final String longitude;
 
   UserProfessionalModel({
+    required this.latitude,
+    required this.longitude,
     required this.id,
     this.eventId,
     required this.name,
@@ -40,13 +44,11 @@ class UserProfessionalModel {
   });
 
   factory UserProfessionalModel.fromJson(Map<String, dynamic> json) {
-    
     List<dynamic> list = json['professional'] ?? [];
     List<Professional> professional = list.isNotEmpty
         ? list.map((abc) => Professional.fromJson(abc)).toList()
         : [];
 
-    
     String image = json['image'] ??
         'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500';
     if (!image.contains('http')) {
@@ -56,6 +58,8 @@ class UserProfessionalModel {
     log(image);
 
     return UserProfessionalModel(
+      latitude: json['latitude'] ?? '',
+      longitude: json['longitude'] ?? '',
       id: json['id'] ?? 0,
       eventId: json['event_id'],
       name: json['name'] ?? '',

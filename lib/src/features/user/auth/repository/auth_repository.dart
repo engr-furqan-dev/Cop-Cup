@@ -332,7 +332,7 @@ class AuthRepositary {
     return null;
   }
 
-  Future<void> loginWithFirebaseAPI(String firebaseToken) async {
+  Future<void> loginWithFirebaseAPI(String firebaseToken, String role) async {
     try {
       final token = firebaseToken;
       if (token == null || token.isEmpty) {
@@ -340,7 +340,7 @@ class AuthRepositary {
       }
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.firebaseLogin,
-        data: {'id_token': token},
+        data: {'id_token': token, 'role': role},
         authToken: firebaseToken,
       );
 

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -108,6 +110,8 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'User',
                                 onTap: () {
+                                  SharedPrefHelper.saveBool(isUserText, true);
+                                  StaticData.isUser = false;
                                   context.pushNamed(
                                     AppRoute.signInPage,
                                     extra: {
@@ -122,6 +126,9 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'Seller',
                                 onTap: () {
+                                  SharedPrefHelper.saveBool(isSellerText, true);
+                                  StaticData.isSeller = true;
+
                                   context.pushNamed(AppRoute.sellerSignIn,
                                       extra: {"role": "seller"});
                                 }),
@@ -132,6 +139,11 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'Responsible',
                                 onTap: () {
+                                  SharedPrefHelper.saveBool(isUserText, false);
+                                  StaticData.isUser = false;
+                                  SharedPrefHelper.saveBool(
+                                      isSellerText, false);
+                                  StaticData.isSeller = false;
                                   context.pushNamed(
                                       AppRoute.responsiblesignInPage,
                                       extra: {"role": "professional"});

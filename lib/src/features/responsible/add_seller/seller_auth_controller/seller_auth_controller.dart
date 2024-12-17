@@ -108,11 +108,11 @@ class SellerAuthController extends ChangeNotifier {
     print(_allResponisbleList);
   }
 
-  UserProfessionalModel? _user;
+  UserProfessionalModel? _seller;
   bool _isLoading = false;
   String? _errorMessage;
 
-  UserProfessionalModel? get user => _user;
+  UserProfessionalModel? get seller => _seller;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
@@ -125,13 +125,13 @@ class SellerAuthController extends ChangeNotifier {
     _isUserLoading = true;
     notifyListeners();
     log('fetching seller');
-    _user = await getSeller();
-    if (_user != null) {
+    _seller = await sellerAuthRepository.getSeller();
+    if (_seller != null) {
       log('data fetched');
     }
     _isUserLoading = false;
     notifyListeners();
-    print(user);
+    print(_seller);
   }
 
   Future<void> updateSellerProfileControllerData({
@@ -162,48 +162,6 @@ class SellerAuthController extends ChangeNotifier {
       onSuccess('updated seller profile successful for $email');
     } else {
       onError('updated seller profile failed for $email');
-    }
-  }
-
-  Future<UserProfessionalModel?> getSeller() async {
-    try {
-      final token = StaticData.accessToken;
-      if (token == null || token.isEmpty) {
-        throw Exception('Authorization token is missing or expired');
-      }
-
-      final response = await _apiHelper.getRequest(
-        endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
-        authToken: token,
-      );
-
-      if (response.statusCode == 200) {
-        Map<String, dynamic> responseBody = jsonDecode(response.body);
-
-        log('Raw Response: $responseBody');
-
-        if (responseBody.containsKey('user')) {
-          final userData = responseBody['user'];
-
-          List<Role> roles = (userData['roles'] as List<dynamic>?)
-                  ?.map((json) => Role.fromJson(json))
-                  .toList() ??
-              [];
-
-          final user = UserProfessionalModel.fromJson(userData);
-
-          return user;
-        } else {
-          log('No user data found in the response');
-          return null;
-        }
-      } else {
-        log('Failed to get seller: ${response.statusCode}');
-        return null;
-      }
-    } catch (e) {
-      log('Error fetching user data: $e');
-      return null;
     }
   }
 }

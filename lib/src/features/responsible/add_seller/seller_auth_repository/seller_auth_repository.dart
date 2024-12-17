@@ -186,4 +186,47 @@ class SellerAuthRepository {
       return false;
     }
   }
+
+  Future<UserProfessionalModel?> getSeller() async {
+    try {
+      final token = StaticData.accessToken;
+
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> responseBody = jsonDecode(response.body);
+
+        log('Raw Response: $responseBody');
+
+        if (responseBody.containsKey('user')) {
+          final userData = responseBody['user'];
+
+          List<Role> roles = (userData['roles'] as List<dynamic>?)
+                  ?.map((json) => Role.fromJson(json))
+                  .toList() ??
+              [];
+
+          final user = UserProfessionalModel.fromJson(userData);
+
+          return user;
+        } else {
+          log('No user data found in the response');
+          return null;
+        }
+      } else {
+        log('Failed to get seller: ${response.statusCode}');
+        return null;
+      }
+    } catch (e) {
+      log('Error fetching user data: $e');
+      return null;
+    }
+  }
 }

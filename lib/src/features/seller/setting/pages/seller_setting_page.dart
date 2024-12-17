@@ -46,10 +46,10 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: Consumer<SellerAuthController>(builder: (context, provider, child) {
-        log(provider.user.toString());
+        log(provider.seller.toString());
         log('${StaticData.userId}');
 
-        final user = provider.user;
+        final user = provider.seller;
         log(user.toString());
         log(user?.image.toString() ?? '');
         if (user == null) {

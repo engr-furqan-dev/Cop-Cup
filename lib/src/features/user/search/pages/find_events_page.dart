@@ -20,15 +20,16 @@ class _FindEventsPageState extends State<FindEventsPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<SearchEventController>(context, listen: false)
-          .fetchMostPopularEvents();
+          .fetchNearbyEvents();
       Provider.of<SearchEventController>(context, listen: false)
-          .getMostRecentEventList();
+          .fetchMostPopularEvents();
       Provider.of<SearchEventController>(context, listen: false)
           .gettheLatestOrder();
     });
   }
 
   final ValueNotifier<int> selectedKg = ValueNotifier<int>(1);
+  final TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final searchEventController = Provider.of<SearchEventController>(context);
@@ -116,111 +117,123 @@ class _FindEventsPageState extends State<FindEventsPage> {
                 ],
               ),
               SizedBox(height: 10),
-              searchEventController.isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : SizedBox(
-                      height: 230,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: searchEventController.eventList.length,
-                        itemBuilder: (context, index) {
-                          final event = searchEventController.eventList[index];
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Padding(
-                              padding: const EdgeInsets.all(2.0),
-                              child: Container(
-                                width: 170,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(15),
-                                  color: Colors.white,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.1),
-                                      spreadRadius: 2,
-                                      blurRadius: 5,
-                                      offset: Offset(0, 3),
+              Consumer<SearchEventController>(
+                builder: (context, value, child) {
+                  return searchEventController.isLoading
+                      ? const Center(child: CircularProgressIndicator())
+                      : SizedBox(
+                          height: 230,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount:
+                                searchEventController.eventsResponse.length,
+                            itemBuilder: (context, index) {
+                              final event =
+                                  searchEventController.eventsResponse[index];
+
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(2.0),
+                                  child: Container(
+                                    width: 170,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(15),
+                                      color: Colors.white,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.1),
+                                          spreadRadius: 2,
+                                          blurRadius: 5,
+                                          offset: Offset(0, 3),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(15),
-                                        topRight: Radius.circular(15),
-                                      ),
-                                      child: Image.network(
-                                        event.image,
-                                        height: 137,
-                                        width: 177,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            event.eventName,
-                                            style: textTheme(context)
-                                                .bodyLarge
-                                                ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface
-                                                      .withOpacity(0.9),
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(15),
+                                            topRight: Radius.circular(15),
                                           ),
-                                          SizedBox(height: 4),
-                                          Text(
-                                            event.address,
-                                            style: textTheme(context)
-                                                .labelSmall
-                                                ?.copyWith(
-                                                  fontSize: 10,
-                                                  color: colorScheme(context)
-                                                      .onSurface
-                                                      .withOpacity(0.4),
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Align(
-                                      alignment: Alignment.bottomRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: 8.0, bottom: 8.0),
-                                        child: CircleAvatar(
-                                          radius: 12,
-                                          backgroundColor: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                          child: Icon(
-                                            Icons.arrow_forward,
-                                            color: Colors.white,
-                                            size: 14,
+                                          child: Image.network(
+                                            '${event.image}',
+                                            height: 137,
+                                            width: 177,
+                                            fit: BoxFit.cover,
                                           ),
                                         ),
-                                      ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                event.eventName,
+                                                style: textTheme(context)
+                                                    .bodyLarge
+                                                    ?.copyWith(
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface
+                                                              .withOpacity(0.9),
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              SizedBox(height: 4),
+                                              Text(
+                                                event.address,
+                                                style: textTheme(context)
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      fontSize: 10,
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface
+                                                              .withOpacity(0.4),
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                    ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Align(
+                                          alignment: Alignment.bottomRight,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 8.0, bottom: 8.0),
+                                            child: CircleAvatar(
+                                              radius: 12,
+                                              backgroundColor: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
+                                              child: Icon(
+                                                Icons.arrow_forward,
+                                                color: Colors.white,
+                                                size: 14,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
+                              );
+                            },
+                          ),
+                        );
+                },
+              ),
               SizedBox(height: 20),
               SectionHeader(
                 title: AppLocalizations.of(context)!.mostPopularSectionTitle,
@@ -339,112 +352,120 @@ class _FindEventsPageState extends State<FindEventsPage> {
               SizedBox(height: 10),
               searchEventController.isLatestOrderloading
                   ? const Center(child: CircularProgressIndicator())
-                  : SizedBox(
-                      height: 230,
-                      child: ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        itemCount: searchEventController
-                            .latestOrder!.orderItems.length,
-                        itemBuilder: (context, index) {
-                          final latestOrderItem = searchEventController
-                              .latestOrder!.orderItems[index];
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Padding(
-                              padding: const EdgeInsets.all(2.0),
-                              child: Container(
-                                width: 170,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(15),
-                                  color: Colors.white,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.1),
-                                      spreadRadius: 2,
-                                      blurRadius: 5,
-                                      offset: Offset(0, 3),
+                  : searchEventController.latestOrder == null ||
+                          searchEventController.latestOrder!.orderItems.isEmpty
+                      ? const Center(child: Text("No latest orders available"))
+                      : SizedBox(
+                          height: 230,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: searchEventController
+                                .latestOrder!.orderItems.length,
+                            itemBuilder: (context, index) {
+                              final latestOrderItem = searchEventController
+                                  .latestOrder!.orderItems[index];
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 10),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(2.0),
+                                  child: Container(
+                                    width: 170,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(15),
+                                      color: Colors.white,
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.1),
+                                          spreadRadius: 2,
+                                          blurRadius: 5,
+                                          offset: Offset(0, 3),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: Radius.circular(15),
-                                        topRight: Radius.circular(15),
-                                      ),
-                                      child: Image.network(
-                                        '${ApiEndpoints.baseImageUrl}${latestOrderItem.foodItem!.image!}',
-                                        height: 137,
-                                        width: 177,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            latestOrderItem.foodItem!.name!,
-                                            style: textTheme(context)
-                                                .bodyLarge
-                                                ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface
-                                                      .withOpacity(0.9),
-                                                  fontWeight: FontWeight.w600,
-                                                ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(15),
+                                            topRight: Radius.circular(15),
                                           ),
-                                          SizedBox(height: 4),
-                                          Text(
-                                            latestOrderItem.foodItem!.price
-                                                .toString(),
-                                            style: textTheme(context)
-                                                .labelSmall
-                                                ?.copyWith(
-                                                  fontSize: 10,
-                                                  color: colorScheme(context)
-                                                      .onSurface
-                                                      .withOpacity(0.4),
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Align(
-                                      alignment: Alignment.bottomRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                            right: 8.0, bottom: 8.0),
-                                        child: CircleAvatar(
-                                          radius: 12,
-                                          backgroundColor: Theme.of(context)
-                                              .colorScheme
-                                              .primary,
-                                          child: Icon(
-                                            Icons.arrow_forward,
-                                            color: Colors.white,
-                                            size: 14,
+                                          child: Image.network(
+                                            '${ApiEndpoints.baseImageUrl}${latestOrderItem.foodItem!.image!}',
+                                            height: 137,
+                                            width: 177,
+                                            fit: BoxFit.cover,
                                           ),
                                         ),
-                                      ),
+                                        Padding(
+                                          padding: const EdgeInsets.all(8.0),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                latestOrderItem.foodItem!.name!,
+                                                style: textTheme(context)
+                                                    .bodyLarge
+                                                    ?.copyWith(
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface
+                                                              .withOpacity(0.9),
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                              SizedBox(height: 4),
+                                              Text(
+                                                latestOrderItem.foodItem!.price
+                                                    .toString(),
+                                                style: textTheme(context)
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      fontSize: 10,
+                                                      color:
+                                                          colorScheme(context)
+                                                              .onSurface
+                                                              .withOpacity(0.4),
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                    ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        Align(
+                                          alignment: Alignment.bottomRight,
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 8.0, bottom: 8.0),
+                                            child: CircleAvatar(
+                                              radius: 12,
+                                              backgroundColor: Theme.of(context)
+                                                  .colorScheme
+                                                  .primary,
+                                              child: Icon(
+                                                Icons.arrow_forward,
+                                                color: Colors.white,
+                                                size: 14,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
+                              );
+                            },
+                          ),
+                        ),
             ],
           ),
         ),
@@ -453,7 +474,6 @@ class _FindEventsPageState extends State<FindEventsPage> {
   }
 
   Widget _buildSearchBar(BuildContext context) {
-    final TextEditingController searchController = TextEditingController();
     final searchEventController = Provider.of<SearchEventController>(context);
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),

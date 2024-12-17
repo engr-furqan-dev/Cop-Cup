@@ -11,7 +11,7 @@ class TermsConditionPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.termsConditionOption,
+        title: 'Terms & Conditions',
         onLeadingPressed: () {
           context.pop();
         },

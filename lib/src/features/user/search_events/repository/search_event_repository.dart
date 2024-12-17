@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/most_popular_events_model.dart';
+import 'package:flutter_application_copcup/src/models/near_by_event_response.dart';
 import 'package:flutter_application_copcup/src/models/recent_search_model.dart';
 import 'package:http/http.dart';
 
@@ -220,6 +221,37 @@ class SearchEventRepository {
     } catch (e) {
       log('Error delete recent searches: $e');
       return true;
+    }
+  }
+
+  Future<List<Event>> getNearbyEvents() async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      throw Exception('Authorization token is missing or expired');
+    }
+    try {
+      final response = await _apiHelper.getRequest(
+        authToken: token,
+        endpoint: '${ApiEndpoints.events}${ApiEndpoints.nearbyEvents}',
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseBody = json.decode(response.body);
+
+        if (responseBody.containsKey('events') &&
+            responseBody['events'] is List) {
+          final List<dynamic> data = responseBody['events'];
+
+          return data.map((json) => Event.fromJson(json)).toList();
+        } else {
+          throw Exception('The "data" field is missing or invalid');
+        }
+      } else {
+        throw Exception('Failed to fetch most nearby events: ${response.body}');
+      }
+    } catch (e) {
+      log('Error fetching most recent events: $e');
+      rethrow;
     }
   }
 }

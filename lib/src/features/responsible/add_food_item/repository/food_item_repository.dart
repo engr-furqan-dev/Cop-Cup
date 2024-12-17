@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 
 class FoodItemRepository {
@@ -154,6 +155,56 @@ class FoodItemRepository {
     } catch (e) {
       log('Error fetching Events: $e');
       return true;
+    }
+  }
+
+  Future<Map<String, dynamic>> searchFood(String query) async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      throw Exception('Authorization token is missing or expired');
+    }
+
+    try {
+      // Define the endpoint to search food
+      final response = await _apiHelper.getRequest(
+        endpoint: '${ApiEndpoints.searchFoodItem}?query=$query',
+        authToken: token,
+      );
+      final Map<String, dynamic> data = json.decode(response.body);
+      log('${data}');
+      if (response.statusCode == 200) {
+        // Parse food categories and food items from the response
+        final List<FoodCatagoryModel> foodCategories = [];
+        if (data['food_categories'] != null) {
+          final List<dynamic> categoryData = data['food_categories'];
+          foodCategories.addAll(
+            categoryData.map((e) => FoodCatagoryModel.fromJson(e)).toList(),
+          );
+        }
+
+        final List<FoodItemModel> foodItems = [];
+        if (data['food_items'] != null) {
+          final List<dynamic> foodItemsData = data['food_items'];
+          foodItems.addAll(
+            foodItemsData.map((e) => FoodItemModel.fromJson(e)).toList(),
+          );
+        }
+
+        log('${{
+          'food_categories': foodCategories,
+          'food_items': foodItems,
+        }}');
+
+        // Return both food categories and food items
+        return {
+          'food_categories': foodCategories,
+          'food_items': foodItems,
+        };
+      } else {
+        throw Exception('Failed to load food items');
+      }
+    } catch (e) {
+      throw Exception('Error fetching food: $e');
     }
   }
 }

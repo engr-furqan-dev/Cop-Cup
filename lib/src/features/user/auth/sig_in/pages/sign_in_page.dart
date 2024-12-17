@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
@@ -38,13 +39,47 @@ class _SignInPageState extends State<SignInPage> {
   final password = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final authcontroller = AuthController();
-  Future<void> saveLoginState() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    print('Saving login state...');
-    await prefs.setString('userRole', "User");
-    await prefs.setBool('isLoggedIn', true);
-    print('Login state saved!');
-    context.pushReplacementNamed(AppRoute.userBottomNavBar);
+
+  @override
+  void initState() {
+    super.initState();
+
+    _saveCredentials();
+  }
+
+  bool _rememberMe = false;
+  bool _isPasswordVisible = false;
+  // // Load saved email and password when the screen is initialized
+  // Future<void> _loadSavedCredentials() async {
+  //   email.text = await SharedPrefHelper.getString(emailText) ?? '';
+  //   password.text = await SharedPrefHelper.getString(passwordText) ?? '';
+  //   setState(() {});
+  // }
+
+  Future<void> _saveCredentials() async {
+    if (_rememberMe) {
+      await SharedPrefHelper.saveBool(isLoggedInText, true);
+      await SharedPrefHelper.saveString(emailText, email.text);
+      await SharedPrefHelper.saveString(passwordText, password.text);
+    } else {
+      await SharedPrefHelper.remove(emailText);
+      await SharedPrefHelper.remove(passwordText);
+    }
+  }
+
+  // navigate() async {
+  //   await SharedPrefHelper.saveBool(isLoggedInText, true);
+  //   Future.delayed(const Duration(seconds: 1), () {
+  //     MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
+
+  //     context.loaderOverlay.hide();
+  //   });
+  // }
+
+  void _onLoginPressed() async {
+    await _saveCredentials();
+
+    context.pushNamed(AppRoute.userBottomNavBar);
   }
 
   @override
@@ -165,7 +200,9 @@ class _SignInPageState extends State<SignInPage> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      checkboxProvider.toggleChecked();
+                      setState(() {
+                        _rememberMe = !_rememberMe;
+                      });
                     },
                     child: Container(
                       height: 19,
@@ -176,11 +213,11 @@ class _SignInPageState extends State<SignInPage> {
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(4),
-                        color: checkboxProvider.isChecked
+                        color: _rememberMe
                             ? AppColor.appGreenColor
                             : Colors.transparent,
                       ),
-                      child: checkboxProvider.isChecked
+                      child: _rememberMe
                           ? const Icon(
                               Icons.check,
                               size: 15,
@@ -232,9 +269,6 @@ class _SignInPageState extends State<SignInPage> {
                   final overlay = context.loaderOverlay;
 
                   if (_formKey.currentState!.validate()) {
-                    authcontroller.rememberMe
-                        ? TextInput.finishAutofillContext()
-                        : null;
                     final overlay = context.loaderOverlay;
 
                     overlay.show();
@@ -246,7 +280,7 @@ class _SignInPageState extends State<SignInPage> {
                         showSnackbar(message: 'Sucess$message');
                         Provider.of<UserDataProvider>(context, listen: false)
                             .getUsersData();
-                        await saveLoginState();
+                        _onLoginPressed();
                         String? fcmToken =
                             await FirebaseMessaging.instance.getToken();
                         log('FcmToken${fcmToken}');
@@ -276,10 +310,8 @@ class _SignInPageState extends State<SignInPage> {
                 svgIconPath: AppIcons.googleIcon,
                 text: 'Continue with Google',
                 onPressed: () async {
-                  authcontroller.signInWithGoogle(
-                    context,
-                  );
-                  context.pushReplacementNamed(AppRoute.userBottomNavBar);
+                  authcontroller.signInWithGoogle(context, 'user');
+                  // context.pushReplacementNamed(AppRoute.userBottomNavBar);
                 },
               ),
               const SizedBox(

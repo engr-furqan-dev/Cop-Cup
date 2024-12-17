@@ -48,6 +48,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
   }
 
   Widget build(BuildContext context) {
+    final fooditem = Provider.of<FoodItemController>(context, listen: false);
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
@@ -74,20 +75,26 @@ class _SellerStockPageState extends State<SellerStockPage> {
                   padding: const EdgeInsets.all(12.0),
                   child: SvgPicture.asset(AppIcons.searchIcon),
                 ),
-                suffixIcon: SizedBox(
-                  width: 55,
-                  height: 40,
-                  child: Center(
-                    child: CustomContainer(
-                      height: 39,
-                      width: 39,
-                      borderRadius: 10,
-                      color: colorScheme(context).secondary,
-                      child: Center(
-                          child: SvgPicture.asset(
-                        AppIcons.moreIcon,
-                        height: 22,
-                      )),
+                suffixIcon: GestureDetector(
+                  onTap: () {
+                    final query = searchController.text.trim();
+                    fooditem.searchFood(query);
+                  },
+                  child: SizedBox(
+                    width: 55,
+                    height: 40,
+                    child: Center(
+                      child: CustomContainer(
+                        height: 39,
+                        width: 39,
+                        borderRadius: 10,
+                        color: colorScheme(context).secondary,
+                        child: Center(
+                            child: SvgPicture.asset(
+                          AppIcons.filterIcon,
+                          height: 22,
+                        )),
+                      ),
                     ),
                   ),
                 ),
