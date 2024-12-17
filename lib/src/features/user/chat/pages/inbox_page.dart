@@ -32,7 +32,7 @@ class _InboxPageState extends State<InboxPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Chat"),
+        title: Text("Chats"),
       ),
       body: Consumer<ChatController>(
         builder: (context, provider, child) {

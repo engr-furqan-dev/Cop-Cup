@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/features/seller/home/pages/seller
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_stock_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:flutter_application_copcup/src/features/seller/qr/seller_qr_scanner.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/pages/seller_all_order_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_setting_page.dart';
 import 'package:flutter_svg/svg.dart';
@@ -74,7 +75,7 @@ class SellerBottomBar extends StatelessWidget {
   final List<Widget> _pages = [
     SellerHomePage(),
     SellerStockPage(),
-    SellerQrPage(),
+    SellerQrScanPage(),
     SellerAllOrderPage(),
     SellerSettingPage(),
   ];

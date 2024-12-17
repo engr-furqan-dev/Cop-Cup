@@ -43,7 +43,7 @@ class TransactionPage extends StatelessWidget {
 
     return Scaffold(
         appBar: CustomAppBar(
-          title: AppLocalizations.of(context)!.transactionOption,
+          title: 'Transactions',
           onLeadingPressed: () {
             context.pop();
           },

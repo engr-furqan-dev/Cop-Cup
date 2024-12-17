@@ -88,7 +88,9 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
                           child: Image.network(
-                            '${ApiEndpoints.baseImageUrl}${order.orderItems.first.foodItem!.image!}',
+                            'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
+
+                            // '${ApiEndpoints.baseImageUrl}${order.orderItems.first.foodItem!.image!}',
                             width: 85,
                             height: 75,
                             fit: BoxFit.cover,
@@ -102,16 +104,16 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  order.orderItems.first.foodItem!.name!,
-                                  style: textTheme(context)
-                                      .titleSmall
-                                      ?.copyWith(
-                                          color: colorScheme(context).onSurface,
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 16,
-                                          letterSpacing: 0.0),
-                                ),
+                                // Text(
+                                //   order.orderItems.first.foodItem!.name!,
+                                //   style: textTheme(context)
+                                //       .titleSmall
+                                //       ?.copyWith(
+                                //           color: colorScheme(context).onSurface,
+                                //           fontWeight: FontWeight.w600,
+                                //           fontSize: 16,
+                                //           letterSpacing: 0.0),
+                                // ),
                                 Text(
                                   DateFormat("dd MMM, hh:mm a")
                                       .format(order.createdAt),

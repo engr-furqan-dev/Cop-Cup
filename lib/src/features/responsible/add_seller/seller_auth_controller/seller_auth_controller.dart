@@ -3,8 +3,6 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_repository/seller_auth_repository.dart';
@@ -56,7 +54,7 @@ class SellerAuthController extends ChangeNotifier {
         password,
         eventid,
       );
-
+      log('Response${isRegistered}');
       if (isRegistered) {
         onSuccess('Registration successful for $email');
       } else {

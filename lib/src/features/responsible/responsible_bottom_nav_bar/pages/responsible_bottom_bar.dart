@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/responsible/professional_qr/professional_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_support_request_page.dart';
@@ -74,7 +75,7 @@ class ResponsibleBottomBar extends StatelessWidget {
   final List<Widget> _pages = [
     ResponsibleHomePage(),
     ResponsibleStock(),
-    SellerQrPage(),
+    ProfessionalQrScanPage(),
     InboxPage(),
     ResponsibleProfilePage(),
   ];

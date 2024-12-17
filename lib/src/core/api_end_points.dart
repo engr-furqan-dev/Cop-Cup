@@ -100,6 +100,7 @@ class ApiEndpoints {
   static const String orderLimit = '$baseUrl/order/setOrderLimit';
   static const String targetOrder = '$baseUrl/order';
   static const String cancelOrder = '$baseUrl/order';
+  static const String verifyQrCode = '$baseUrl/order/verify-qr-code';
 
   /// ############################# [Coupons] #############################
   static const String generateCoupon = '$baseUrl/coupons/generate';

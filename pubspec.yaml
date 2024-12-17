@@ -65,6 +65,7 @@ dependencies:
   cached_network_image: ^3.4.1
   shimmer: ^3.0.0
   geocoding: ^3.0.0
+  qr_code_scanner_plus: ^2.0.6
   fpdart: ^1.1.1
   google_maps_flutter: 
   geolocator: ^13.0.2

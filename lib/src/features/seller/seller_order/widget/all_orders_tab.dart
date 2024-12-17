@@ -155,10 +155,11 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: CachedNetworkImage(
-                              imageUrl:
-                                  '${ApiEndpoints.baseImageUrl}${order.orderItems.first.foodItem!.image!}',
                               // imageUrl:
-                              //     'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
+                              // '${ApiEndpoints.baseImageUrl}${order.orderItems.first.foodItem!.image!}',
+                              imageUrl:
+                                  'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
+
                               width: 95,
                               height: 75,
                               fit: BoxFit.cover,

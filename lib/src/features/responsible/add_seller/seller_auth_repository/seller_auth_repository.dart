@@ -18,6 +18,10 @@ class SellerAuthRepository {
     String password,
     int eventid,
   ) async {
+    final token = StaticData.accessToken;
+    if (token == null || token.isEmpty) {
+      throw Exception('Authorization token is missing or expired');
+    }
     try {
       final data = {
         'name': name,
@@ -29,6 +33,7 @@ class SellerAuthRepository {
 
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.addSellerAccount,
+        authToken: token,
         data: data,
       );
       final prefs = await SharedPreferences.getInstance();
