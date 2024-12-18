@@ -201,7 +201,7 @@ class SellerAuthRepository {
       }
 
       final response = await _apiHelper.getRequest(
-        endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
+        endpoint: ApiEndpoints.getUser,
         authToken: token,
       );
 
@@ -232,6 +232,23 @@ class SellerAuthRepository {
     } catch (e) {
       log('Error fetching user data: $e');
       return null;
+    }
+  }
+
+  Future<bool> deleteSeller({required String id}) async {
+    try {
+      final response = await _apiHelper.deleteRequest(
+        endpoint: "${ApiEndpoints.deleteUser}/$id",
+      );
+
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log('Error fetching seller: $e');
+      return true;
     }
   }
 }

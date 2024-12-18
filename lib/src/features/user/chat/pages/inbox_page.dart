@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/model/chat_room_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -111,7 +112,8 @@ class _InboxPageState extends State<InboxPage> {
                       leading: CircleAvatar(
                         backgroundColor: Colors.grey.shade300,
                         foregroundImage: receiver.image != null
-                            ? CachedNetworkImageProvider(receiver.image!)
+                            ? CachedNetworkImageProvider(
+                                '${ApiEndpoints.baseImageUrl}${receiver.image!}')
                             : null,
                         child: receiver.image == null
                             ? Icon(

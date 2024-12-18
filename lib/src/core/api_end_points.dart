@@ -53,8 +53,10 @@ class ApiEndpoints {
   static const String favourite = 'favorites';
   static const String setUserLocation = '$baseUrl/setLocation';
   static const String nearbyEvents = 'nearby';
+  static const String getUserAllOrders = '$baseUrl/user_all_Orders';
 
   static const String user = '$baseUrl/user/';
+  static const String deleteUser = '$baseUrl/deleteUser';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';
@@ -120,4 +122,8 @@ class ApiEndpoints {
   static const String listMessages = '$baseUrl/listMessages';
   static const String deleteMessage = '$baseUrl/deleteMessage';
   static const String markAsRead = '$baseUrl/markAsRead';
+
+  /// ############################# [ Admin Auth] #############################
+  static const String adminLogin = '$baseUrl/adminLogin';
+  static const String verifyAdminOtp = '$baseUrl/verify-admin-otp';
 }

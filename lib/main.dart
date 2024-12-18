@@ -1,13 +1,6 @@
-import 'package:device_preview/device_preview.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_application_copcup/firebase_options.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
-import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/provider/manage_user_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
@@ -64,17 +57,17 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPrefHelper.getInitialValue();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  SystemChrome.setPreferredOrientations(
-      [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
+  // SystemChrome.setPreferredOrientations(
+  //     [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
-  final NotificationService notificationService = NotificationService();
-  await notificationService.initialize();
-  await notificationService.requestPermission();
-  await notificationService.enableAutoInit();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  // final NotificationService notificationService = NotificationService();
+  // await notificationService.initialize();
+  // await notificationService.requestPermission();
+  // await notificationService.enableAutoInit();
+  // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   runApp(MultiProvider(
     providers: [
@@ -127,7 +120,7 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (_) => LocationController()),
       ChangeNotifierProvider(create: (_) => SearchEventController()),
     ],
-    child: DevicePreview(enabled: !kReleaseMode, builder: (context) => MyApp()),
+    child: MyApp(),
   ));
 }
 
@@ -173,27 +166,27 @@ class MyApp extends StatelessWidget {
   }
 }
 
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  int notificationId = generateRandomId();
-  const AndroidNotificationDetails androidPlatformChannelSpecifics =
-      AndroidNotificationDetails(
-    'your_channel_id',
-    'your_channel_name',
-    importance: Importance.max,
-    priority: Priority.high,
-    showWhen: true,
-    playSound: true,
-    sound: RawResourceAndroidNotificationSound('notification_sound'),
-  );
+// Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+//   int notificationId = generateRandomId();
+//   const AndroidNotificationDetails androidPlatformChannelSpecifics =
+//       AndroidNotificationDetails(
+//     'your_channel_id',
+//     'your_channel_name',
+//     importance: Importance.max,
+//     priority: Priority.high,
+//     showWhen: true,
+//     playSound: true,
+//     sound: RawResourceAndroidNotificationSound('notification_sound'),
+//   );
 
-  const NotificationDetails platformChannelSpecifics =
-      NotificationDetails(android: androidPlatformChannelSpecifics);
+//   const NotificationDetails platformChannelSpecifics =
+//       NotificationDetails(android: androidPlatformChannelSpecifics);
 
-  await FlutterLocalNotificationsPlugin().show(
-    notificationId,
-    message.notification?.title,
-    message.notification?.body,
-    platformChannelSpecifics,
-    payload: 'item x',
-  );
-}
+//   await FlutterLocalNotificationsPlugin().show(
+//     notificationId,
+//     message.notification?.title,
+//     message.notification?.body,
+//     platformChannelSpecifics,
+//     payload: 'item x',
+//   );
+// }

@@ -346,6 +346,17 @@ class AuthRepositary {
 
       if (response.statusCode == 200) {
         log('Response$response');
+        final responseBody = jsonDecode(response.body);
+        String accessToken = responseBody['access_token'];
+        int userId = responseBody['user']['id'];
+        log(userId.toString());
+        StaticData.isLoggedIn = true;
+        StaticData.accessToken = accessToken;
+        StaticData.userId = userId;
+        await SharedPrefHelper.saveAccessToken(accessToken);
+        await SharedPrefHelper.saveUserId(userId);
+
+        await SharedPrefHelper.saveBool(isLoggedInText, true);
         log('Firebase login successful: ${response.body}');
       } else {
         throw Exception(

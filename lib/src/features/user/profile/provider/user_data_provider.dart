@@ -42,19 +42,22 @@ class UserDataProvider extends ChangeNotifier {
   Future<UserProfessionalModel?> getUser() async {
     try {
       final token = StaticData.accessToken;
+
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
 
       final response = await _apiHelper.getRequest(
-        endpoint: ApiEndpoints.getUser + '/${StaticData.userId}',
+        endpoint: ApiEndpoints.getUser,
         authToken: token,
       );
 
       if (response.statusCode == 200) {
+        log('Token-===============${token}');
         final responseBody = jsonDecode(response.body);
         _user = UserProfessionalModel.fromJson(responseBody['user']);
-
+        log('${response}');
+        log('${token}');
         return _user;
       } else {
         log('Failed to get user: ${response.statusCode}');
@@ -75,7 +78,7 @@ class UserDataProvider extends ChangeNotifier {
       }
 
       final response = await _apiHelper.getRequest(
-        endpoint: ApiEndpoints.getUser + '/${userId}',
+        endpoint: ApiEndpoints.getUser,
         authToken: token,
       );
 

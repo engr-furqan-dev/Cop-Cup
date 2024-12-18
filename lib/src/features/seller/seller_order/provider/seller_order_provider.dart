@@ -14,7 +14,7 @@ class SellerOrderProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  //! Get All Orders
+  //! Get  All Seller Orders
   List<OrderModel> _allOrders = [];
   List<OrderModel> get allOrders => _allOrders;
   bool _isAllOrdersLoading = false;
@@ -32,6 +32,26 @@ class SellerOrderProvider with ChangeNotifier {
     );
 
     _isAllOrdersLoading = false;
+    notifyListeners();
+  }
+
+//! Get All User Orders
+  List<OrderModel> _allUserOrders = [];
+  List<OrderModel> get allUserOrders => _allUserOrders;
+  bool _isAllUserOrdersLoading = false;
+  bool get isAllUserOrdersLoading => _isAllUserOrdersLoading;
+  Future<void> getUserAllOrders({
+    required BuildContext context,
+  }) async {
+    _isAllUserOrdersLoading = true;
+    notifyListeners();
+    final result = await _orderRepository.getUserAllOrders();
+    result.fold(
+      (failure) => showSnackbar(message: failure, isError: true),
+      (allUserOrders) => _allUserOrders = allUserOrders,
+    );
+    print("all user order list: $_allUserOrders");
+    _isAllUserOrdersLoading = false;
     notifyListeners();
   }
 

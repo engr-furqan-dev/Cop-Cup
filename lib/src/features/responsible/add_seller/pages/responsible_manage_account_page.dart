@@ -90,6 +90,7 @@ class _ResponsibleManageAccountPageState
 
                             final seller = provider.allSellerList[index];
                             return AccountCard(
+                              id: seller.id.toString(),
                               name: seller.name,
                               role: 'Seller',
                               selected: false,
@@ -99,7 +100,7 @@ class _ResponsibleManageAccountPageState
                   }
                 },
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 30),
               Text(
                 'Responsible Accounts',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -116,7 +117,7 @@ class _ResponsibleManageAccountPageState
                   if (professional == null) {
                     return Center(child: CircularProgressIndicator());
                   }
-                  return AccountCard(
+                  return ProfessionalCard(
                     name: professional.name,
                     role: 'Responsible',
                     selected: false,
@@ -141,14 +142,21 @@ class _ResponsibleManageAccountPageState
 }
 
 class AccountCard extends StatelessWidget {
+  final String id;
   final String name;
   final String role;
   final bool selected;
 
-  AccountCard({required this.name, required this.role, required this.selected});
+  AccountCard({
+    required this.id,
+    required this.name,
+    required this.role,
+    required this.selected,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<SellerAuthController>(context);
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10),
       padding: EdgeInsets.all(13),
@@ -203,7 +211,9 @@ class AccountCard extends StatelessWidget {
               radius: 15,
               backgroundColor: Colors.green,
               child: IconButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.pushNamed(AppRoute.editSellerPage);
+                },
                 icon: Icon(
                   Icons.edit,
                   color: colorScheme(context).surface,
@@ -216,12 +226,78 @@ class AccountCard extends StatelessWidget {
             radius: 15,
             backgroundColor: Colors.red,
             child: IconButton(
-              onPressed: () {},
+              onPressed: () {
+                provider.deleteSeller(context: context, id: id);
+              },
               icon: Icon(
                 Icons.delete,
                 color: colorScheme(context).surface,
                 size: 15,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ProfessionalCard extends StatelessWidget {
+  final String name;
+  final String role;
+  final bool selected;
+
+  ProfessionalCard(
+      {required this.name, required this.role, required this.selected});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.all(13),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border:
+            Border.all(color: colorScheme(context).onSurface.withOpacity(0.1)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.shade200,
+            blurRadius: 5,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+              radius: 19,
+              backgroundColor: colorScheme(context).secondary,
+              child: SvgPicture.asset(
+                AppIcons.profileInActiveIcon,
+                height: 17,
+              )),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: textTheme(context).bodyLarge?.copyWith(
+                      color: colorScheme(context).onSurface,
+                      fontWeight: FontWeight.w600),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  role,
+                  style: textTheme(context).labelMedium?.copyWith(
+                      color: colorScheme(context).onSurface.withOpacity(0.3),
+                      fontWeight: FontWeight.w600),
+                ),
+              ],
             ),
           ),
         ],

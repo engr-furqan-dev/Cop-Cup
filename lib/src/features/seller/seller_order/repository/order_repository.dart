@@ -18,8 +18,34 @@ class OrderRepository {
         authToken: StaticData.accessToken,
       );
 
+      final responseBody = jsonDecode(response.body);
       if (response.statusCode == 200) {
-        final responseBody = jsonDecode(response.body);
+        log("repository response is ${responseBody['data']}");
+
+        final data = responseBody['data'] as List;
+
+        return Right(data.map((e) => OrderModel.fromJson(e)).toList());
+      } else {
+        log("repository response is ${response.body}");
+        return Left("${response.statusCode}: Something went wrong");
+      }
+    } catch (e) {
+      log('Error fetching Orders: $e');
+      return Left('Error fetching Orders: $e');
+    }
+  }
+
+  Future<Either<String, List<OrderModel>>> getUserAllOrders() async {
+    print("token is ${StaticData.accessToken}");
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getUserAllOrders,
+        authToken: StaticData.accessToken,
+      );
+
+      final responseBody = jsonDecode(response.body);
+      if (response.statusCode == 200) {
+        log("repository response is ${responseBody['data']}");
 
         final data = responseBody['data'] as List;
 

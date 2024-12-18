@@ -8,7 +8,6 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/get_started/provider/language_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
@@ -273,32 +272,32 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   SizedBox(
                                     height: 10,
                                   ),
-                                  SettingRowWidget(
-                                    ontap: () {
-                                      context.pushNamed(
-                                          AppRoute.chooseLanguagePage);
-                                    },
-                                    iconImage: AppIcons.sellerLanguageIcon,
-                                    settingName: 'Language',
-                                    forwardIcon: Row(
-                                      children: [
-                                        Text(
-                                          context
-                                                  .watch<LanguageProvider>()
-                                                  .selectedLanguage ??
-                                              'Select Language',
-                                          style: textTheme(context)
-                                              .bodyMedium
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w700,
-                                                color: colorScheme(context)
-                                                    .secondary,
-                                              ),
-                                        ),
-                                        Icon(Icons.arrow_forward_ios_outlined)
-                                      ],
-                                    ),
-                                  ),
+                                  // SettingRowWidget(
+                                  //   ontap: () {
+                                  //     context.pushNamed(
+                                  //         AppRoute.chooseLanguagePage);
+                                  //   },
+                                  //   iconImage: AppIcons.sellerLanguageIcon,
+                                  //   settingName: 'Language',
+                                  //   forwardIcon: Row(
+                                  //     children: [
+                                  //       Text(
+                                  //         context
+                                  //                 .watch<LanguageProvider>()
+                                  //                 .selectedLanguage ??
+                                  //             'Select Language',
+                                  //         style: textTheme(context)
+                                  //             .bodyMedium
+                                  //             ?.copyWith(
+                                  //               fontWeight: FontWeight.w700,
+                                  //               color: colorScheme(context)
+                                  //                   .secondary,
+                                  //             ),
+                                  //       ),
+                                  //       Icon(Icons.arrow_forward_ios_outlined)
+                                  //     ],
+                                  //   ),
+                                  // ),
                                   SizedBox(
                                     height: 80,
                                   ),

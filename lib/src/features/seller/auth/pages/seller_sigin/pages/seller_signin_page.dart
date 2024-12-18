@@ -1,7 +1,6 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
 
 import 'dart:developer';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,10 +9,8 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
-
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
@@ -250,8 +247,14 @@ class SellerSigninPage extends StatelessWidget {
                 svgIconPath: AppIcons.googleIcon,
                 text: 'Continue with Google',
                 onPressed: () async {
-                  authcontroller.signInWithGoogle(context, 'seller');
-                  // context.pushReplacementNamed(AppRoute.sellerBottomBar);
+                  bool isSuccess =
+                      await authcontroller.signInWithGoogle(context, 'seller');
+
+                  if (isSuccess) {
+                    context.pushNamed(AppRoute.sellerBottomBar);
+                  } else {
+                    print("not logged in");
+                  }
                 },
               ),
               const SizedBox(

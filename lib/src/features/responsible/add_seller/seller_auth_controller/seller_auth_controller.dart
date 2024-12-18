@@ -1,8 +1,10 @@
-import 'dart:convert';
+// ignore_for_file: unused_field
+
 import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_repository/seller_auth_repository.dart';
@@ -160,6 +162,24 @@ class SellerAuthController extends ChangeNotifier {
       onSuccess('updated seller profile successful for $email');
     } else {
       onError('updated seller profile failed for $email');
+    }
+  }
+
+  //! Delete Food Item
+  Future<void> deleteSeller({
+    required BuildContext context,
+    required String id,
+  }) async {
+    context.loaderOverlay.show();
+
+    final bool result = await sellerAuthRepository.deleteSeller(id: id);
+
+    context.loaderOverlay.hide();
+    if (result) {
+      showSnackbar(message: "Seller deleted successfully");
+      notifyListeners();
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
     }
   }
 }

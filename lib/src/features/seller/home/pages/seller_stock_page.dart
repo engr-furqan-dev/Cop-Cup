@@ -404,7 +404,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                             ],
                           ),
                         ),
-                        index == 1
+                        index == 9
                             ? Container(
                                 color: colorScheme(context)
                                     .surface

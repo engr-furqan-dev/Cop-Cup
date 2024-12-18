@@ -23,15 +23,15 @@ class _TrackOrderState extends State<TrackOrder> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
-      if (provider.allOrders.isEmpty) {
-        provider.getAllOrders(context: context);
+      if (provider.allUserOrders.isEmpty) {
+        provider.getUserAllOrders(context: context);
       }
     });
   }
 
-  Future<void> getAllOrders() async {
+  Future<void> getUserOrder() async {
     final provider = Provider.of<SellerOrderProvider>(context, listen: false);
-    await provider.getAllOrders(context: context);
+    await provider.getUserAllOrders(context: context);
   }
 
   @override
@@ -48,7 +48,7 @@ class _TrackOrderState extends State<TrackOrder> {
         padding: const EdgeInsets.all(16.0),
         child:
             Consumer<SellerOrderProvider>(builder: (context, provider, child) {
-          if (provider.isAllOrdersLoading) {
+          if (provider.isAllUserOrdersLoading) {
             return Center(
               child: CircularProgressIndicator(),
             );
@@ -169,8 +169,8 @@ class _TrackOrderState extends State<TrackOrder> {
                                         ),
                                         SvgPicture.network(
                                           Uri.parse(ApiEndpoints.baseImageUrl)
-                                              .resolve(provider
-                                                  .allOrders.first.qrCodePath)
+                                              .resolve(provider.allUserOrders
+                                                  .first.qrCodePath)
                                               .toString(),
                                           height: 190,
                                           width: 190,
@@ -190,7 +190,7 @@ class _TrackOrderState extends State<TrackOrder> {
                                         ),
                                         Center(
                                           child: Text(
-                                              provider.allOrders.first
+                                              provider.allUserOrders.first
                                                   .confirmationToken,
                                               style: textTheme(context)
                                                   .titleSmall

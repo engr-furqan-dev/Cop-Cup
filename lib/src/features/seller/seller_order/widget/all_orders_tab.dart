@@ -5,7 +5,6 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_order_dialog.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
@@ -32,7 +31,10 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
-      if (provider.allOrders.isEmpty) {
+      if (provider.allUserOrders.isEmpty && widget.isUser) {
+        provider.getUserAllOrders(context: context);
+      }
+      if (provider.allOrders.isEmpty && !widget.isUser) {
         provider.getAllOrders(context: context);
       }
     });
@@ -43,20 +45,28 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
     await provider.getAllOrders(context: context);
   }
 
+  Future<void> getUserAllOrders() async {
+    final provider = Provider.of<SellerOrderProvider>(context, listen: false);
+    await provider.getUserAllOrders(context: context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () {
-        return getAllOrders();
+        return widget.isUser ? getUserAllOrders() : getAllOrders();
       },
       child: Consumer<SellerOrderProvider>(
         builder: (context, provider, child) {
-          if (provider.isAllOrdersLoading) {
+          if (widget.isUser
+              ? provider.isAllUserOrdersLoading
+              : provider.isAllOrdersLoading) {
             return Center(
               child: CircularProgressIndicator(),
             );
           }
-          final data = provider.allOrders;
+          final data =
+              widget.isUser ? provider.allUserOrders : provider.allOrders;
 
           if (data.isEmpty) {
             Center(
@@ -106,9 +116,13 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
           }
 
           return ListView.builder(
-              itemCount: provider.allOrders.length,
+              itemCount: widget.isUser
+                  ? provider.allUserOrders.length
+                  : provider.allOrders.length,
               itemBuilder: (context, index) {
-                final order = provider.allOrders[index];
+                final order = widget.isUser
+                    ? provider.allUserOrders[index]
+                    : provider.allOrders[index];
                 return InkWell(
                   onTap: widget.isUser
                       ? null
