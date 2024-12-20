@@ -8,7 +8,8 @@ import 'package:otp_text_field/otp_text_field.dart';
 
 // ignore: must_be_immutable
 class AdminOtpVerifiedPage extends StatelessWidget {
-  AdminOtpVerifiedPage({super.key});
+  final String email;
+  AdminOtpVerifiedPage({super.key, required this.email});
 
   TextEditingController emailCtrl = TextEditingController();
   TextEditingController passwordCtrl = TextEditingController();
@@ -20,8 +21,14 @@ class AdminOtpVerifiedPage extends StatelessWidget {
     var m = MediaQuery.of(context).size;
 
     return ResponsiveLayout(
-        mobileLayout: OtpMobileLayoutPage(),
-        tabletLayout: OtpTabletLayoutPage(),
-        desktopLayout: OtpDesktopLayoutPage());
+        mobileLayout: OtpMobileLayoutPage(
+          email: email,
+        ),
+        tabletLayout: OtpTabletLayoutPage(
+          email: email,
+        ),
+        desktopLayout: OtpDesktopLayoutPage(
+          email: email,
+        ));
   }
 }

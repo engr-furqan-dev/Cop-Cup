@@ -57,6 +57,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
             final user = provider.user;
             log(user.toString());
+
             log(user?.image.toString() ?? '');
             if (user == null) {
               return Center(child: CircularProgressIndicator());

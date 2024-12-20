@@ -1,24 +1,26 @@
+// ignore_for_file: must_be_immutable
+
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'dart:ui';
 
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/layout/login_layout/desktop_login_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/admin_auth_controller/admin_Auth_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 
 class OtpMobileLayoutPage extends StatelessWidget {
-  OtpMobileLayoutPage({super.key});
+  final String email;
+  OtpMobileLayoutPage({super.key, required this.email});
 
   TextEditingController emailCtrl = TextEditingController();
   TextEditingController passwordCtrl = TextEditingController();
   OtpFieldController otpFieldController = OtpFieldController();
-
+  final AdminAuthControllers adminAuthController = AdminAuthControllers();
   final _formKey = GlobalKey<FormState>();
   String pinCode = "";
   @override
@@ -83,7 +85,7 @@ class OtpMobileLayoutPage extends StatelessWidget {
                               OTPTextField(
                                 obscureText: true,
                                 controller: otpFieldController,
-                                length: 4,
+                                length: 6,
                                 width: MediaQuery.of(context).size.width,
                                 fieldWidth: m.width * .1,
                                 isDense: false,
@@ -123,15 +125,39 @@ class OtpMobileLayoutPage extends StatelessWidget {
                               ),
                               CustomContainer(
                                 borderRadius: 100,
-                                onTap: () {
-                                  if (pinCode.length == 4) {
-                                    log('Validation complete');
-                                    context.pushNamed(AppRoute.adminDashboard);
-                                  } else {
-                                    showSnackbar(
-                                        message:
-                                            "Please enter a valid 4-digit OTP.",
-                                        isError: true);
+                                onTap: () async {
+                                  if (pinCode.length == 6) {
+                                    await adminAuthController.verifyAdminOtp(
+                                      email: email,
+                                      otpCode: pinCode,
+                                      context: context,
+                                      onError: (error) {
+                                        log("OTP Verification Failed: $error");
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                                "Invalid OTP: Please try again."),
+                                            backgroundColor:
+                                                colorScheme(context).error,
+                                          ),
+                                        );
+                                      },
+                                      onSuccess: (message) {
+                                        log("OTP Verification Success: $message");
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(message),
+                                            backgroundColor:
+                                                colorScheme(context).primary,
+                                          ),
+                                        );
+                                        context.pushNamed(
+                                          AppRoute.adminDashboard,
+                                        );
+                                      },
+                                    );
                                   }
                                 },
                                 width: m.width * 0.25,

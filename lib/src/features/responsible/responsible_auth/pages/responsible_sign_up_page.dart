@@ -115,6 +115,11 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 contentPadding:
                     const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                 isDense: true,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(12),
+                ],
               ),
               SizedBox(
                 height: 20,

@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/controller/delivery_charges_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -44,12 +45,12 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
         padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
         child: Form(
           key: _formKey,
-          child:
-              Consumer<UserDataProvider>(builder: (context, provider, child) {
-            log(provider.user.toString());
+          child: Consumer<SellerAuthController>(
+              builder: (context, provider, child) {
+            log(provider.seller.toString());
             log('${StaticData.userId}');
 
-            final user = provider.user;
+            final user = provider.seller;
             log(user.toString());
             log(user?.image.toString() ?? '');
             if (user == null) {

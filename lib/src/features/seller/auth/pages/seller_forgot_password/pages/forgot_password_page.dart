@@ -91,7 +91,7 @@ class SellerForgotPasswordPage extends StatelessWidget {
                       );
 
                       context.pushNamed(
-                        AppRoute.responsibleotpVerificationEmailPage,
+                        AppRoute.sellerSendOtpWithEmail,
                         extra: {
                           'email': provider.emailController.text,
                           'role': role,

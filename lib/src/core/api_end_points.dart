@@ -53,8 +53,10 @@ class ApiEndpoints {
   static const String favourite = 'favorites';
   static const String setUserLocation = '$baseUrl/setLocation';
   static const String nearbyEvents = 'nearby';
+  static const String getUserAllOrders = '$baseUrl/user_all_Orders';
 
   static const String user = '$baseUrl/user/';
+  static const String deleteUser = '$baseUrl/deleteUser';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';
@@ -100,6 +102,7 @@ class ApiEndpoints {
   static const String orderLimit = '$baseUrl/order/setOrderLimit';
   static const String targetOrder = '$baseUrl/order';
   static const String cancelOrder = '$baseUrl/order';
+  static const String verifyQrCode = '$baseUrl/order/verify-qr-code';
 
   /// ############################# [Coupons] #############################
   static const String generateCoupon = '$baseUrl/coupons/generate';
@@ -119,4 +122,19 @@ class ApiEndpoints {
   static const String listMessages = '$baseUrl/listMessages';
   static const String deleteMessage = '$baseUrl/deleteMessage';
   static const String markAsRead = '$baseUrl/markAsRead';
+
+  /// ############################# [ Admin Auth] #############################
+  static const String adminLogin = '$baseUrl/adminLogin';
+  static const String verifyAdminOtp = '$baseUrl/verify-admin-otp';
+
+  /// ############################# [User Management] #############################
+  static const String getAllUsers = '$baseUrl/allUsers';
+  static const String incomingRequestProfessional = '$baseUrl/IncomingRequest';
+  static const String approveRequestProfessional =
+      '$baseUrl/approveProfessionalRequest';
+  static const String rejectRequestProfessional =
+      '$baseUrl/rejectProfessionalRequest';
+  static const String createUser = '$baseUrl/createUser';
+  static const String updateUser = '$baseUrl/updateProfile';
+  static const String deleteUsers = '$baseUrl/deleteUser';
 }

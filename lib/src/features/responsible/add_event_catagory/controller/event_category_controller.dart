@@ -52,6 +52,7 @@ class EventCategoryController with ChangeNotifier {
       context.loaderOverlay.hide();
       showSnackbar(message: "category added successfully");
       notifyListeners();
+      context.pop(true);
       getCategoryList();
     } else {
       context.loaderOverlay.hide();

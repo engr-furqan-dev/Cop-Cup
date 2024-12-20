@@ -41,6 +41,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
+      // Provider.of<LocationController>(context, listen: false)
+      //     .getCurrentLocation();
       print(categories.length);
       eventname.text = widget.event.eventName;
       eventDescription.text = widget.event.description.toString();

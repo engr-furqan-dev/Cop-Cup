@@ -29,4 +29,18 @@ class ContactUsController extends ChangeNotifier {
       onError('An unexpected error occurred: $e');
     }
   }
+
+  Future<String> verifyQrCode(String qrCode) async {
+    try {
+      final isVerified = await _repository.verifyQrCode(qrCode);
+
+      if (isVerified) {
+        return 'Order successfully verified!';
+      } else {
+        return 'Invalid QR code. Order verification failed.';
+      }
+    } catch (e) {
+      return 'Error occurred: $e';
+    }
+  }
 }

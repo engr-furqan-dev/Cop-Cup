@@ -310,8 +310,14 @@ class _SignInPageState extends State<SignInPage> {
                 svgIconPath: AppIcons.googleIcon,
                 text: 'Continue with Google',
                 onPressed: () async {
-                  authcontroller.signInWithGoogle(context, 'user');
-                  // context.pushReplacementNamed(AppRoute.userBottomNavBar);
+                  bool isSuccess =
+                      await authcontroller.signInWithGoogle(context, 'user');
+
+                  if (isSuccess) {
+                    context.pushNamed(AppRoute.userBottomNavBar);
+                  } else {
+                    print("not logged in");
+                  }
                 },
               ),
               const SizedBox(

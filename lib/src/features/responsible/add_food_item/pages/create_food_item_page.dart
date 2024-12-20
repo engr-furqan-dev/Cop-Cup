@@ -69,10 +69,12 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
   getEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
     await provider.getEventList();
-    setState(() {
-      events = provider.eventList;
-      print(provider.eventList);
-    });
+    if (mounted) {
+      setState(() {
+        events = provider.eventList;
+        print(provider.eventList);
+      });
+    }
   }
 
   Future<void> _showImagePickerDialog() async {
