@@ -3,24 +3,33 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/admin_auth_controller/admin_Auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/widget/auth_widget.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/html_helper/local_storage_helper.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 
-class DesktopLoginLayoutPage extends StatelessWidget {
-  DesktopLoginLayoutPage({super.key});
+class DesktopLoginLayoutPage extends StatefulWidget {
+  const DesktopLoginLayoutPage({super.key});
 
+  @override
+  State<DesktopLoginLayoutPage> createState() => _DesktopLoginLayoutPageState();
+}
+
+class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
   TextEditingController emailCtrl = TextEditingController();
   TextEditingController passwordCtrl = TextEditingController();
   final AdminAuthControllers adminAuthController = AdminAuthControllers();
   final _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
@@ -176,7 +185,9 @@ class DesktopLoginLayoutPage extends StatelessWidget {
                             height: 5,
                           ),
                           CustomTextFormField(
-                            validationType: ValidationType.password,
+                            validator: (value) => Validation.fieldValidation(
+                                value, 'Please Enter Password'),
+                            // validationType: ValidationType.password,
                             autoValidateMode:
                                 AutovalidateMode.onUserInteraction,
                             contentPadding: EdgeInsets.symmetric(
@@ -282,7 +293,8 @@ class DesktopLoginLayoutPage extends StatelessWidget {
                                     showSnackbar(message: 'Sucess$message');
 
                                     context.pushNamed(
-                                        AppRoute.adminOtpVerifiedPage);
+                                        AppRoute.adminOtpVerifiedPage,
+                                        extra: {'email': emailCtrl.text});
                                   },
                                   onError: (error) {
                                     showSnackbar(message: error, isError: true);

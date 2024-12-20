@@ -1,5 +1,5 @@
+import 'dart:convert';
 import 'dart:developer';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:http/http.dart' as http;
@@ -43,10 +43,6 @@ class AdminAuthRepository {
     required String email,
     required String password,
   }) async {
-    final token = StaticData.accessToken;
-    if (token == null || token.isEmpty) {
-      throw Exception('Authorization token is missing or expired');
-    }
     try {
       final data = {
         'email': email,
@@ -56,13 +52,12 @@ class AdminAuthRepository {
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.adminLogin,
         data: data,
-        authToken: token,
       );
       log('Response Status Code: ${response.statusCode}');
       log('Response Body: ${response.body}');
 
       if (response.statusCode == 200) {
-        log('Login successful for $email');
+        final responseBody = jsonDecode(response.body);
 
         return true;
       } else {

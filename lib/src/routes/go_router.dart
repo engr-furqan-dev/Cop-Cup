@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_login_page.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_otp_verified.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/dashboard/page/admin_dashboard.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/mobile_layout/mobile_support/chat_screen.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/layouts/mobile_layout/mobile_support/user_info_page.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/drawer/layouts/admin_dashboard.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/chat_screen.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/user_info_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/all_events_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/update_category_page.dart';
@@ -14,7 +14,6 @@ import 'package:flutter_application_copcup/src/features/responsible/seller_bank_
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/otp_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/reset_password_page.dart';
-
 import 'package:flutter_application_copcup/src/features/seller/coupons/pages/seller_coupan_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/coupons/pages/seller_create_coupan_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/delivery_charges/pages/all_delivery_charges_page.dart';
@@ -119,7 +118,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.adminLoginPage}',
+    initialLocation: '/${AppRoute.adminDashboard}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -984,11 +983,13 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.adminOtpVerifiedPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: AdminOtpVerifiedPage(),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return AdminOtpVerifiedPage(
+            email: data['email'] as String,
+          );
+        },
         path: '/${AppRoute.adminOtpVerifiedPage}',
       ),
       GoRoute(

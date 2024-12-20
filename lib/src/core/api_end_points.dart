@@ -126,4 +126,15 @@ class ApiEndpoints {
   /// ############################# [ Admin Auth] #############################
   static const String adminLogin = '$baseUrl/adminLogin';
   static const String verifyAdminOtp = '$baseUrl/verify-admin-otp';
+
+  /// ############################# [User Management] #############################
+  static const String getAllUsers = '$baseUrl/allUsers';
+  static const String incomingRequestProfessional = '$baseUrl/IncomingRequest';
+  static const String approveRequestProfessional =
+      '$baseUrl/approveProfessionalRequest';
+  static const String rejectRequestProfessional =
+      '$baseUrl/rejectProfessionalRequest';
+  static const String createUser = '$baseUrl/createUser';
+  static const String updateUser = '$baseUrl/updateProfile';
+  static const String deleteUsers = '$baseUrl/deleteUser';
 }
