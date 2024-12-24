@@ -50,40 +50,6 @@ class MobileLayout extends StatelessWidget {
             ],
           ),
         ),
-        //  Drawer(
-        //   backgroundColor: Colors.amber,
-        //   child: CustomContainer(
-        //     borderRadius: 8,
-        //     width: m.width * 0.23,
-        //     color: colorScheme(context).secondary,
-        //     padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-        //     child: Column(
-        //       children: [
-        //         SizedBox(
-        //           height: m.height * 0.02,
-        //         ),
-        //         _builddashBoarddrawer(context, 0),
-        //         SizedBox(
-        //           height: m.height * 0.02,
-        //         ),
-        //         _builddashBoarddrawer(context, 1),
-        //         SizedBox(
-        //           height: m.height * 0.02,
-        //         ),
-        //         _builddashBoarddrawer(context, 2),
-        //         SizedBox(
-        //           height: m.height * 0.02,
-        //         ),
-        //         _builddashBoarddrawer(context, 3),
-        //         SizedBox(
-        //           height: m.height * 0.3,
-        //         ),
-        //         _builddashBoarddrawer(context, 5),
-        //       ],
-        //     ),
-        //   ),
-        // ),
-
         body: navigationProvider.currentIndex == 0
             ? MobileSettingLayout()
             : ManageUserMobileLayout());

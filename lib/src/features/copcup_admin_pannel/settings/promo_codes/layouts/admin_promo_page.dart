@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/model/setting_model.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/controller/promo_code_controller.dart';
+import 'package:provider/provider.dart';
 
 class AdminPromoPage extends StatefulWidget {
   AdminPromoPage({super.key});
@@ -16,6 +15,21 @@ class AdminPromoPage extends StatefulWidget {
 }
 
 class _AdminPromoPageState extends State<AdminPromoPage> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getpromoCodes();
+    });
+
+    super.initState();
+  }
+
+  getpromoCodes() async {
+    final provider = Provider.of<PromoCodeController>(context, listen: false);
+    await provider.getpromoCodes();
+    print(provider.promoCodeList);
+  }
+
   TextEditingController promoCodeCtrl = TextEditingController();
 
   TextEditingController maximunUsageCtrl = TextEditingController();
@@ -23,7 +37,7 @@ class _AdminPromoPageState extends State<AdminPromoPage> {
   TextEditingController selectCategoryCtrl = TextEditingController();
 
   TextEditingController expireDateCtrl = TextEditingController();
-
+  final PromoCodeController promoCodeController = PromoCodeController();
   final _formkey = GlobalKey<FormState>();
 
   Widget build(BuildContext context) {
@@ -259,28 +273,40 @@ class _AdminPromoPageState extends State<AdminPromoPage> {
                                               SizedBox(height: 30),
                                               Center(
                                                 child: CustomContainer(
-                                                  onTap: () {
+                                                  onTap: () async {
                                                     if (_formkey.currentState!
                                                         .validate()) {
-                                                      setState(() {
-                                                        adminCouponList.add(
-                                                          AdimPromoCodeModel(
-                                                            image: AppImages
-                                                                .adminStarIcon,
-                                                            couponNumber:
-                                                                promoCodeCtrl
-                                                                    .text,
-                                                            endTime:
-                                                                expireDateCtrl
-                                                                    .text,
-                                                            usageCount:
-                                                                maximunUsageCtrl
-                                                                    .text,
-                                                          ),
+                                                      bool success = await promoCodeController
+                                                          .createPromoCodes(
+                                                              code_name:
+                                                                  promoCodeCtrl
+                                                                      .text,
+                                                              expiry:
+                                                                  expireDateCtrl
+                                                                      .text,
+                                                              max_limit:
+                                                                  maximunUsageCtrl
+                                                                      .text,
+                                                              category:
+                                                                  selectCategoryCtrl
+                                                                      .text);
+                                                      if (success) {
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                              content: Text(
+                                                                  "Promo Code created Succesfully")),
                                                         );
-                                                      });
-
-                                                      Navigator.pop(context);
+                                                      } else {
+                                                        ScaffoldMessenger.of(
+                                                                context)
+                                                            .showSnackBar(
+                                                          SnackBar(
+                                                              content: Text(
+                                                                  "Failed to create Promo code")),
+                                                        );
+                                                      }
                                                     }
                                                   },
                                                   borderRadius: 100,
@@ -337,69 +363,76 @@ class _AdminPromoPageState extends State<AdminPromoPage> {
             SizedBox(
               height: 10,
             ),
-            Expanded(
-                child: ListView.builder(
-              itemCount: adminCouponList.length,
-              itemBuilder: (context, index) => Column(
-                children: [
-                  Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 18,
-                        backgroundColor:
-                            colorScheme(context).onSurface.withOpacity(.05),
-                        child: Center(
-                          child: Image.asset(
-                            adminCouponList[index].image,
-                            height: 18,
+            Expanded(child: Consumer<PromoCodeController>(
+                builder: (context, provider, child) {
+              if (provider.isPromoCodesLoading) {
+                return Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              return ListView.builder(
+                itemCount: provider.promoCodeList.length,
+                itemBuilder: (context, index) => Column(
+                  children: [
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 18,
+                          backgroundColor:
+                              colorScheme(context).onSurface.withOpacity(.05),
+                          child: Center(
+                            child: Image.asset(
+                              AppImages.adminGiftIcon,
+                              height: 18,
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(
-                        width: 10,
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            adminCouponList[index].couponNumber,
-                            style: textTheme(context).bodySmall?.copyWith(
-                                color: colorScheme(context).onSurface,
-                                fontWeight: FontWeight.w600,
-                                fontSize: 17),
-                          ),
-                          Text(
-                            adminCouponList[index].endTime,
-                            style: textTheme(context).bodySmall?.copyWith(
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(.5),
-                                fontSize: 12),
-                          )
-                        ],
-                      ),
-                      Spacer(),
-                      Text(
-                        'Usage Count: ${adminCouponList[index].usageCount}',
-                        style: textTheme(context).bodyMedium?.copyWith(
-                            color: colorScheme(context).onSurface,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 17),
-                      ),
-                      SizedBox(
-                        width: 10,
-                      ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: 5,
-                  ),
-                  Divider(
-                    color: AppColor.adminSettingColor.withOpacity(.1),
-                  )
-                ],
-              ),
-            ))
+                        SizedBox(
+                          width: 10,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              provider.promoCodeList.first.codeName!,
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).onSurface,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 17),
+                            ),
+                            Text(
+                              'Valid until :${provider.promoCodeList.first.expiry!}',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(.5),
+                                  fontSize: 12),
+                            )
+                          ],
+                        ),
+                        Spacer(),
+                        Text(
+                          'Usage Count :${provider.promoCodeList.first.maxLimit.toString()}',
+                          style: textTheme(context).bodyMedium?.copyWith(
+                              color: colorScheme(context).onSurface,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 17),
+                        ),
+                        SizedBox(
+                          width: 10,
+                        ),
+                      ],
+                    ),
+                    SizedBox(
+                      height: 5,
+                    ),
+                    Divider(
+                      color: AppColor.adminSettingColor.withOpacity(.1),
+                    )
+                  ],
+                ),
+              );
+            })),
           ],
         ),
       ),

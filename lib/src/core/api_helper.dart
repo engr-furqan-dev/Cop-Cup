@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:http/http.dart';
 
@@ -39,6 +40,7 @@ class ApiHelper {
     required String endpoint,
     required String key,
     File? file,
+    Uint8List? imagepath,
     List<File>? files,
     Map<String, String>? data,
     required String authToken,
@@ -57,6 +59,13 @@ class ApiHelper {
         request.fields.addEntries(data.entries);
       }
       log('Request Fields: ${request.fields}');
+
+      if (imagepath != null) {
+        final multipartFile =
+            MultipartFile.fromBytes(key, imagepath, filename: 'image.jpg');
+        request.files.add(multipartFile);
+        log('Added single file with filename: image.jpg, size: ${imagepath.lengthInBytes}');
+      }
 
       if (file != null) {
         request.files.add(await MultipartFile.fromPath(key, file.path));

@@ -137,4 +137,11 @@ class ApiEndpoints {
   static const String createUser = '$baseUrl/createUser';
   static const String updateUser = '$baseUrl/updateProfile';
   static const String deleteUsers = '$baseUrl/deleteUser';
+
+  /// ############################# [Promo Codes] #############################
+  static const String createPromoCodes = '$baseUrl/promocodes/create';
+  static const String allPromoCodes = '$baseUrl/promocodes';
+
+  static const String logoutAdmin = '$baseUrl/logout';
+  static const String changePassword = '$baseUrl/change-password';
 }

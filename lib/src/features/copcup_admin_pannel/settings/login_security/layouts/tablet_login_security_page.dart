@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:provider/provider.dart';
 
 class TabletLoginSecurityPage extends StatelessWidget {
@@ -18,7 +19,7 @@ class TabletLoginSecurityPage extends StatelessWidget {
   TextEditingController newPasswrdCtrl = TextEditingController();
 
   TextEditingController confirmPasswrdCtrl = TextEditingController();
-
+  final UserManageController userManageController = UserManageController();
   final _formkey = GlobalKey<FormState>();
 
   Widget build(BuildContext context) {
@@ -150,9 +151,29 @@ class TabletLoginSecurityPage extends StatelessWidget {
               Row(
                 children: [
                   CustomContainer(
-                    onTap: () {
+                    onTap: () async {
                       if (_formkey.currentState!.validate()) {
-                        log('Valdation complete ');
+                        // Call the change password method
+                        bool success =
+                            await userManageController.changePassword(
+                          current_password: oldPasswrdCtrl.text,
+                          newPassword: newPasswrdCtrl.text,
+                          new_password_confirmation: confirmPasswrdCtrl.text,
+                        );
+
+                        if (success) {
+                          // Handle success, e.g., show a success message
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text('Password updated successfully')),
+                          );
+                        } else {
+                          // Handle failure, e.g., show an error message
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content: Text('Failed to update password')),
+                          );
+                        }
                       }
                     },
                     color: colorScheme(context).secondary,

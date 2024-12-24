@@ -7,14 +7,13 @@ import 'dart:ui';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
-import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
-import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/admin_auth_controller/admin_auth_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
+import 'dart:html' as html;
 
 class OtpDesktopLayoutPage extends StatelessWidget {
   final String email;
@@ -150,8 +149,20 @@ class OtpDesktopLayoutPage extends StatelessWidget {
                                             ),
                                           );
                                         },
-                                        onSuccess: (message) {
+                                        onSuccess: (message) async {
                                           log("OTP Verification Success: $message");
+                                          String accesstoken =
+                                              StaticData.accessToken;
+
+                                          html.window
+                                                  .localStorage['accessToken'] =
+                                              accesstoken;
+                                          html.window.localStorage['userId'] =
+                                              StaticData.userId.toString();
+                                          StaticData.saveLoginStatus(true);
+                                          context.pushNamed(
+                                            AppRoute.adminDashboard,
+                                          );
                                           ScaffoldMessenger.of(context)
                                               .showSnackBar(
                                             SnackBar(
@@ -159,13 +170,6 @@ class OtpDesktopLayoutPage extends StatelessWidget {
                                               backgroundColor:
                                                   colorScheme(context).primary,
                                             ),
-                                          );
-                                          String accesstoken =
-                                              StaticData.accessToken;
-                                          SharedPrefHelper.saveAccessToken(
-                                              accesstoken);
-                                          context.pushNamed(
-                                            AppRoute.adminDashboard,
                                           );
                                         },
                                       );

@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/dashboard_tablet_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_tablet_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/tablet_setting.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/layouts/tablet_support_page.dart';
@@ -104,9 +105,12 @@ class TabletLayouts extends StatelessWidget {
 
     return GestureDetector(
       onTap: () {
-        bool isActive = navigationProvider.currentIndex == index;
-
-        navigationProvider.setCurrentIndex(index);
+        if (index == 5) {
+          _handleLogout(context);
+        } else {
+          navigationProvider.setCurrentIndex(index);
+          bool isActive = navigationProvider.currentIndex == index;
+        }
       },
       child: Row(
         children: [
@@ -134,6 +138,33 @@ class TabletLayouts extends StatelessWidget {
           ),
           SizedBox(
             width: 10,
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _handleLogout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Logout'),
+        content: Text('Are you sure you want to logout?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+            },
+            child: Text('Cancel'),
+          ),
+          Consumer<UserManageController>(
+            builder: (context, provider, child) => TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                provider.logout(context);
+              },
+              child: Text('Logout'),
+            ),
           ),
         ],
       ),
