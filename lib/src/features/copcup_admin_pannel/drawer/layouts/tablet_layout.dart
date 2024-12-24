@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/dashboard_tablet_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/contact_us_support/pages/contact_us_tablet.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_tablet_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/tablet_setting.dart';
@@ -87,7 +88,7 @@ class TabletLayouts extends StatelessWidget {
                 : navigationProvider.currentIndex == 1
                     ? ManageUserTabletLayout()
                     : navigationProvider.currentIndex == 2
-                        ? TabletSupportPage()
+                        ? ContactUsTabletLayoutPage()
                         : navigationProvider.currentIndex == 3
                             ? Expanded(child: TabletSettingLayout())
                             : SizedBox()

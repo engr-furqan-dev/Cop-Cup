@@ -9,6 +9,8 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/model/incoming_request_model.dart';
 import 'dart:html' as html;
 
+import 'package:flutter_application_copcup/src/models/support_message_model.dart';
+
 class UserManageRepository {
   final ApiHelper _apiHelper = ApiHelper();
 
@@ -273,6 +275,27 @@ class UserManageRepository {
     } catch (e) {
       print('Error during logout: $e');
       return false;
+    }
+  }
+
+  Future<List<SupportMessage>> getAllUserMessages() async {
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.getAllUserMessages,
+        authToken: StaticData.accessToken,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['messages'];
+
+        return data.map((e) => SupportMessage.fromJson(e)).toList();
+      } else {
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching messages: $e');
+      return [];
     }
   }
 }

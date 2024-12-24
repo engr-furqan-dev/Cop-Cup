@@ -62,6 +62,7 @@ class ApiEndpoints {
   static const String contactUs = '$baseUrl/contactUs';
   static const String sellerCreateBankAccount =
       '$baseUrl/Accounts/storeAccount';
+  static const String getAllUserMessages = '$baseUrl/getAllUserMessages';
 
   /// ############################# [ Responsible Auth] #############################
 

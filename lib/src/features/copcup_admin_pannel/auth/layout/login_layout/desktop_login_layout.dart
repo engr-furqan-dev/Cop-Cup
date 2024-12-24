@@ -3,7 +3,6 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
@@ -29,23 +28,23 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
   TextEditingController passwordCtrl = TextEditingController();
   final AdminAuthControllers adminAuthController = AdminAuthControllers();
   final _formKey = GlobalKey<FormState>();
-  void _checkUserStatus() async {
-    await Future.delayed(const Duration(seconds: 2));
+  // void _checkUserStatus() async {
+  //   await Future.delayed(const Duration(seconds: 2));
 
-    bool isLoggedIn = StaticData.getLoginStatus();
+  //   bool isLoggedIn = StaticData.getLoginStatus();
 
-    if (isLoggedIn) {
-      context.pushNamed(AppRoute.adminDashboard);
-    } else {
-      context.pushNamed(AppRoute.adminLoginPage);
-    }
-  }
+  //   if (isLoggedIn) {
+  //     context.pushNamed(AppRoute.adminDashboard);
+  //   } else {
+  //     context.pushNamed(AppRoute.adminLoginPage);
+  //   }
+  // }
 
   @override
   void initState() {
     emailCtrl.text = 'zk550955@gmail.com';
     passwordCtrl.text = 'Zaree@123';
-    _checkUserStatus();
+    // _checkUserStatus();
     super.initState();
   }
 

@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/model/all_users_model.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/model/incoming_request_model.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/repository/user_manage_repository.dart';
+import 'package:flutter_application_copcup/src/models/support_message_model.dart';
 import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
@@ -226,5 +227,20 @@ class UserManageController extends ChangeNotifier {
         SnackBar(content: Text('Logout failed. Please try again.')),
       );
     }
+  }
+
+  bool _isSupportMessageLoading = false;
+  bool get isSupportMessageLoading => _isSupportMessageLoading;
+
+  List<SupportMessage> _supportMessage = [];
+  List<SupportMessage> get supportMessage => _supportMessage;
+
+  Future<void> getSupportMessages() async {
+    _isSupportMessageLoading = true;
+    notifyListeners();
+    _supportMessage = await userManageRepository.getAllUserMessages();
+    _isSupportMessageLoading = false;
+    notifyListeners();
+    print(_supportMessage);
   }
 }
