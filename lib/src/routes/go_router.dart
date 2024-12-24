@@ -118,7 +118,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.adminDashboard}',
+    initialLocation: '/${AppRoute.adminLoginPage}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,

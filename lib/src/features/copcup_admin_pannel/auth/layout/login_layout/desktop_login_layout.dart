@@ -11,11 +11,11 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/admin_auth_controller/admin_Auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/widget/auth_widget.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/html_helper/local_storage_helper.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'dart:html' as html;
 
 class DesktopLoginLayoutPage extends StatefulWidget {
   const DesktopLoginLayoutPage({super.key});
@@ -29,6 +29,25 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
   TextEditingController passwordCtrl = TextEditingController();
   final AdminAuthControllers adminAuthController = AdminAuthControllers();
   final _formKey = GlobalKey<FormState>();
+  void _checkUserStatus() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    bool isLoggedIn = StaticData.getLoginStatus();
+
+    if (isLoggedIn) {
+      context.pushNamed(AppRoute.adminDashboard);
+    } else {
+      context.pushNamed(AppRoute.adminLoginPage);
+    }
+  }
+
+  @override
+  void initState() {
+    emailCtrl.text = 'zk550955@gmail.com';
+    passwordCtrl.text = 'Zaree@123';
+    _checkUserStatus();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {

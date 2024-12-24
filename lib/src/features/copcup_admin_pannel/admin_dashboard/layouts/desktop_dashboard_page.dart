@@ -1,14 +1,48 @@
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/card_widget.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/circular_chart_widget.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/graph_.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/linear_graph.dart';
+import 'dart:html' as html;
 
-class DesktopDashboardPage extends StatelessWidget {
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
+
+class DesktopDashboardPage extends StatefulWidget {
   const DesktopDashboardPage({super.key});
+
+  @override
+  State<DesktopDashboardPage> createState() => _DesktopDashboardPageState();
+}
+
+class _DesktopDashboardPageState extends State<DesktopDashboardPage> {
+  // Future<void> checkLoginStatus() async {
+  //   // Check in localStorage for the saved access token and user ID (web-specific)
+  //   String? accessToken = html.window.localStorage['accessToken'];
+  //   String? userId = html.window.localStorage['userId'];
+
+  //   if (accessToken != null && userId != null) {
+  //     StaticData.isLoggedIn = true;
+  //     StaticData.accessToken = accessToken;
+  //     StaticData.userId = int.parse(userId);
+
+  //     // Navigate to the dashboard or main page if already logged in
+  //     context.pushNamed(AppRoute.adminDashboard);
+  //   } else {
+  //     // If not logged in, stay on the OTP or login page
+  //     StaticData.isLoggedIn = false;
+  //   }
+  // }
+
+  // @override
+  // void initState() {
+  //   // TODO: implement initState
+  //   super.initState();
+  // }
 
   @override
   Widget build(BuildContext context) {

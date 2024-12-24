@@ -1,18 +1,64 @@
 import 'dart:developer';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/model/manage_user_model.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/provider/manage_user_provider.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker_web/image_picker_web.dart';
 import 'package:provider/provider.dart';
 
-class ManageUserTabletLayout extends StatelessWidget {
+class ManageUserTabletLayout extends StatefulWidget {
   const ManageUserTabletLayout({super.key});
 
+  @override
+  State<ManageUserTabletLayout> createState() => _ManageUserTabletLayoutState();
+}
+
+class _ManageUserTabletLayoutState extends State<ManageUserTabletLayout> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getAllUsers();
+      getAllincomingRequests();
+    });
+
+    super.initState();
+  }
+
+  getAllUsers() async {
+    final provider = Provider.of<UserManageController>(context, listen: false);
+    await provider.getAllUsers();
+    print(provider.allUsersList);
+    log('Length${provider.allUsersList}');
+  }
+
+  getAllincomingRequests() async {
+    final provider = Provider.of<UserManageController>(context, listen: false);
+    await provider.getAllIncomingRequest();
+    print(provider.allIncomingRequest);
+    log('Length${provider.allIncomingRequest}');
+  }
+
+  final UserManageController userManageController = UserManageController();
+  TextEditingController passwordctrl = TextEditingController();
+
+  TextEditingController nameCtrl = TextEditingController();
+
+  TextEditingController emailCtrl = TextEditingController();
+
+  TextEditingController phoneNumberCtrl = TextEditingController();
+  bool imageAvailable = false;
+  late Uint8List imageFile;
+  final name = TextEditingController();
+  final surname = TextEditingController();
+  final contactnumber = TextEditingController();
+  final password = TextEditingController();
+  final email = TextEditingController();
+  final _formkey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
@@ -52,6 +98,369 @@ class ManageUserTabletLayout extends StatelessWidget {
                   Align(
                     alignment: Alignment.centerRight,
                     child: CustomContainer(
+                      onTap: () {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: true,
+                          builder: (context) => GestureDetector(
+                            onTap: () {
+                              // Close the dialog when tapping outside of it
+                              Navigator.of(context).pop();
+                            },
+                            child: Center(
+                              child: Dialog(
+                                backgroundColor: Colors.transparent,
+                                child: GestureDetector(
+                                  onTap: () {
+                                    // Prevent dialog close when tapping inside the dialog
+                                  },
+                                  child: SizedBox(
+                                    width: m.width * 0.8,
+                                    height: m.height * 0.8,
+                                    child: Scaffold(
+                                      backgroundColor: Colors.transparent,
+                                      body: Center(
+                                        child: CustomContainer(
+                                          width: m.width * 0.8,
+                                          height: m.height * 0.8,
+                                          color: colorScheme(context).surface,
+                                          borderRadius: 20,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 25.0, vertical: 10),
+                                            child: SingleChildScrollView(
+                                              child: Form(
+                                                key: _formkey,
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    SizedBox(height: 15),
+                                                    Center(
+                                                      child: Text(
+                                                        'Create A New User',
+                                                        style:
+                                                            textTheme(context)
+                                                                .bodyMedium
+                                                                ?.copyWith(
+                                                                  color: colorScheme(
+                                                                          context)
+                                                                      .onSurface,
+                                                                  fontSize:
+                                                                      m.width *
+                                                                          0.02,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w700,
+                                                                ),
+                                                      ),
+                                                    ),
+                                                    SizedBox(height: 20),
+                                                    Text(
+                                                      'Name',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color: AppColor
+                                                                .adminSettingColor,
+                                                            fontSize:
+                                                                m.width * 0.012,
+                                                          ),
+                                                    ),
+                                                    SizedBox(height: 10),
+                                                    CustomTextFormField(
+                                                      autoValidateMode:
+                                                          AutovalidateMode
+                                                              .onUserInteraction,
+                                                      validator: (value) {
+                                                        if (value!.isEmpty) {
+                                                          return 'Please enter your name';
+                                                        } else {
+                                                          return null;
+                                                        }
+                                                      },
+                                                      controller: name,
+                                                      borderColor:
+                                                          Colors.transparent,
+                                                      fillColor: AppColor
+                                                          .adminTextFieldColor,
+                                                      borderRadius: 4,
+                                                      hint: 'Enter your name',
+                                                      hintSize: m.width * 0.012,
+                                                      filled: true,
+                                                      textStyle:
+                                                          textTheme(context)
+                                                              .bodySmall
+                                                              ?.copyWith(
+                                                                color: colorScheme(
+                                                                        context)
+                                                                    .onSurface,
+                                                                fontSize:
+                                                                    m.width *
+                                                                        0.012,
+                                                              ),
+                                                    ),
+                                                    SizedBox(height: 20),
+                                                    Text(
+                                                      'Sur Name',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color: AppColor
+                                                                .adminSettingColor,
+                                                            fontSize:
+                                                                m.width * 0.012,
+                                                          ),
+                                                    ),
+                                                    SizedBox(height: 10),
+                                                    CustomTextFormField(
+                                                      autoValidateMode:
+                                                          AutovalidateMode
+                                                              .onUserInteraction,
+                                                      validator: (value) {
+                                                        if (value!.isEmpty) {
+                                                          return 'Please enter your surname';
+                                                        } else {
+                                                          return null;
+                                                        }
+                                                      },
+                                                      controller: surname,
+                                                      borderColor:
+                                                          Colors.transparent,
+                                                      fillColor: AppColor
+                                                          .adminTextFieldColor,
+                                                      borderRadius: 4,
+                                                      hint: 'Enter SurName',
+                                                      hintSize: m.width * 0.012,
+                                                      filled: true,
+                                                      textStyle: textTheme(
+                                                              context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                              color: colorScheme(
+                                                                      context)
+                                                                  .onSurface,
+                                                              fontSize:
+                                                                  m.width *
+                                                                      0.012),
+                                                    ),
+                                                    SizedBox(height: 20),
+                                                    Text(
+                                                      'Email',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color: AppColor
+                                                                .adminSettingColor,
+                                                            fontSize:
+                                                                m.width * 0.012,
+                                                          ),
+                                                    ),
+                                                    SizedBox(height: 10),
+                                                    CustomTextFormField(
+                                                      autoValidateMode:
+                                                          AutovalidateMode
+                                                              .onUserInteraction,
+                                                      validator: (value) {
+                                                        if (value!.isEmpty) {
+                                                          return 'Please enter your email';
+                                                        } else {
+                                                          return null;
+                                                        }
+                                                      },
+                                                      controller: email,
+                                                      borderColor:
+                                                          Colors.transparent,
+                                                      fillColor: AppColor
+                                                          .adminTextFieldColor,
+                                                      borderRadius: 4,
+                                                      hint: 'Email',
+                                                      hintSize: m.width * 0.012,
+                                                      filled: true,
+                                                      textStyle: textTheme(
+                                                              context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                              color: colorScheme(
+                                                                      context)
+                                                                  .onSurface,
+                                                              fontSize:
+                                                                  m.width *
+                                                                      0.012),
+                                                    ),
+                                                    SizedBox(height: 20),
+                                                    Text(
+                                                      'Password',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color: AppColor
+                                                                .adminSettingColor,
+                                                            fontSize:
+                                                                m.width * 0.012,
+                                                          ),
+                                                    ),
+                                                    SizedBox(height: 10),
+                                                    CustomTextFormField(
+                                                      autoValidateMode:
+                                                          AutovalidateMode
+                                                              .onUserInteraction,
+                                                      validator: (value) {
+                                                        if (value!.isEmpty) {
+                                                          return 'Please enter your Password';
+                                                        } else {
+                                                          return null;
+                                                        }
+                                                      },
+                                                      controller: password,
+                                                      borderColor:
+                                                          Colors.transparent,
+                                                      fillColor: AppColor
+                                                          .adminTextFieldColor,
+                                                      borderRadius: 4,
+                                                      hint: 'Enter Password',
+                                                      hintSize: m.width * 0.012,
+                                                      filled: true,
+                                                      textStyle: textTheme(
+                                                              context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                              color: colorScheme(
+                                                                      context)
+                                                                  .onSurface,
+                                                              fontSize:
+                                                                  m.width *
+                                                                      .012),
+                                                    ),
+                                                    SizedBox(height: 20),
+                                                    Text(
+                                                      'Password',
+                                                      style: textTheme(context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                            color: AppColor
+                                                                .adminSettingColor,
+                                                            fontSize:
+                                                                m.width * 0.012,
+                                                          ),
+                                                    ),
+                                                    SizedBox(height: 10),
+                                                    CustomTextFormField(
+                                                      autoValidateMode:
+                                                          AutovalidateMode
+                                                              .onUserInteraction,
+                                                      validator: (value) {
+                                                        if (value!.isEmpty) {
+                                                          return 'Please enter your contact number';
+                                                        } else {
+                                                          return null;
+                                                        }
+                                                      },
+                                                      controller: contactnumber,
+                                                      borderColor:
+                                                          Colors.transparent,
+                                                      fillColor: AppColor
+                                                          .adminTextFieldColor,
+                                                      borderRadius: 4,
+                                                      hint:
+                                                          'Enter Contact Number',
+                                                      hintSize: m.width * 0.012,
+                                                      filled: true,
+                                                      textStyle: textTheme(
+                                                              context)
+                                                          .bodySmall
+                                                          ?.copyWith(
+                                                              color: colorScheme(
+                                                                      context)
+                                                                  .onSurface,
+                                                              fontSize:
+                                                                  m.width *
+                                                                      .012),
+                                                    ),
+                                                    SizedBox(height: 30),
+                                                    Center(
+                                                      child: CustomContainer(
+                                                        onTap: () async {
+                                                          if (_formkey
+                                                              .currentState!
+                                                              .validate()) {
+                                                            bool success = await userManageController.createUser(
+                                                                contact_number:
+                                                                    contactnumber
+                                                                        .text,
+                                                                email:
+                                                                    email.text,
+                                                                name: name.text,
+                                                                password:
+                                                                    password
+                                                                        .text,
+                                                                surName: surname
+                                                                    .text);
+                                                            if (success) {
+                                                              ScaffoldMessenger
+                                                                      .of(context)
+                                                                  .showSnackBar(
+                                                                SnackBar(
+                                                                    content: Text(
+                                                                        "User created Succesfully")),
+                                                              );
+                                                            } else {
+                                                              ScaffoldMessenger
+                                                                      .of(context)
+                                                                  .showSnackBar(
+                                                                SnackBar(
+                                                                    content: Text(
+                                                                        "Failed to create User")),
+                                                              );
+                                                            }
+                                                          }
+                                                        },
+                                                        borderRadius: 100,
+                                                        width: m.width * 0.5,
+                                                        color:
+                                                            colorScheme(context)
+                                                                .secondary,
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                                vertical: 10),
+                                                        child: Center(
+                                                          child: Text(
+                                                            'Create User',
+                                                            style: textTheme(
+                                                                    context)
+                                                                .bodySmall
+                                                                ?.copyWith(
+                                                                  color: colorScheme(
+                                                                          context)
+                                                                      .surface,
+                                                                  fontSize:
+                                                                      m.width *
+                                                                          0.012,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                       borderRadius: 100,
                       // width: m.width * 00.08,
                       // height: 45,
@@ -111,8 +520,20 @@ class ManageUserTabletLayout extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
-                    child: Consumer<ManageUserController>(
-                      builder: (context, value, child) => DataTable(
+                    child: Consumer<UserManageController>(
+                        // Listen to controller changes
+                        builder: (context, controller, child) {
+                      if (controller.isAllUsersLoading) {
+                        // Show loading spinner if data is loading
+                        return Center(child: CircularProgressIndicator());
+                      }
+
+                      if (controller.allUsersList.isEmpty) {
+                        // Show a message if no users are available
+                        return Center(child: Text("No users found."));
+                      }
+
+                      return DataTable(
                         headingRowColor: WidgetStateProperty.all(
                           colorScheme(context).surface,
                         ),
@@ -131,22 +552,25 @@ class ManageUserTabletLayout extends StatelessWidget {
                           _buildHeaderCell(
                               'Action', width * 0.1, context, false),
                         ],
-                        rows: manageuserList.map((list) {
-                          int index = manageuserList.indexOf(list);
+                        rows: controller.allUsersList.map((user) {
                           return DataRow(
                             cells: [
                               DataCell(Row(
                                 children: [
                                   CircleAvatar(
-                                      radius: 15,
-                                      child: Image.asset(list.image)),
+                                    radius: 15,
+                                    child: user.image != null
+                                        ? Image.network(user
+                                            .image!) // Use network image if available
+                                        : Icon(Icons.person),
+                                  ),
                                   SizedBox(
                                     width: 10,
                                   ),
                                   SizedBox(
                                     width: m.width * 0.12,
                                     child: Text(
-                                      list.name,
+                                      user.name,
                                       style: textTheme(context)
                                           .labelMedium
                                           ?.copyWith(
@@ -159,7 +583,7 @@ class ManageUserTabletLayout extends StatelessWidget {
                                 ],
                               )),
                               DataCell(Text(
-                                list.level,
+                                user.roles.join(', '),
                                 style: textTheme(context).labelMedium?.copyWith(
                                     color: colorScheme(context).onSurface,
                                     fontSize: m.width * 0.012,
@@ -167,7 +591,7 @@ class ManageUserTabletLayout extends StatelessWidget {
                               )),
                               DataCell(
                                 Text(
-                                  list.accountCreated,
+                                  user.userCreatedAt ?? 'N/A',
                                   style: textTheme(context)
                                       .labelMedium
                                       ?.copyWith(
@@ -177,7 +601,9 @@ class ManageUserTabletLayout extends StatelessWidget {
                                 ),
                               ),
                               DataCell(Text(
-                                list.roleCreated,
+                                user.rolesCreated.isNotEmpty
+                                    ? user.rolesCreated.join(', ')
+                                    : 'N/A',
                                 style: textTheme(context).labelMedium?.copyWith(
                                     color: colorScheme(context).onSurface,
                                     fontSize: m.width * 0.012,
@@ -185,19 +611,422 @@ class ManageUserTabletLayout extends StatelessWidget {
                               )),
                               DataCell(Row(
                                 children: [
-                                  SvgPicture.asset(
-                                    AppIcons.adminEditIcon,
-                                    height: m.width * 0.015,
-                                    color: colorScheme(context).onSurface,
+                                  GestureDetector(
+                                    onTap: () {
+                                      showDialog(
+                                        context: context,
+                                        barrierDismissible: true,
+                                        builder: (context) => GestureDetector(
+                                          onTap: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                          child: Center(
+                                            child: Dialog(
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              child: SizedBox(
+                                                width: m.width * 0.8,
+                                                height: m.height * 0.8,
+                                                child: Scaffold(
+                                                  backgroundColor:
+                                                      Colors.transparent,
+                                                  body: Center(
+                                                    child: CustomContainer(
+                                                      width: m.width * 0.8,
+                                                      height: m.height * 0.8,
+                                                      color:
+                                                          colorScheme(context)
+                                                              .surface,
+                                                      borderRadius: 20,
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                                horizontal:
+                                                                    25.0,
+                                                                vertical: 10),
+                                                        child:
+                                                            SingleChildScrollView(
+                                                          child: Form(
+                                                            key: _formkey,
+                                                            child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .min,
+                                                                children: [
+                                                                  SizedBox(
+                                                                      height:
+                                                                          15),
+                                                                  Center(
+                                                                    child: Text(
+                                                                      'Update User',
+                                                                      style: textTheme(
+                                                                              context)
+                                                                          .bodyMedium
+                                                                          ?.copyWith(
+                                                                            color:
+                                                                                colorScheme(context).onSurface,
+                                                                            fontSize:
+                                                                                m.width * 0.02,
+                                                                            fontWeight:
+                                                                                FontWeight.w700,
+                                                                          ),
+                                                                    ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                    height: 20,
+                                                                  ),
+                                                                  Center(
+                                                                    child:
+                                                                        CustomContainer(
+                                                                      borderRadius:
+                                                                          18,
+                                                                      height:
+                                                                          m.height *
+                                                                              0.13,
+                                                                      padding: EdgeInsets.symmetric(
+                                                                          horizontal:
+                                                                              15),
+                                                                      borderColor:
+                                                                          AppColor
+                                                                              .adminSettingColor,
+                                                                      child: imageAvailable
+                                                                          ? Image.memory(
+                                                                              imageFile,
+                                                                              fit: BoxFit.cover,
+                                                                            )
+                                                                          : GestureDetector(
+                                                                              onTap: () async {
+                                                                                final image = await ImagePickerWeb.getImageAsBytes();
+                                                                                setState(() {
+                                                                                  imageFile = image!;
+                                                                                  imageAvailable = true;
+                                                                                });
+                                                                              },
+                                                                              child: Column(
+                                                                                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                                                                children: [
+                                                                                  SvgPicture.asset(
+                                                                                    AppIcons.adminGalleryIcon,
+                                                                                    height: 20,
+                                                                                  ),
+                                                                                  Text(
+                                                                                    'Upload your\nphoto',
+                                                                                    textAlign: TextAlign.center,
+                                                                                    style: textTheme(context).bodySmall?.copyWith(color: AppColor.adminSettingColor, fontSize: 10),
+                                                                                  )
+                                                                                ],
+                                                                              ),
+                                                                            ),
+                                                                    ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          20),
+                                                                  Text(
+                                                                    'Name',
+                                                                    style: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                          color:
+                                                                              AppColor.adminSettingColor,
+                                                                          fontSize:
+                                                                              m.width * 0.012,
+                                                                        ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          10),
+                                                                  CustomTextFormField(
+                                                                    autoValidateMode:
+                                                                        AutovalidateMode
+                                                                            .onUserInteraction,
+                                                                    validator:
+                                                                        (value) {
+                                                                      if (value!
+                                                                          .isEmpty) {
+                                                                        return 'Please enter your name';
+                                                                      } else {
+                                                                        return null;
+                                                                      }
+                                                                    },
+                                                                    controller:
+                                                                        nameCtrl,
+                                                                    borderColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    fillColor:
+                                                                        AppColor
+                                                                            .adminTextFieldColor,
+                                                                    borderRadius:
+                                                                        4,
+                                                                    hint:
+                                                                        'Enter your name',
+                                                                    hintSize:
+                                                                        m.width *
+                                                                            0.012,
+                                                                    filled:
+                                                                        true,
+                                                                    textStyle: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                          color:
+                                                                              colorScheme(context).onSurface,
+                                                                          fontSize:
+                                                                              m.width * 0.012,
+                                                                        ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          20),
+                                                                  Text(
+                                                                    'Email',
+                                                                    style: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                          color:
+                                                                              AppColor.adminSettingColor,
+                                                                          fontSize:
+                                                                              m.width * 0.012,
+                                                                        ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          10),
+                                                                  CustomTextFormField(
+                                                                    autoValidateMode:
+                                                                        AutovalidateMode
+                                                                            .onUserInteraction,
+                                                                    validator:
+                                                                        (value) {
+                                                                      if (value!
+                                                                          .isEmpty) {
+                                                                        return 'Please enter your email';
+                                                                      } else {
+                                                                        return null;
+                                                                      }
+                                                                    },
+                                                                    controller:
+                                                                        emailCtrl,
+                                                                    borderColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    fillColor:
+                                                                        AppColor
+                                                                            .adminTextFieldColor,
+                                                                    borderRadius:
+                                                                        4,
+                                                                    hint:
+                                                                        'Email',
+                                                                    hintSize:
+                                                                        m.width *
+                                                                            0.012,
+                                                                    filled:
+                                                                        true,
+                                                                    textStyle: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                            color:
+                                                                                colorScheme(context).onSurface,
+                                                                            fontSize: m.width * 0.012),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          20),
+                                                                  Text(
+                                                                    'Password',
+                                                                    style: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                          color:
+                                                                              AppColor.adminSettingColor,
+                                                                          fontSize:
+                                                                              m.width * 0.012,
+                                                                        ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          10),
+                                                                  CustomTextFormField(
+                                                                    autoValidateMode:
+                                                                        AutovalidateMode
+                                                                            .onUserInteraction,
+                                                                    validator:
+                                                                        (value) {
+                                                                      if (value!
+                                                                          .isEmpty) {
+                                                                        return 'Please enter your Password';
+                                                                      } else {
+                                                                        return null;
+                                                                      }
+                                                                    },
+                                                                    controller:
+                                                                        passwordctrl,
+                                                                    borderColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    fillColor:
+                                                                        AppColor
+                                                                            .adminTextFieldColor,
+                                                                    borderRadius:
+                                                                        4,
+                                                                    hint:
+                                                                        'Enter Password',
+                                                                    hintSize:
+                                                                        m.width *
+                                                                            0.012,
+                                                                    filled:
+                                                                        true,
+                                                                    textStyle: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                            color:
+                                                                                colorScheme(context).onSurface,
+                                                                            fontSize: m.width * .012),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          20),
+                                                                  Text(
+                                                                    'Contact Number',
+                                                                    style: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                          color:
+                                                                              AppColor.adminSettingColor,
+                                                                          fontSize:
+                                                                              m.width * 0.012,
+                                                                        ),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          10),
+                                                                  CustomTextFormField(
+                                                                    autoValidateMode:
+                                                                        AutovalidateMode
+                                                                            .onUserInteraction,
+                                                                    validator:
+                                                                        (value) {
+                                                                      if (value!
+                                                                          .isEmpty) {
+                                                                        return 'Please enter your contact number';
+                                                                      } else {
+                                                                        return null;
+                                                                      }
+                                                                    },
+                                                                    controller:
+                                                                        contactnumber,
+                                                                    borderColor:
+                                                                        Colors
+                                                                            .transparent,
+                                                                    fillColor:
+                                                                        AppColor
+                                                                            .adminTextFieldColor,
+                                                                    borderRadius:
+                                                                        4,
+                                                                    hint:
+                                                                        'Enter Contact Number',
+                                                                    hintSize:
+                                                                        m.width *
+                                                                            0.012,
+                                                                    filled:
+                                                                        true,
+                                                                    textStyle: textTheme(
+                                                                            context)
+                                                                        .bodySmall
+                                                                        ?.copyWith(
+                                                                            color:
+                                                                                colorScheme(context).onSurface,
+                                                                            fontSize: m.width * .012),
+                                                                  ),
+                                                                  SizedBox(
+                                                                      height:
+                                                                          30),
+                                                                  Consumer<
+                                                                          UserManageController>(
+                                                                      builder: (context,
+                                                                              userController,
+                                                                              child) =>
+                                                                          CustomContainer(
+                                                                            onTap:
+                                                                                () {
+                                                                              print("Its working");
+                                                                              if (_formkey.currentState?.validate() ?? false) {
+                                                                                print("its valid");
+
+                                                                                if (imageFile != null) {
+                                                                                  print("byteData is $imageFile");
+
+                                                                                  userManageController.updateUser(
+                                                                                    contact_number: contactnumber.text,
+                                                                                    email: emailCtrl.text,
+                                                                                    name: nameCtrl.text,
+                                                                                    password: passwordctrl.text,
+                                                                                    context: context,
+                                                                                    id: user.id,
+                                                                                    profileimage: imageFile,
+                                                                                  );
+                                                                                } else {
+                                                                                  log('image-----------{$imageFile}');
+                                                                                }
+                                                                              }
+                                                                            },
+                                                                            borderRadius:
+                                                                                100,
+                                                                            width:
+                                                                                m.width * 0.5,
+                                                                            color:
+                                                                                colorScheme(context).secondary,
+                                                                            padding:
+                                                                                EdgeInsets.symmetric(vertical: 10),
+                                                                            child:
+                                                                                Center(
+                                                                              child: Text(
+                                                                                'Update User',
+                                                                                style: textTheme(context).bodySmall?.copyWith(
+                                                                                      color: colorScheme(context).surface,
+                                                                                      fontSize: m.width * 0.012,
+                                                                                      fontWeight: FontWeight.w600,
+                                                                                    ),
+                                                                              ),
+                                                                            ),
+                                                                          )),
+                                                                ]),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: SvgPicture.asset(
+                                      AppIcons.adminEditIcon,
+                                      height: m.width * 0.015,
+                                      color: colorScheme(context).onSurface,
+                                    ),
                                   ),
                                   SizedBox(
                                     width: m.width * 0.012,
                                   ),
                                   InkWell(
                                       onTap: () {
-                                        value.removeListIndex(
-                                            manageuserList, index);
-                                        log('message');
+                                        userManageController.deleteUsers(
+                                            context: context, id: user.id);
                                       },
                                       child: SvgPicture.asset(
                                         AppIcons.adminDeleteIcon,
@@ -211,8 +1040,8 @@ class ManageUserTabletLayout extends StatelessWidget {
                             ],
                           );
                         }).toList(),
-                      ),
-                    ),
+                      );
+                    }),
                   ),
                 ),
               ),
@@ -281,113 +1110,151 @@ class ManageUserTabletLayout extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   child: SingleChildScrollView(
                     scrollDirection: Axis.vertical,
-                    child: DataTable(
-                      headingRowColor: WidgetStateProperty.all(
-                        colorScheme(context).surface,
-                      ),
-                      headingRowHeight: 40,
-                      dataRowHeight: rowHeight,
-                      columnSpacing: 0,
-                      columns: [
-                        _buildHeaderCell('Name', m.width * 0.2, context, false),
-                        _buildHeaderCell(
-                            'Establishment', width * 0.15, context, false),
-                        _buildHeaderCell('Account Created Data', width * 0.15,
-                            context, false),
-                        _buildHeaderCell('Action', width * 0.23, context, true),
-                        DataColumn(
-                            label: SizedBox(
-                          width: m.width * 0.1,
-                        ))
-                      ],
-                      rows: manageuserList.map((list) {
-                        int index = manageuserList.indexOf(list);
-                        return DataRow(
-                          cells: [
-                            DataCell(Row(
-                              children: [
-                                CircleAvatar(
-                                    radius: 15, child: Image.asset(list.image)),
-                                SizedBox(
-                                  width: 10,
-                                ),
-                                SizedBox(
-                                  width: m.width * 0.15,
-                                  child: Text(
-                                    list.name,
-                                    style: textTheme(context)
-                                        .labelMedium
-                                        ?.copyWith(
-                                            color:
-                                                colorScheme(context).onSurface,
-                                            fontSize: m.width * 0.012,
-                                            fontWeight: FontWeight.w400),
+                    child: Consumer<UserManageController>(
+                        // Listen to controller changes
+                        builder: (context, controller, child) {
+                      if (controller.isAllIncomingRequestLoading) {
+                        // Show loading spinner if data is loading
+                        return Center(child: CircularProgressIndicator());
+                      }
+
+                      if (controller.allIncomingRequest.isEmpty) {
+                        // Show a message if no users are available
+                        return Center(
+                            child: Text("No icoming requests found."));
+                      }
+
+                      return DataTable(
+                        headingRowColor: WidgetStateProperty.all(
+                          colorScheme(context).surface,
+                        ),
+                        headingRowHeight: 40,
+                        dataRowHeight: rowHeight,
+                        columnSpacing: 0,
+                        columns: [
+                          _buildHeaderCell(
+                              'Name', m.width * 0.2, context, false),
+                          _buildHeaderCell(
+                              'Establishment', width * 0.15, context, false),
+                          _buildHeaderCell('Account Created Data', width * 0.15,
+                              context, false),
+                          _buildHeaderCell(
+                              'Action', width * 0.23, context, true),
+                          DataColumn(
+                              label: SizedBox(
+                            width: m.width * 0.1,
+                          ))
+                        ],
+                        rows: controller.allIncomingRequest
+                            .map((incomingrequests) {
+                          return DataRow(
+                            cells: [
+                              DataCell(Row(
+                                children: [
+                                  CircleAvatar(
+                                      radius: 15,
+                                      child: incomingrequests.image != null
+                                          ? Image.network(incomingrequests
+                                              .image!) // Use network image if available
+                                          : Icon(Icons.person)),
+                                  SizedBox(
+                                    width: 10,
                                   ),
-                                ),
-                              ],
-                            )),
-                            DataCell(Text(
-                              'XYZCompany',
-                              style: textTheme(context).labelMedium?.copyWith(
-                                  color: colorScheme(context).onSurface,
-                                  fontSize: m.width * 0.012,
-                                  fontWeight: FontWeight.w400),
-                            )),
-                            DataCell(
-                              Text(
-                                list.accountCreated,
+                                  SizedBox(
+                                    width: m.width * 0.15,
+                                    child: Text(
+                                      incomingrequests.name,
+                                      style: textTheme(context)
+                                          .labelMedium
+                                          ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontSize: m.width * 0.012,
+                                              fontWeight: FontWeight.w400),
+                                    ),
+                                  ),
+                                ],
+                              )),
+                              DataCell(Text(
+                                incomingrequests.company ?? 'XYZCompany',
                                 style: textTheme(context).labelMedium?.copyWith(
                                     color: colorScheme(context).onSurface,
                                     fontSize: m.width * 0.012,
                                     fontWeight: FontWeight.w400),
+                              )),
+                              DataCell(
+                                Text(
+                                  incomingrequests.userCreatedAt ?? 'N/A',
+                                  style: textTheme(context)
+                                      .labelMedium
+                                      ?.copyWith(
+                                          color: colorScheme(context).onSurface,
+                                          fontSize: m.width * 0.012,
+                                          fontWeight: FontWeight.w400),
+                                ),
                               ),
-                            ),
-                            DataCell(Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                CustomContainer(
-                                  color: colorScheme(context).surface,
-                                  borderRadius: 100,
-                                  borderColor: colorScheme(context).secondary,
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 20, vertical: 5),
-                                  child: Text(
-                                    'Reject',
-                                    style: textTheme(context)
-                                        .bodySmall
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.w600,
-                                            color:
-                                                colorScheme(context).secondary,
-                                            fontSize: m.width * 0.012),
+                              DataCell(Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  CustomContainer(
+                                    onTap: () {
+                                      userManageController
+                                          .rejectProfessionalrequests(
+                                              context: context,
+                                              id: incomingrequests.id
+                                                  .toString());
+                                    },
+                                    color: colorScheme(context).surface,
+                                    borderRadius: 100,
+                                    borderColor: colorScheme(context).secondary,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 20, vertical: 5),
+                                    child: Text(
+                                      'Reject',
+                                      style: textTheme(context)
+                                          .bodySmall
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.w600,
+                                              color: colorScheme(context)
+                                                  .secondary,
+                                              fontSize: m.width * 0.012),
+                                    ),
                                   ),
-                                ),
-                                SizedBox(
-                                  width: 15,
-                                ),
-                                CustomContainer(
-                                  color: colorScheme(context).secondary,
-                                  borderRadius: 100,
-                                  borderColor: colorScheme(context).secondary,
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 20, vertical: 5),
-                                  child: Text(
-                                    'Accept',
-                                    style: textTheme(context)
-                                        .bodySmall
-                                        ?.copyWith(
-                                            color: colorScheme(context).surface,
-                                            fontWeight: FontWeight.w600,
-                                            fontSize: m.width * 0.012),
+                                  SizedBox(
+                                    width: 15,
                                   ),
-                                ),
-                              ],
-                            )),
-                            DataCell(SizedBox())
-                          ],
-                        );
-                      }).toList(),
-                    ),
+                                  CustomContainer(
+                                    onTap: () {
+                                      userManageController
+                                          .approveProfessionalrequests(
+                                              context: context,
+                                              id: incomingrequests.id
+                                                  .toString());
+                                    },
+                                    color: colorScheme(context).secondary,
+                                    borderRadius: 100,
+                                    borderColor: colorScheme(context).secondary,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 20, vertical: 5),
+                                    child: Text(
+                                      'Accept',
+                                      style: textTheme(context)
+                                          .bodySmall
+                                          ?.copyWith(
+                                              color:
+                                                  colorScheme(context).surface,
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: m.width * 0.012),
+                                    ),
+                                  ),
+                                ],
+                              )),
+                              DataCell(SizedBox())
+                            ],
+                          );
+                        }).toList(),
+                      );
+                    }),
                   ),
                 ),
               ),

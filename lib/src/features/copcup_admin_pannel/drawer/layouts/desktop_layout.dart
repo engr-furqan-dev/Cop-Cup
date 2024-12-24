@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/desktop_dashboard_page.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/desktop_setting_layouts.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/layouts/desktop_support_page.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_desktop_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_svg/svg.dart';
@@ -97,33 +98,29 @@ class DashboardDesktopLayoutPage extends StatelessWidget {
     );
   }
 
-  Widget _builddashBoarddrawer(context, index) {
+  Widget _builddashBoarddrawer(BuildContext context, int index) {
     var m = MediaQuery.of(context).size;
-
     final navigationProvider = Provider.of<AdminDashboardController>(context);
     bool isActive = navigationProvider.currentIndex == index;
 
     return GestureDetector(
       onTap: () {
-        bool isActive = navigationProvider.currentIndex == index;
-
-        navigationProvider.setCurrentIndex(index);
+        if (index == 5) {
+          _handleLogout(context);
+        } else {
+          navigationProvider.setCurrentIndex(index);
+          bool isActive = navigationProvider.currentIndex == index;
+        }
       },
       child: Row(
         children: [
-          SizedBox(
-            width: 5,
-          ),
+          SizedBox(width: 5),
           SvgPicture.asset(
             isActive ? activeIcons[index] : inActiveIcons[index],
-            height: navigationProvider.currentIndex == index
-                ? m.width * 0.013
-                : m.width * 0.01,
+            height: isActive ? m.width * 0.013 : m.width * 0.01,
             color: Colors.white,
           ),
-          SizedBox(
-            width: 10,
-          ),
+          SizedBox(width: 10),
           Text(
             dashBoardTextList[index],
             style: textTheme(context).bodySmall?.copyWith(
@@ -133,8 +130,33 @@ class DashboardDesktopLayoutPage extends StatelessWidget {
                 fontSize: m.width * 0.012,
                 fontWeight: FontWeight.w500),
           ),
-          SizedBox(
-            width: 10,
+          SizedBox(width: 10),
+        ],
+      ),
+    );
+  }
+
+  void _handleLogout(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Logout'),
+        content: Text('Are you sure you want to logout?'),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+            },
+            child: Text('Cancel'),
+          ),
+          Consumer<UserManageController>(
+            builder: (context, provider, child) => TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                provider.logout(context);
+              },
+              child: Text('Logout'),
+            ),
           ),
         ],
       ),

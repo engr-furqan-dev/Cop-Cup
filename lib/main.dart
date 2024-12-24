@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/controller/promo_code_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/provider/manage_user_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/user_manage_controller/user_manage_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
@@ -49,7 +50,6 @@ import 'package:flutter_application_copcup/src/features/user/search_events/contr
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -57,6 +57,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   await SharedPrefHelper.getInitialValue();
 
   // await Firebase.initializeApp(
@@ -122,6 +123,7 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (_) => LocationController()),
       ChangeNotifierProvider(create: (_) => SearchEventController()),
       ChangeNotifierProvider(create: (_) => UserManageController()),
+      ChangeNotifierProvider(create: (_) => PromoCodeController()),
     ],
     child: MyApp(),
   ));

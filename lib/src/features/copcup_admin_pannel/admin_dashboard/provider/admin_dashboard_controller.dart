@@ -1,5 +1,8 @@
+import 'dart:developer';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/layouts/desktop_support_page.dart';
@@ -68,16 +71,25 @@ class AdminDashboardController with ChangeNotifier {
   File? _image;
 
   File? get image => _image;
+  String imagePath = '';
+
+  final ImagePicker _picker = ImagePicker();
 
   // Function to pick an image from the gallery
   Future<void> pickImage() async {
-    final ImagePicker _picker = ImagePicker();
     final XFile? pickedFile =
         await _picker.pickImage(source: ImageSource.gallery);
 
     if (pickedFile != null) {
-      _image = File(pickedFile.path);
-      notifyListeners(); // Notify listeners to update UI
+      if (kIsWeb) {
+        // For Web: Store the image as bytes (Uint8List)
+        log('${pickedFile.path}');
+        imagePath = await pickedFile.readAsString();
+      } else {
+        // For Mobile: Store the image as a file
+        _image = File(pickedFile.path);
+      }
+      notifyListeners(); // Update the UI
     }
   }
 
