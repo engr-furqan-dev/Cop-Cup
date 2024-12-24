@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/contact_us_support/pages/contact_us_mobile.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_mobile_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/mobile_dashboard_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/mobile_setting.dart';
@@ -67,7 +68,7 @@ class MobileLayout extends StatelessWidget {
           : navigationProvider.currentIndex == 1
               ? ManageUserMobileLayout()
               : navigationProvider.currentIndex == 2
-                  ? MobileSupportPage()
+                  ? ContactUsMobileLayoutPage()
                   : navigationProvider.currentIndex == 3
                       ? MobileSettingLayout()
                       : Center(child: Text('Are Your sure you want to logout')),

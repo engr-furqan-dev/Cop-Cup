@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/desktop_dashboard_page.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/contact_us_support/pages/contact_us_desktop.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/desktop_setting_layouts.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/layouts/desktop_support_page.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
@@ -89,7 +90,7 @@ class DashboardDesktopLayoutPage extends StatelessWidget {
               : navigationProvider.currentIndex == 1
                   ? ManageUserDesktopLayoutPage()
                   : navigationProvider.currentIndex == 2
-                      ? DesktopSupportPage()
+                      ? ContactUsDestopLayoutPage()
                       : navigationProvider.currentIndex == 3
                           ? Expanded(child: DesktopSettingLayouts())
                           : SizedBox()

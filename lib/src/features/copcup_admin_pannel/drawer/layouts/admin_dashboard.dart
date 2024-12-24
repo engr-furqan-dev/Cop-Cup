@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/contact_us_support/pages/contact_us_mobile.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_mobile_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/mobile_dashboard_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/mobile_setting.dart';
@@ -157,7 +158,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               : navigationProvider.currentIndex == 1
                   ? ManageUserMobileLayout()
                   : navigationProvider.currentIndex == 2
-                      ? MobileSupportPage()
+                      ? ContactUsMobileLayoutPage()
                       : navigationProvider.currentIndex == 3
                           ? MobileSettingLayout()
                           : Center(
