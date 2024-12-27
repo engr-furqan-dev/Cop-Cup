@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/account_settings/layouts/account_setting.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/login_security/layouts/admin_login_security_page.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/layouts/admin_promo_page.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/account_settings/layouts/tablet_account_setting.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/login_security/layouts/tablet_login_security_page.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/layouts/tablet_promo_page.dart';

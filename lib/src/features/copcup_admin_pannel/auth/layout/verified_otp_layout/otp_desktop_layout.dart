@@ -13,7 +13,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
-import 'dart:html' as html;
+// import 'dart:html' as html;
 
 class OtpDesktopLayoutPage extends StatelessWidget {
   final String email;
@@ -154,11 +154,11 @@ class OtpDesktopLayoutPage extends StatelessWidget {
                                           String accesstoken =
                                               StaticData.accessToken;
 
-                                          html.window
-                                                  .localStorage['accessToken'] =
-                                              accesstoken;
-                                          html.window.localStorage['userId'] =
-                                              StaticData.userId.toString();
+                                          // html.window
+                                          //         .localStorage['accessToken'] =
+                                          //     accesstoken;
+                                          // html.window.localStorage['userId'] =
+                                          StaticData.userId.toString();
                                           StaticData.saveLoginStatus(true);
                                           context.pushNamed(
                                             AppRoute.adminDashboard,

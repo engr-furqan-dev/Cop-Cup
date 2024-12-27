@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
@@ -29,7 +27,7 @@ class FavouriteController with ChangeNotifier {
 
   //! Add Event to Favorites
   Future<void> addFavorite(
-      {required BuildContext context, required String id}) async {
+      {required BuildContext context, required EventModel event}) async {
     final token = StaticData.accessToken;
     if (token == null || token.isEmpty) {
       showSnackbar(
@@ -39,9 +37,11 @@ class FavouriteController with ChangeNotifier {
 
     context.loaderOverlay.show();
 
-    final bool result = await favouritesRepository.addFavorite(id: id);
+    final bool result =
+        await favouritesRepository.addFavorite(id: event.id.toString());
 
     if (result) {
+      _favoriteEvents.add(event);
       context.loaderOverlay.hide();
       showSnackbar(message: "Event added to favorites successfully");
       notifyListeners();
@@ -61,6 +61,7 @@ class FavouriteController with ChangeNotifier {
 
     if (result) {
       context.loaderOverlay.hide();
+      _favoriteEvents.removeWhere((event) => event.id == id);
       showSnackbar(message: "Event removed from favorites successfully");
       notifyListeners();
       getFavoritesList();
@@ -72,15 +73,12 @@ class FavouriteController with ChangeNotifier {
 
   //! Check if Event is in Favorites
   bool isFavorite(String eventId) {
-    log('sdsd');
+    // Check if the eventId exists in the favorite events list
     for (var event in _favoriteEvents) {
       if (event.id == eventId) {
-        return true;
-      } else {
-        return false;
+        return true; // Event is a favorite
       }
     }
-    // _favoriteEvents.
-    return _favoriteEvents.contains(eventId);
+    return false; // Event is not a favorite
   }
 }

@@ -1,4 +1,4 @@
-// ignore_for_file: override_on_non_overriding_member, unused_local_variable
+// ignore_for_file: override_on_non_overriding_member, unused_local_variable, unused_field
 import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -13,12 +13,12 @@ import 'package:flutter_application_copcup/src/features/user/auth/provider/passw
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../common/widgets/custom_textfield.dart';
 
 class SignInPage extends StatefulWidget {
@@ -269,26 +269,39 @@ class _SignInPageState extends State<SignInPage> {
                   final overlay = context.loaderOverlay;
 
                   if (_formKey.currentState!.validate()) {
-                    final overlay = context.loaderOverlay;
-
                     overlay.show();
-                    authcontroller.loginUser(
-                      email: email.text,
-                      password: password.text,
-                      onSuccess: (message) async {
-                        overlay.hide();
-                        showSnackbar(message: 'Sucess$message');
-                        Provider.of<UserDataProvider>(context, listen: false)
-                            .getUsersData();
-                        _onLoginPressed();
-                        String? fcmToken =
-                            await FirebaseMessaging.instance.getToken();
-                        log('FcmToken${fcmToken}');
-                      },
-                      onError: (error) {
-                        showSnackbar(message: error, isError: true);
-                      },
-                    );
+                    try {
+                      await authcontroller.loginUser(
+                        email: email.text,
+                        password: password.text,
+                        onSuccess: (message) async {
+                          overlay.hide();
+                          showSnackbar(message: 'Success: $message');
+
+                          Provider.of<UserDataProvider>(context, listen: false)
+                              .getUsersData();
+                          _onLoginPressed();
+
+                          String? fcmToken =
+                              await FirebaseMessaging.instance.getToken();
+                          log('FCM Token: $fcmToken');
+                        },
+                        onError: (error) {
+                          overlay.hide();
+                          showSnackbar(message: error, isError: true);
+                        },
+                      );
+                    } catch (e) {
+                      overlay.hide();
+                      showSnackbar(
+                          message: 'An unexpected error occurred: $e',
+                          isError: true);
+                    }
+                  } else {
+                    overlay.hide();
+                    showSnackbar(
+                        message: 'Please check the login credentials.',
+                        isError: true);
                   }
                 },
               ),

@@ -10,8 +10,10 @@ class UserProfile {
   final String? pinExpiresAt;
   final String? createdAt;
   final String? updatedAt;
+  final String? countryCode;
 
   UserProfile({
+    required this.countryCode,
     required this.id,
     required this.surname,
     required this.name,
@@ -29,6 +31,7 @@ class UserProfile {
     return UserProfile(
       id: json['id'] ?? 0,
       surname: json['surname'] ?? '',
+      countryCode: json['countryCode'] ?? '',
       name: json['name'] ?? '',
       phonenumber: json['phonenumber'] ?? '',
       email: json['email'] ?? '',
@@ -55,6 +58,7 @@ class UserProfile {
       'pin_expires_at': pinExpiresAt,
       'created_at': createdAt,
       'updated_at': updatedAt,
+      'country_code': countryCode,
     };
   }
 
@@ -62,6 +66,7 @@ class UserProfile {
     return UserProfile(
       id: userProfile['id'] ?? 0,
       surname: userProfile['surname'] ?? '',
+      countryCode: userProfile['country_code'] ?? '',
       name: userProfile['name'] ?? '',
       phonenumber: userProfile['phonenumber'] ?? '',
       email: userProfile['email'] ?? '',

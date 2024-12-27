@@ -8,10 +8,8 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:image_picker_web/image_picker_web.dart';
 import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:provider/provider.dart';
 
@@ -66,12 +64,12 @@ class _MobileAccountSettingState extends State<MobileAccountSetting> {
                         )
                       : GestureDetector(
                           onTap: () async {
-                            final image =
-                                await ImagePickerWeb.getImageAsBytes();
-                            setState(() {
-                              imageFile = image!;
-                              imageAvailable = true;
-                            });
+                            // final image =
+                            //     await ImagePickerWeb.getImageAsBytes();
+                            // setState(() {
+                            //   imageFile = image!;
+                            //   imageAvailable = true;
+                            // });
                           },
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,

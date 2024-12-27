@@ -73,7 +73,7 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                 context: context,
                 title: 'Via SMS',
                 controller: provider.phoneController,
-                hintText: '(+1) 480-894-5529',
+                hintText: widget.user.phonenumber,
                 validationType: ValidationType.phoneNumber,
                 isSelected: provider.selectedOption == 'phone',
                 onTap: () => provider.setSelectedOption('phone'),
@@ -168,7 +168,7 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 140,
+        height: 120,
         width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
@@ -220,6 +220,7 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                   ),
                   const SizedBox(height: 4),
                   CustomTextFormField(
+                    readOnly: true,
                     controller: controller,
                     hint: hintText,
                     validationType: validationType,

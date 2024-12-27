@@ -102,7 +102,7 @@ class _ResponsibleManageAccountPageState
               ),
               SizedBox(height: 30),
               Text(
-                'Responsible Accounts',
+                'Responsible Account',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 10),

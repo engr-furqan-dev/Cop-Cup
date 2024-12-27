@@ -15,6 +15,8 @@ class ApiEndpoints {
   static const String verifyOtpforResetPassword = '$baseUrl/verify-reset-otp';
   static const String firebaseLogin = '$baseUrl/firebase-login';
   static const String updateProfile = '$baseUrl/updateProfile';
+  static const String requestOtpForDelete = '$baseUrl/request-otp';
+  static const String deleteProfile = '$baseUrl/delete-account';
 
   /// ############################# [food catgory] #############################
   static const String createFoodCatagory = '$baseUrl/create-food-category';

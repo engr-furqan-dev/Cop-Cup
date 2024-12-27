@@ -4,9 +4,8 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/model/setting_model.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/controller/promo_code_controller.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable

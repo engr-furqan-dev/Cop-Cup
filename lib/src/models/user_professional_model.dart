@@ -16,15 +16,19 @@ class UserProfessionalModel {
   final String? stripeAccountId;
   final String walletBalance;
   final String createdAt;
+  final String? qrcode;
   final String updatedAt;
   final List<Role> roles;
   final List<Professional> professional;
   final String latitude;
   final String longitude;
+  final String? countryCode;
 
   UserProfessionalModel({
+    required this.qrcode,
     required this.latitude,
     required this.longitude,
+    required this.countryCode,
     required this.id,
     this.eventId,
     required this.name,
@@ -54,15 +58,22 @@ class UserProfessionalModel {
     if (!image.contains('http')) {
       image = ApiEndpoints.baseImageUrl + image;
     }
+    String qr_code = json['qr_code'] ?? '';
+    if (qr_code.isNotEmpty && !qr_code.contains('http')) {
+      qr_code = ApiEndpoints.baseImageUrl + qr_code;
+    }
+    log(qr_code); // To ensure the value is correct
 
-    log(image);
+    log(qr_code);
 
     return UserProfessionalModel(
+      qrcode: qr_code,
       latitude: json['latitude'] ?? '',
       longitude: json['longitude'] ?? '',
       id: json['id'] ?? 0,
       eventId: json['event_id'],
       name: json['name'] ?? '',
+      countryCode: json['country_code'] ?? '',
       surName: json['sur_name'] ?? '',
       email: json['email'] ?? '',
       emailVerifiedAt: json['email_verified_at'],

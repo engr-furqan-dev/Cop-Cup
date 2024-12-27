@@ -4,6 +4,9 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/drawer/layouts/admin_dashboard.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/chat_screen.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/user_info_page.dart';
+import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_otp_verify_with_email_page.dart';
+import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_select_sign_up_method.dart';
+import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/all_events_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/pages/update_category_page.dart';
@@ -21,6 +24,7 @@ import 'package:flutter_application_copcup/src/features/seller/setting/pages/del
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/user_chat_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/google_map.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/otp_verify_delete_user.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
@@ -118,7 +122,7 @@ import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.adminLoginPage}',
+    initialLocation: '/${AppRoute.splashScreen}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,
@@ -159,6 +163,18 @@ class MyAppRouter {
         },
       ),
       GoRoute(
+        name: AppRoute.professionalSigInMethodSelectionPage,
+        path: '/${AppRoute.professionalSigInMethodSelectionPage}',
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ProfessionalSelectSignUpMethod(
+            password: data['password'] as String,
+            professional: data['professional'] as UserProfile,
+          );
+        },
+      ),
+      GoRoute(
         name: AppRoute.productDetailPage,
         path: '/${AppRoute.productDetailPage}',
         pageBuilder: (context, state) {
@@ -192,9 +208,25 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.signUpPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: SignUpPage()),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return SignUpPage(
+            role: data['role'] as String,
+          );
+        },
         path: '/${AppRoute.signUpPage}',
+      ),
+      GoRoute(
+        name: AppRoute.ProfessionalSignUpPage,
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return ProfessionalSignUpPage(
+            role: data['role'] as String,
+          );
+        },
+        path: '/${AppRoute.ProfessionalSignUpPage}',
       ),
       GoRoute(
         name: AppRoute.forgotPasswordPage,
@@ -233,7 +265,18 @@ class MyAppRouter {
           );
         },
       ),
-
+      GoRoute(
+        name: AppRoute.ProfessionalOtpWithEmailPage,
+        path: '/${AppRoute.ProfessionalOtpWithEmailPage}',
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return ProfessionalOtpVerifyWithEmailPage(
+            email: data['email'] as String,
+            userProfile: data['userProfile'] as UserProfile,
+            password: data['password'] as String,
+          );
+        },
+      ),
       GoRoute(
         name: AppRoute.otpWithEmailPage,
         path: '/${AppRoute.otpWithEmailPage}',
@@ -575,12 +618,17 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.responsiblesignUpPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: ResponsibleSignUpPage(),
-        ),
+        builder: (context, state) {
+          return ResponsibleSignUpPage();
+        },
         path: '/${AppRoute.responsiblesignUpPage}',
+      ),
+      GoRoute(
+        name: AppRoute.otpDeleteUserProfile,
+        builder: (context, state) {
+          return OTPVerifyDeleteUserPage();
+        },
+        path: '/${AppRoute.otpDeleteUserProfile}',
       ),
       GoRoute(
         name: AppRoute.responsibleOtpCreateNewPin,
@@ -1033,8 +1081,7 @@ class AppRoute {
   static const String roleSelectionPage = 'roleSelectionPage';
   static const String chooseLanguagePage = 'chooseLanguagePage';
 
-//User Section
-  // auth section
+  //User auth section
   static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
   static const String signInPage = 'signin-page';
   static const String signUpPage = 'signUpPage';
@@ -1043,6 +1090,13 @@ class AppRoute {
   static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
   static const String resetPasswordPage = 'resetPasswordPage';
   static const String selectSignUpMethod = 'selectSignUpMethod';
+
+  //Professional Register section
+  static const String professionalSigInMethodSelectionPage =
+      'professionalSigInMethodSelectionPage';
+  static const String ProfessionalSignUpPage = 'ProfessionalSignUpPage';
+  static const String ProfessionalOtpWithEmailPage =
+      'ProfessionalOtpWithEmailPage';
 
   /// bottom Nav bar
   static const String userBottomNavBar = 'userBottomNavBar';
@@ -1072,6 +1126,7 @@ class AppRoute {
   static const String editProfilePage = 'editProfilePage';
   static const String transactionPage = 'transactionPage';
   static const String changePasswordPage = 'changePasswordPage';
+  static const String otpDeleteUserProfile = 'otpDeleteUserProfile';
 //seller
 
   static const String sellerQrPage = 'sellerQrPage';
