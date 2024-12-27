@@ -52,6 +52,7 @@ class AuthController extends ChangeNotifier {
   }
 
   Future<void> verifyOtp({
+    required String countryCode,
     required String email,
     required String name,
     required String password,
@@ -67,6 +68,7 @@ class AuthController extends ChangeNotifier {
       log('Starting OTP verification for $otpCode');
 
       bool isOtpVerified = await _repository.verifyOtp(
+        countryCode: countryCode,
         name: name,
         role: role,
         email: email,
@@ -215,6 +217,7 @@ class AuthController extends ChangeNotifier {
     required String contactNumber,
     required String name,
     required String surname,
+    required String countryCode,
     required Function(String message) onSuccess,
     required Function(String error) onError,
   }) async {
@@ -228,6 +231,7 @@ class AuthController extends ChangeNotifier {
         _fcmToken ?? '',
         name,
         surname,
+        countryCode,
       );
 
       if (isRegistered) {
@@ -302,6 +306,34 @@ class AuthController extends ChangeNotifier {
     } finally {
       // Notify listeners (if needed)
       notifyListeners();
+    }
+  }
+
+  Future<void> requestOtpDelete(
+    BuildContext context,
+    Function(String success) onSuccess,
+    Function(String error) onError,
+  ) async {
+    bool success = await _repository.RequestOtpForDeletion();
+
+    if (success) {
+      onSuccess('Otp success');
+    } else {
+      onError('Error send otp  failed. Please try again.');
+    }
+  }
+
+  Future<void> deleteUserProfile(
+    BuildContext context,
+    Function(String sucess) onSuccess,
+    Function(String error) onError,
+  ) async {
+    bool success = await _repository.deleteUserProfile();
+
+    if (success) {
+      onSuccess('Delete Profile successfully');
+    } else {
+      onError('Error delete profile  failed. Please try again.');
     }
   }
 }

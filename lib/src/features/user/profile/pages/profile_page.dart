@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
@@ -210,20 +211,20 @@ class _ProfilePageState extends State<ProfilePage> {
                     ),
                   ),
                 ),
-                // GestureDetector(
-                //   onTap: () {
-                //     context.pushNamed(AppRoute.changePasswordPage);
-                //   },
-                //   child: SettingsOption(
-                //     imagesvg: AppIcons.lockIcon,
-                //     title: AppLocalizations.of(context)!.changePasswordTitle,
-                //     trailing: Icon(
-                //       Icons.arrow_forward,
-                //       color: colorScheme(context).primary,
-                //       size: 18,
-                //     ),
-                //   ),
-                // ),
+                GestureDetector(
+                  onTap: () {
+                    context.pushNamed(AppRoute.changePasswordPage);
+                  },
+                  child: SettingsOption(
+                    imagesvg: AppIcons.lockIcon,
+                    title: AppLocalizations.of(context)!.changePasswordTitle,
+                    trailing: Icon(
+                      Icons.arrow_forward,
+                      color: colorScheme(context).primary,
+                      size: 18,
+                    ),
+                  ),
+                ),
                 GestureDetector(
                   onTap: () {
                     _showDeleteBottomSheet(context);
@@ -348,35 +349,55 @@ void _showDeleteBottomSheet(BuildContext context) {
                     ),
                   ),
                 ),
-                SizedBox(
-                  width: size.width * 0.48,
-                  height: size.height * 0.07,
-                  child: ElevatedButton(
-                    onPressed: () {},
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: colorScheme(context).primary,
-                      shape: RoundedRectangleBorder(
-                        side: BorderSide(color: colorScheme(context).primary),
-                        borderRadius: BorderRadius.circular(30.0),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(AppLocalizations.of(context)!.yesButton,
-                            style: textTheme(context).titleSmall?.copyWith(
-                                color: colorScheme(context).surface,
-                                fontWeight: FontWeight.w600)),
-                        CircleAvatar(
-                          radius: 15,
-                          backgroundColor: colorScheme(context).surface,
-                          child: Icon(
-                            Icons.arrow_forward,
-                            color: colorScheme(context).primary,
-                            size: 15.0,
-                          ),
+                Consumer<AuthController>(
+                  builder: (context, provider, child) => SizedBox(
+                    width: size.width * 0.48,
+                    height: size.height * 0.07,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        provider.requestOtpDelete(
+                          context,
+                          (success) {
+                            context.pushNamed(AppRoute.otpDeleteUserProfile);
+                            showSnackbar(
+                              message:
+                                  "Send otp for delete account Sucessfully",
+                              isError: true,
+                            );
+                          },
+                          (error) {
+                            showSnackbar(
+                              message: "Error send Otp ",
+                              isError: true,
+                            );
+                          },
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).primary,
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(color: colorScheme(context).primary),
+                          borderRadius: BorderRadius.circular(30.0),
                         ),
-                      ],
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context)!.yesButton,
+                              style: textTheme(context).titleSmall?.copyWith(
+                                  color: colorScheme(context).surface,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).surface,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).primary,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

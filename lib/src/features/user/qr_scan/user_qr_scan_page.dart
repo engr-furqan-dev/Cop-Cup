@@ -1,8 +1,12 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
+import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:lottie/lottie.dart';
+
+import '../../../common/widgets/custom_container.dart';
 
 class UserQrScanPage extends StatefulWidget {
   const UserQrScanPage({super.key});
@@ -12,59 +16,87 @@ class UserQrScanPage extends StatefulWidget {
 }
 
 class UserQrScanPageState extends State<UserQrScanPage> {
-  final GlobalKey qrKey = GlobalKey(debugLabel: 'QR');
-  Barcode? result;
-  QRViewController? controller;
-  void _onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
-    controller.scannedDataStream.listen((scanData) {
-      setState(() {
-        result = scanData;
-      });
-    });
-  }
-
-  @override
-  void dispose() {
-    controller?.dispose();
-    super.dispose();
-  }
-
-  // In order to get hot reload to work we need to pause the camera if the platform
-  // is android, or resume the camera if the platform is iOS.
-  @override
-  void reassemble() {
-    super.reassemble();
-    if (Platform.isAndroid) {
-      controller!.pauseCamera();
-    } else if (Platform.isIOS) {
-      controller!.resumeCamera();
-    }
-  }
-
+  final UserDataProvider userdataprovider = UserDataProvider();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: <Widget>[
-          Expanded(
-            flex: 5,
-            child: QRView(
-              key: qrKey,
-              onQRViewCreated: _onQRViewCreated,
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(60),
+          child: AppBar(
+            centerTitle: true,
+            title: Text(
+              "Qr Code",
+              style: textTheme(context).headlineMedium?.copyWith(
+                  color: colorScheme(context).onSurface,
+                  fontWeight: FontWeight.w700),
             ),
+            automaticallyImplyLeading: false,
           ),
-          Expanded(
-            flex: 1,
-            child: Center(
-              child: (result != null)
-                  ? Text(
-                      'Barcode Type: ${describeEnum(result!.format)}   Data: ${result!.code}')
-                  : Text('Scan a code'),
-            ),
-          )
-        ],
-      ),
-    );
+        ),
+        body: Center(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 20,
+              ),
+              userdataprovider.user?.qrcode != null &&
+                      userdataprovider.user!.qrcode!.isNotEmpty
+                  ? SvgPicture.network(
+                      Uri.parse(ApiEndpoints.baseImageUrl)
+                          .resolve(userdataprovider.user!.qrcode!)
+                          .toString(),
+                      height: 190,
+                      width: 190,
+                      placeholderBuilder: (BuildContext context) =>
+                          CircularProgressIndicator(),
+                      fit: BoxFit.contain,
+                    )
+                  : LottieBuilder.asset(
+                      AppLottieImage.scanLottie,
+                      height: 350,
+                      width: 350,
+                    ),
+              SizedBox(
+                height: 20,
+              ),
+              Text(
+                'Scan QR Code',
+                style: textTheme(context).headlineMedium?.copyWith(
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w600),
+              ),
+              SizedBox(
+                height: 5,
+              ),
+              Text(
+                'The QR code will be automatically detected \nwhen you position it between the guide lines',
+                textAlign: TextAlign.center,
+                style: textTheme(context).bodySmall?.copyWith(
+                      fontSize: 10,
+                      color: colorScheme(context).onSurface.withOpacity(.50),
+                    ),
+              ),
+              SizedBox(
+                height: 35,
+              ),
+              CustomContainer(
+                borderRadius: 100,
+                color: colorScheme(context).primary,
+                padding: EdgeInsets.symmetric(vertical: 16),
+                width: MediaQuery.of(context).size.width - 50,
+                child: Center(
+                  child: Text(
+                    'Scan',
+                    style: textTheme(context).bodyMedium?.copyWith(
+                        color: colorScheme(context).surface,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600),
+                  ),
+                ),
+              )
+            ],
+          ),
+        ));
   }
 }

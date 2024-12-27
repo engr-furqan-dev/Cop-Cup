@@ -71,7 +71,80 @@ class SigInMethodSelectionPage extends StatelessWidget {
               text: 'Sign up',
               backgroundColor: colorScheme(context).primary,
               onPressed: () {
-                context.pushNamed(AppRoute.signUpPage);
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) => Container(
+                    height: MediaQuery.of(context).size.height * 0.5,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                        color: colorScheme(context).surface,
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(30))),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'Choose Registeration Type',
+                            style: textTheme(context).headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          selectedSignupRoleBottomSheet(
+                              context: context,
+                              text: 'User',
+                              onTap: () {
+                                SharedPrefHelper.saveBool(isUserText, true);
+                                StaticData.isUser = false;
+                                context.pushNamed(
+                                  AppRoute.signUpPage,
+                                  extra: {
+                                    "role": "user",
+                                  },
+                                );
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          selectedSignupRoleBottomSheet(
+                              context: context,
+                              text: 'Seller',
+                              onTap: () {
+                                SharedPrefHelper.saveBool(isSellerText, true);
+                                StaticData.isSeller = true;
+
+                                context.pushNamed(AppRoute.sellerSignIn,
+                                    extra: {"role": "seller"});
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          selectedSignupRoleBottomSheet(
+                              context: context,
+                              text: 'Professional',
+                              onTap: () {
+                                SharedPrefHelper.saveBool(isUserText, false);
+                                StaticData.isUser = false;
+                                SharedPrefHelper.saveBool(isSellerText, false);
+                                StaticData.isSeller = false;
+                                context.pushNamed(
+                                    AppRoute.ProfessionalSignUpPage,
+                                    extra: {"role": "professional"});
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
               },
             ),
             const SizedBox(height: 10),
@@ -195,6 +268,43 @@ class SigInMethodSelectionPage extends StatelessWidget {
   }
 
   Widget selectedRoleBottomSheet(
+      {required BuildContext context,
+      required String text,
+      required void Function()? onTap}) {
+    return CustomContainer(
+      onTap: onTap,
+      borderRadius: 15,
+      padding: EdgeInsets.symmetric(vertical: 20),
+      color: colorScheme(context).surface,
+      boxShadow: [
+        BoxShadow(
+            offset: Offset(0, 4),
+            blurRadius: 25,
+            color: colorScheme(context).onSurface.withOpacity(0.1))
+      ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10.0),
+        child: Row(
+          children: [
+            Text(
+              text,
+              style: textTheme(context)
+                  .headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.w600, fontSize: 16),
+            ),
+            Spacer(),
+            Icon(
+              Icons.arrow_forward_ios_outlined,
+              color: colorScheme(context).onSurface.withOpacity(.4),
+              size: 20,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget selectedSignupRoleBottomSheet(
       {required BuildContext context,
       required String text,
       required void Function()? onTap}) {

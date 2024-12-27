@@ -1,8 +1,4 @@
 // ignore_for_file: unused_local_variable, must_be_immutable
-
-import 'dart:convert';
-import 'dart:math';
-
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,7 +8,6 @@ import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dar
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
@@ -24,46 +19,21 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../../common/constants/app_images.dart';
-import 'package:http/http.dart' as http;
 
-class SignUpPage extends StatelessWidget {
-  SignUpPage({super.key});
+class SignUpPage extends StatefulWidget {
+  final String role;
+  const SignUpPage({super.key, required this.role});
 
+  @override
+  State<SignUpPage> createState() => _SignUpPageState();
+}
+
+class _SignUpPageState extends State<SignUpPage> {
   final email = TextEditingController();
   final password = TextEditingController();
   final name = TextEditingController();
   final surName = TextEditingController();
   final TextEditingController _controller = TextEditingController();
-  final authcontroller = AuthController();
-  http.Response? response;
-  sendNotifcation(
-    String token,
-    String title,
-    String msg,
-  ) async {
-    var body = {
-      "registration_ids": [token],
-      "notification": {
-        "body": "$msg",
-        "title": '$title',
-        "android_channel_id": "pushnotificationapp",
-        "sound": true,
-      },
-      "data": {
-        "source": "chat",
-      }
-    };
-    Map<String, String> headers = {
-      'Content-Type': 'application/json',
-      'authorization':
-          'key=AAAAzZp9ejg:APA91bGEQxFiuUnDOz4QQcRfYTE1Cn-E0Fv1AI4Vyk_n0dNTOFdLty7CzWtHn7pZPEwsBiW4mCTaAq2QL_-0__UsPBpXxzKVYWh-lrIlGNJ3O67IVzH-QxkKa1YkvUECcOYNimCbV_gq'
-    };
-    response = await http.post(Uri.parse(ApiEndpoints.baseUrl),
-        headers: headers, body: jsonEncode(body));
-    if (response!.statusCode == 200) {
-      print(response!.body);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +47,7 @@ class SignUpPage extends StatelessWidget {
         child: Form(
           key: _formKey,
           child: Consumer<AuthController>(
-            builder: (context, value, child) {
+            builder: (context, authcontroller, child) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -290,7 +260,7 @@ class SignUpPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                    hint: "(+1) 724-848-1225",
+                    hint: countryPickerProvider.selectedPrefix,
                   ),
                   const SizedBox(
                     height: 30,
@@ -301,35 +271,50 @@ class SignUpPage extends StatelessWidget {
                     text: 'Sign up',
                     backgroundColor: colorScheme(context).primary,
                     onPressed: () async {
-                      if (_formKey.currentState?.validate() ?? false) {
-                        final overlay = context.loaderOverlay;
+                      final overlay = context.loaderOverlay;
 
+                      if (_formKey.currentState?.validate() ?? false) {
                         overlay.show();
-                        final user = UserProfile(
+                        try {
+                          final user = UserProfile(
+                            countryCode: countryPickerProvider.selectedPrefix,
                             name: name.text,
                             surname: surName.text,
                             email: email.text,
                             phonenumber: _controller.text,
                             id: 1,
                             profileImage: '',
-                            role: 'user');
+                            role: 'user',
+                          );
 
-                        await authcontroller.registerUser(
-                          onError: (error) {
-                            showSnackbar(message: error, isError: true);
-                          },
-                          onSuccess: (message) {
-                            overlay.hide();
-                            context.pushNamed(
-                              AppRoute.selectSignUpMethod,
-                              extra: {'user': user, 'password': password.text},
-                            );
-                          },
-                          name: name.text,
-                          surname: surName.text,
-                          email: email.text,
-                          password: password.text,
-                          contactNumber: _controller.text,
+                          await authcontroller.registerUser(
+                            countryCode: countryPickerProvider.selectedPrefix,
+                            onError: (error) {
+                              showSnackbar(message: error, isError: true);
+                            },
+                            onSuccess: (message) {
+                              context.pushNamed(
+                                AppRoute.selectSignUpMethod,
+                                extra: {
+                                  'user': user,
+                                  'password': password.text
+                                },
+                              );
+                            },
+                            name: name.text,
+                            surname: surName.text,
+                            email: email.text,
+                            password: password.text,
+                            contactNumber: _controller.text,
+                          );
+                        } finally {
+                          overlay.hide();
+                        }
+                      } else {
+                        showSnackbar(
+                          message:
+                              'Please check the form and fix errors before submitting.',
+                          isError: true,
                         );
                       }
                     },

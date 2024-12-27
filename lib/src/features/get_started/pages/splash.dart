@@ -41,7 +41,7 @@ class _SplashScreenState extends State<SplashScreen> {
     Future.delayed(
       Duration(seconds: 4),
       () {
-        context.pushNamed(AppRoute.getStartedPage);
+        context.pushNamed(AppRoute.sigInMethodSelectionPage);
         // _navigateToNextScreen();
       },
     );

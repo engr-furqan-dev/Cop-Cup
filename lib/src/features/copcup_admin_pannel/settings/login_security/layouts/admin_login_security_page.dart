@@ -144,7 +144,6 @@ class AdminLoginSecurityPage extends StatelessWidget {
                   CustomContainer(
                     onTap: () async {
                       if (_formkey.currentState!.validate()) {
-                        // Call the change password method
                         bool success =
                             await userManageController.changePassword(
                           current_password: oldPasswrdCtrl.text,
@@ -153,13 +152,11 @@ class AdminLoginSecurityPage extends StatelessWidget {
                         );
 
                         if (success) {
-                          // Handle success, e.g., show a success message
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                                 content: Text('Password updated successfully')),
                           );
                         } else {
-                          // Handle failure, e.g., show an error message
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                                 content: Text('Failed to update password')),

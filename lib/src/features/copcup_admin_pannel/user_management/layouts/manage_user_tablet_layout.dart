@@ -8,7 +8,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:image_picker_web/image_picker_web.dart';
 import 'package:provider/provider.dart';
 
 class ManageUserTabletLayout extends StatefulWidget {
@@ -700,11 +699,11 @@ class _ManageUserTabletLayoutState extends State<ManageUserTabletLayout> {
                                                                             )
                                                                           : GestureDetector(
                                                                               onTap: () async {
-                                                                                final image = await ImagePickerWeb.getImageAsBytes();
-                                                                                setState(() {
-                                                                                  imageFile = image!;
-                                                                                  imageAvailable = true;
-                                                                                });
+                                                                                // final image = await ImagePickerWeb.getImageAsBytes();
+                                                                                // setState(() {
+                                                                                //   imageFile = image!;
+                                                                                //   imageAvailable = true;
+                                                                                // });
                                                                               },
                                                                               child: Column(
                                                                                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -13,8 +14,15 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class ChangePasswordPage extends StatelessWidget {
+class ChangePasswordPage extends StatefulWidget {
   const ChangePasswordPage({super.key});
+
+  @override
+  State<ChangePasswordPage> createState() => _ChangePasswordPageState();
+}
+
+class _ChangePasswordPageState extends State<ChangePasswordPage> {
+  final UserManageController userManageController = UserManageController();
 
   @override
   Widget build(BuildContext context) {
@@ -174,6 +182,15 @@ class ChangePasswordPage extends StatelessWidget {
                   hint: AppLocalizations.of(context)!.confirmPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.password,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Confirm password is required';
+                    }
+                    if (value != visibilityProvider.newPassword.text) {
+                      return 'Passwords do not match';
+                    }
+                    return null;
+                  },
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                   controller: visibilityProvider.reEnterPassword,
@@ -223,10 +240,28 @@ class ChangePasswordPage extends StatelessWidget {
               arrowCircleColor: colorScheme(context).surface,
               text: AppLocalizations.of(context)!.changePasswordButton,
               backgroundColor: colorScheme(context).primary,
-              onPressed: () {
+              onPressed: () async {
                 if (_formKey.currentState?.validate() ?? false) {
-                  final overlay = context.loaderOverlay;
-                  overlay.show();
+                  // Call the change password method
+                  bool success = await userManageController.changePassword(
+                    current_password: visibilityProvider.oldPassword.text,
+                    newPassword: visibilityProvider.newPassword.text,
+                    new_password_confirmation:
+                        visibilityProvider.reEnterPassword.text,
+                  );
+
+                  if (success) {
+                    visibilityProvider.oldPassword.clear();
+                    visibilityProvider.newPassword.clear();
+                    visibilityProvider.reEnterPassword.clear();
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Password updated successfully')),
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Failed to update password')),
+                    );
+                  }
                 }
               },
             ),

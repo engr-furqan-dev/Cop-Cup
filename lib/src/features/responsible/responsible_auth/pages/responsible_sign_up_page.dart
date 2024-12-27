@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
+import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
@@ -28,6 +29,13 @@ class ResponsibleSignUpPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     return Scaffold(
+      appBar: ResponsibleAppBar(
+        title: '',
+        onLeadingPressed: () {
+          context.pop();
+        },
+      ),
+      resizeToAvoidBottomInset: false,
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
         child: Form(
@@ -50,9 +58,6 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(
-                height: 15,
               ),
               const SizedBox(
                 height: 20,

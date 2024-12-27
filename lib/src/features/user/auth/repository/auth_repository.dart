@@ -53,6 +53,7 @@ class AuthRepositary {
     required String name,
     required String role,
     required String otpCode,
+    required String countryCode,
     required String email,
     required String password,
     required String surName,
@@ -67,6 +68,7 @@ class AuthRepositary {
         'role': role,
         'sur_name': surName,
         'contact_number': contactNumber,
+        'country_code': countryCode,
       };
 
       if (fcmToken.isNotEmpty) {
@@ -240,7 +242,7 @@ class AuthRepositary {
   }
 
   Future<bool> registerUser(String email, String password, String contactNumber,
-      String fcmToken, String name, String surname) async {
+      String fcmToken, String name, String surname, String countryCode) async {
     try {
       final data = {
         'name': name,
@@ -249,6 +251,7 @@ class AuthRepositary {
         'password': password,
         'contact_number': contactNumber,
         'fcm_token': fcmToken,
+        'country_code': countryCode,
       };
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('data', json.encode(data));
@@ -261,7 +264,7 @@ class AuthRepositary {
       );
 
       if (response.statusCode == 200) {
-        log('Regsiter succesfully');
+        log('Otp Send Sucessfully');
 
         return true;
       } else {
@@ -364,6 +367,56 @@ class AuthRepositary {
       }
     } catch (e) {
       throw Exception('API call failed: ${e.toString()}');
+    }
+  }
+
+  Future<bool> RequestOtpForDeletion() async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.requestOtpForDelete,
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        log('Send Otp for Deletion');
+        return true;
+      } else {
+        log('Request failed with status ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      print('Error during otp send: $e');
+      return false;
+    }
+  }
+
+  Future<bool> deleteUserProfile() async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.deleteProfile,
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        log('Delete Profile Sucess');
+        return true;
+      } else {
+        log('Request failed with status ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      print('Error during delete profile: $e');
+      return false;
     }
   }
 }

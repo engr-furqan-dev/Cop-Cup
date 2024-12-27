@@ -84,15 +84,6 @@ class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
                     email: widget.email,
                     token: otpPin,
                     context: context,
-                    onError: (error) {
-                      log("OTP Verification Failed: $error");
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text("Invalid OTP: Please try again."),
-                          backgroundColor: colorScheme(context).error,
-                        ),
-                      );
-                    },
                     onSuccess: (message) {
                       log("OTP Verification Success: $message");
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -106,6 +97,15 @@ class _OtpWithEmailPageState extends State<OtpWithEmailPage> {
                         'token': otpPin,
                         'role': widget.role
                       });
+                    },
+                    onError: (error) {
+                      log("OTP Verification Failed: $error");
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text("Invalid OTP: Please try again."),
+                          backgroundColor: colorScheme(context).error,
+                        ),
+                      );
                     },
                   );
                 }

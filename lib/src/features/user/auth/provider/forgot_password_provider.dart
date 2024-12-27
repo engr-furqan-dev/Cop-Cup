@@ -30,5 +30,4 @@ class ForgotPasswordProvider extends ChangeNotifier {
       ),
     );
   }
-  
 }

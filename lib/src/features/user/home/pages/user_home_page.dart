@@ -16,7 +16,6 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -119,12 +118,13 @@ class _UserHomePageState extends State<UserHomePage> {
                   ),
                 ),
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 7, vertical: 10),
                 child: Row(
                   children: [
                     Expanded(
                       child: Container(
                         height: 68,
+                        width: double.infinity,
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(30),
@@ -142,46 +142,49 @@ class _UserHomePageState extends State<UserHomePage> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: TextField(
                                   decoration: InputDecoration(
-                                    hintText: 'What are you looking for?',
+                                    hintText: 'What you are looking for?',
                                     hintStyle: textTheme(context)
                                         .labelSmall
                                         ?.copyWith(
+                                            fontSize: 10,
                                             color: colorScheme(context)
                                                 .onSurface
                                                 .withOpacity(0.3),
                                             fontWeight: FontWeight.w400),
                                     border: InputBorder.none,
                                   ),
+                                  maxLines: 2,
                                 ),
                               ),
                             ),
                             Padding(
                               padding: const EdgeInsets.only(
-                                  right: 10, top: 10, bottom: 10),
+                                right: 3,
+                                top: 20,
+                                bottom: 20,
+                              ),
                               child: VerticalDivider(
-                                color: Colors.grey.shade400,
-                                thickness: 1,
+                                color: const Color.fromARGB(255, 214, 210, 210),
+                                thickness: 2,
                               ),
                             ),
                             GestureDetector(
                                 onTap: () {
                                   context.pushNamed(AppRoute.googleMapPage);
                                 },
-                                child: const Icon(Icons.location_on,
+                                child: const Icon(Icons.location_on_outlined,
                                     color: Colors.grey)),
                             Flexible(
                               child: Text(
                                 locationController.location,
                                 style: textTheme(context).labelSmall?.copyWith(
+                                      fontSize: 10,
                                       color: colorScheme(context)
                                           .onSurface
                                           .withOpacity(0.3),
                                       fontWeight: FontWeight.w400,
                                     ),
                               ),
-                            ),
-                            SizedBox(
-                              width: 7,
                             ),
                             CircleAvatar(
                               radius: 20,
@@ -241,6 +244,10 @@ class _UserHomePageState extends State<UserHomePage> {
                       child: CircularProgressIndicator(),
                     );
                   }
+                  if (provider.eventCategoryList == null ||
+                      provider.eventCategoryList.isEmpty) {
+                    return Center(child: Text("No Event Catagory found"));
+                  }
                   return Container(
                     height: 110,
                     child: ListView.builder(
@@ -265,36 +272,31 @@ class _UserHomePageState extends State<UserHomePage> {
                               children: [
                                 Container(
                                   height: 60,
-                                  width: 70,
+                                  width: 60,
                                   decoration: BoxDecoration(
-                                    color: isSelected
-                                        ? Theme.of(context).colorScheme.primary
-                                        : Theme.of(context).colorScheme.surface,
+                                    color:
+                                        Theme.of(context).colorScheme.surface,
                                     shape: BoxShape.circle,
                                     border: Border.all(
                                       color: isSelected
-                                          ? Theme.of(context)
-                                              .colorScheme
-                                              .primary
-                                          : Theme.of(context)
-                                              .colorScheme
-                                              .onSurface
-                                              .withOpacity(0.5),
+                                          ? Colors.purple
+                                          : Colors.grey,
+                                      width: 2,
                                     ),
                                   ),
-                                  child: Center(
+                                  child: ClipOval(
                                     child: CachedNetworkImage(
                                       imageUrl: "${category.image}",
-                                      height: 26,
-                                      width: 26,
+                                      height: double.infinity,
+                                      width: double.infinity,
                                       fit: BoxFit.cover,
                                       placeholder: (context, url) =>
                                           Shimmer.fromColors(
                                         baseColor: Colors.grey[300]!,
                                         highlightColor: Colors.grey[100]!,
                                         child: Container(
-                                          height: 26,
-                                          width: 26,
+                                          height: double.infinity,
+                                          width: double.infinity,
                                           color: Colors.grey[300],
                                         ),
                                       ),
@@ -328,7 +330,7 @@ class _UserHomePageState extends State<UserHomePage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(AppLocalizations.of(context)!.eventsForYouTitle,
+                    Text('Nearest Events',
                         style: textTheme(context).titleMedium?.copyWith(
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.9),

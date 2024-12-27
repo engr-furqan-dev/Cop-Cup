@@ -49,7 +49,7 @@ class ChatController with ChangeNotifier {
     notifyListeners();
     final result = await _chatRepository.getChatRooms();
     result.fold(
-      (failure) => showSnackbar(message: failure, isError: true),
+      (failure) => showSnackbar(message: 'No Chats ', isError: false),
       (allChatRoomsData) => _chatRooms = allChatRoomsData,
     );
 

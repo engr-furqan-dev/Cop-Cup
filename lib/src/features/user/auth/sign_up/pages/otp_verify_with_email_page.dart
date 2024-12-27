@@ -37,17 +37,6 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   final authcontroller = AuthController();
   String otpCode = "";
   @override
-  void initState() {
-    log("${widget.email}");
-    @override
-    void initState() {
-      super.initState();
-      log("User Data in OTP Page: ${widget.userProfile!.toJson()}");
-    }
-
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -63,7 +52,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'We sent a reset link to your email, enter 4 digit code that mentioned in the email',
+              'We sent a reset link to your email, enter 6 digit code that mentioned in the email',
               style: textTheme(context).bodyLarge?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.6),
                   fontWeight: FontWeight.w700),
@@ -99,6 +88,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
               onPressed: () {
                 if (otpCode.length == 6) {
                   authcontroller.verifyOtp(
+                      countryCode: widget.userProfile!.countryCode!,
                       role: 'user',
                       name: widget.userProfile!.name,
                       password: widget.password,
@@ -117,7 +107,7 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
                               ),
                               child: Container(
                                 height: 380,
-                                width: 320,
+                                width: 360,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.center,
@@ -191,15 +181,18 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
                             );
                           },
                         );
-
                         Future.delayed(Duration(seconds: 6), () {
-                          context
-                              .pushReplacementNamed(AppRoute.userBottomNavBar);
+                          context.pushReplacementNamed(AppRoute.signInPage,
+                              extra: {
+                                'role': 'user',
+                              });
                         });
                       },
                       onError: (error) {
-                        log("Error$error");
-                        log("Sent OTP: $otpCode");
+                        showSnackbar(
+                          message: "Invalid OTP. Please try again.",
+                          isError: true,
+                        );
                       },
                       context: context,
                       otpCode: otpCode);

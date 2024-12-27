@@ -42,8 +42,7 @@ class LocationController extends ChangeNotifier {
 
       if (placemarks.isNotEmpty) {
         Placemark placemark = placemarks[0];
-        _location =
-            "${placemark.street ?? ''}, ${placemark.locality ?? ''}, ${placemark.country ?? ''}";
+        _location = "${placemark.locality ?? ''}, ${placemark.country ?? ''}";
 
         // Send the location to the server after fetching the current location
         await _setUserLocation(position.latitude, position.longitude);
@@ -51,7 +50,7 @@ class LocationController extends ChangeNotifier {
         _location = 'Unknown location';
       }
     } catch (e) {
-      _location = 'Error fetching location: $e';
+      _location = 'Unknown location';
     }
 
     notifyListeners();

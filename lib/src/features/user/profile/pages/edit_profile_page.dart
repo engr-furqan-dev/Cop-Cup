@@ -1,5 +1,5 @@
 // ignore_for_file: unused_local_variable, unused_field
-import 'dart:developer';
+
 import 'dart:io';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +10,6 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
@@ -108,11 +107,24 @@ class _EditProfilePageState extends State<EditProfilePage> {
   @override
   void initState() {
     super.initState();
+    final countryPickerProvider =
+        Provider.of<CountryPickerProvider>(context, listen: false);
     final user = Provider.of<UserDataProvider>(context, listen: false).user;
     if (user != null) {
       name.text = user.name ?? '';
       email.text = user.email ?? '';
       _controller.text = user.contactNumber ?? '';
+
+      if (user.countryCode != null) {
+        final country = Country.parse(user.countryCode!);
+        if (country != null) {
+          countryPickerProvider.updateCountry(
+            country.flagEmoji,
+            '+${country.phoneCode}',
+          );
+          _controller.text = '+${country.phoneCode} ';
+        }
+      }
     }
   }
 
@@ -155,11 +167,22 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           children: [
                             CircleAvatar(
                               radius: 50,
-                              backgroundImage: _selectedImage == null
-                                  ? NetworkImage(
-                                      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                    )
-                                  : FileImage(_selectedImage!) as ImageProvider,
+                              backgroundImage: _selectedImage != null
+                                  ? FileImage(_selectedImage!) as ImageProvider
+                                  : (Provider.of<UserDataProvider>(context,
+                                                  listen: false)
+                                              .user
+                                              ?.image !=
+                                          null
+                                      ? NetworkImage(
+                                          Provider.of<UserDataProvider>(context,
+                                                  listen: false)
+                                              .user!
+                                              .image!,
+                                        )
+                                      : const NetworkImage(
+                                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                        )),
                             ),
                           ],
                         ),
@@ -246,56 +269,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                   .withOpacity(.10)))),
                 ),
                 SizedBox(height: 20),
-                Consumer<PasswordVisibilityProvider>(
-                    builder: (context, visibilityProvider, child) {
-                  return CustomTextFormField(
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: SvgPicture.asset(
-                        AppIcons.lockIcon,
-                      ),
-                    ),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: GestureDetector(
-                        onTap: () {
-                          visibilityProvider.togglePasswordVisibility();
-                        },
-                        child: visibilityProvider.isPasswordObscured
-                            ? Icon(
-                                Icons.visibility_off_outlined,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.8),
-                              )
-                            : Icon(
-                                Icons.visibility_outlined,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.8),
-                              ),
-                      ),
-                    ),
-                    validationType: ValidationType.password,
-                    obscureText: visibilityProvider.isPasswordObscured,
-                    hint: AppLocalizations.of(context)!.passwordHint,
-                    controller: visibilityProvider.password,
-                    filled: true,
-                    fillColor: colorScheme(context).surface,
-                    height: 60,
-                    isDense: true,
-                    borderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
-                    focusBorderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 23, horizontal: 10),
-                    autoValidateMode: AutovalidateMode.onUserInteraction,
-                  );
-                }),
-                SizedBox(
-                  height: 10,
-                ),
                 CustomTextFormField(
                   controller: _controller,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
