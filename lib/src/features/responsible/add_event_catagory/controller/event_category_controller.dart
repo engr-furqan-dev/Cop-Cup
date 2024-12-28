@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dar
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/repository/event_category_repository.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 

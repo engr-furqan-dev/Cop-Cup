@@ -49,14 +49,16 @@ class ApiEndpoints {
   static const String getMostPopularEvent = '$baseUrl/getMostPopularEvents';
   static const String getMostRecentEvents = '$baseUrl/getMostRecentEvents';
   static const String getlatestOrders = '$baseUrl/latestOrder';
-  static const String details = '$baseUrl/details';
+  static const String details = 'details';
   static const String events = '$baseUrl/events/';
   static const String favorite = '/favorite';
   static const String favourite = 'favorites';
   static const String setUserLocation = '$baseUrl/setLocation';
   static const String nearbyEvents = 'nearby';
   static const String getUserAllOrders = '$baseUrl/user_all_Orders';
-
+  static const String singleEventDetail = '$baseUrl/singleEvent';
+  static const String foodCatgory = '$baseUrl/food-category';
+  static const String foodItem = 'items';
   static const String user = '$baseUrl/user/';
   static const String deleteUser = '$baseUrl/deleteUser';
 

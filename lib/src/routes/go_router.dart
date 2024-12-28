@@ -23,6 +23,9 @@ import 'package:flutter_application_copcup/src/features/responsible/delivery_cha
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/delivery_charges_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/user_chat_page.dart';
+import 'package:flutter_application_copcup/src/features/user/events/pages/all_events_page.dart';
+import 'package:flutter_application_copcup/src/features/user/events/pages/specific_catagory_food_items.dart';
+import 'package:flutter_application_copcup/src/features/user/events/pages/specific_event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/google_map.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/otp_verify_delete_user.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
@@ -1058,6 +1061,35 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.googleMapPage}',
       ),
+      GoRoute(
+        name: AppRoute.allEventsPages,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: AllEventsDisplayPage(),
+        ),
+        path: '/${AppRoute.allEventsPages}',
+      ),
+      GoRoute(
+        name: AppRoute.specificEventDetailPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: SpecificEventDetailPage(
+            events: state.extra as EventModel,
+          ),
+        ),
+        path: '/${AppRoute.specificEventDetailPage}',
+      ),
+      GoRoute(
+        name: AppRoute.specificFoodCatagoryFoodItems,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: SpecificCatagoryFoodItems(),
+        ),
+        path: '/${AppRoute.specificFoodCatagoryFoodItems}',
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -1115,6 +1147,8 @@ class AppRoute {
   ///home
   static const String favouriteEventPage = 'favouriteEventPage';
   static const String searchPage = 'searchPage';
+  static const String allEventsPages = 'allEventsPages';
+  static const String specificEventDetailPage = 'specificEventDetailPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';
 
@@ -1173,6 +1207,8 @@ class AppRoute {
   static const String createFoodItemPage = 'createFoodItemPage';
   static const String editFoodItemPage = 'editFoodItemPage';
   static const String foodItemDetailPage = 'foodItemDetailPage';
+  static const String specificFoodCatagoryFoodItems =
+      'specificFoodCatagoryFoodItems';
 // support Request
   static const String responsibleSupportRequestPage =
       'responsible-support-request-page';

@@ -4,28 +4,32 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 class FoodCategoryIcon extends StatelessWidget {
   final String label;
   final String imageurl;
-
-  const FoodCategoryIcon({required this.label, required this.imageurl});
+  final VoidCallback ontap;
+  const FoodCategoryIcon(
+      {required this.label, required this.imageurl, required this.ontap});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          // padding: EdgeInsets.all(1),
-          height: 75,
-          width: 75,
-          decoration: BoxDecoration(
-            border: Border.all(
-              color: colorScheme(context).onSurface.withOpacity(0.3),
+        GestureDetector(
+          onTap: ontap,
+          child: Container(
+            // padding: EdgeInsets.all(1),
+            height: 75,
+            width: 75,
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: colorScheme(context).onSurface.withOpacity(0.3),
+              ),
+              shape: BoxShape.circle,
             ),
-            shape: BoxShape.circle,
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.all(Radius.circular(100)),
-            child: Image.network(
-              imageurl,
-              fit: BoxFit.cover,
+            child: ClipRRect(
+              borderRadius: BorderRadius.all(Radius.circular(100)),
+              child: Image.network(
+                imageurl,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
         ),

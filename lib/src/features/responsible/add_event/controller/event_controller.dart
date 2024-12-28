@@ -25,6 +25,23 @@ class EventController with ChangeNotifier {
   List<EventModel> _eventList = [];
   List<EventModel> get eventList => _eventList;
 
+  // List<EventModel> _filteredEvents = [];
+  // List<EventModel> get filteredEvents => _filteredEvents;
+  // // Future<void> fetchAndFilterEvents(int categoryId) async {
+  // //   _eventList = await _eventRepository.getAllEvents();
+  // //   print("All Events: $_eventList");
+
+  // //   await Future.delayed(Duration(seconds: 4));
+
+  // //   _filteredEvents = _eventList
+  // //       .where((event) =>
+  // //           event.eventCategoryId != null &&
+  // //           event.eventCategoryId == categoryId)
+  // //       .toList();
+
+  // //   notifyListeners();
+  // // }
+
   Future<void> getEventList() async {
     _isEventLoading = true;
     notifyListeners();
@@ -34,6 +51,22 @@ class EventController with ChangeNotifier {
     print(_eventList);
   }
 
+  bool _isSpecificEventFoodCatagoriesLoading = false;
+  bool get isSpecificEventFoodCatagoriesloading =>
+      _isSpecificEventFoodCatagoriesLoading;
+  List<EventResponse> _specificEventFoodCatagoriesList = [];
+  List<EventResponse> get specificEventFoodCatagoriesList =>
+      _specificEventFoodCatagoriesList;
+
+  Future<void> getSpecific(String id) async {
+    _isSpecificEventFoodCatagoriesLoading = true;
+    notifyListeners();
+    _specificEventFoodCatagoriesList =
+        await _eventRepository.getSpecificEventFoodCatagory(id);
+    _isSpecificEventFoodCatagoriesLoading = false;
+    notifyListeners();
+    print(_specificEventFoodCatagoriesList);
+  }
   //! Add Event
 
   // Add a new event

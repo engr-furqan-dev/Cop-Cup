@@ -30,6 +30,36 @@ class EventRepository {
     }
   }
 
+  Future<List<EventResponse>> getSpecificEventFoodCatagory(String id) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: '${ApiEndpoints.events}${id}/${ApiEndpoints.details}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        log('response${responseBody}');
+        log('response--------------${response}');
+
+        return [
+          EventResponse.fromJson(responseBody),
+        ];
+      } else {
+        log('Failed to get specific event food categories: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching  get specific event food categories : $e');
+      return [];
+    }
+  }
+
   Future<bool> addEvent({
     required String event_name,
     required File image,

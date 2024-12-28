@@ -36,6 +36,36 @@ class FoodCatagoryRepository {
     }
   }
 
+  Future<List<FoodResponse>> getFoodCatagoryFoodItems(String id) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: '${ApiEndpoints.foodCatgory}/${id}/${ApiEndpoints.foodItem}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        log('response${responseBody}');
+        log('response--------------${response}');
+
+        return [
+          FoodResponse.fromJson(responseBody),
+        ];
+      } else {
+        log('Failed to get food categories food items: ${response.statusCode}');
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching food categories food items: $e');
+      return [];
+    }
+  }
+
   Future<bool> addFoodCatagory(
       {required String name, required File image}) async {
     try {

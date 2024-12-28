@@ -33,6 +33,21 @@ class FoodCatagoryController with ChangeNotifier {
     print(_foodCategoryList);
   }
 
+  bool _isFoodCategoryFoodItemLoading = false;
+  bool get isFoodCategoryFoodItemLoading => _isFoodCategoryFoodItemLoading;
+  List<FoodResponse> _foodResponseList = [];
+  List<FoodResponse> get foodResponseList => _foodResponseList;
+
+  Future<void> getFoodCategoryFoodItems(String id) async {
+    _isFoodCategoryFoodItemLoading = true;
+    notifyListeners();
+    _foodResponseList =
+        await _foodCategoryRepository.getFoodCatagoryFoodItems(id);
+    _isFoodCategoryFoodItemLoading = false;
+    notifyListeners();
+    print(_foodResponseList);
+  }
+
   //! Selected Category
   String? _selectedCategory;
   String? get selectedCategory => _selectedCategory;
