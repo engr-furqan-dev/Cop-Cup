@@ -16,25 +16,26 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  // Future<void> _navigateToNextScreen() async {
-  //   Future.delayed(const Duration(milliseconds: 2500), () {
-  //     if (StaticData.isFirstTime) {
-  //       context.pushReplacementNamed(AppRoute.getStartedPage);
-  //     } else if (StaticData.isLoggedIn) {
-  //       if (StaticData.isUser) {
-  //         context.pushReplacementNamed(AppRoute.userBottomNavBar);
-  //       }
-  //       if (StaticData.isSeller) {
-  //         context.pushReplacementNamed(AppRoute.sellerBottomBar);
-  //       } else {
-  //         context.pushReplacementNamed(AppRoute.responsibleBottomBar);
-  //       }
-  //     } else {
-  //       context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
-  //     }
-  //     context.loaderOverlay.hide();
-  //   });
-  // }
+  Future<void> _navigateToNextScreen() async {
+    Future.delayed(const Duration(milliseconds: 2500), () {
+      if (StaticData.isFirstTime) {
+        context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
+      } else if (StaticData.isLoggedIn) {
+        if (StaticData.isUser) {
+          context.pushReplacementNamed(AppRoute.userBottomNavBar);
+        }
+        if (StaticData.isSeller) {
+          context.pushReplacementNamed(AppRoute.sellerBottomBar);
+        }
+        if (!StaticData.isSeller && !StaticData.isUser) {
+          context.pushReplacementNamed(AppRoute.responsibleBottomBar);
+        }
+      } else {
+        context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
+      }
+      context.loaderOverlay.hide();
+    });
+  }
 
   @override
   void initState() {

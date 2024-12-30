@@ -259,13 +259,13 @@ class _UserHomePageState extends State<UserHomePage> {
                         print(provider.eventCategoryList);
 
                         final category = provider.eventCategoryList[index];
-                        final isSelected =
-                            categoryProvider.selectedCategory!.categoryName ==
-                                category.categoryName;
+                        // final isSelected =
+                        //     categoryProvider.selectedCategory!.categoryName ==
+                        //         category.categoryName;
 
                         return GestureDetector(
                           onTap: () {
-                            categoryProvider.selectCategory(category);
+                            // categoryProvider.selectCategory(category);
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -279,9 +279,11 @@ class _UserHomePageState extends State<UserHomePage> {
                                         Theme.of(context).colorScheme.surface,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: isSelected
-                                          ? Colors.purple
-                                          : Colors.grey,
+                                      color:
+                                          // isSelected
+                                          //     ? Colors.purple
+                                          // :
+                                          Colors.grey,
                                       width: 2,
                                     ),
                                   ),
@@ -311,9 +313,11 @@ class _UserHomePageState extends State<UserHomePage> {
                                   category.categoryName!,
                                   style: TextStyle(
                                     fontSize: 10,
-                                    fontWeight: isSelected
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
+                                    fontWeight:
+                                        // isSelected
+                                        //     ? FontWeight.bold
+                                        // :
+                                        FontWeight.normal,
                                   ),
                                 ),
                               ],
@@ -372,38 +376,38 @@ class _UserHomePageState extends State<UserHomePage> {
                   return Center(child: Text("No events found"));
                 }
 
-                List<EventModel> eventList = provider.eventList;
-                print(
-                    "event List: ${eventList} and event category is ${eventList}");
-                if (categoryProvider.selectedCategory != null) {
-                  print(categoryProvider.selectedCategory!.id);
+                // List<EventModel> eventList = provider.eventList;
+                // print(
+                //     "event List: ${eventList} and event category is ${eventList}");
+                // if (categoryProvider.selectedCategory != null) {
+                //   print(categoryProvider.selectedCategory!.id);
 
-                  eventList = provider.eventList
-                      .where(
-                        (event) =>
-                            event.eventName ==
-                            categoryProvider.selectedCategory!.categoryName,
-                      )
-                      .toList();
-                }
-                print("event list is ${eventList}");
-                if (eventList.isEmpty || eventList == []) {
-                  return Center(
-                    child: Text(
-                      "no event found",
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  );
-                }
+                //   eventList = provider.eventList
+                //       .where(
+                //         (event) =>
+                //             event.eventName ==
+                //             categoryProvider.selectedCategory!.categoryName,
+                //       )
+                //       .toList();
+                // }
+                // print("event list is ${eventList}");
+                // if (eventList.isEmpty || eventList == []) {
+                //   return Center(
+                //     child: Text(
+                //       "no event found",
+                //       style: TextStyle(color: Colors.black),
+                //     ),
+                //   );
+                // }
                 return ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  itemCount: eventList.length,
+                  itemCount: provider.eventList.length,
                   itemBuilder: (context, index) {
                     // print("event data is ${eventList[index]}");
 
-                    final events = eventList[index];
+                    final events = provider.eventList[index];
 
                     return EventCard(event: events);
                   },

@@ -145,6 +145,17 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     height: 10,
                                   ),
                                   SettingRowWidget(
+                                    ontap: () {
+                                      context.pushNamed(
+                                          AppRoute.changePasswordPage);
+                                    },
+                                    iconImage: AppIcons.lockIcon,
+                                    settingName: 'Change Password',
+                                  ),
+                                  SizedBox(
+                                    height: 10,
+                                  ),
+                                  SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
                                     settingName: 'Personal data management',
                                     ontap: () {
@@ -272,32 +283,19 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   SizedBox(
                                     height: 10,
                                   ),
-                                  // SettingRowWidget(
-                                  //   ontap: () {
-                                  //     context.pushNamed(
-                                  //         AppRoute.chooseLanguagePage);
-                                  //   },
-                                  //   iconImage: AppIcons.sellerLanguageIcon,
-                                  //   settingName: 'Language',
-                                  //   forwardIcon: Row(
-                                  //     children: [
-                                  //       Text(
-                                  //         context
-                                  //                 .watch<LanguageProvider>()
-                                  //                 .selectedLanguage ??
-                                  //             'Select Language',
-                                  //         style: textTheme(context)
-                                  //             .bodyMedium
-                                  //             ?.copyWith(
-                                  //               fontWeight: FontWeight.w700,
-                                  //               color: colorScheme(context)
-                                  //                   .secondary,
-                                  //             ),
-                                  //       ),
-                                  //       Icon(Icons.arrow_forward_ios_outlined)
-                                  //     ],
-                                  //   ),
-                                  // ),
+                                  SettingRowWidget(
+                                    ontap: () {
+                                      context.pushNamed(
+                                          AppRoute.chooseLanguagePage);
+                                    },
+                                    iconImage: AppIcons.sellerLanguageIcon,
+                                    settingName: 'Language',
+                                    forwardIcon: Row(
+                                      children: [
+                                        Icon(Icons.arrow_forward_ios_outlined)
+                                      ],
+                                    ),
+                                  ),
                                   SizedBox(
                                     height: 80,
                                   ),

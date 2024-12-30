@@ -31,7 +31,7 @@ class EventCard extends StatelessWidget {
                   eventController.selectEvent(event.eventName);
                   final result = await context.pushNamed(
                     AppRoute.specificEventDetailPage,
-                    extra: event,
+                    extra: event.id,
                   );
                   print(result);
                   if (result == true) {

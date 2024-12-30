@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
@@ -73,14 +75,13 @@ class _AllEventPageState extends State<AllEventsDisplayPage> {
                           GestureDetector(
                             onTap: () async {
                               provider.selectEvent(events.eventName);
-                              final result = await context.pushNamed(
-                                AppRoute.specificEventDetailPage,
-                                extra: events,
-                              );
-                              print(result);
-                              if (result == true) {
-                                await provider.getEventList();
-                              }
+                              context.pushNamed(
+                                  AppRoute.specificEventDetailPage,
+                                  extra: events.id);
+                              // print(result);
+                              // if (result == true) {
+                              //   log('Sucess');
+                              // }
                             },
                             child: Container(
                               height: 200,

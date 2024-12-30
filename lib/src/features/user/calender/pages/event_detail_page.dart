@@ -126,15 +126,15 @@ class _EventDetailPageState extends State<EventDetailPage> {
                                     provider.foodCategoryList[index];
                                 return FoodCategoryIcon(
                                   ontap: () async {
-                                    final result = await context.pushNamed(
-                                      AppRoute.specificFoodCatagoryFoodItems,
-                                    );
-                                    print(result);
-                                    if (result == true) {
-                                      await provider.getFoodCategoryFoodItems(
-                                          provider.foodCategoryList.first.id
-                                              .toString());
-                                    }
+                                    // final result = await context.pushNamed(
+                                    //   AppRoute.specificFoodCatagoryFoodItems,
+                                    // );
+                                    // print(result);
+                                    // if (result == true) {
+                                    //   await provider.getFoodCategoryFoodItems(
+                                    //       provider.foodCategoryList.first.id
+                                    //           .toString());
+                                    // }
                                   },
                                   label: category.categoryName!,
                                   imageurl: category.image!,

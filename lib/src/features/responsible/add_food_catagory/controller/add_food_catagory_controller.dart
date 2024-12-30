@@ -1,9 +1,11 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/repository/add_food_catagory_repository.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_food_item.dart';
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -35,17 +37,25 @@ class FoodCatagoryController with ChangeNotifier {
 
   bool _isFoodCategoryFoodItemLoading = false;
   bool get isFoodCategoryFoodItemLoading => _isFoodCategoryFoodItemLoading;
-  List<FoodResponse> _foodResponseList = [];
-  List<FoodResponse> get foodResponseList => _foodResponseList;
+  FoodResponse? _foodResponseList;
+  FoodResponse? get foodResponseList => _foodResponseList;
 
-  Future<void> getFoodCategoryFoodItems(String id) async {
+  Future<void> getFoodCategoryFoodItems(int id) async {
     _isFoodCategoryFoodItemLoading = true;
     notifyListeners();
-    _foodResponseList =
-        await _foodCategoryRepository.getFoodCatagoryFoodItems(id);
-    _isFoodCategoryFoodItemLoading = false;
-    notifyListeners();
-    print(_foodResponseList);
+
+    try {
+      _foodResponseList =
+          await _foodCategoryRepository.getFoodCatagoryFoodItems(id);
+      print('food  items ----------$_foodResponseList');
+      notifyListeners();
+    } catch (e) {
+      print("Error fetching food items or food categories: $e");
+      _foodResponseList = null;
+    } finally {
+      _isFoodCategoryFoodItemLoading = false;
+      notifyListeners();
+    }
   }
 
   //! Selected Category

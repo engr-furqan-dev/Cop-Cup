@@ -115,16 +115,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
       email.text = user.email ?? '';
       _controller.text = user.contactNumber ?? '';
 
-      if (user.countryCode != null) {
-        final country = Country.parse(user.countryCode!);
-        if (country != null) {
-          countryPickerProvider.updateCountry(
-            country.flagEmoji,
-            '+${country.phoneCode}',
-          );
-          _controller.text = '+${country.phoneCode} ';
-        }
-      }
+      // if (user.countryCode != null) {
+      //   final country = Country.parse(user.countryCode!);
+      //   if (country != null) {
+      //     countryPickerProvider.updateCountry(
+      //       country.flagEmoji,
+      //       '+${country.phoneCode}',
+      //     );
+      //     _controller.text = '+${country.phoneCode} ';
+      //   }
+      // }
     }
   }
 

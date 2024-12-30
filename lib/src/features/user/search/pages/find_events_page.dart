@@ -29,6 +29,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
     });
   }
 
+  final EventController eventController = EventController();
   final ValueNotifier<int> selectedKg = ValueNotifier<int>(1);
   final TextEditingController searchController = TextEditingController();
   @override
@@ -92,15 +93,11 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                       if (newValue != null) {
                                         selectedKg.value = newValue;
 
-                                        // Add filtering logic here based on selection
                                         if (newValue == 0) {
-                                          // Show all events
                                           searchEventController
                                               .fetchNearbyEvents();
                                         } else {
-                                          // Show nearest events
-                                          searchEventController
-                                              .fetchMostPopularEvents();
+                                          eventController.getEventList();
                                         }
                                       }
                                     },

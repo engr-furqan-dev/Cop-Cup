@@ -1072,23 +1072,25 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.specificEventDetailPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: SpecificEventDetailPage(
-            events: state.extra as EventModel,
-          ),
-        ),
         path: '/${AppRoute.specificEventDetailPage}',
+        pageBuilder: (context, state) {
+          return buildPageWithFadeTransition(
+              context: context,
+              state: state,
+              child: SpecificEventDetailPage(id: state.extra as int));
+        },
       ),
+
       GoRoute(
         name: AppRoute.specificFoodCatagoryFoodItems,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: SpecificCatagoryFoodItems(),
-        ),
         path: '/${AppRoute.specificFoodCatagoryFoodItems}',
+        pageBuilder: (context, state) {
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: SpecificCatagoryFoodItems(id: state.extra as int),
+          );
+        },
       ),
     ],
     errorPageBuilder: (context, state) {

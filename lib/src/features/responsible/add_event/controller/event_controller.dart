@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/repository/event_repository.dart';
+import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
@@ -51,22 +52,35 @@ class EventController with ChangeNotifier {
     print(_eventList);
   }
 
-  bool _isSpecificEventFoodCatagoriesLoading = false;
-  bool get isSpecificEventFoodCatagoriesloading =>
-      _isSpecificEventFoodCatagoriesLoading;
-  List<EventResponse> _specificEventFoodCatagoriesList = [];
-  List<EventResponse> get specificEventFoodCatagoriesList =>
-      _specificEventFoodCatagoriesList;
+  bool _isEventLoadings = false;
+  bool get isEventLoadings => _isEventLoadings;
 
-  Future<void> getSpecific(String id) async {
-    _isSpecificEventFoodCatagoriesLoading = true;
+  bool _isFoodCategoriesLoading = false;
+  bool get isFoodCategoriesLoading => _isFoodCategoriesLoading;
+
+  EventResponse? _eventDetails;
+  EventResponse? get eventDetails => _eventDetails;
+
+  Future<void> getEventAndFoodCategories(int id) async {
+    _isEventLoading = true;
     notifyListeners();
-    _specificEventFoodCatagoriesList =
-        await _eventRepository.getSpecificEventFoodCatagory(id);
-    _isSpecificEventFoodCatagoriesLoading = false;
-    notifyListeners();
-    print(_specificEventFoodCatagoriesList);
+
+    try {
+      _eventDetails = await _eventRepository.getEventDetails(id);
+      print('event details ----------$_eventDetails');
+      notifyListeners();
+
+      // _foodCategories = await _eventRepository.getFoodCategories(id);
+    } catch (e) {
+      print("Error fetching event or food categories: $e");
+      _eventDetails = null;
+      // _foodCategories = [];
+    } finally {
+      _isEventLoading = false;
+      notifyListeners();
+    }
   }
+
   //! Add Event
 
   // Add a new event

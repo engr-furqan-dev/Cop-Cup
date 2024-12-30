@@ -31,11 +31,11 @@ class ResponsibleSignInPage extends StatelessWidget {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final authcontroller = AuthController();
-  // Future<void> saveResponsibleLoginState() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString('userRole', 'Responsible');
-  //   await prefs.setBool('isLoggedIn', true);
-  // }
+  Future<void> saveResponsibleLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', 'Responsible');
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -229,8 +229,10 @@ class ResponsibleSignInPage extends StatelessWidget {
                           log('FcmToken${fcmToken}');
                           context.pushReplacementNamed(
                               AppRoute.responsibleBottomBar);
+                          saveResponsibleLoginState();
                         },
                         onError: (error) {
+                          overlay.hide();
                           showSnackbar(message: error, isError: true);
                         },
                       );

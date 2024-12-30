@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -207,6 +208,14 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             context.pushNamed(AppRoute.createSellerBankAccount);
                           },
                         ),
+
+                        buildMenuItem(
+                          AppIcons.lockIcon,
+                          'Change Password',
+                          () {
+                            context.pushNamed(AppRoute.changePasswordPage);
+                          },
+                        ),
                         buildMenuItem(
                           AppIcons.clipCircle,
                           'Add Event Catagory',
@@ -215,40 +224,50 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           },
                         ),
                         SizedBox(height: 20),
-                        // GestureDetector(
-                        //   onTap: () {},
-                        //   child: Row(
-                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //     crossAxisAlignment: CrossAxisAlignment.start,
-                        //     children: [
-                        //       Padding(
-                        //         padding: const EdgeInsets.only(left: 16),
-                        //         child: SvgPicture.asset(
-                        //           AppIcons.languageXaIcon,
-                        //           height: 14,
-                        //           width: 14,
-                        //           color: colorScheme(context).onSurface,
-                        //         ),
-                        //       ),
-                        //       Padding(
-                        //         padding: const EdgeInsets.only(right: 90),
-                        //         child: Text(
-                        //           'Language',
-                        //           style: textTheme(context).bodyLarge?.copyWith(
-                        //               color: colorScheme(context).onSurface,
-                        //               fontWeight: FontWeight.w700),
-                        //         ),
-                        //       ),
-                        //       Padding(
-                        //         padding: const EdgeInsets.only(right: 30),
-                        //         child: Text(
-                        //           'English (US)',
-                        //           style: TextStyle(color: Colors.blue),
-                        //         ),
-                        //       ),
-                        //     ],
-                        //   ),
-                        // ),
+                        GestureDetector(
+                          onTap: () {
+                            context.pushNamed(AppRoute.chooseLanguagePage);
+                          },
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(left: 16),
+                                child: SvgPicture.asset(
+                                  AppIcons.languageXaIcon,
+                                  height: 14,
+                                  width: 14,
+                                  color: colorScheme(context).onSurface,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 230),
+                                child: Text(
+                                  'Language',
+                                  style: textTheme(context).bodyLarge?.copyWith(
+                                      color: colorScheme(context).onSurface,
+                                      fontWeight: FontWeight.w700),
+                                ),
+                              ),
+                              Padding(
+                                  padding: const EdgeInsets.only(right: 30),
+                                  child: Icon(
+                                    Icons.arrow_forward_ios,
+                                    color: colorScheme(context).onSurface,
+                                    size: 16,
+                                  )),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 20),
+                        buildMenuItem(
+                          AppIcons.logOutIcon,
+                          'Logout',
+                          () {
+                            _showLogoutBottomSheet(context);
+                          },
+                        ),
                       ],
                     ),
                   )
@@ -280,4 +299,109 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
       onTap: onTap,
     );
   }
+}
+
+void _showLogoutBottomSheet(BuildContext context) {
+  final size = MediaQuery.of(context).size;
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.white,
+    builder: (BuildContext context) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              AppLocalizations.of(context)!.logoutConfirmation,
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SizedBox(
+                  width: size.width * 0.4,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      context.pop();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).surface,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).secondary),
+                        borderRadius: BorderRadius.circular(30.0),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(AppLocalizations.of(context)!.cancelButton,
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).secondary,
+                                fontWeight: FontWeight.w600)),
+                        SizedBox(
+                          width: 13,
+                        ),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).secondary,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).surface,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Consumer<AuthController>(
+                  builder: (context, provider, child) => SizedBox(
+                    width: size.width * 0.48,
+                    height: size.height * 0.07,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        provider.logout(context);
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).secondary,
+                        shape: RoundedRectangleBorder(
+                          side:
+                              BorderSide(color: colorScheme(context).secondary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(AppLocalizations.of(context)!.yesLogoutButton,
+                              style: textTheme(context).titleSmall?.copyWith(
+                                  color: colorScheme(context).surface,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).surface,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).secondary,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }

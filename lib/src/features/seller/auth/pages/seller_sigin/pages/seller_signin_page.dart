@@ -19,21 +19,34 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class SellerSigninPage extends StatelessWidget {
+class SellerSigninPage extends StatefulWidget {
   final String role;
-  SellerSigninPage({super.key, required this.role});
+  const SellerSigninPage({super.key, required this.role});
 
+  @override
+  State<SellerSigninPage> createState() => _SellerSigninPageState();
+}
+
+class _SellerSigninPageState extends State<SellerSigninPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  // Future<void> saveSellerLoginState() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString('userRole', 'Seller');
-  //   await prefs.setBool('isLoggedIn', true);
-  // }
+  Future<void> saveSellerLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', 'Seller');
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   final authcontroller = AuthController();
+
+  @override
+  void initState() {
+    emailController.text = 'lutuvehy@logsmarter.net';
+    passwordController.text = 'Jabran@12';
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +191,7 @@ class SellerSigninPage extends StatelessWidget {
                     onPressed: () {
                       context.pushNamed(AppRoute.sellerForgotPassword, extra: {
                         'email': emailController.text,
-                        'role': role,
+                        'role': widget.role,
                       });
                     },
                     child: Text(
@@ -216,8 +229,10 @@ class SellerSigninPage extends StatelessWidget {
                           log('FcmToken${fcmToken}');
                           context
                               .pushReplacementNamed(AppRoute.sellerBottomBar);
+                          saveSellerLoginState();
                         },
                         onError: (error) {
+                          overlay.hide();
                           showSnackbar(message: error, isError: true);
                         },
                       );

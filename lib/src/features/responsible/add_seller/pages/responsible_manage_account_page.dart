@@ -300,6 +300,23 @@ class ProfessionalCard extends StatelessWidget {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CircleAvatar(
+              radius: 15,
+              backgroundColor: Colors.green,
+              child: IconButton(
+                onPressed: () {
+                  context.pushNamed(AppRoute.editProfilePage);
+                },
+                icon: Icon(
+                  Icons.edit,
+                  color: colorScheme(context).surface,
+                  size: 15,
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
