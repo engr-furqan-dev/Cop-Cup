@@ -2,8 +2,11 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class EventCard extends StatelessWidget {
@@ -13,6 +16,7 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final EventController eventController = EventController();
     return Consumer<FavouriteController>(
       builder: (context, favoritesController, child) {
         final isFavorite = favoritesController.favoriteEvents
@@ -22,13 +26,26 @@ class EventCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           child: Stack(
             children: [
-              Container(
-                height: 200,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  image: DecorationImage(
-                    image: NetworkImage("${event.image}"),
-                    fit: BoxFit.cover,
+              GestureDetector(
+                onTap: () async {
+                  eventController.selectEvent(event.eventName);
+                  final result = await context.pushNamed(
+                    AppRoute.specificEventDetailPage,
+                    extra: event.id,
+                  );
+                  print(result);
+                  if (result == true) {
+                    await eventController.getEventList();
+                  }
+                },
+                child: Container(
+                  height: 200,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    image: DecorationImage(
+                      image: NetworkImage("${event.image}"),
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),

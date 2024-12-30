@@ -1,3 +1,5 @@
+import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
+
 class FoodCatagoryModel {
   final int? id;
   final String? image;
@@ -17,7 +19,8 @@ class FoodCatagoryModel {
     return FoodCatagoryModel(
       id: json['id'] as int?,
       image: json['image'] as String?,
-      categoryName: json['category_name'] as String?,
+      categoryName:
+          (json['category_name'] ?? json['name'] ?? 'no name') as String?,
       createdAt: json['created_at'] != null
           ? DateTime.parse(json['created_at'])
           : null,
@@ -37,5 +40,4 @@ class FoodCatagoryModel {
       'updated_at': updatedAt?.toIso8601String(),
     };
   }
-
 }

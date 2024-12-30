@@ -31,11 +31,11 @@ class ResponsibleSignInPage extends StatelessWidget {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final authcontroller = AuthController();
-  // Future<void> saveResponsibleLoginState() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString('userRole', 'Responsible');
-  //   await prefs.setBool('isLoggedIn', true);
-  // }
+  Future<void> saveResponsibleLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', 'Responsible');
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -209,35 +209,44 @@ class ResponsibleSignInPage extends StatelessWidget {
               CustomButton(
                 text: 'Sign In',
                 height: 55,
-                onPressed: () {
+                onPressed: () async {
                   final overlay = context.loaderOverlay;
 
                   if (_formkey.currentState!.validate()) {
-                    authcontroller.rememberMe
-                        ? TextInput.finishAutofillContext()
-                        : null;
-                    final overlay = context.loaderOverlay;
-
                     overlay.show();
-                    authcontroller.loginUser(
-                      email: emailController.text.trim(),
-                      password: passwordController.text.trim(),
-                      onSuccess: (message) async {
-                        overlay.hide();
-                        showSnackbar(message: 'Sucess$message');
-                        Provider.of<UserDataProvider>(context, listen: false)
-                            .getUsersData();
-                        // saveResponsibleLoginState();
-                        String? fcmToken =
-                            await FirebaseMessaging.instance.getToken();
-                        log('FcmToken${fcmToken}');
-                        context.pushReplacementNamed(
-                            AppRoute.responsibleBottomBar);
-                      },
-                      onError: (error) {
-                        showSnackbar(message: error, isError: true);
-                      },
-                    );
+                    try {
+                      await authcontroller.loginUser(
+                        email: emailController.text.trim(),
+                        password: passwordController.text.trim(),
+                        onSuccess: (message) async {
+                          overlay.hide();
+                          showSnackbar(message: 'Sucess$message');
+                          Provider.of<UserDataProvider>(context, listen: false)
+                              .getUsersData();
+                          // saveResponsibleLoginState();
+                          String? fcmToken =
+                              await FirebaseMessaging.instance.getToken();
+                          log('FcmToken${fcmToken}');
+                          context.pushReplacementNamed(
+                              AppRoute.responsibleBottomBar);
+                          saveResponsibleLoginState();
+                        },
+                        onError: (error) {
+                          overlay.hide();
+                          showSnackbar(message: error, isError: true);
+                        },
+                      );
+                    } catch (e) {
+                      overlay.hide();
+                      showSnackbar(
+                          message: 'An unexpected error occurred: $e',
+                          isError: true);
+                    }
+                  } else {
+                    overlay.hide();
+                    showSnackbar(
+                        message: 'Please check the login credentials.',
+                        isError: true);
                   }
                 },
                 backgroundColor: colorScheme(context).secondary,

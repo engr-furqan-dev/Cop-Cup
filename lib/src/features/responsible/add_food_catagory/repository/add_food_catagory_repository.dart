@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_food_item.dart';
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 
 class FoodCatagoryRepository {
@@ -33,6 +34,33 @@ class FoodCatagoryRepository {
     } catch (e) {
       log('Error fetching food categories: $e');
       return [];
+    }
+  }
+
+  Future<FoodResponse> getFoodCatagoryFoodItems(int id) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: '${ApiEndpoints.foodCatgory}/$id/${ApiEndpoints.foodItem}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        log('Response Body: $responseBody');
+
+        return FoodResponse.fromJson(responseBody);
+      } else {
+        log('Failed to get food items: ${response.statusCode}');
+        throw Exception('Failed to fetch  food items');
+      }
+    } catch (e) {
+      log('Error fetching food item : $e');
+      rethrow;
     }
   }
 

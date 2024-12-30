@@ -6,6 +6,8 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
+import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
+import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
 
 class EventRepository {
   ApiHelper _apiHelper = ApiHelper();
@@ -27,6 +29,34 @@ class EventRepository {
     } catch (e) {
       log('Error fetching Events: $e');
       return [];
+    }
+  }
+
+  Future<EventResponse> getEventDetails(int id) async {
+    try {
+      final token = StaticData.accessToken;
+
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        endpoint: '${ApiEndpoints.events}$id/${ApiEndpoints.details}',
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        log('Response Body: $responseBody');
+
+        return EventResponse.fromJson(responseBody);
+      } else {
+        log('Failed to get event details: ${response.statusCode}');
+        throw Exception('Failed to fetch event details');
+      }
+    } catch (e) {
+      log('Error fetching event details: $e');
+      rethrow;
     }
   }
 

@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/features/user/home/provider/catag
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -258,13 +259,13 @@ class _UserHomePageState extends State<UserHomePage> {
                         print(provider.eventCategoryList);
 
                         final category = provider.eventCategoryList[index];
-                        final isSelected = categoryProvider.selectedCategory ==
-                            category.categoryName;
+                        // final isSelected =
+                        //     categoryProvider.selectedCategory!.categoryName ==
+                        //         category.categoryName;
 
                         return GestureDetector(
                           onTap: () {
-                            categoryProvider
-                                .selectCategory(category.categoryName!);
+                            // categoryProvider.selectCategory(category);
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -278,9 +279,11 @@ class _UserHomePageState extends State<UserHomePage> {
                                         Theme.of(context).colorScheme.surface,
                                     shape: BoxShape.circle,
                                     border: Border.all(
-                                      color: isSelected
-                                          ? Colors.purple
-                                          : Colors.grey,
+                                      color:
+                                          // isSelected
+                                          //     ? Colors.purple
+                                          // :
+                                          Colors.grey,
                                       width: 2,
                                     ),
                                   ),
@@ -310,9 +313,11 @@ class _UserHomePageState extends State<UserHomePage> {
                                   category.categoryName!,
                                   style: TextStyle(
                                     fontSize: 10,
-                                    fontWeight: isSelected
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
+                                    fontWeight:
+                                        // isSelected
+                                        //     ? FontWeight.bold
+                                        // :
+                                        FontWeight.normal,
                                   ),
                                 ),
                               ],
@@ -339,7 +344,9 @@ class _UserHomePageState extends State<UserHomePage> {
                       width: 10,
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        context.pushNamed(AppRoute.allEventsPages);
+                      },
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -357,7 +364,9 @@ class _UserHomePageState extends State<UserHomePage> {
                   ],
                 ),
               ),
-              Consumer<EventController>(builder: (context, provider, child) {
+              Consumer2<EventController, CategoryProvider>(
+                  builder: (context, provider, categoryProvider, child) {
+                print("is changing");
                 if (provider.isEventLoading) {
                   return Center(
                     child: CircularProgressIndicator(),
@@ -367,13 +376,36 @@ class _UserHomePageState extends State<UserHomePage> {
                   return Center(child: Text("No events found"));
                 }
 
+                // List<EventModel> eventList = provider.eventList;
+                // print(
+                //     "event List: ${eventList} and event category is ${eventList}");
+                // if (categoryProvider.selectedCategory != null) {
+                //   print(categoryProvider.selectedCategory!.id);
+
+                //   eventList = provider.eventList
+                //       .where(
+                //         (event) =>
+                //             event.eventName ==
+                //             categoryProvider.selectedCategory!.categoryName,
+                //       )
+                //       .toList();
+                // }
+                // print("event list is ${eventList}");
+                // if (eventList.isEmpty || eventList == []) {
+                //   return Center(
+                //     child: Text(
+                //       "no event found",
+                //       style: TextStyle(color: Colors.black),
+                //     ),
+                //   );
+                // }
                 return ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   itemCount: provider.eventList.length,
                   itemBuilder: (context, index) {
-                    print(provider.eventList);
+                    // print("event data is ${eventList[index]}");
 
                     final events = provider.eventList[index];
 

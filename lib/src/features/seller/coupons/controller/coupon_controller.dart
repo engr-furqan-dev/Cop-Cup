@@ -23,7 +23,7 @@ class CouponController with ChangeNotifier {
     final result = await _couponsRepository.getAllCouponsOfSeller(
         sellerID: StaticData.userId);
     result.fold(
-      (failure) => showSnackbar(message: failure, isError: true),
+      (failure) => showSnackbar(message: 'No Coupons Found', isError: false),
       (allCouponsList) => _couponsList = allCouponsList,
     );
 

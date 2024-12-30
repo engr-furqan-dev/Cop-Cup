@@ -25,7 +25,7 @@ class CategoryItem extends StatelessWidget {
           children: [
             Container(
               height: 60,
-              width: 70,
+              width: 60,
               decoration: BoxDecoration(
                 color: isSelected
                     ? Theme.of(context).colorScheme.primary
@@ -40,17 +40,18 @@ class CategoryItem extends StatelessWidget {
                           .withOpacity(0.5),
                 ),
               ),
-              child: Center(
+              child: ClipOval(
                 child: CachedNetworkImage(
                   imageUrl: "${category.image}",
-                  height: 26,
-                  width: 26,
+                  height: double.infinity,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
                   placeholder: (context, url) => Shimmer.fromColors(
                     baseColor: Colors.grey[300]!,
                     highlightColor: Colors.grey[100]!,
                     child: Container(
-                      height: 26,
-                      width: 26,
+                      height: double.infinity,
+                      width: double.infinity,
                       color: Colors.grey[300],
                     ),
                   ),

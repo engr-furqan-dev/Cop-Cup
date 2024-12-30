@@ -3,6 +3,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/section_header.dart';
 import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
 import 'package:flutter_svg/svg.dart';
@@ -28,6 +29,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
     });
   }
 
+  final EventController eventController = EventController();
   final ValueNotifier<int> selectedKg = ValueNotifier<int>(1);
   final TextEditingController searchController = TextEditingController();
   @override
@@ -65,47 +67,69 @@ class _FindEventsPageState extends State<FindEventsPage> {
                     ),
                     child: Row(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            "Sort by:",
-                            style: textTheme(context).bodySmall?.copyWith(
-                                  color: colorScheme(context)
-                                      .onSurface
-                                      .withOpacity(0.5),
-                                ),
-                          ),
-                        ),
+                        // Padding(
+                        //   padding: const EdgeInsets.all(8.0),
+                        //   child: Text(
+                        //     "Sort by:",
+                        //     style: textTheme(context).bodySmall?.copyWith(
+                        //           color: colorScheme(context)
+                        //               .onSurface
+                        //               .withOpacity(0.5),
+                        //         ),
+                        //   ),
+                        // ),
                         ValueListenableBuilder<int>(
                           valueListenable: selectedKg,
                           builder: (context, value, _) {
                             return Row(
                               children: [
-                                DropdownButton<int>(
-                                  value: value,
-                                  icon: Icon(Icons.expand_more, size: 16),
-                                  underline: SizedBox(),
-                                  onChanged: (int? newValue) {
-                                    if (newValue != null) {
-                                      selectedKg.value = newValue;
-                                    }
-                                  },
-                                  items: List.generate(5, (index) => index + 1)
-                                      .map<DropdownMenuItem<int>>((int value) {
-                                    return DropdownMenuItem<int>(
-                                      value: value,
-                                      child: Text(
-                                        "$value km",
-                                        style: textTheme(context)
-                                            .bodySmall
-                                            ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface
-                                                  .withOpacity(0.5),
-                                            ),
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: DropdownButton<int>(
+                                    value: value,
+                                    icon: Icon(Icons.expand_more, size: 16),
+                                    underline: SizedBox(),
+                                    onChanged: (int? newValue) {
+                                      if (newValue != null) {
+                                        selectedKg.value = newValue;
+
+                                        if (newValue == 0) {
+                                          searchEventController
+                                              .fetchNearbyEvents();
+                                        } else {
+                                          eventController.getEventList();
+                                        }
+                                      }
+                                    },
+                                    items: [
+                                      DropdownMenuItem<int>(
+                                        value: 0,
+                                        child: Text(
+                                          "All Events",
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .onSurface
+                                                    .withOpacity(0.5),
+                                              ),
+                                        ),
                                       ),
-                                    );
-                                  }).toList(),
+                                      DropdownMenuItem<int>(
+                                        value: 1,
+                                        child: Text(
+                                          "Nearest Events",
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                                color: colorScheme(context)
+                                                    .onSurface
+                                                    .withOpacity(0.5),
+                                              ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
                             );
@@ -117,8 +141,8 @@ class _FindEventsPageState extends State<FindEventsPage> {
                 ],
               ),
               SizedBox(height: 10),
-              Consumer<SearchEventController>(
-                builder: (context, value, child) {
+              Consumer2<SearchEventController, EventController>(
+                builder: (context, value, eventcontroller, child) {
                   return searchEventController.isLoading
                       ? const Center(child: CircularProgressIndicator())
                       : searchEventController.eventsResponse == null ||
@@ -134,11 +158,23 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                 itemBuilder: (context, index) {
                                   final event = searchEventController
                                       .eventsResponse[index];
-
+                                  final events =
+                                      eventcontroller.eventList[index];
                                   return Padding(
                                     padding: const EdgeInsets.only(right: 10),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(2.0),
+                                    child: GestureDetector(
+                                      onTap: () async {
+                                        // eventcontroller
+                                        //     .selectEvent(event.eventName);
+                                        // final result = await context.pushNamed(
+                                        //   AppRoute.specificEventDetailPage,
+                                        //   extra: event,
+                                        // );
+                                        // print(result);
+                                        // if (result == true) {
+                                        //   await eventcontroller.getEventList();
+                                        // }
+                                      },
                                       child: Container(
                                         width: 170,
                                         decoration: BoxDecoration(

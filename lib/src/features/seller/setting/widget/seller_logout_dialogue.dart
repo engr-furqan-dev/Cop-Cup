@@ -75,8 +75,6 @@ class SellerLogOutDialogue extends StatelessWidget {
                   builder: (context, provider, child) => CustomContainer(
                         onTap: () {
                           provider.logout(context);
-                          // logoutSeller(context);
-                          // Navigator.pop(context);
                         },
                         height: 45,
                         width: 170,

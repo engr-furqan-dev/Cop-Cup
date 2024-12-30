@@ -14,7 +14,6 @@ class EventDetailsPage extends StatelessWidget {
   const EventDetailsPage({super.key, required this.eventModel});
 
   @override
-  @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
 

@@ -58,16 +58,14 @@ class UserProfessionalModel {
     if (!image.contains('http')) {
       image = ApiEndpoints.baseImageUrl + image;
     }
-    String qr_code = json['qr_code'] ?? '';
-    if (qr_code.isNotEmpty && !qr_code.contains('http')) {
-      qr_code = ApiEndpoints.baseImageUrl + qr_code;
+    String qrcode = json['qr_code'] ?? '';
+    if (qrcode.isNotEmpty && !qrcode.contains('http')) {
+      qrcode = ApiEndpoints.baseImageUrl + qrcode;
     }
-    log(qr_code); // To ensure the value is correct
-
-    log(qr_code);
+    log(qrcode);
 
     return UserProfessionalModel(
-      qrcode: qr_code,
+      qrcode: qrcode,
       latitude: json['latitude'] ?? '',
       longitude: json['longitude'] ?? '',
       id: json['id'] ?? 0,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/repository/event_repository.dart';
+import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
@@ -25,6 +26,23 @@ class EventController with ChangeNotifier {
   List<EventModel> _eventList = [];
   List<EventModel> get eventList => _eventList;
 
+  // List<EventModel> _filteredEvents = [];
+  // List<EventModel> get filteredEvents => _filteredEvents;
+  // // Future<void> fetchAndFilterEvents(int categoryId) async {
+  // //   _eventList = await _eventRepository.getAllEvents();
+  // //   print("All Events: $_eventList");
+
+  // //   await Future.delayed(Duration(seconds: 4));
+
+  // //   _filteredEvents = _eventList
+  // //       .where((event) =>
+  // //           event.eventCategoryId != null &&
+  // //           event.eventCategoryId == categoryId)
+  // //       .toList();
+
+  // //   notifyListeners();
+  // // }
+
   Future<void> getEventList() async {
     _isEventLoading = true;
     notifyListeners();
@@ -32,6 +50,35 @@ class EventController with ChangeNotifier {
     _isEventLoading = false;
     notifyListeners();
     print(_eventList);
+  }
+
+  bool _isEventLoadings = false;
+  bool get isEventLoadings => _isEventLoadings;
+
+  bool _isFoodCategoriesLoading = false;
+  bool get isFoodCategoriesLoading => _isFoodCategoriesLoading;
+
+  EventResponse? _eventDetails;
+  EventResponse? get eventDetails => _eventDetails;
+
+  Future<void> getEventAndFoodCategories(int id) async {
+    _isEventLoading = true;
+    notifyListeners();
+
+    try {
+      _eventDetails = await _eventRepository.getEventDetails(id);
+      print('event details ----------$_eventDetails');
+      notifyListeners();
+
+      // _foodCategories = await _eventRepository.getFoodCategories(id);
+    } catch (e) {
+      print("Error fetching event or food categories: $e");
+      _eventDetails = null;
+      // _foodCategories = [];
+    } finally {
+      _isEventLoading = false;
+      notifyListeners();
+    }
   }
 
   //! Add Event

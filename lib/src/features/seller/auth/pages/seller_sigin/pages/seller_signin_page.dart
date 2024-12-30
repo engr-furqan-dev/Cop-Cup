@@ -19,21 +19,34 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-class SellerSigninPage extends StatelessWidget {
+class SellerSigninPage extends StatefulWidget {
   final String role;
-  SellerSigninPage({super.key, required this.role});
+  const SellerSigninPage({super.key, required this.role});
 
+  @override
+  State<SellerSigninPage> createState() => _SellerSigninPageState();
+}
+
+class _SellerSigninPageState extends State<SellerSigninPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  // Future<void> saveSellerLoginState() async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   await prefs.setString('userRole', 'Seller');
-  //   await prefs.setBool('isLoggedIn', true);
-  // }
+  Future<void> saveSellerLoginState() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('userRole', 'Seller');
+    await prefs.setBool('isLoggedIn', true);
+  }
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   final authcontroller = AuthController();
+
+  @override
+  void initState() {
+    emailController.text = 'lutuvehy@logsmarter.net';
+    passwordController.text = 'Jabran@12';
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +191,7 @@ class SellerSigninPage extends StatelessWidget {
                     onPressed: () {
                       context.pushNamed(AppRoute.sellerForgotPassword, extra: {
                         'email': emailController.text,
-                        'role': role,
+                        'role': widget.role,
                       });
                     },
                     child: Text(
@@ -196,34 +209,44 @@ class SellerSigninPage extends StatelessWidget {
               CustomButton(
                 text: 'Sign In',
                 height: 55,
-                onPressed: () {
+                onPressed: () async {
                   final overlay = context.loaderOverlay;
 
                   if (_formkey.currentState!.validate()) {
-                    authcontroller.rememberMe
-                        ? TextInput.finishAutofillContext()
-                        : null;
-                    final overlay = context.loaderOverlay;
-
                     overlay.show();
-                    authcontroller.loginUser(
-                      email: emailController.text.trim(),
-                      password: passwordController.text.trim(),
-                      onSuccess: (message) async {
-                        overlay.hide();
-                        showSnackbar(message: 'Sucess$message');
-                        Provider.of<SellerAuthController>(context,
-                                listen: false)
-                            .getSellerData();
-                        String? fcmToken =
-                            await FirebaseMessaging.instance.getToken();
-                        log('FcmToken${fcmToken}');
-                        context.pushReplacementNamed(AppRoute.sellerBottomBar);
-                      },
-                      onError: (error) {
-                        showSnackbar(message: error, isError: true);
-                      },
-                    );
+                    try {
+                      await authcontroller.loginUser(
+                        email: emailController.text.trim(),
+                        password: passwordController.text.trim(),
+                        onSuccess: (message) async {
+                          overlay.hide();
+                          showSnackbar(message: 'Sucess$message');
+                          Provider.of<SellerAuthController>(context,
+                                  listen: false)
+                              .getSellerData();
+                          String? fcmToken =
+                              await FirebaseMessaging.instance.getToken();
+                          log('FcmToken${fcmToken}');
+                          context
+                              .pushReplacementNamed(AppRoute.sellerBottomBar);
+                          saveSellerLoginState();
+                        },
+                        onError: (error) {
+                          overlay.hide();
+                          showSnackbar(message: error, isError: true);
+                        },
+                      );
+                    } catch (e) {
+                      overlay.hide();
+                      showSnackbar(
+                          message: 'An unexpected error occurred: $e',
+                          isError: true);
+                    }
+                  } else {
+                    overlay.hide();
+                    showSnackbar(
+                        message: 'Please check the login credentials.',
+                        isError: true);
                   }
                 },
                 backgroundColor: colorScheme(context).secondary,

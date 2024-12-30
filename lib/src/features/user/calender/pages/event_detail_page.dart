@@ -25,70 +25,6 @@ class _EventDetailPageState extends State<EventDetailPage> {
     return prefs.getBool('ageVerificationShown') ?? false;
   }
 
-  // final eventDetails = EventDetails(
-  //   eventName: "Bright light Festival",
-  //   location: "Dubai Concert Hill",
-  //   eventTime: DateTime(2024, 3, 24, 18, 30),
-  //   eventDate: DateTime(2024, 3, 24),
-  //   address: "5/7 Koljwa, 01_Warsaw",
-  //   description:
-  //       "Lorem Ipsum ek placeholder text hai jo printing aur web design mein istemal hota hai. Yeh text Latin se liya gaya hai aur iska asal maksad yeh hai ke design ya layout dikhane ke liye text ki jagah koi bhi meaningful content na ho",
-  //   foodList: [
-  //     FoodItem(
-  //       title: 'Cream Chicken',
-  //       imageUrl:
-  //           'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg',
-  //       duration: '24min',
-  //       rating: 4.8,
-  //       price: 14.99,
-  //     ),
-  //     FoodItem(
-  //       title: 'Fried Fish',
-  //       imageUrl:
-  //           'https://swahilifood.com/wp-content/uploads/2020/06/Swahili-food-27.jpg',
-  //       duration: '24min',
-  //       rating: 4.8,
-  //       price: 14.99,
-  //     ),
-  //   ],
-  //   dishesList: [
-  //     FoodItem(
-  //       title: 'Cream Chicken',
-  //       imageUrl:
-  //           'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg',
-  //       duration: '24min',
-  //       rating: 4.8,
-  //       price: 14.99,
-  //     ),
-  //     FoodItem(
-  //       title: 'Fried Fish',
-  //       imageUrl:
-  //           'https://swahilifood.com/wp-content/uploads/2020/06/Swahili-food-27.jpg',
-  //       duration: '24min',
-  //       rating: 4.8,
-  //       price: 14.99,
-  //     ),
-  //   ],
-  //   drinkList: [
-  //     DrinkItem(
-  //       title: 'Mint Margarita',
-  //       imageUrl:
-  //           'https://assets.bonappetit.com/photos/5b69f16006027f654a27cd19/1:1/w_2560%2Cc_limit/ba-margarita-1.jpg',
-  //       duration: '24min',
-  //       rating: 4.8,
-  //       price: 14.99,
-  //     ),
-  //     DrinkItem(
-  //       title: 'Blue Margarita',
-  //       imageUrl:
-  //           'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfNbSE-gjDAEUDMGcIqshvM7sSQ-osViRnYA&s',
-  //       duration: '24min',
-  //       rating: 4.8,
-  //       price: 18.99,
-  //     ),
-  //   ],
-  // );
-
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -138,76 +74,6 @@ class _EventDetailPageState extends State<EventDetailPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Text(
-            //   eventDetails.eventName,
-            //   style: textTheme(context).headlineLarge?.copyWith(
-            //         color: colorScheme(context).onSurface,
-            //         fontSize: 24,
-            //         fontWeight: FontWeight.bold,
-            //       ),
-            // ),
-            // SizedBox(height: 10),
-            // Row(
-            //   children: [
-            //     SvgPicture.asset(
-            //       AppIcons.calenderIcon,
-            //       height: 15,
-            //       width: 15,
-            //       color: colorScheme(context).onSurface,
-            //     ),
-            //     SizedBox(width: 5),
-            //     Text(
-            //       "${eventDetails.eventDate.toLocal().toString().split(' ')[0]} • ${eventDetails.eventTime.hour}:${eventDetails.eventTime.minute} PM",
-            //       style: textTheme(context).titleSmall?.copyWith(
-            //             fontSize: 14,
-            //             color: colorScheme(context).onSurface.withOpacity(0.3),
-            //             fontWeight: FontWeight.w400,
-            //           ),
-            //     ),
-            //   ],
-            // ),
-            // Row(
-            //   children: [
-            //     Icon(Icons.location_on, size: 16),
-            //     SizedBox(width: 5),
-            //     Text(
-            //       eventDetails.location,
-            //       style: textTheme(context).titleMedium?.copyWith(
-            //             color: colorScheme(context).onSurface.withOpacity(0.5),
-            //             fontWeight: FontWeight.w600,
-            //           ),
-            //     ),
-            //   ],
-            // ),
-            // SizedBox(height: 5),
-            // Padding(
-            //   padding: const EdgeInsets.only(left: 20),
-            //   child: Text(
-            //     eventDetails.address,
-            //     style: textTheme(context).titleSmall?.copyWith(
-            //           fontSize: 14,
-            //           color: colorScheme(context).onSurface.withOpacity(0.3),
-            //           fontWeight: FontWeight.w400,
-            //         ),
-            //   ),
-            // ),
-            // SizedBox(height: 5),
-            // Text(
-            //   "Description",
-            //   style: textTheme(context).headlineLarge?.copyWith(
-            //         color: colorScheme(context).onSurface,
-            //         fontSize: 24,
-            //         fontWeight: FontWeight.bold,
-            //       ),
-            // ),
-            // SizedBox(height: 3),
-            // Text(
-            //   eventDetails.description,
-            //   style: textTheme(context).titleSmall?.copyWith(
-            //         color: colorScheme(context).onSurface.withOpacity(0.5),
-            //         fontWeight: FontWeight.w400,
-            //       ),
-            // ),
             SizedBox(height: 10),
             Text(
               "Food List",
@@ -259,6 +125,17 @@ class _EventDetailPageState extends State<EventDetailPage> {
                                 final category =
                                     provider.foodCategoryList[index];
                                 return FoodCategoryIcon(
+                                  ontap: () async {
+                                    // final result = await context.pushNamed(
+                                    //   AppRoute.specificFoodCatagoryFoodItems,
+                                    // );
+                                    // print(result);
+                                    // if (result == true) {
+                                    //   await provider.getFoodCategoryFoodItems(
+                                    //       provider.foodCategoryList.first.id
+                                    //           .toString());
+                                    // }
+                                  },
                                   label: category.categoryName!,
                                   imageurl: category.image!,
                                 );

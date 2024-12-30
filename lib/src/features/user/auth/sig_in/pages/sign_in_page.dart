@@ -50,11 +50,11 @@ class _SignInPageState extends State<SignInPage> {
   bool _rememberMe = false;
   bool _isPasswordVisible = false;
   // // Load saved email and password when the screen is initialized
-  // Future<void> _loadSavedCredentials() async {
-  //   email.text = await SharedPrefHelper.getString(emailText) ?? '';
-  //   password.text = await SharedPrefHelper.getString(passwordText) ?? '';
-  //   setState(() {});
-  // }
+  Future<void> _loadSavedCredentials() async {
+    email.text = await SharedPrefHelper.getString(emailText) ?? '';
+    password.text = await SharedPrefHelper.getString(passwordText) ?? '';
+    setState(() {});
+  }
 
   Future<void> _saveCredentials() async {
     if (_rememberMe) {
@@ -67,19 +67,20 @@ class _SignInPageState extends State<SignInPage> {
     }
   }
 
-  // navigate() async {
-  //   await SharedPrefHelper.saveBool(isLoggedInText, true);
-  //   Future.delayed(const Duration(seconds: 1), () {
-  //     MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
+  navigate() async {
+    await SharedPrefHelper.saveBool(isLoggedInText, true);
+    Future.delayed(const Duration(seconds: 1), () {
+      MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
 
-  //     context.loaderOverlay.hide();
-  //   });
-  // }
+      context.loaderOverlay.hide();
+    });
+  }
 
   void _onLoginPressed() async {
+    _loadSavedCredentials();
     await _saveCredentials();
 
-    context.pushNamed(AppRoute.userBottomNavBar);
+    navigate();
   }
 
   @override
@@ -285,6 +286,7 @@ class _SignInPageState extends State<SignInPage> {
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
                           log('FCM Token: $fcmToken');
+                          _onLoginPressed();
                         },
                         onError: (error) {
                           overlay.hide();
