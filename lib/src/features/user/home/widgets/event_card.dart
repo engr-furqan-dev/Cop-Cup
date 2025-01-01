@@ -76,7 +76,7 @@ class EventCard extends StatelessWidget {
                     icon: Icon(
                       isFavorite ? Icons.favorite : Icons.favorite_outline,
                       size: 23,
-                      color: isFavorite ? Colors.red : Colors.white,
+                      color: isFavorite ? Colors.red : Colors.grey,
                     ),
                   ),
                 ),

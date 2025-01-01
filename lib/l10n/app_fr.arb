@@ -132,9 +132,37 @@
   "@invalidOtpMessage": {
     "description": "Message d'erreur affiché lorsque l'utilisateur entre un OTP invalide."
   },
+  "resetPasswordTitle": "Réinitialiser le mot de passe",
+  "@resetPasswordTitle": {
+    "description": "Titre pour la page de réinitialisation du mot de passe"
+  },
+  "resetPasswordDescription": "Réinitialisez votre mot de passe pour retrouver l'accès à votre compte.",
+  "@resetPasswordDescription": {
+    "description": "Texte descriptif pour la page de réinitialisation du mot de passe"
+  },
+  "newPasswordHint": "Entrez votre nouveau mot de passe",
+  "@newPasswordHint": {
+    "description": "Texte d'indication pour le champ du nouveau mot de passe"
+  },
+  "confirmPasswordLabels": "Confirmez votre mot de passe",
+  "@confirmPasswordLabels": {
+    "description": "Libellé pour le champ de confirmation du mot de passe"
+  },
+  "resetPasswordButton": "Réinitialiser le mot de passe",
+  "@resetPasswordButton": {
+    "description": "Texte pour le bouton de réinitialisation du mot de passe"
+  },
   "signUpTitle": "Inscription !",
   "@signUpTitle": {
     "description": "Titre principal pour l'écran d'inscription."
+  },
+  "searchTitleHome": "Ce que vous cherchez ?",
+  "@searchTitleHome": {
+    "description": "Texte pour le bouton afin de voir le champ de recherche."
+  },
+  "nearestEvents": "Événements les plus proches",
+  "@nearestEvents": {
+    "description": "Texte pour le bouton afin de voir les événements les plus proches."
   },
   "signUpSubtitle": "Remplissez les informations pour créer un compte !",
   "@signUpSubtitle": {
@@ -232,9 +260,25 @@
   "@scanQrTitle": {
     "description": "Titre de la page Scanner le code QR."
   },
+  "orderHistory": "Historique des commandes",
+  "@orderHistory": {
+    "description": "Titre pour la page de l'historique des commandes."
+  },
+  "foodLists": "Liste des aliments",
+  "@foodLists": {
+    "description": "Titre pour la page de la liste des aliments."
+  },
+  "qrTitle": "Code QR",
+  "@qrTitle": {
+    "description": "Titre pour la page de scan du code QR."
+  },
   "scanQrSubtitle": "Le code QR sera détecté automatiquement lorsque vous le positionnerez entre les lignes directrices.",
   "@scanQrSubtitle": {
     "description": "Sous-titre expliquant comment scanner le code QR."
+  },
+  "scanQrButton": "Scanner",
+  "@scanQrButton": {
+    "description": "Titre pour la page de scan du code QR."
   },
   "contactUsTitle": "Contactez-nous",
   "@contactUsTitle": {
@@ -315,10 +359,6 @@
   "cancelButton": "Annuler",
   "@cancelButton": {
     "description": "Texte pour le bouton Annuler."
-  },
-  "yesButton": "Oui",
-  "@yesButton": {
-    "description": "Texte pour le bouton de confirmation."
   },
   "yesLogoutButton": "Oui, Se déconnecter",
   "@yesLogoutButton": {
@@ -544,6 +584,14 @@
   "@orderAgain": {
     "description": "Texte du bouton pour recommander une commande précédente."
   },
+  "orderSuccess": "Vous avez passé avec succès la commande de la fête.",
+  "@orderSuccess": {
+    "description": "Message affiché lorsque la commande pour une fête a été passée avec succès."
+  },
+  "orderWithFriends": "Profitez de l'événement avec vos amis.",
+  "@orderWithFriends": {
+    "description": "Message encourageant les utilisateurs à profiter de l'événement avec leurs amis."
+  },
   "recentsSearch": "Recherches récentes",
   "@recentsSearch": {
     "description": "Titre de la section des recherches récentes."
@@ -600,9 +648,169 @@
   "@sellerHomeByMe": {
     "description": "Indique les commandes prises par le vendeur."
   },
+  "coupons": "Coupons",
+  "@coupons": {
+    "description": "Texte pour l'option de paramètre pour accéder à la section des coupons."
+  },
+  "delivery_charges": "Frais de livraison",
+  "@delivery_charges": {
+    "description": "Texte pour l'option de paramètre pour accéder à la section des frais de livraison."
+  },
+  "messages": "Messages",
+  "@messages": {
+    "description": "Texte pour l'option de paramètre pour accéder à la section des messages."
+  },
+  "privacy": "Confidentialité",
+  "@privacy": {
+    "description": "Texte pour l'option de paramètre pour accéder à la section de confidentialité."
+  },
+  "create_delivery_charges": "Créer des frais de livraison",
+  "@create_delivery_charges": {
+    "description": "Titre de la page pour créer des frais de livraison."
+  },
+  "base_delivery_fee": "Frais de livraison de base",
+  "@base_delivery_fee": {
+    "description": "Étiquette pour le champ des frais de livraison de base."
+  },
+  "enter_delivery_fee": "Saisir les frais de livraison",
+  "@enter_delivery_fee": {
+    "description": "Texte de l'espace réservé pour le champ des frais de livraison de base."
+  },
+  "delivery_per_km": "Livraison par km",
+  "@delivery_per_km": {
+    "description": "Étiquette pour le champ des frais de livraison par kilomètre."
+  },
+  "enter_value": "Saisir la valeur",
+  "@enter_value": {
+    "description": "Texte de l'espace réservé pour le champ de la livraison par km."
+  },
+  "minimum_order_fee": "Frais de commande minimum",
+  "@minimum_order_fee": {
+    "description": "Étiquette pour le champ des frais de commande minimum."
+  },
+  "order_fee": "Frais de commande",
+  "@order_fee": {
+    "description": "Texte de l'espace réservé pour le champ des frais de commande minimum."
+  },
+  "fee_threshold": "Seuil des frais",
+  "@fee_threshold": {
+    "description": "Étiquette pour le champ du seuil de livraison gratuite."
+  },
+  "threshold": "Seuil",
+  "@threshold": {
+    "description": "Texte de l'espace réservé pour le champ du seuil des frais."
+  },
+  "create": "Créer",
+  "@create": {
+    "description": "Texte sur le bouton pour créer les frais de livraison."
+  },
+  "faqs": "FAQ",
+  "@faqs": {
+    "description": "Texte pour l'option de paramètre pour accéder à la section des FAQ."
+  },
+  "general_information": "Informations générales",
+  "@general_information": {
+    "description": "Titre pour la section des informations générales."
+  },
+  "chats": "Chats",
+  "@chats": {
+    "description": "Titre de la page de la boîte de réception pour les chats"
+  },
+  "no_chat_found": "Aucun chat trouvé",
+  "@no_chat_found": {
+    "description": "Texte affiché lorsqu'aucun chat n'est trouvé"
+  },
+  "help": "Aide",
+  "@help": {
+    "description": "Texte pour l'option de paramètre pour accéder à la section d'aide."
+  },
+  "language": "Langue",
+  "@language": {
+    "description": "Texte pour l'option de paramètre pour accéder aux paramètres de langue."
+  },
+  "logout": "Déconnexion",
+  "@logout": {
+    "description": "Texte pour le bouton permettant de se déconnecter."
+  },
+  "pick_image": "Choisir une image",
+  "@pick_image": {
+    "description": "Texte pour l'option de choisir une image."
+  },
+  "camera": "Appareil photo",
+  "@camera": {
+    "description": "Texte pour l'option de l'appareil photo pour prendre une photo."
+  },
+  "gallery": "Galerie",
+  "@gallery": {
+    "description": "Texte pour l'option de la galerie pour sélectionner une image."
+  },
+  "generate_coupon": "Générer un coupon",
+  "@generate_coupon": {
+    "description": "Titre de la page où le vendeur peut créer un coupon."
+  },
   "sellerHomeOrdersBySomeone": "Commandes prises par quelqu'un d'autre",
   "@sellerHomeOrdersBySomeone": {
     "description": "Indique les commandes prises par une autre personne."
+  },
+  "set_up_maximum_orders_limit": "Configurez votre limite maximale de commandes..",
+  "@set_up_maximum_orders_limit": {
+    "description": "Texte invitant l'utilisateur à configurer le nombre maximum de commandes qu'il peut accepter."
+  },
+  "discount_amount": "Montant de la remise",
+  "@discount_amount": {
+    "description": "Étiquette pour le champ du montant de la remise."
+  },
+  "enter_amount": "Entrez le montant",
+  "@enter_amount": {
+    "description": "Texte d'espace réservé pour le champ du montant de la remise."
+  },
+  "discount_percentage": "Pourcentage de remise",
+  "@discount_percentage": {
+    "description": "Étiquette pour le champ du pourcentage de remise."
+  },
+  "enter_percentage": "Entrez le pourcentage",
+  "@enter_percentage": {
+    "description": "Texte d'espace réservé pour le champ du pourcentage de remise."
+  },
+  "valid_from": "Valide à partir de",
+  "@valid_from": {
+    "description": "Étiquette pour le champ de la date de début."
+  },
+  "valid_until": "Valide jusqu'au",
+  "@valid_until": {
+    "description": "Étiquette pour le champ de la date de fin."
+  },
+  "usage_limit": "Limite d'utilisation",
+  "@usage_limit": {
+    "description": "Étiquette pour le champ de la limite d'utilisation."
+  },
+  "enter_limit": "Entrez la limite",
+  "@enter_limit": {
+    "description": "Texte d'espace réservé pour le champ de la limite d'utilisation."
+  },
+  "generate": "Générer",
+  "@generate": {
+    "description": "Texte sur le bouton pour générer le coupon."
+  },
+  "orders_limit": "Limite de commandes",
+  "@orders_limit": {
+    "description": "Étiquette du champ où l'utilisateur définit sa limite maximale de commandes."
+  },
+  "please_enter_limit": "Veuillez entrer la limite",
+  "@please_enter_limit": {
+    "description": "Message d'erreur affiché lorsque l'utilisateur n'entre pas de limite pour les commandes maximales."
+  },
+  "all_coupons": "Tous les Coupons",
+  "@all_coupons": {
+    "description": "Titre de la page affichant tous les coupons."
+  },
+  "no_coupon_found": "Aucun Coupon Trouvé",
+  "@no_coupon_found": {
+    "description": "Message affiché lorsqu'aucun coupon n'est trouvé."
+  },
+  "save": "Sauvegarder",
+  "@save": {
+    "description": "Étiquette pour le bouton de sauvegarde."
   },
   "sellerHomeOrdersOnWaiting": "Commandes en attente",
   "@sellerHomeOrdersOnWaiting": {
@@ -708,13 +916,117 @@
   "@na_registerHere": {
     "description": "Texte du bouton pour accéder à la page d'inscription."
   },
-  "explore_responsible": "Explorez les choses en tant que\n Responsable !",
+  "explore_responsible": "Explorez les choses en tant\nque Responsable !",
   "@explore_responsible": {
     "description": "Slogan sous la salutation sur la page d'accueil."
+  },
+  "item_name": "Nom de l'élément",
+  "@item_name": {
+    "description": "Étiquette pour le champ de saisie du nom de l'élément."
+  },
+  "item_price": "Prix de l'élément",
+  "@item_price": {
+    "description": "Étiquette pour le champ de saisie du prix de l'élément."
+  },
+  "select_food_category": "Sélectionner une catégorie d'aliment",
+  "@select_food_category": {
+    "description": "Étiquette pour le menu déroulant pour sélectionner la catégorie d'aliment."
+  },
+  "select_event": "Sélectionner un événement",
+  "@select_event": {
+    "description": "Étiquette pour le menu déroulant pour sélectionner un événement."
+  },
+  "alcoholic": "Alcoolisé",
+  "@alcoholic": {
+    "description": "Étiquette pour l'option alcoolisée."
+  },
+  "non_alcoholic": "Non alcoolisé",
+  "@non_alcoholic": {
+    "description": "Étiquette pour l'option non alcoolisée."
+  },
+  "item_description": "Description de l'élément",
+  "@item_description": {
+    "description": "Étiquette pour le champ de saisie de la description de l'élément."
+  },
+  "start_time": "Heure de début",
+  "@start_time": {
+    "description": "Libellé pour le champ de saisie de l'heure de début."
+  },
+  "end_time": "Heure de fin",
+  "@end_time": {
+    "description": "Libellé pour le champ de saisie de l'heure de fin."
+  },
+  "create_item": "Créer un article",
+  "@create_item": {
+    "description": "Texte du bouton pour créer un nouvel article."
+  },
+  "all_delivery_charges": "Tous les frais de livraison",
+  "@all_delivery_charges": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page de tous les frais de livraison."
+  },
+  "manage_events": "Gérer les événements",
+  "@manage_events": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page de gestion des événements."
+  },
+  "sales_report": "Rapport de ventes",
+  "@sales_report": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page du rapport de ventes."
+  },
+  "orders": "Commandes",
+  "@orders": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page des commandes."
+  },
+  "seller_role": "Vendeur",
+  "@seller_role": {
+    "description": "Role of a seller account."
+  },
+  "add_events": "Ajouter des événements",
+  "@add_events": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page d'ajout d'événements."
+  },
+  "add_seller_bank_account": "Ajouter un compte bancaire de vendeur",
+  "@add_seller_bank_account": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page d'ajout d'un compte bancaire de vendeur."
+  },
+  "change_password": "Changer le mot de passe",
+  "@change_password": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page de changement de mot de passe."
+  },
+  "add_event_category": "Ajouter une catégorie d'événement",
+  "@add_event_category": {
+    "description": "Étiquette pour l'élément de menu qui mène à la page d'ajout de catégorie d'événement."
+  },
+  "item_created_successfully": "Article créé avec succès",
+  "@item_created_successfully": {
+    "description": "Message affiché lorsque l'article est créé avec succès."
+  },
+  "congratulations": "Félicitations",
+  "@congratulations": {
+    "description": "Message affiché pour féliciter l'utilisateur pour la création d'un article."
+  },
+  "item_created_message": "Vous avez créé un nouvel article avec succès",
+  "@item_created_message": {
+    "description": "Message affiché après la confirmation de la création de l'article."
+  },
+  "view_item": "Voir l'article",
+  "@view_item": {
+    "description": "Texte du bouton pour voir l'article créé."
+  },
+  "manage_catagory": "Gérer la catégorie",
+  "@manage_catagory": {
+    "description": "Libellé pour gérer la catégorie"
+  },
+  "add_item": "Ajouter un article",
+  "@add_item": {
+    "description": "Texte du bouton pour ajouter un article"
   },
   "switch_to_seller_mode": "Passer en mode vendeur",
   "@switch_to_seller_mode": {
     "description": "Étiquette pour passer en mode vendeur."
+  },
+  "todays_revenue": "Revenu du jour",
+  "@todays_revenue": {
+    "description": "Libellé pour afficher le revenu du jour."
   },
   "todays_registrations": "Inscriptions du jour",
   "@todays_registrations": {

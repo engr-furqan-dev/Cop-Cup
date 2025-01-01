@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/seller/home/provider/sel
 import 'package:lottie/lottie.dart';
 
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UserQrPage extends StatelessWidget {
   const UserQrPage({super.key});
@@ -19,11 +20,11 @@ class UserQrPage extends StatelessWidget {
     final provider = Provider.of<SellerHomeProvider>(context);
     return Scaffold(
         appBar: PreferredSize(
-          preferredSize: Size.fromHeight(60),
+          preferredSize: Size.fromHeight(40),
           child: AppBar(
             centerTitle: true,
             title: Text(
-              "Qr Code",
+              AppLocalizations.of(context)!.showQrCode,
               style: textTheme(context).headlineMedium?.copyWith(
                   color: colorScheme(context).onSurface,
                   fontWeight: FontWeight.w700),
@@ -48,7 +49,7 @@ class UserQrPage extends StatelessWidget {
                   height: 20,
                 ),
                 Text(
-                  'Scan QR Code',
+                  AppLocalizations.of(context)!.scanQrTitle,
                   style: textTheme(context).headlineMedium?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w600),
@@ -57,7 +58,7 @@ class UserQrPage extends StatelessWidget {
                   height: 5,
                 ),
                 Text(
-                  'The QR code will be automatically detected \nwhen you position it between the guide lines',
+                  AppLocalizations.of(context)!.scanQrSubtitle,
                   textAlign: TextAlign.center,
                   style: textTheme(context).bodySmall?.copyWith(
                         fontSize: 10,
@@ -74,7 +75,7 @@ class UserQrPage extends StatelessWidget {
                   width: MediaQuery.of(context).size.width - 50,
                   child: Center(
                     child: Text(
-                      'Scan',
+                      AppLocalizations.of(context)!.scanQrButton,
                       style: textTheme(context).bodyMedium?.copyWith(
                           color: colorScheme(context).surface,
                           fontSize: 18,

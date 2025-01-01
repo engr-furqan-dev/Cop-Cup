@@ -16,6 +16,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleStock extends StatefulWidget {
   ResponsibleStock({super.key});
@@ -26,14 +27,6 @@ class ResponsibleStock extends StatefulWidget {
 
 class _SellerStockPageState extends State<ResponsibleStock> {
   TextEditingController searchController = TextEditingController();
-
-  @override
-  List<String> categoryListImage = [
-    AppImages.alcholImage,
-    AppImages.convenienceImage,
-    AppImages.petSuppliesImage,
-    AppImages.petSuppliesImage,
-  ];
 
   @override
   void initState() {
@@ -59,7 +52,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
     final fooditem = Provider.of<FoodItemController>(context, listen: false);
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: 'Stocks',
+        title: AppLocalizations.of(context)!.bottomBarStocks,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -77,7 +70,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                 controller: searchController,
                 fillColor: colorScheme(context).surface,
                 borderRadius: 15,
-                hint: 'Search for..',
+                hint: AppLocalizations.of(context)!.searchHere,
                 hintColor: AppColor.appGreyColor.withOpacity(.5),
                 prefixIcon: Padding(
                   padding: const EdgeInsets.all(12.0),
@@ -114,7 +107,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
               height: 20,
             ),
             Text(
-              'Manage Category',
+              AppLocalizations.of(context)!.manage_catagory,
               style: textTheme(context).labelLarge?.copyWith(
                   letterSpacing: 0.2,
                   fontSize: 16,
@@ -465,7 +458,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
               height: 55,
               iconColor: colorScheme(context).secondary,
               backgroundColor: colorScheme(context).secondary,
-              text: 'Add Item',
+              text: AppLocalizations.of(context)!.add_item,
               onPressed: () {
                 context.pushNamed(AppRoute.createFoodItemPage);
               },

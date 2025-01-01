@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleSignInPage extends StatelessWidget {
   final String role;
@@ -31,11 +32,6 @@ class ResponsibleSignInPage extends StatelessWidget {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final authcontroller = AuthController();
-  Future<void> saveResponsibleLoginState() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('userRole', 'Responsible');
-    await prefs.setBool('isLoggedIn', true);
-  }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -63,7 +59,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                 height: 10,
               ),
               Text(
-                'Professional Account',
+                AppLocalizations.of(context)!.na_professionalAccount,
                 style: textTheme(context).headlineMedium!.copyWith(
                     color: AppColor.naviBlueColor, fontWeight: FontWeight.w600),
               ),
@@ -71,7 +67,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                 height: 10,
               ),
               Text(
-                'Ask information to manage professional account',
+                AppLocalizations.of(context)!.na_professionalAccountInfo,
                 style: textTheme(context).headlineMedium!.copyWith(
                     color: AppColor.appGreyColor,
                     fontWeight: FontWeight.w600,
@@ -83,7 +79,7 @@ class ResponsibleSignInPage extends StatelessWidget {
               CustomTextFormField(
                 validationType: ValidationType.email,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Email',
+                hint: AppLocalizations.of(context)!.emailHint,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(.5),
                 controller: emailController,
@@ -109,7 +105,7 @@ class ResponsibleSignInPage extends StatelessWidget {
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Password',
+                hint: AppLocalizations.of(context)!.passwordHint,
                 validationType: ValidationType.password,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(.5),
@@ -178,7 +174,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                         provider.rememberChangeStatus();
                       },
                       child: Text(
-                        'Remember Me',
+                        AppLocalizations.of(context)!.rememberMe,
                         style: textTheme(context)
                             .bodyLarge
                             ?.copyWith(color: AppColor.appGreyColor),
@@ -195,7 +191,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                           });
                     },
                     child: Text(
-                      'Forgot Password?',
+                      AppLocalizations.of(context)!.forgotPassword,
                       style: textTheme(context)
                           .bodyLarge
                           ?.copyWith(color: AppColor.appGreyColor),
@@ -207,7 +203,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                 height: 70,
               ),
               CustomButton(
-                text: 'Sign In',
+                text: AppLocalizations.of(context)!.signInButton,
                 height: 55,
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
@@ -229,7 +225,6 @@ class ResponsibleSignInPage extends StatelessWidget {
                           log('FcmToken${fcmToken}');
                           context.pushReplacementNamed(
                               AppRoute.responsibleBottomBar);
-                          saveResponsibleLoginState();
                         },
                         onError: (error) {
                           overlay.hide();
@@ -260,7 +255,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'Don’t have an account?',
+                    AppLocalizations.of(context)!.na_dontHaveAccount,
                     style: textTheme(context).labelLarge?.copyWith(
                         fontWeight: FontWeight.w400,
                         fontSize: 12,
@@ -276,7 +271,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                       );
                     },
                     child: Text(
-                      'Register here',
+                      AppLocalizations.of(context)!.na_registerHere,
                       style: textTheme(context).labelLarge?.copyWith(
                           fontWeight: FontWeight.w400,
                           fontSize: 12,

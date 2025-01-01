@@ -337,7 +337,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 Consumer<UserDataProvider>(
                     builder: (context, userdataProvider, child) {
                   return CustomButton(
-                    text: 'Save Changes',
+                    text: AppLocalizations.of(context)!.na_saveChanges,
                     backgroundColor: colorScheme(context).primary,
                     iconColor: colorScheme(context).primary,
                     onPressed: () async {

@@ -20,6 +20,7 @@ import 'package:provider/provider.dart';
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CreateFoodItemPage extends StatefulWidget {
   const CreateFoodItemPage({super.key});
@@ -150,7 +151,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Create Item',
+        title: AppLocalizations.of(context)!.create_item,
         onLeadingPressed: () {
           Navigator.pop(context);
         },
@@ -211,7 +212,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Item Name',
+                hint: AppLocalizations.of(context)!.item_name,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: itemName,
@@ -234,7 +235,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  hint: 'Item Price',
+                  hint: AppLocalizations.of(context)!.item_price,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                   controller: itemPrice,
@@ -272,7 +273,8 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedFoodCategory,
-                    hint: Text('Select Food Category'),
+                    hint: Text(
+                        AppLocalizations.of(context)!.select_food_category),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: foodcategories.map((foodcategory) {
@@ -318,7 +320,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedEvent,
-                    hint: Text('Select Event'),
+                    hint: Text(AppLocalizations.of(context)!.select_event),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: events.map((event) {
@@ -363,7 +365,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   child: DropdownButton<int>(
                     value: selectedAlcoholType,
                     hint: Text(
-                      'Alcoholic',
+                      AppLocalizations.of(context)!.alcoholic,
                       style: textTheme(context).bodyLarge?.copyWith(
                           color:
                               colorScheme(context).onSurface.withOpacity(0.7),
@@ -378,7 +380,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                       DropdownMenuItem<int>(
                         value: 0,
                         child: Text(
-                          "Non-Alcoholic",
+                          AppLocalizations.of(context)!.non_alcoholic,
                           style: textTheme(context).bodyLarge?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -389,7 +391,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                       DropdownMenuItem<int>(
                         value: 1,
                         child: Text(
-                          "Alcoholic",
+                          AppLocalizations.of(context)!.alcoholic,
                           style: textTheme(context).bodyLarge?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -414,7 +416,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                 padding: EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  hint: 'Item Description',
+                  hint: AppLocalizations.of(context)!.na_itemDescription,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                   controller: itemDescription,
@@ -457,7 +459,8 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              startTime ?? 'Start Time',
+                              startTime ??
+                                  AppLocalizations.of(context)!.start_time,
                               style: TextStyle(
                                 color: colorScheme(context)
                                     .onSurface
@@ -499,7 +502,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              endTime ?? 'End Time',
+                              endTime ?? AppLocalizations.of(context)!.end_time,
                               style: TextStyle(
                                 color: colorScheme(context)
                                     .onSurface
@@ -532,7 +535,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   height: 55,
                   iconColor: colorScheme(context).secondary,
                   backgroundColor: colorScheme(context).secondary,
-                  text: 'Create Item',
+                  text: AppLocalizations.of(context)!.create_item,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       final id = selectedFoodCatgoryId;
@@ -585,7 +588,9 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                                     ),
                                   ),
                                   Center(
-                                    child: Text('Congratulations',
+                                    child: Text(
+                                        AppLocalizations.of(context)!
+                                            .congratulations,
                                         style: textTheme(context)
                                             .titleLarge
                                             ?.copyWith(
@@ -596,7 +601,8 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                                   SizedBox(height: 20),
                                   Center(
                                     child: Text(
-                                        'You Have Successfully Created a New Item',
+                                        AppLocalizations.of(context)!
+                                            .item_created_message,
                                         style: textTheme(context)
                                             .bodySmall
                                             ?.copyWith(
@@ -626,7 +632,9 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                                             MainAxisAlignment.spaceBetween,
                                         children: [
                                           SizedBox(width: 20),
-                                          Text('View Item',
+                                          Text(
+                                              AppLocalizations.of(context)!
+                                                  .view_item,
                                               style: textTheme(context)
                                                   .bodySmall
                                                   ?.copyWith(

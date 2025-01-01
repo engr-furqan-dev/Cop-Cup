@@ -24,6 +24,10 @@
   "@roleUser": {
     "description": "Label for the User role."
   },
+  "role_seller": "Seller",
+  "@role_seller": {
+    "description": "Label for the seller role."
+  },
   "roleProfessional": "Professional",
   "@roleProfessional": {
     "description": "Label for the Professional role."
@@ -144,6 +148,26 @@
   "@nameHint": {
     "description": "Placeholder for the name input field."
   },
+  "resetPasswordTitle": "Reset Password",
+  "@resetPasswordTitle": {
+    "description": "Title for the reset password page"
+  },
+  "resetPasswordDescription": "Reset your password to regain access to your account.",
+  "@resetPasswordDescription": {
+    "description": "Description text for the reset password page"
+  },
+  "newPasswordHint": "Enter your new password",
+  "@newPasswordHint": {
+    "description": "Hint text for the new password field"
+  },
+  "confirmPasswordLabel": "Confirm your password",
+  "@confirmPasswordLabel": {
+    "description": "Label for the confirm password field"
+  },
+  "resetPasswordButton": "Reset Password",
+  "@resetPasswordButton": {
+    "description": "Text for the reset password button"
+  },
   "surNameHint": "Sur Name",
   "@surNameHint": {
     "description": "Placeholder for the surname input field."
@@ -164,8 +188,8 @@
   "@newPasswordLabel": {
     "description": "Label for the new password input field."
   },
-  "confirmPasswordLabel": "Re-enter Password",
-  "@confirmPasswordLabel": {
+  "confirmPasswordLabels": "Re-enter Password",
+  "@confirmPasswordLabels": {
     "description": "Label for the confirm password input field."
   },
   "changePasswordButton": "Change Password",
@@ -195,6 +219,14 @@
   "seeAllButton": "SEE ALL",
   "@seeAllButton": {
     "description": "Text for the button to see all categories or events."
+  },
+  "searchTitleHome": "What you are looking for?",
+  "@searchTitleHome": {
+    "description": "Text for the button to see search field."
+  },
+  "nearestEvents": "Nearest Events",
+  "@nearestEvents": {
+    "description": "Text for the button to see nearest events."
   },
   "eventsForYouTitle": "Events for you",
   "@eventsForYouTitle": {
@@ -230,6 +262,22 @@
   },
   "scanQrTitle": "Scan QR Code",
   "@scanQrTitle": {
+    "description": "Title for the Scan QR Code page."
+  },
+  "orderHistory": "Order History",
+  "@orderHistory": {
+    "description": "Title for the Scan QR Code page."
+  },
+  "foodLists": "Food List",
+  "@foodLists": {
+    "description": "Title for the Scan QR Code page."
+  },
+  "qrTitle": " QR Code",
+  "@qrTitle": {
+    "description": "Title for the Scan QR Code page."
+  },
+  "scanQrButton": "Scan",
+  "@scanQrButton": {
     "description": "Title for the Scan QR Code page."
   },
   "scanQrSubtitle": "The QR code will be automatically detected when you position it between the guide lines",
@@ -472,6 +520,14 @@
   "@addNewCard": {
     "description": "Button text for adding a new card in the payment method screen."
   },
+  "orderSuccess": "You Have Successfully Placed order party.",
+  "@orderSuccess": {
+    "description": "Message displayed when the order is successfully placed for a party."
+  },
+  "orderWithFriends": "With Friends enjoy event.",
+  "@orderWithFriends": {
+    "description": "Message displayed encouraging users to enjoy the event with friends."
+  },
   "cardNumber": "Card Number",
   "@cardNumber": {
     "description": "Label and placeholder for the card number input field."
@@ -656,6 +712,122 @@
   "@na_personalDataManagement": {
     "description": "Button text for navigating to personal data management."
   },
+  "set_up_maximum_orders_limit": "Set up your maximum orders limit..",
+  "@set_up_maximum_orders_limit": {
+    "description": "Text prompting the user to set up the maximum number of orders they can accept."
+  },
+  "orders_limit": "Orders Limit",
+  "@orders_limit": {
+    "description": "Label for the field where the user sets their maximum order limit."
+  },
+  "please_enter_limit": "please enter limit",
+  "@please_enter_limit": {
+    "description": "Error message shown when the user doesn't enter a limit for the maximum orders."
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Label for the save button."
+  },
+  "generate_coupon": "Generate Coupon",
+  "@generate_coupon": {
+    "description": "Title of the page where the seller can create a coupon."
+  },
+  "discount_amount": "Discount Amount",
+  "@discount_amount": {
+    "description": "Label for the discount amount input field."
+  },
+  "enter_amount": "Enter amount",
+  "@enter_amount": {
+    "description": "Placeholder text for the discount amount input field."
+  },
+  "create_delivery_charges": "Create Delivery Charges",
+  "@create_delivery_charges": {
+    "description": "Title of the page for creating delivery charges."
+  },
+  "base_delivery_fee": "Base Delivery Fee",
+  "@base_delivery_fee": {
+    "description": "Label for the base delivery fee input field."
+  },
+  "enter_delivery_fee": "Enter delivery fee",
+  "@enter_delivery_fee": {
+    "description": "Placeholder text for the base delivery fee input field."
+  },
+  "delivery_per_km": "Delivery Per Km",
+  "@delivery_per_km": {
+    "description": "Label for the delivery fee per kilometer input field."
+  },
+  "enter_value": "Enter value",
+  "@enter_value": {
+    "description": "Placeholder text for the delivery per km input field."
+  },
+  "minimum_order_fee": "Minimum Order Fee",
+  "@minimum_order_fee": {
+    "description": "Label for the minimum order fee input field."
+  },
+  "order_fee": "Order fee",
+  "@order_fee": {
+    "description": "Placeholder text for the minimum order fee input field."
+  },
+  "fee_threshold": "Fee Threshold",
+  "@fee_threshold": {
+    "description": "Label for the free delivery threshold input field."
+  },
+  "threshold": "Threshold",
+  "@threshold": {
+    "description": "Placeholder text for the fee threshold input field."
+  },
+  "create": "Create",
+  "@create": {
+    "description": "Text on the button to create the delivery charges."
+  },
+  "discount_percentage": "Discount Percentage",
+  "@discount_percentage": {
+    "description": "Label for the discount percentage input field."
+  },
+  "enter_percentage": "Enter percentage",
+  "@enter_percentage": {
+    "description": "Placeholder text for the discount percentage input field."
+  },
+  "valid_from": "Valid From",
+  "@valid_from": {
+    "description": "Label for the start date input field."
+  },
+  "valid_until": "Valid Until",
+  "@valid_until": {
+    "description": "Label for the end date input field."
+  },
+  "usage_limit": "Usage Limit",
+  "@usage_limit": {
+    "description": "Label for the usage limit input field."
+  },
+  "enter_limit": "Enter limit",
+  "@enter_limit": {
+    "description": "Placeholder text for the usage limit input field."
+  },
+  "generate": "Generate",
+  "@generate": {
+    "description": "Text on the button to generate the coupon."
+  },
+  "all_coupons": "All Coupons",
+  "@all_coupons": {
+    "description": "Title of the page displaying all coupons."
+  },
+  "no_coupon_found": "No Coupon Found",
+  "@no_coupon_found": {
+    "description": "Message displayed when no coupons are found."
+  },
+  "chats": "Chats",
+  "@chats": {
+    "description": "Title of the inbox page for chats"
+  },
+  "no_chat_found": "No Chat Found",
+  "@no_chat_found": {
+    "description": "Text displayed when no chat is found"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Placeholder text for the search bar"
+  },
   "na_applicationTheme": "Application Theme Management",
   "@na_applicationTheme": {
     "description": "Button text for navigating to application theme settings."
@@ -688,6 +860,54 @@
   "@na_pickGallery": {
     "description": "Option text for selecting the gallery."
   },
+  "coupons": "Coupons",
+  "@coupons": {
+    "description": "Text for the setting option to navigate to the coupons section."
+  },
+  "delivery_charges": "Delivery Charges",
+  "@delivery_charges": {
+    "description": "Text for the setting option to navigate to the delivery charges section."
+  },
+  "messages": "Messages",
+  "@messages": {
+    "description": "Text for the setting option to navigate to the messages section."
+  },
+  "privacy": "Privacy",
+  "@privacy": {
+    "description": "Text for the setting option to navigate to the privacy section."
+  },
+  "faqs": "FAQS",
+  "@faqs": {
+    "description": "Text for the setting option to navigate to the FAQs section."
+  },
+  "general_information": "General information",
+  "@general_information": {
+    "description": "Title for the general information section."
+  },
+  "help": "Help",
+  "@help": {
+    "description": "Text for the setting option to navigate to the help section."
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Text for the setting option to navigate to the language settings."
+  },
+  "logout": "Logout",
+  "@logout": {
+    "description": "Text for the button to log out the user."
+  },
+  "pick_image": "Pick Image",
+  "@pick_image": {
+    "description": "Text for the option to pick an image."
+  },
+  "camera": "Camera",
+  "@camera": {
+    "description": "Text for the camera option to take a photo."
+  },
+  "gallery": "Gallery",
+  "@gallery": {
+    "description": "Text for the gallery option to select an image."
+  },
   "na_mySettings": "My Settings",
   "@na_mySettings": {
     "description": "Heading text for the settings section."
@@ -708,7 +928,7 @@
   "@na_registerHere": {
     "description": "Button text for navigating to the registration page."
   },
-  "explore_responsible": "Explore things as\n Responsible!",
+  "explore_responsible": "Explore things as\nResponsible!",
   "@explore_responsible": {
     "description": "Tagline under the greeting on the homepage."
   },
@@ -719,6 +939,14 @@
   "todays_registrations": "Today’s Registrations",
   "@todays_registrations": {
     "description": "Label for displaying the registration count for the day."
+  },
+  "todays_revenue": "Today’s Revenue",
+  "@todays_revenue": {
+    "description": "Label for displaying the revenue count for the day."
+  },
+  "manage_catagory": "Manage Catagory",
+  "@manage_catagory": {
+    "description": "Label for manage catagory"
   },
   "revenue_this_week": "Revenue this week",
   "@revenue_this_week": {
@@ -755,6 +983,98 @@
   "refund_item_button": "Refund Item",
   "@refund_item_button": {
     "description": "Text for the button to proceed with the refund in the refund dialog."
+  },
+  "add_item": "Add Item",
+  "@add_item": {
+    "description": "Text for the button to proceed with the refund in the refund dialog."
+  },
+  "item_name": "Item Name",
+  "@item_name": {
+    "description": "Label for the item name input field."
+  },
+  "item_price": "Item Price",
+  "@item_price": {
+    "description": "Label for the item price input field."
+  },
+  "select_food_category": "Select Food Category",
+  "@select_food_category": {
+    "description": "Label for the dropdown to select food category."
+  },
+  "select_event": "Select Event",
+  "@select_event": {
+    "description": "Label for the dropdown to select event."
+  },
+  "alcoholic": "Alcoholic",
+  "@alcoholic": {
+    "description": "Label for the alcoholic option."
+  },
+  "non_alcoholic": "Non-Alcoholic",
+  "@non_alcoholic": {
+    "description": "Label for the non-alcoholic option."
+  },
+  "item_description": "Item Description",
+  "@item_description": {
+    "description": "Label for the item description input field."
+  },
+  "start_time": "Start Time",
+  "@start_time": {
+    "description": "Label for the start time input field."
+  },
+  "end_time": "End Time",
+  "@end_time": {
+    "description": "Label for the end time input field."
+  },
+  "create_item": "Create Item",
+  "@create_item": {
+    "description": "Text for the button to create a new item."
+  },
+  "all_delivery_charges": "All Delivery Charges",
+  "@all_delivery_charges": {
+    "description": "Label for the menu item that links to the all delivery charges page."
+  },
+  "manage_events": "Manage Events",
+  "@manage_events": {
+    "description": "Label for the menu item that links to the manage events page."
+  },
+  "sales_report": "Sales report",
+  "@sales_report": {
+    "description": "Label for the menu item that links to the sales report page."
+  },
+  "orders": "Orders",
+  "@orders": {
+    "description": "Label for the menu item that links to the orders page."
+  },
+  "add_events": "Add Events",
+  "@add_events": {
+    "description": "Label for the menu item that links to the add events page."
+  },
+  "add_seller_bank_account": "Add Seller Bank Account",
+  "@add_seller_bank_account": {
+    "description": "Label for the menu item that links to the add seller bank account page."
+  },
+  "change_password": "Change Password",
+  "@change_password": {
+    "description": "Label for the menu item that links to the change password page."
+  },
+  "add_event_category": "Add Event Category",
+  "@add_event_category": {
+    "description": "Label for the menu item that links to the add event category page."
+  },
+  "item_created_successfully": "Item created successfully",
+  "@item_created_successfully": {
+    "description": "Message shown when the item is created successfully."
+  },
+  "congratulations": "Congratulations",
+  "@congratulations": {
+    "description": "Message shown to congratulate the user for creating an item."
+  },
+  "item_created_message": "You Have Successfully Created a New Item",
+  "@item_created_message": {
+    "description": "Message shown after the item creation confirmation."
+  },
+  "view_item": "View Item",
+  "@view_item": {
+    "description": "Button text to view the created item."
   },
   "na_disconnect": "Disconnect",
   "@na_disconnect": {

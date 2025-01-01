@@ -100,8 +100,6 @@ class SigInMethodSelectionPage extends StatelessWidget {
                               context: context,
                               text: 'User',
                               onTap: () {
-                                SharedPrefHelper.saveBool(isUserText, true);
-                                StaticData.isUser = false;
                                 context.pushNamed(
                                   AppRoute.signUpPage,
                                   extra: {
@@ -116,9 +114,6 @@ class SigInMethodSelectionPage extends StatelessWidget {
                               context: context,
                               text: 'Seller',
                               onTap: () {
-                                SharedPrefHelper.saveBool(isSellerText, true);
-                                StaticData.isSeller = true;
-
                                 context.pushNamed(AppRoute.sellerSignIn,
                                     extra: {"role": "seller"});
                               }),
@@ -129,10 +124,6 @@ class SigInMethodSelectionPage extends StatelessWidget {
                               context: context,
                               text: 'Professional',
                               onTap: () {
-                                SharedPrefHelper.saveBool(isUserText, false);
-                                StaticData.isUser = false;
-                                SharedPrefHelper.saveBool(isSellerText, false);
-                                StaticData.isSeller = false;
                                 context.pushNamed(
                                     AppRoute.ProfessionalSignUpPage,
                                     extra: {"role": "professional"});
@@ -183,8 +174,6 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'User',
                                 onTap: () {
-                                  SharedPrefHelper.saveBool(isUserText, true);
-                                  StaticData.isUser = false;
                                   context.pushNamed(
                                     AppRoute.signInPage,
                                     extra: {
@@ -199,9 +188,6 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'Seller',
                                 onTap: () {
-                                  SharedPrefHelper.saveBool(isSellerText, true);
-                                  StaticData.isSeller = true;
-
                                   context.pushNamed(AppRoute.sellerSignIn,
                                       extra: {"role": "seller"});
                                 }),
@@ -212,11 +198,6 @@ class SigInMethodSelectionPage extends StatelessWidget {
                                 context: context,
                                 text: 'Responsible',
                                 onTap: () {
-                                  SharedPrefHelper.saveBool(isUserText, false);
-                                  StaticData.isUser = false;
-                                  SharedPrefHelper.saveBool(
-                                      isSellerText, false);
-                                  StaticData.isSeller = false;
                                   context.pushNamed(
                                       AppRoute.responsiblesignInPage,
                                       extra: {"role": "professional"});

@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/notification_card.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerNotificationPage extends StatelessWidget {
   const SellerNotificationPage({super.key});
@@ -14,9 +15,9 @@ class SellerNotificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Notifications',
+        title: AppLocalizations.of(context)!.notificationTitle,
         onLeadingPressed: () {
-           context.pop();
+          context.pop();
         },
       ),
       body: Padding(
@@ -26,7 +27,7 @@ class SellerNotificationPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Today',
+                AppLocalizations.of(context)!.todayLabel,
                 style: textTheme(context)
                     .titleMedium
                     ?.copyWith(color: colorScheme(context).onSurface),
@@ -52,7 +53,7 @@ class SellerNotificationPage extends StatelessWidget {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Yesterday',
+                AppLocalizations.of(context)!.yesterdayLabel,
                 style: textTheme(context)
                     .titleMedium
                     ?.copyWith(color: colorScheme(context).onSurface),

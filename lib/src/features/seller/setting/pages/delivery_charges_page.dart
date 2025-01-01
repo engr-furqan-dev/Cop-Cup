@@ -16,6 +16,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DeliveryChargesPage extends StatefulWidget {
   const DeliveryChargesPage({super.key});
@@ -36,7 +37,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Create Delivery Charges",
+        title: AppLocalizations.of(context)!.create_delivery_charges,
         onLeadingPressed: () {
           context.pop();
         },
@@ -60,7 +61,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Base Delivery Fee",
+                  AppLocalizations.of(context)!.base_delivery_fee,
                   style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -69,7 +70,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Enter delivery fee',
+                  hint: AppLocalizations.of(context)!.enter_delivery_fee,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Enter delivery fee'),
@@ -94,7 +95,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 10,
                 ),
                 Text(
-                  "Delivery Per Km",
+                  AppLocalizations.of(context)!.delivery_per_km,
                   style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -103,7 +104,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Enter value',
+                  hint: AppLocalizations.of(context)!.enter_value,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Enter value'),
@@ -128,7 +129,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 10,
                 ),
                 Text(
-                  "Minimum Order Fee",
+                  AppLocalizations.of(context)!.minimum_order_fee,
                   style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -137,7 +138,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Order fee',
+                  hint: AppLocalizations.of(context)!.order_fee,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Order fee'),
@@ -162,7 +163,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 10,
                 ),
                 Text(
-                  "Fee Threshold",
+                  AppLocalizations.of(context)!.fee_threshold,
                   style: textTheme(context).titleSmall?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -171,7 +172,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   height: 20,
                 ),
                 CustomTextFormField(
-                  hint: 'Threshold',
+                  hint: AppLocalizations.of(context)!.threshold,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Threshold'),
@@ -199,7 +200,7 @@ class _DeliveryChargesPageState extends State<DeliveryChargesPage> {
                   builder: (context, provider, child) => CustomButton(
                       iconColor: colorScheme(context).secondary,
                       arrowCircleColor: colorScheme(context).surface,
-                      text: 'Create',
+                      text: AppLocalizations.of(context)!.create,
                       backgroundColor: colorScheme(context).secondary,
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {

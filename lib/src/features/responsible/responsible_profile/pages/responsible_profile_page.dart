@@ -12,6 +12,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../common/utils/custom_snack_bar.dart';
+
 class ResponsibleProfilePage extends StatefulWidget {
   const ResponsibleProfilePage({super.key});
 
@@ -119,7 +121,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         ElevatedButton(
                           onPressed: () {},
                           child: Text(
-                            'Disconnect',
+                            AppLocalizations.of(context)!.na_disconnect,
                             style: textTheme(context).labelMedium?.copyWith(
                                 color: colorScheme(context).surface,
                                 fontWeight: FontWeight.w500),
@@ -134,7 +136,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         SizedBox(height: 30),
                         buildMenuItem(
                           AppIcons.profileInActiveIcon,
-                          'Manage Accounts',
+                          AppLocalizations.of(context)!.na_manageAccount,
                           () {
                             context
                                 .pushNamed(AppRoute.responsibleManageAccount);
@@ -142,28 +144,28 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         ),
                         buildMenuItem(
                           AppIcons.boxIcon,
-                          'Modify the establishment',
+                          AppLocalizations.of(context)!.na_modifyEstablishment,
                           () {
                             context.pushNamed(AppRoute.editSellerPage);
                           },
                         ),
                         buildMenuItem(
                           AppIcons.boxIcon,
-                          'All Delivery Charges',
+                          AppLocalizations.of(context)!.all_delivery_charges,
                           () {
                             context.pushNamed(AppRoute.allDeliveryCharges);
                           },
                         ),
                         buildMenuItem(
                           AppIcons.boxIcon,
-                          'Manage Events',
+                          AppLocalizations.of(context)!.manage_events,
                           () {
                             context.pushNamed(AppRoute.allEventsPage);
                           },
                         ),
                         buildMenuItem(
                           AppIcons.salesIcon,
-                          'Sales report',
+                          AppLocalizations.of(context)!.sales_report,
                           () {
                             context.pushNamed(AppRoute.responsibleSalesReport);
                           },
@@ -189,21 +191,21 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         // ),
                         buildMenuItem(
                           AppIcons.boxIcon,
-                          'Orders',
+                          AppLocalizations.of(context)!.orders,
                           () {
                             context.pushNamed(AppRoute.responsibleOrderPage);
                           },
                         ),
                         buildMenuItem(
                           AppIcons.boxIcon,
-                          'Add Events',
+                          AppLocalizations.of(context)!.add_events,
                           () {
                             context.pushNamed(AppRoute.addEventsPage);
                           },
                         ),
                         buildMenuItem(
                           AppIcons.boxIcon,
-                          'Add Seller Bank Account',
+                          AppLocalizations.of(context)!.add_seller_bank_account,
                           () {
                             context.pushNamed(AppRoute.createSellerBankAccount);
                           },
@@ -211,14 +213,15 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
 
                         buildMenuItem(
                           AppIcons.lockIcon,
-                          'Change Password',
+                          AppLocalizations.of(context)!.change_password,
                           () {
-                            context.pushNamed(AppRoute.changePasswordPage);
+                            context.pushNamed(
+                                AppRoute.responsiblechangePasswordPage);
                           },
                         ),
                         buildMenuItem(
                           AppIcons.clipCircle,
-                          'Add Event Catagory',
+                          AppLocalizations.of(context)!.add_event_category,
                           () {
                             context.pushNamed(AppRoute.allEventCatagories);
                           },
@@ -226,7 +229,8 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         SizedBox(height: 20),
                         GestureDetector(
                           onTap: () {
-                            context.pushNamed(AppRoute.chooseLanguagePage);
+                            context.pushNamed(
+                                AppRoute.responsibleChooseLanguagePage);
                           },
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -242,9 +246,9 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                                 ),
                               ),
                               Padding(
-                                padding: const EdgeInsets.only(right: 230),
+                                padding: const EdgeInsets.only(right: 180),
                                 child: Text(
-                                  'Language',
+                                  AppLocalizations.of(context)!.language,
                                   style: textTheme(context).bodyLarge?.copyWith(
                                       color: colorScheme(context).onSurface,
                                       fontWeight: FontWeight.w700),
@@ -263,7 +267,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         SizedBox(height: 20),
                         buildMenuItem(
                           AppIcons.logOutIcon,
-                          'Logout',
+                          AppLocalizations.of(context)!.logout,
                           () {
                             _showLogoutBottomSheet(context);
                           },
@@ -303,6 +307,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
 
 void _showLogoutBottomSheet(BuildContext context) {
   final size = MediaQuery.of(context).size;
+  final AuthController authController = AuthController();
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.white,
@@ -360,40 +365,53 @@ void _showLogoutBottomSheet(BuildContext context) {
                     ),
                   ),
                 ),
-                Consumer<AuthController>(
-                  builder: (context, provider, child) => SizedBox(
-                    width: size.width * 0.48,
-                    height: size.height * 0.07,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        provider.logout(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorScheme(context).secondary,
-                        shape: RoundedRectangleBorder(
-                          side:
-                              BorderSide(color: colorScheme(context).secondary),
-                          borderRadius: BorderRadius.circular(30.0),
-                        ),
+                SizedBox(
+                  width: size.width * 0.48,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      authController.logout(
+                        context,
+                        (sucess) {
+                          showSnackbar(
+                            message: "Logout Sucessfully",
+                            isError: true,
+                          );
+                          context.pushNamed(AppRoute.responsiblesignInPage,
+                              extra: {'role': 'professional'});
+                        },
+                        (error) {
+                          showSnackbar(
+                            message: "Logout Failed",
+                            isError: true,
+                          );
+                        },
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).secondary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).secondary),
+                        borderRadius: BorderRadius.circular(30.0),
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(AppLocalizations.of(context)!.yesLogoutButton,
-                              style: textTheme(context).titleSmall?.copyWith(
-                                  color: colorScheme(context).surface,
-                                  fontWeight: FontWeight.w600)),
-                          CircleAvatar(
-                            radius: 15,
-                            backgroundColor: colorScheme(context).surface,
-                            child: Icon(
-                              Icons.arrow_forward,
-                              color: colorScheme(context).secondary,
-                              size: 15.0,
-                            ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(AppLocalizations.of(context)!.logout,
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).secondary,
+                            size: 15.0,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

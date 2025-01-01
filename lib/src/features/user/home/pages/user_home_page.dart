@@ -12,7 +12,7 @@ import 'package:flutter_application_copcup/src/features/user/home/provider/catag
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
-import 'package:flutter_application_copcup/src/models/event_model.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -143,7 +143,8 @@ class _UserHomePageState extends State<UserHomePage> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: TextField(
                                   decoration: InputDecoration(
-                                    hintText: 'What you are looking for?',
+                                    hintText: AppLocalizations.of(context)!
+                                        .searchTitleHome,
                                     hintStyle: textTheme(context)
                                         .labelSmall
                                         ?.copyWith(
@@ -187,13 +188,16 @@ class _UserHomePageState extends State<UserHomePage> {
                                     ),
                               ),
                             ),
-                            CircleAvatar(
-                              radius: 20,
-                              backgroundColor: colorScheme(context).primary,
-                              child: SvgPicture.asset(
-                                AppIcons.filterIcon,
-                                height: 14,
-                                width: 14,
+                            Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: CircleAvatar(
+                                radius: 20,
+                                backgroundColor: colorScheme(context).primary,
+                                child: SvgPicture.asset(
+                                  AppIcons.filterIcon,
+                                  height: 14,
+                                  width: 14,
+                                ),
                               ),
                             ),
                           ],
@@ -335,14 +339,11 @@ class _UserHomePageState extends State<UserHomePage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Nearest Events',
+                    Text(AppLocalizations.of(context)!.nearestEvents,
                         style: textTheme(context).titleMedium?.copyWith(
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.9),
                             fontWeight: FontWeight.w600)),
-                    SizedBox(
-                      width: 10,
-                    ),
                     TextButton(
                       onPressed: () {
                         context.pushNamed(AppRoute.allEventsPages);

@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/user/cart/controller/car
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MyCartPage extends StatefulWidget {
   const MyCartPage({super.key});
@@ -19,41 +20,10 @@ class MyCartPage extends StatefulWidget {
 }
 
 class _MyCartPageState extends State<MyCartPage> {
-  // final List<CartItem> cartItems = [
-  //   CartItem(
-  //     title: 'Cream Chicken',
-  //     subtitle: 'Donar Kebab',
-  //     imageUrl:
-  //         'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-  //     price: '\$12.99',
-  //     itemCode: 'UK9',
-  //     quantity: ValueNotifier<int>(3),
-  //   ),
-  //   CartItem(
-  //     title: 'BBQ Chicken',
-  //     subtitle: 'Grilled',
-  //     imageUrl:
-  //         'https://www.skinnytaste.com/wp-content/uploads/2023/07/BBQ-Chicken-8.jpg',
-  //     price: '\$15.50',
-  //     itemCode: 'UK10',
-  //     quantity: ValueNotifier<int>(4),
-  //   ),
-  //   CartItem(
-  //     title: 'Chicken Wings',
-  //     subtitle: 'Spicy Wings',
-  //     imageUrl:
-  //         'https://bakerbynature.com/wp-content/uploads/2015/02/Sweet-and-Spicy-Sriracha-Chicken-Wings-0-6.jpg',
-  //     price: '\$8.99',
-  //     itemCode: 'UK11',
-  //     quantity: ValueNotifier<int>(6),
-  //   ),
-  // ];
-
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getAllCart();
-      // getDeliveryCharges();
     });
     super.initState();
   }
@@ -63,12 +33,6 @@ class _MyCartPageState extends State<MyCartPage> {
     await provider.getAllCarts(context: context);
     print(provider.cartItemList);
   }
-
-  // getDeliveryCharges() async {
-  //   final provider =
-  //       Provider.of<DeliveryChargesController>(context, listen: false);
-  //   await provider.getDeliveryCharges(context: context);
-  // }
 
   ValueNotifier<double> subTotal = ValueNotifier(0);
 
@@ -86,7 +50,7 @@ class _MyCartPageState extends State<MyCartPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "My Cart",
+        title: AppLocalizations.of(context)!.myCart,
         onLeadingPressed: () {
           context.pop();
         },
@@ -408,7 +372,7 @@ class _MyCartPageState extends State<MyCartPage> {
                 CustomButton(
                   iconColor: colorScheme(context).primary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Check Out',
+                  text: AppLocalizations.of(context)!.checkOut,
                   backgroundColor: colorScheme(context).primary,
                   onPressed: () async {
                     print("click");

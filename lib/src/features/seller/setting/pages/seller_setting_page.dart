@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
@@ -108,7 +109,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 5.0),
                                       child: Text(
-                                        'My Setting',
+                                        AppLocalizations.of(context)!
+                                            .na_mySettings,
                                         style: textTheme(context)
                                             .titleLarge
                                             ?.copyWith(
@@ -128,7 +130,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                           AppRoute.sellerProfilePage);
                                     },
                                     iconImage: AppIcons.sellerProfileOutline,
-                                    settingName: 'Profile',
+                                    settingName: AppLocalizations.of(context)!
+                                        .profilePageTitle,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -139,7 +142,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                           AppRoute.sellerNotificationPage);
                                     },
                                     iconImage: AppIcons.notificationIcon,
-                                    settingName: 'Notifications',
+                                    settingName: AppLocalizations.of(context)!
+                                        .notificationTitle,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -147,17 +151,19 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   SettingRowWidget(
                                     ontap: () {
                                       context.pushNamed(
-                                          AppRoute.changePasswordPage);
+                                          AppRoute.sellerChangePasswordPage);
                                     },
                                     iconImage: AppIcons.lockIcon,
-                                    settingName: 'Change Password',
+                                    settingName: AppLocalizations.of(context)!
+                                        .changePasswordTitle,
                                   ),
                                   SizedBox(
                                     height: 10,
                                   ),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
-                                    settingName: 'Personal data management',
+                                    settingName: AppLocalizations.of(context)!
+                                        .na_personalDataManagement,
                                     ontap: () {
                                       context.pushNamed(
                                           AppRoute.sellerContactUsPage);
@@ -168,7 +174,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
-                                    settingName: 'Contact Us',
+                                    settingName: AppLocalizations.of(context)!
+                                        .contactUsTitle,
                                     ontap: () {
                                       context.pushNamed(
                                           AppRoute.sellerContactUsPage);
@@ -179,7 +186,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerProfileOutline,
-                                    settingName: 'Terms & Conditions',
+                                    settingName: AppLocalizations.of(context)!
+                                        .termsConditionOption,
                                     ontap: () {
                                       context.pushNamed(
                                           AppRoute.sellerTermAndConditionPage);
@@ -192,7 +200,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     // ontap: () {
                                     // },
                                     iconImage: AppIcons.sellerApplicationIcon,
-                                    settingName: 'Application theme management',
+                                    settingName: AppLocalizations.of(context)!
+                                        .na_applicationTheme,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -203,7 +212,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                           AppRoute.sellerMaximumOrderPage);
                                     },
                                     iconImage: AppIcons.sellerPrivacyIcon,
-                                    settingName: 'Maximum Order Limits',
+                                    settingName: AppLocalizations.of(context)!
+                                        .na_maximumOrderLimit,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -213,7 +223,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                       context.pushNamed(AppRoute.allCoupon);
                                     },
                                     iconImage: AppIcons.cuponIcon,
-                                    settingName: 'Coupons',
+                                    settingName:
+                                        AppLocalizations.of(context)!.coupons,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -224,7 +235,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                           AppRoute.createDeliveryCharges);
                                     },
                                     iconImage: AppIcons.shoppingCartIcon,
-                                    settingName: 'Delivery Charges',
+                                    settingName: AppLocalizations.of(context)!
+                                        .delivery_charges,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -234,7 +246,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                       context.pushNamed(AppRoute.inbox);
                                     },
                                     iconImage: AppIcons.emailIcon,
-                                    settingName: 'Messages',
+                                    settingName:
+                                        AppLocalizations.of(context)!.messages,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -245,7 +258,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                       //     AppRoute.sellerTermAndConditionPage);
                                     },
                                     iconImage: AppIcons.sellerPrivacyIcon,
-                                    settingName: 'Privacy',
+                                    settingName:
+                                        AppLocalizations.of(context)!.privacy,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -256,7 +270,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                           .pushNamed(AppRoute.sellerFAQSPage);
                                     },
                                     iconImage: AppIcons.sellerPrivacyIcon,
-                                    settingName: 'FAQS',
+                                    settingName:
+                                        AppLocalizations.of(context)!.faqs,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -264,7 +279,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   Align(
                                     alignment: Alignment.centerLeft,
                                     child: Text(
-                                      'General information',
+                                      AppLocalizations.of(context)!
+                                          .general_information,
                                       style: textTheme(context)
                                           .titleMedium
                                           ?.copyWith(
@@ -278,7 +294,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     iconImage: AppIcons.sellerHelpIcon,
-                                    settingName: 'Help',
+                                    settingName:
+                                        AppLocalizations.of(context)!.help,
                                   ),
                                   SizedBox(
                                     height: 10,
@@ -286,10 +303,11 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   SettingRowWidget(
                                     ontap: () {
                                       context.pushNamed(
-                                          AppRoute.chooseLanguagePage);
+                                          AppRoute.sellerChooseLanguagePage);
                                     },
                                     iconImage: AppIcons.sellerLanguageIcon,
-                                    settingName: 'Language',
+                                    settingName:
+                                        AppLocalizations.of(context)!.language,
                                     forwardIcon: Row(
                                       children: [
                                         Icon(Icons.arrow_forward_ios_outlined)
@@ -300,7 +318,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     height: 80,
                                   ),
                                   CustomButton(
-                                    text: 'Logout',
+                                    text: AppLocalizations.of(context)!.logout,
                                     onPressed: () {
                                       showModalBottomSheet(
                                           context: context,
@@ -368,7 +386,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                         height: 20,
                                       ),
                                       Text(
-                                        'Pick Image ',
+                                        AppLocalizations.of(context)!
+                                            .pick_image,
                                         style: textTheme(context)
                                             .titleSmall
                                             ?.copyWith(

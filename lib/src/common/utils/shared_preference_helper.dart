@@ -11,26 +11,15 @@ class SharedPrefHelper {
 
   static Future<void> getInitialValue() async {
     _prefs = await SharedPreferences.getInstance();
-    StaticData.isFirstTime = getBool(isFirstTimeText) ?? true;
-    StaticData.isSeller = getBool(isSellerText) ?? true;
-    StaticData.isLoggedIn = getBool(isLoggedInText) ?? false;
-    StaticData.isUser = getBool(isUserText) ?? false;
-    StaticData.email = getString(emailText) ?? '';
+
     StaticData.accessToken = getString(accessTokenText) ?? '';
-    StaticData.userId = getInt(userIdText) ?? 0;
   }
 
   static Future<void> saveBool(String key, bool value) async {
     await _prefs.setBool(key, value);
 
-    if (key == isSellerText) {
-      StaticData.isSeller = value;
-    }
     if (key == isLoggedInText) {
       StaticData.isLoggedIn = value;
-    }
-    if (key == isUserText) {
-      StaticData.isUser = value;
     }
   }
 

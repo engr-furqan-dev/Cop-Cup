@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 
 import '../../../../common/utils/validations.dart';
 import '../../../../common/widgets/custom_textfield.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddNewCard extends StatefulWidget {
   const AddNewCard({super.key});
@@ -29,7 +30,7 @@ class _AddNewCardState extends State<AddNewCard> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Add New Card",
+        title: AppLocalizations.of(context)!.addNewCard,
         onLeadingPressed: () {
           context.pop();
         },
@@ -107,7 +108,7 @@ class _AddNewCardState extends State<AddNewCard> {
               ),
               const SizedBox(height: 16),
               CustomTextFormField(
-                hint: 'Card Number',
+                hint: AppLocalizations.of(context)!.cardNumber,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Card Number'),
@@ -131,7 +132,7 @@ class _AddNewCardState extends State<AddNewCard> {
               ),
               const SizedBox(height: 15),
               CustomTextFormField(
-                hint: 'Card Holder Name',
+                hint: AppLocalizations.of(context)!.cardHolderName,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Card Holder Name'),
@@ -164,13 +165,12 @@ class _AddNewCardState extends State<AddNewCard> {
                         if (pickedDate != null) {
                           String formattedDate =
                               DateFormat('MM/dd/yyyy').format(pickedDate);
-                          expiryDate.text =
-                              formattedDate; 
+                          expiryDate.text = formattedDate;
                         }
                       },
                       child: AbsorbPointer(
                         child: CustomTextFormField(
-                          hint: 'Expiry Date',
+                          hint: AppLocalizations.of(context)!.expiryDate,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           validator: (value) =>
                               Validation.fieldValidation(value, 'Expiry Date'),
@@ -195,7 +195,7 @@ class _AddNewCardState extends State<AddNewCard> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: CustomTextFormField(
-                      hint: 'CVV',
+                      hint: AppLocalizations.of(context)!.cvv,
                       autoValidateMode: AutovalidateMode.onUserInteraction,
                       validator: (value) =>
                           Validation.fieldValidation(value, 'CVV'),
@@ -226,7 +226,7 @@ class _AddNewCardState extends State<AddNewCard> {
               CustomButton(
                 iconColor: colorScheme(context).primary,
                 arrowCircleColor: colorScheme(context).surface,
-                text: 'Add Card',
+                text: AppLocalizations.of(context)!.addCard,
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {

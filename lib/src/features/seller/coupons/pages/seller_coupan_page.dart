@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerCoupanPage extends StatefulWidget {
   const SellerCoupanPage({super.key});
@@ -29,7 +30,7 @@ class _SellerCoupanPageState extends State<SellerCoupanPage> {
     return Scaffold(
       appBar: CustomAppBar(
         onLeadingPressed: () => context.pop(),
-        title: "All Coupons",
+        title: AppLocalizations.of(context)!.all_coupons,
         action: IconButton(
           onPressed: () {
             context.pushNamed(AppRoute.createCoupon);
@@ -48,7 +49,7 @@ class _SellerCoupanPageState extends State<SellerCoupanPage> {
 
           if (data.isEmpty) {
             return Center(
-              child: Text("No Coupan Found"),
+              child: Text(AppLocalizations.of(context)!.no_coupon_found),
             );
           }
 

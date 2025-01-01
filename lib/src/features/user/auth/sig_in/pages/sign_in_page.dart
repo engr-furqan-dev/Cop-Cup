@@ -14,6 +14,8 @@ import 'package:flutter_application_copcup/src/features/user/auth/controller/aut
 import 'package:flutter_application_copcup/src/features/user/auth/widgets/custom_sigi_in_button.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -97,7 +99,7 @@ class _SignInPageState extends State<SignInPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Let’s Sign In.!',
+                AppLocalizations.of(context)!.signInTitle,
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
@@ -107,7 +109,7 @@ class _SignInPageState extends State<SignInPage> {
                 height: 20,
               ),
               Text(
-                'Fill the information to login account!',
+                AppLocalizations.of(context)!.signInSubtitle,
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),
@@ -116,7 +118,7 @@ class _SignInPageState extends State<SignInPage> {
                 height: 30,
               ),
               CustomTextFormField(
-                hint: 'Email',
+                hint: AppLocalizations.of(context)!.emailHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.email,
                 borderRadius: 12,
@@ -146,7 +148,7 @@ class _SignInPageState extends State<SignInPage> {
                 builder: (context, visibilityProvider, child) {
                   return CustomTextFormField(
                     obscureText: visibilityProvider.isPasswordObscured,
-                    hint: 'Password',
+                    hint: AppLocalizations.of(context)!.passwordHint,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
                     validationType: ValidationType.password,
                     borderRadius: 12,
@@ -197,64 +199,69 @@ class _SignInPageState extends State<SignInPage> {
                 height: 30,
               ),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        _rememberMe = !_rememberMe;
-                      });
-                    },
-                    child: Container(
-                      height: 19,
-                      width: 19,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: AppColor.appGreenColor,
-                          width: 1.5,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                        color: _rememberMe
-                            ? AppColor.appGreenColor
-                            : Colors.transparent,
-                      ),
-                      child: _rememberMe
-                          ? const Icon(
-                              Icons.check,
-                              size: 15,
-                              color: Colors.white,
-                            )
-                          : null,
-                    ),
-                  ),
-                  SizedBox(
-                    width: 10,
-                  ),
-                  Text(
-                    'Remember Me',
-                    style: textTheme(context)
-                        .bodyLarge
-                        ?.copyWith(color: AppColor.appGreyColor),
-                  ),
-                  SizedBox(
-                    width: 50,
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      context.pushNamed(
-                        AppRoute.forgotPasswordPage,
-                        extra: {
-                          'email': email.text,
-                          'role': widget.role,
+                  Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _rememberMe = !_rememberMe;
+                          });
                         },
-                      );
-                    },
-                    child: Text(
-                      'Forgot Password?',
-                      style: textTheme(context)
-                          .bodyLarge
-                          ?.copyWith(color: AppColor.appGreyColor),
-                    ),
+                        child: Container(
+                          height: 19,
+                          width: 19,
+                          decoration: BoxDecoration(
+                            border: Border.all(
+                              color: AppColor.appGreenColor,
+                              width: 1.5,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
+                            color: _rememberMe
+                                ? AppColor.appGreenColor
+                                : Colors.transparent,
+                          ),
+                          child: _rememberMe
+                              ? const Icon(
+                                  Icons.check,
+                                  size: 15,
+                                  color: Colors.white,
+                                )
+                              : null,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 3,
+                      ),
+                      Text(
+                        AppLocalizations.of(context)!.rememberMe,
+                        style: textTheme(context)
+                            .bodyLarge
+                            ?.copyWith(color: AppColor.appGreyColor),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          context.pushNamed(
+                            AppRoute.forgotPasswordPage,
+                            extra: {
+                              'email': email.text,
+                              'role': widget.role,
+                            },
+                          );
+                        },
+                        child: Text(
+                          AppLocalizations.of(context)!.forgotPassword,
+                          style: textTheme(context)
+                              .bodyLarge
+                              ?.copyWith(color: AppColor.appGreyColor),
+                        ),
+                      ),
+                    ],
                   )
                 ],
               ),
@@ -264,7 +271,7 @@ class _SignInPageState extends State<SignInPage> {
               CustomButton(
                 iconColor: colorScheme(context).primary,
                 arrowCircleColor: colorScheme(context).surface,
-                text: 'Sign In',
+                text: AppLocalizations.of(context)!.signInButton,
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
@@ -312,7 +319,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
               Center(
                 child: Text(
-                  'Or Continue With',
+                  AppLocalizations.of(context)!.continueWithText,
                   style: textTheme(context).bodyLarge?.copyWith(
                       color: colorScheme(context).onSurface.withOpacity(0.7),
                       fontWeight: FontWeight.w800),
@@ -323,7 +330,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
               CustomSigInButton(
                 svgIconPath: AppIcons.googleIcon,
-                text: 'Continue with Google',
+                text: AppLocalizations.of(context)!.continueWithGoogle,
                 onPressed: () async {
                   bool isSuccess =
                       await authcontroller.signInWithGoogle(context, 'user');
@@ -340,7 +347,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
               CustomSigInButton(
                 svgIconPath: AppIcons.appleIcon,
-                text: 'Continue with Apple',
+                text: AppLocalizations.of(context)!.continueWithApple,
                 onPressed: () {},
               ),
             ],

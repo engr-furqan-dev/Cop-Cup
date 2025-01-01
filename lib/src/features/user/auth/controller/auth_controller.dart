@@ -247,6 +247,8 @@ class AuthController extends ChangeNotifier {
 
   Future<void> logout(
     BuildContext context,
+    Function(String sucess) onSuccess,
+    Function(String error) onError,
   ) async {
     print('Logging out...');
 
@@ -255,14 +257,9 @@ class AuthController extends ChangeNotifier {
     print('Logout success: $success');
 
     if (success) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Logout successful')),
-      );
-      context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
+      onSuccess('Logout successful');
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Logout failed. Please try again.')),
-      );
+      onError('Logout Failed');
     }
   }
 

@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/all_orders_tab.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/completed_order_tab.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/cancelled_order_tab.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerAllOrderPage extends StatefulWidget {
   const SellerAllOrderPage({super.key});
@@ -37,7 +38,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'My Orders',
+        title: AppLocalizations.of(context)!.myOrder,
         // onLeadingPressed: () {
         //   context.pop();
         // },
@@ -63,10 +64,10 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                     color: colorScheme(context).secondary,
                     borderRadius: BorderRadius.circular(25),
                   ),
-                  tabs: const [
-                    Tab(text: "All Orders"),
-                    Tab(text: "Completed"),
-                    Tab(text: "Cancelled"),
+                  tabs: [
+                    Tab(text: AppLocalizations.of(context)!.allOrders),
+                    Tab(text: AppLocalizations.of(context)!.completed),
+                    Tab(text: AppLocalizations.of(context)!.cancelOrder),
                   ],
                 ),
               ),

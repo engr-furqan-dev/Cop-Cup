@@ -20,6 +20,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerSigninPage extends StatefulWidget {
   final String role;
@@ -32,11 +33,6 @@ class SellerSigninPage extends StatefulWidget {
 class _SellerSigninPageState extends State<SellerSigninPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  Future<void> saveSellerLoginState() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('userRole', 'Seller');
-    await prefs.setBool('isLoggedIn', true);
-  }
 
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   final authcontroller = AuthController();
@@ -64,7 +60,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                 height: 10,
               ),
               Text(
-                'Let’s Sign In.!',
+                AppLocalizations.of(context)!.signInTitle,
                 style: textTheme(context).headlineMedium!.copyWith(
                     color: AppColor.naviBlueColor, fontWeight: FontWeight.w600),
               ),
@@ -84,7 +80,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
               CustomTextFormField(
                 validationType: ValidationType.email,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Email',
+                hint: AppLocalizations.of(context)!.emailHint,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(.5),
                 controller: emailController,
@@ -110,7 +106,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Password',
+                hint: AppLocalizations.of(context)!.passwordHint,
                 validationType: ValidationType.password,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(.5),
@@ -179,7 +175,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                         provider.rememberChangeStatus();
                       },
                       child: Text(
-                        'Remember Me',
+                        AppLocalizations.of(context)!.rememberMe,
                         style: textTheme(context)
                             .bodyLarge
                             ?.copyWith(color: AppColor.appGreyColor),
@@ -195,7 +191,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                       });
                     },
                     child: Text(
-                      'Forgot Password?',
+                      AppLocalizations.of(context)!.forgotPassword,
                       style: textTheme(context)
                           .bodyLarge
                           ?.copyWith(color: AppColor.appGreyColor),
@@ -207,7 +203,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                 height: 70,
               ),
               CustomButton(
-                text: 'Sign In',
+                text: AppLocalizations.of(context)!.signInButton,
                 height: 55,
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
@@ -229,7 +225,6 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                           log('FcmToken${fcmToken}');
                           context
                               .pushReplacementNamed(AppRoute.sellerBottomBar);
-                          saveSellerLoginState();
                         },
                         onError: (error) {
                           overlay.hide();
@@ -257,7 +252,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
               ),
               Center(
                 child: Text(
-                  'Or Continue With',
+                  AppLocalizations.of(context)!.continueButton,
                   style: textTheme(context)
                       .labelLarge
                       ?.copyWith(fontWeight: FontWeight.w400, fontSize: 12),
@@ -268,7 +263,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
               ),
               CustomSigInButton(
                 svgIconPath: AppIcons.googleIcon,
-                text: 'Continue with Google',
+                text: AppLocalizations.of(context)!.continueWithGoogle,
                 onPressed: () async {
                   bool isSuccess =
                       await authcontroller.signInWithGoogle(context, 'seller');
@@ -285,7 +280,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
               ),
               CustomSigInButton(
                 svgIconPath: AppIcons.appleIcon,
-                text: 'Continue with Apple',
+                text: AppLocalizations.of(context)!.continueWithApple,
                 onPressed: () {},
               ),
             ],

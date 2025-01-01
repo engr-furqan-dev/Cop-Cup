@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class InboxPage extends StatefulWidget {
   const InboxPage({super.key});
@@ -33,7 +34,7 @@ class _InboxPageState extends State<InboxPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Chats"),
+        title: Text(AppLocalizations.of(context)!.chats),
       ),
       body: Consumer<ChatController>(
         builder: (context, provider, child) {
@@ -46,13 +47,13 @@ class _InboxPageState extends State<InboxPage> {
 
           if (data == null) {
             return Center(
-              child: Text("No Chat Found"),
+              child: Text(AppLocalizations.of(context)!.no_chat_found),
             );
           }
 
           if (data.data.isEmpty) {
             return Center(
-              child: Text("No Chat Found"),
+              child: Text(AppLocalizations.of(context)!.no_chat_found),
             );
           }
 

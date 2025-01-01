@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_seller/s
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_svg/svg.dart';
 
@@ -80,7 +81,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Create Seller Account",
+                AppLocalizations.of(context)!.na_createSellerAccount,
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
@@ -90,7 +91,8 @@ class _AddSellerPageState extends State<AddSellerPage> {
                 height: 20,
               ),
               Text(
-                "Ask information to manage seller account",
+                AppLocalizations.of(context)!
+                    .na_askInformationToManageSellerAccount,
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),
@@ -99,7 +101,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Name',
+                hint: AppLocalizations.of(context)!.nameHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.name,
                 borderRadius: 12,
@@ -119,7 +121,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Sur Name',
+                hint: AppLocalizations.of(context)!.surNameHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, ' Sur Name'),
@@ -140,7 +142,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Email',
+                hint: AppLocalizations.of(context)!.emailHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.email,
                 borderRadius: 12,
@@ -170,7 +172,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
                 builder: (context, visibilityProvider, child) {
                   return CustomTextFormField(
                     obscureText: visibilityProvider.isPasswordObscured,
-                    hint: 'Password',
+                    hint: AppLocalizations.of(context)!.passwordHint,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
                     validationType: ValidationType.password,
                     borderRadius: 12,
@@ -234,7 +236,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedEvent,
-                    hint: Text('Select Event'),
+                    hint: Text(AppLocalizations.of(context)!.select_event),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: events.map((event) {
@@ -268,7 +270,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
               CustomButton(
                   iconColor: colorScheme(context).secondary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Create Account',
+                  text: AppLocalizations.of(context)!.na_createAccount,
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () {
                     if (_formKey.currentState?.validate() ?? false) {
