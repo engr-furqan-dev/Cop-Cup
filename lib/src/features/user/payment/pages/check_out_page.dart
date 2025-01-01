@@ -14,6 +14,7 @@ import 'package:flutter_application_copcup/src/features/user/payment/controller/
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CheckOutPage extends StatefulWidget {
   const CheckOutPage({super.key});
@@ -31,27 +32,6 @@ class _CheckOutPageState extends State<CheckOutPage> {
     _couponController.dispose();
     super.dispose();
   }
-
-  // final List<CartItem> cartItems = [
-  //   CartItem(
-  //     title: 'Cream Chicken',
-  //     subtitle: 'Donar Kebab',
-  //     imageUrl:
-  //         'https://satyamskitchen.com/wp-content/uploads/2021/03/Chicken-Karahi.jpg',
-  //     price: '\$12.99',
-  //     itemCode: 'UK9',
-  //     quantity: ValueNotifier<int>(3),
-  //   ),
-  //   CartItem(
-  //     title: 'BBQ Chicken',
-  //     subtitle: 'Grilled',
-  //     imageUrl:
-  //         'https://www.skinnytaste.com/wp-content/uploads/2023/07/BBQ-Chicken-8.jpg',
-  //     price: '\$15.50',
-  //     itemCode: 'UK10',
-  //     quantity: ValueNotifier<int>(2),
-  //   ),
-  // ];
 
   @override
   void initState() {
@@ -73,7 +53,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Checkout",
+        title: AppLocalizations.of(context)!.checkOut,
         onLeadingPressed: () {
           context.pop();
         },
@@ -160,7 +140,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                     ),
                   ]),
                   const SizedBox(height: 16),
-                  Text('Information',
+                  Text(AppLocalizations.of(context)!.information,
                       style: textTheme(context).bodyLarge?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontWeight: FontWeight.w600)),
@@ -343,7 +323,8 @@ class _CheckOutPageState extends State<CheckOutPage> {
                                 height: 20,
                                 width: 10,
                               ),
-                              hintText: 'Apply Coupon',
+                              hintText:
+                                  AppLocalizations.of(context)!.applyCoupon,
                               hintStyle: textTheme(context).bodyLarge?.copyWith(
                                     color: colorScheme(context)
                                         .onSurface
@@ -376,7 +357,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                             }
                           },
                           child: Text(
-                            'Apply',
+                            AppLocalizations.of(context)!.apply,
                             style: textTheme(context).bodyLarge?.copyWith(
                                 color: colorScheme(context).surface,
                                 fontWeight: FontWeight.w500),
@@ -397,7 +378,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Subtotal',
+                      Text(AppLocalizations.of(context)!.subtotal,
                           style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -418,7 +399,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Delivery',
+                      Text(AppLocalizations.of(context)!.delivery,
                           style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -439,7 +420,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Total',
+                      Text(AppLocalizations.of(context)!.total,
                           style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context).onSurface,
                               fontWeight: FontWeight.w500)),
@@ -455,7 +436,7 @@ class _CheckOutPageState extends State<CheckOutPage> {
                     builder: (context, paymentProvider, child) => CustomButton(
                       iconColor: colorScheme(context).primary,
                       arrowCircleColor: colorScheme(context).surface,
-                      text: 'Pay Now',
+                      text: AppLocalizations.of(context)!.payNow,
                       backgroundColor: colorScheme(context).primary,
                       onPressed: () {
                         paymentProvider.makePayment(
@@ -478,10 +459,8 @@ class _CheckOutPageState extends State<CheckOutPage> {
 
   void _validateCoupon() {
     if (_formKey.currentState?.validate() ?? false) {
-      // If the input is valid, proceed with applying the coupon
       print("Coupon Applied: ${_couponController.text}");
     } else {
-      // If validation fails, show a message or handle accordingly
       print("Coupon validation failed");
     }
   }

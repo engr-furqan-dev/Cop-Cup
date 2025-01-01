@@ -12,6 +12,7 @@ import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/payement_option.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PayementMethod extends StatefulWidget {
   const PayementMethod({super.key});
@@ -28,7 +29,7 @@ class _PayementMethodState extends State<PayementMethod> {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Select Payment Method",
+        title: AppLocalizations.of(context)!.selectPaymentMethod,
         onLeadingPressed: () {
           context.pop();
         },
@@ -66,7 +67,7 @@ class _PayementMethodState extends State<PayementMethod> {
                   activeColor: Colors.purple,
                 ),
                 Text(
-                  'Receive the bill by mail',
+                  AppLocalizations.of(context)!.receiveBillByEmail,
                   style: textTheme(context).titleMedium?.copyWith(
                       color: colorScheme(context).onSurface,
                       fontWeight: FontWeight.w500),
@@ -80,7 +81,7 @@ class _PayementMethodState extends State<PayementMethod> {
               builder: (context, provider, child) => CustomButton(
                 iconColor: colorScheme(context).primary,
                 arrowCircleColor: colorScheme(context).surface,
-                text: 'Pay Now',
+                text: AppLocalizations.of(context)!.payNow,
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () {
                   String sessionId =
@@ -117,9 +118,9 @@ class _PayementMethodState extends State<PayementMethod> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const SizedBox(
-                        width: 40,
+                        width: 30,
                       ),
-                      Text('Add New Card',
+                      Text(AppLocalizations.of(context)!.addNewCard,
                           style: textTheme(context).titleMedium?.copyWith(
                               color: colorScheme(context).primary,
                               fontWeight: FontWeight.w600)),
@@ -164,7 +165,7 @@ class _PayementMethodState extends State<PayementMethod> {
                     ),
                   ),
                   Text(
-                    "Congratulations",
+                    AppLocalizations.of(context)!.congratulationsText,
                     style: textTheme(context).titleLarge?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.8),
                         fontSize: 24,
@@ -174,13 +175,13 @@ class _PayementMethodState extends State<PayementMethod> {
                     height: 20,
                   ),
                   Text(
-                    "You Have Successfully Placed order party",
+                    AppLocalizations.of(context)!.successMessagePart1,
                     style: textTheme(context).bodySmall?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.8),
                         fontWeight: FontWeight.w700),
                   ),
                   Text(
-                    " with Friends enjoy event!.",
+                    AppLocalizations.of(context)!.successMessagePart2,
                     style: textTheme(context).bodySmall?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.8),
                         fontWeight: FontWeight.w700),
@@ -208,7 +209,7 @@ class _PayementMethodState extends State<PayementMethod> {
                           SizedBox(
                             width: 5,
                           ),
-                          Text('Track Order',
+                          Text(AppLocalizations.of(context)!.trackOrder,
                               style: textTheme(context).bodySmall?.copyWith(
                                   color: colorScheme(context).surface,
                                   fontWeight: FontWeight.w600)),
@@ -248,7 +249,7 @@ class _PayementMethodState extends State<PayementMethod> {
                           SizedBox(
                             width: 5,
                           ),
-                          Text('Go to home',
+                          Text(AppLocalizations.of(context)!.goToHome,
                               style: textTheme(context).bodySmall?.copyWith(
                                   color: colorScheme(context).primary,
                                   fontWeight: FontWeight.w600)),

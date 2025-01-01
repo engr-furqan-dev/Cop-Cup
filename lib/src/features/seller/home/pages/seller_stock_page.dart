@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -52,7 +53,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Stocks",
+        title: AppLocalizations.of(context)!.bottomBarStocks,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.0),
@@ -69,7 +70,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                 controller: searchController,
                 fillColor: colorScheme(context).surface,
                 borderRadius: 15,
-                hint: 'Search for..',
+                hint: AppLocalizations.of(context)!.searchHere,
                 hintColor: AppColor.appGreyColor.withOpacity(.5),
                 prefixIcon: Padding(
                   padding: const EdgeInsets.all(12.0),

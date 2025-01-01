@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/features/user/home/widgets/catago
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AllCategoriesPage extends StatefulWidget {
   const AllCategoriesPage({super.key});
@@ -33,7 +34,7 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'All Categories',
+        title: AppLocalizations.of(context)!.allCategoriesTitle,
         onLeadingPressed: () {
           context.pop();
         },

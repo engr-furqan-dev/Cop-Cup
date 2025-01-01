@@ -19,6 +19,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerHomePage extends StatefulWidget {
   SellerHomePage({super.key});
@@ -173,7 +174,8 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 8.0),
                                   child: Text(
-                                    'What you wanna \nto do as Seller?',
+                                    AppLocalizations.of(context)!
+                                        .sellerHomeActionPrompt,
                                     style: textTheme(context)
                                         .headlineLarge
                                         ?.copyWith(
@@ -204,7 +206,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                     child: CustomTextFormField(
                       fillColor: colorScheme(context).surface,
                       borderRadius: 15,
-                      hint: 'Search for..',
+                      hint: AppLocalizations.of(context)!.searchBarHint,
                       hintColor: AppColor.appGreyColor.withOpacity(.5),
                       prefixIcon: Padding(
                         padding: const EdgeInsets.all(12.0),
@@ -252,7 +254,8 @@ class _SellerHomePageState extends State<SellerHomePage> {
                           horizontal: 8.0,
                         ),
                         child: Text(
-                          'Switch to Responsible Mode',
+                          AppLocalizations.of(context)!
+                              .sellerHomeSwitchToResponsibleMode,
                           style: textTheme(context).bodySmall?.copyWith(
                               color: AppColor.appGreyColor.withOpacity(.8),
                               fontSize: 12,
@@ -285,13 +288,13 @@ class _SellerHomePageState extends State<SellerHomePage> {
               height: 10,
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
+              padding: EdgeInsets.symmetric(horizontal: 15.0),
               child: Row(
                 children: [
                   CustomContainer(
                     height: 144,
                     borderRadius: 8,
-                    padding: EdgeInsets.symmetric(horizontal: 8),
+                    padding: EdgeInsets.symmetric(horizontal: 5),
                     color: AppColor.aliceBlueColor,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -303,16 +306,16 @@ class _SellerHomePageState extends State<SellerHomePage> {
                               fontWeight: FontWeight.w700),
                         ),
                         Text(
-                          'Orders Taken',
+                          AppLocalizations.of(context)!.sellerHomeOrdersTaken,
                           style: textTheme(context).displaySmall?.copyWith(
                                 color: AppColor.appGreyColor
                                     .withOpacity(.6), //Color(0xff97919B),
                                 fontWeight: FontWeight.w700,
-                                fontSize: 16,
+                                fontSize: 15,
                               ),
                         ),
                         Text(
-                          'by me',
+                          AppLocalizations.of(context)!.sellerHomeByMe,
                           style: textTheme(context).displaySmall?.copyWith(
                               color: AppColor.appGreyColor.withOpacity(.6),
                               fontWeight: FontWeight.w400,
@@ -322,7 +325,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                     ),
                   ),
                   SizedBox(
-                    width: 8,
+                    width: 5,
                   ),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -350,25 +353,26 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                 RichText(
                                     text: TextSpan(children: [
                                   TextSpan(
-                                    text: 'Orders Taken',
+                                    text: AppLocalizations.of(context)!
+                                        .sellerHomeOrdersBySomeone,
                                     style:
                                         textTheme(context).titleLarge?.copyWith(
                                               color: AppColor.appGreyColor
                                                   .withOpacity(.6),
                                               fontWeight: FontWeight.w700,
-                                              fontSize: 14,
+                                              fontSize: 13,
                                             ),
                                   ),
-                                  TextSpan(
-                                    text: ' by someone',
-                                    style:
-                                        textTheme(context).titleLarge?.copyWith(
-                                              color: AppColor.appGreyColor
-                                                  .withOpacity(.6),
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 14,
-                                            ),
-                                  ),
+                                  // TextSpan(
+                                  //   text: ' by someone',
+                                  //   style:
+                                  //       textTheme(context).titleLarge?.copyWith(
+                                  //             color: AppColor.appGreyColor
+                                  //                 .withOpacity(.6),
+                                  //             fontWeight: FontWeight.w400,
+                                  //             fontSize: 14,
+                                  //           ),
+                                  // ),
                                 ])),
                               ],
                             ),
@@ -398,13 +402,14 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                       ),
                                 ),
                                 Text(
-                                  'Orders on Waiting',
+                                  AppLocalizations.of(context)!
+                                      .sellerHomeOrdersOnWaiting,
                                   style:
                                       textTheme(context).titleLarge?.copyWith(
                                             color: AppColor.appGreyColor
                                                 .withOpacity(.6),
                                             fontWeight: FontWeight.w700,
-                                            fontSize: 14,
+                                            fontSize: 13,
                                           ),
                                 )
                               ],
@@ -416,16 +421,16 @@ class _SellerHomePageState extends State<SellerHomePage> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
+              padding: EdgeInsets.symmetric(horizontal: 10.0, vertical: 10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Pending Orders',
+                    AppLocalizations.of(context)!.sellerHomePendingOrders,
                     style: textTheme(context).titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.naviBlueColor,
-                        fontSize: 16),
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.naviBlueColor,
+                        ),
                   ),
                   CustomContainer(
                     height: 30,
@@ -436,7 +441,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                     child: Row(
                       children: [
                         Text(
-                          'Store by: Oldest to Nearest',
+                          'Sort by:Oldest to Nearest',
                           style: textTheme(context).bodySmall?.copyWith(
                               letterSpacing: 0,
                               fontSize: 11,

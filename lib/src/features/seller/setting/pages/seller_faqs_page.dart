@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerFAQSPage extends StatefulWidget {
   SellerFAQSPage({super.key});
@@ -24,7 +25,7 @@ class _SellerFAQSPageState extends State<SellerFAQSPage> {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'FAQS',
+        title: AppLocalizations.of(context)!.faqs,
         onLeadingPressed: () {
           context.pop();
         },

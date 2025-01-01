@@ -42,6 +42,8 @@ class _ProfilePageState extends State<ProfilePage> {
     await provider.getUsersData();
   }
 
+  final AuthController authController = AuthController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -194,7 +196,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           SizedBox(
                             width: 15,
                           ),
-                          Text('Notifications',
+                          Text(AppLocalizations.of(context)!.notificationTitle,
                               style: textTheme(context).bodyMedium?.copyWith(
                                   color: AppColor.appGreyColor,
                                   fontWeight: FontWeight.w600)),
@@ -227,6 +229,20 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 GestureDetector(
                   onTap: () {
+                    context.pushNamed(AppRoute.chooseLanguagePage);
+                  },
+                  child: SettingsOption(
+                    imagesvg: AppIcons.languageXaIcon,
+                    title: AppLocalizations.of(context)!.languageOption,
+                    trailing: Icon(
+                      Icons.arrow_forward,
+                      color: colorScheme(context).primary,
+                      size: 18,
+                    ),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
                     _showDeleteBottomSheet(context);
                   },
                   child: SettingsOption(
@@ -245,7 +261,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   },
                   child: SettingsOption(
                     imagesvg: AppIcons.profileInActiveIcon,
-                    title: 'Transactions',
+                    title: AppLocalizations.of(context)!.transactionOption,
                     trailing: Icon(
                       Icons.arrow_forward,
                       color: colorScheme(context).primary,
@@ -259,7 +275,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   },
                   child: SettingsOption(
                     imagesvg: AppIcons.termsConditionIcon,
-                    title: 'Terms and Conditions',
+                    title: AppLocalizations.of(context)!.termsConditionOption,
                     trailing: Icon(
                       Icons.arrow_forward,
                       color: colorScheme(context).primary,
@@ -411,7 +427,9 @@ void _showDeleteBottomSheet(BuildContext context) {
 }
 
 void _showLogoutBottomSheet(BuildContext context) {
+  final AuthController authController = AuthController();
   final size = MediaQuery.of(context).size;
+
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.white,
@@ -469,39 +487,53 @@ void _showLogoutBottomSheet(BuildContext context) {
                     ),
                   ),
                 ),
-                Consumer<AuthController>(
-                  builder: (context, provider, child) => SizedBox(
-                    width: size.width * 0.48,
-                    height: size.height * 0.07,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        provider.logout(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorScheme(context).primary,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(color: colorScheme(context).primary),
-                          borderRadius: BorderRadius.circular(30.0),
-                        ),
+                SizedBox(
+                  width: size.width * 0.48,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () async {
+                      authController.logout(
+                        context,
+                        (sucess) {
+                          showSnackbar(
+                            message: "Logout Sucessfully",
+                            isError: true,
+                          );
+                          context.pushNamed(AppRoute.signInPage,
+                              extra: {'role': 'user'});
+                        },
+                        (error) {
+                          showSnackbar(
+                            message: "Logout Failed",
+                            isError: true,
+                          );
+                        },
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).primary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
                       ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(AppLocalizations.of(context)!.yesLogoutButton,
-                              style: textTheme(context).titleSmall?.copyWith(
-                                  color: colorScheme(context).surface,
-                                  fontWeight: FontWeight.w600)),
-                          CircleAvatar(
-                            radius: 15,
-                            backgroundColor: colorScheme(context).surface,
-                            child: Icon(
-                              Icons.arrow_forward,
-                              color: colorScheme(context).primary,
-                              size: 15.0,
-                            ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(AppLocalizations.of(context)!.logoutOption,
+                            style: textTheme(context).bodyLarge?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).primary,
+                            size: 15.0,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

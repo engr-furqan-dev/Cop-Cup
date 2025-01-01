@@ -13,6 +13,7 @@ import 'package:flutter_application_copcup/src/features/seller/setting/provider/
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerProfilePage extends StatefulWidget {
   const SellerProfilePage({super.key});
@@ -41,7 +42,7 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Profile',
+        title: AppLocalizations.of(context)!.profilePageTitle,
         onLeadingPressed: () {
           context.pop();
         },

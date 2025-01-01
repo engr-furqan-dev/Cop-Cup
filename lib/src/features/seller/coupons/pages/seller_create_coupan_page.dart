@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/features/seller/coupons/controller/coupon_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerCreateCoupanPage extends StatefulWidget {
   const SellerCreateCoupanPage({super.key});
@@ -27,7 +28,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Generate Coupon",
+        title: AppLocalizations.of(context)!.generate_coupon,
         onLeadingPressed: () => context.pop(),
       ),
       body: Form(
@@ -38,21 +39,21 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Discount Amount",
+                AppLocalizations.of(context)!.discount_amount,
                 style: textTheme(context).titleSmall,
               ),
               SizedBox(height: 10),
               CustomTextFormField(
                 controller: amountController,
                 borderColor: Colors.grey.shade300,
-                hint: "Enter amount",
+                hint: AppLocalizations.of(context)!.enter_amount,
                 keyboardType: TextInputType.number,
                 validationType: ValidationType.field,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
               ),
               SizedBox(height: 20),
               Text(
-                "Discount Percentage",
+                AppLocalizations.of(context)!.discount_percentage,
                 style: textTheme(context).titleSmall,
               ),
               SizedBox(height: 10),
@@ -60,13 +61,13 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                 controller: percentageController,
                 borderColor: Colors.grey.shade300,
                 keyboardType: TextInputType.number,
-                hint: "Enter perentage",
+                hint: AppLocalizations.of(context)!.enter_percentage,
                 validationType: ValidationType.field,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
               ),
               SizedBox(height: 20),
               Text(
-                "Valid From",
+                AppLocalizations.of(context)!.valid_from,
                 style: textTheme(context).titleSmall,
               ),
               SizedBox(height: 10),
@@ -90,7 +91,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                     readOnly: true,
                     controller: fromDateController,
                     borderColor: Colors.grey.shade300,
-                    hint: "Valid from",
+                    hint: AppLocalizations.of(context)!.valid_from,
                     validationType: ValidationType.field,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
                   ),
@@ -98,7 +99,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
               ),
               SizedBox(height: 20),
               Text(
-                "Valid Until",
+                AppLocalizations.of(context)!.valid_until,
                 style: textTheme(context).titleSmall,
               ),
               SizedBox(height: 10),
@@ -120,7 +121,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                   child: CustomTextFormField(
                     controller: lastDateController,
                     borderColor: Colors.grey.shade300,
-                    hint: "Valid until",
+                    hint: AppLocalizations.of(context)!.valid_until,
                     validationType: ValidationType.field,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
                   ),
@@ -128,7 +129,7 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
               ),
               SizedBox(height: 20),
               Text(
-                "Usage Limit",
+                AppLocalizations.of(context)!.usage_limit,
                 style: textTheme(context).titleSmall,
               ),
               SizedBox(height: 10),
@@ -137,13 +138,13 @@ class _SellerCreateCoupanPageState extends State<SellerCreateCoupanPage> {
                 keyboardType: TextInputType.number,
                 borderColor: Colors.grey.shade300,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: "Enter limit",
+                hint: AppLocalizations.of(context)!.enter_limit,
                 validationType: ValidationType.field,
               ),
               SizedBox(height: 70),
               Consumer<CouponController>(
                 builder: (context, provider, child) => CustomButton(
-                  text: "Generate",
+                  text: AppLocalizations.of(context)!.generate,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       final discount = int.parse(amountController.text.trim());

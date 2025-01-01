@@ -27,7 +27,7 @@ class SellerOrderProvider with ChangeNotifier {
     notifyListeners();
     final result = await _orderRepository.getAllOrders();
     result.fold(
-      (failure) => showSnackbar(message: failure, isError: true),
+      (failure) => showSnackbar(message: 'No Orders', isError: false),
       (allOrdersList) => _allOrders = allOrdersList,
     );
 
@@ -47,7 +47,7 @@ class SellerOrderProvider with ChangeNotifier {
     notifyListeners();
     final result = await _orderRepository.getUserAllOrders();
     result.fold(
-      (failure) => showSnackbar(message: failure, isError: true),
+      (failure) => showSnackbar(message: 'No Orders', isError: false),
       (allUserOrders) => _allUserOrders = allUserOrders,
     );
     print("all user order list: $_allUserOrders");

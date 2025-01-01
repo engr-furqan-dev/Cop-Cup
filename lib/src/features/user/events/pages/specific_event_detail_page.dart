@@ -11,6 +11,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SpecificEventDetailPage extends StatefulWidget {
   final int id;
@@ -164,7 +165,7 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                     //   ),
                     // ),
                     Text(
-                      "Description",
+                      AppLocalizations.of(context)!.na_eventDescription,
                       style: textTheme(context).headlineLarge?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontSize: 28,
@@ -180,7 +181,7 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                     ),
                     SizedBox(height: 20),
                     Text(
-                      "Food List",
+                      AppLocalizations.of(context)!.foodLists,
                       style: textTheme(context).headlineLarge?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontSize: 28,

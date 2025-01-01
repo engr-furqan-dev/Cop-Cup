@@ -3,10 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../models/user_professional_model.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -16,38 +20,48 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Future<void> _navigateToNextScreen() async {
-    Future.delayed(const Duration(milliseconds: 2500), () {
-      if (StaticData.isFirstTime) {
-        context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
-      } else if (StaticData.isLoggedIn) {
-        if (StaticData.isUser) {
-          context.pushReplacementNamed(AppRoute.userBottomNavBar);
-        }
-        if (StaticData.isSeller) {
-          context.pushReplacementNamed(AppRoute.sellerBottomBar);
-        }
-        if (!StaticData.isSeller && !StaticData.isUser) {
-          context.pushReplacementNamed(AppRoute.responsibleBottomBar);
-        }
-      } else {
-        context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
-      }
-      context.loaderOverlay.hide();
-    });
+  Future<void> _navigateToNextScreen(UserProfessionalModel? user) async {
+    if (user == null || user.roles.isEmpty) {
+      context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
+      return;
+    }
+
+    switch (user.roles.first.name.toLowerCase()) {
+      case 'seller':
+        MyAppRouter.clearAndNavigate(context, AppRoute.sellerBottomBar);
+        break;
+      case 'user':
+        MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
+        break;
+      case 'professional':
+        MyAppRouter.clearAndNavigate(context, AppRoute.responsibleBottomBar);
+        break;
+      default:
+        MyAppRouter.clearAndNavigate(
+            context, AppRoute.sigInMethodSelectionPage);
+    }
+  }
+
+  Future<void> getUser() async {
+    final provider = Provider.of<UserDataProvider>(context, listen: false);
+    await provider.getUsersData();
+
+    _navigateToNextScreen(provider.user);
   }
 
   @override
   void initState() {
-    Future.delayed(
-      Duration(seconds: 4),
-      () {
-        context.pushNamed(AppRoute.sigInMethodSelectionPage);
-        // _navigateToNextScreen();
-      },
-    );
-
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (StaticData.accessToken.isEmpty) {
+        Future.delayed(
+          Duration(milliseconds: 2500),
+          () => context.pushNamed(AppRoute.sigInMethodSelectionPage),
+        );
+      } else {
+        getUser();
+      }
+    });
   }
 
   @override

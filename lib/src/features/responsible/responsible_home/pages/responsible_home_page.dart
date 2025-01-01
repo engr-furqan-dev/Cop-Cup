@@ -16,6 +16,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleHomePage extends StatefulWidget {
   const ResponsibleHomePage({super.key});
@@ -162,7 +163,8 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                                   ),
                                 ),
                                 Text(
-                                  'Explore things as\n Responsible!',
+                                  AppLocalizations.of(context)!
+                                      .explore_responsible,
                                   style: textTheme(context)
                                       .headlineLarge
                                       ?.copyWith(
@@ -196,7 +198,8 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                         child: DropdownButtonFormField<String>(
                           value: selectedEvent,
                           decoration: InputDecoration(
-                            hintText: 'Select Event',
+                            hintText: AppLocalizations.of(context)!
+                                .switch_toggle_hint,
                             hintStyle: TextStyle(
                                 color: AppColor.appGreyColor.withOpacity(.5)),
                             contentPadding: EdgeInsets.symmetric(
@@ -240,7 +243,7 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8.0),
                           child: Text(
-                            'Switch to Seller Mode',
+                            AppLocalizations.of(context)!.switch_to_seller_mode,
                             style: textTheme(context).bodySmall?.copyWith(
                                 color: AppColor.appGreyColor.withOpacity(.8),
                                 fontSize: 12,
@@ -253,13 +256,13 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                                   value: value.switchToggle,
                                   onChanged: (p0) {
                                     value.updateSwitchStatus();
-                                    if (p0) {
-                                      context.pushReplacementNamed(
-                                          AppRoute.sellerBottomBar);
-                                    } else {
-                                      context.pushReplacementNamed(
-                                          AppRoute.responsibleBottomBar);
-                                    }
+                                    // if (p0) {
+                                    //   context.pushReplacementNamed(
+                                    //       AppRoute.sellerBottomBar);
+                                    // } else {
+                                    //   context.pushReplacementNamed(
+                                    //       AppRoute.responsibleBottomBar);
+                                    // }
                                   },
                                 ))
                       ],
@@ -299,7 +302,7 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                                 ),
                                 SizedBox(height: 8),
                                 Text(
-                                  'Today’s Revenue',
+                                  AppLocalizations.of(context)!.todays_revenue,
                                   style:
                                       textTheme(context).titleLarge?.copyWith(
                                             color: colorScheme(context).surface,
@@ -339,7 +342,8 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                                 ),
                                 SizedBox(height: 8),
                                 Text(
-                                  'Today’s Registrations',
+                                  AppLocalizations.of(context)!
+                                      .todays_registrations,
                                   style:
                                       textTheme(context).titleLarge?.copyWith(
                                             color: colorScheme(context).surface,
@@ -360,7 +364,7 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Revenue this week',
+                      AppLocalizations.of(context)!.revenue_this_week,
                       style: textTheme(context).titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color:
@@ -368,7 +372,7 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                           fontSize: 14),
                     ),
                     Text(
-                      'Registrations this week',
+                      AppLocalizations.of(context)!.registrations_this_week,
                       style: textTheme(context).titleMedium?.copyWith(
                           fontWeight: FontWeight.w600,
                           color:

@@ -1,41 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class SellerLogOutDialogue extends StatelessWidget {
+class SellerLogOutDialogue extends StatefulWidget {
   const SellerLogOutDialogue({super.key});
-  // Future<void> logoutSeller(BuildContext context) async {
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-  //   await prefs.clear();
-  //   context.pushNamed(AppRoute.sigInMethodSelectionPage);
-  // }
 
+  @override
+  State<SellerLogOutDialogue> createState() => _SellerLogOutDialogueState();
+}
+
+class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
+  final AuthController authController = AuthController();
   @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return CustomContainer(
-      height: m.height * 0.2,
-      width: m.width,
-      borderRadius: 0,
-      child: Column(
-        children: [
-          SizedBox(
-            height: 20,
-          ),
-          Text(
-            'Are you sure to logout?',
-            style: textTheme(context)
-                .bodyMedium
-                ?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          SizedBox(
-            height: 30,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
+        height: m.height * 0.2,
+        width: m.width,
+        borderRadius: 0,
+        child: Column(
+          children: [
+            SizedBox(
+              height: 20,
+            ),
+            Text(
+              AppLocalizations.of(context)!.logoutConfirmation,
+              style: textTheme(context)
+                  .bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            SizedBox(
+              height: 30,
+            ),
+            Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
               CustomContainer(
                 onTap: () {
                   Navigator.pop(context);
@@ -52,7 +55,7 @@ class SellerLogOutDialogue extends StatelessWidget {
                     children: [
                       SizedBox(),
                       Text(
-                        'Cancel',
+                        AppLocalizations.of(context)!.cancel_button,
                         style: textTheme(context)
                             .titleSmall
                             ?.copyWith(color: colorScheme(context).secondary),
@@ -71,45 +74,59 @@ class SellerLogOutDialogue extends StatelessWidget {
                   ),
                 ),
               ),
-              Consumer<AuthController>(
-                  builder: (context, provider, child) => CustomContainer(
-                        onTap: () {
-                          provider.logout(context);
-                        },
-                        height: 45,
-                        width: 170,
-                        color: colorScheme(context).secondary,
-                        borderRadius: 100,
-                        borderColor: colorScheme(context).secondary,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 5.0),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              SizedBox(),
-                              Text(
-                                'Yes Logout',
-                                style: textTheme(context).titleSmall?.copyWith(
-                                    color: colorScheme(context).surface),
-                              ),
-                              CircleAvatar(
-                                radius: 16,
-                                backgroundColor: colorScheme(context).surface,
-                                child: Center(
-                                  child: Icon(
-                                    Icons.arrow_forward,
-                                    color: colorScheme(context).secondary,
-                                  ),
-                                ),
-                              )
-                            ],
+              CustomContainer(
+                onTap: () {
+                  authController.logout(
+                    context,
+                    (sucess) {
+                      showSnackbar(
+                        message: "Logout Sucessfully",
+                        isError: true,
+                      );
+                      context.pushNamed(AppRoute.sellerSignIn,
+                          extra: {'role': 'seller'});
+                    },
+                    (error) {
+                      showSnackbar(
+                        message: "Logout Failed",
+                        isError: true,
+                      );
+                    },
+                  );
+                },
+                height: 45,
+                width: 170,
+                color: colorScheme(context).secondary,
+                borderRadius: 100,
+                borderColor: colorScheme(context).secondary,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(),
+                      Text(
+                        AppLocalizations.of(context)!.yesButton,
+                        style: textTheme(context)
+                            .titleSmall
+                            ?.copyWith(color: colorScheme(context).surface),
+                      ),
+                      CircleAvatar(
+                        radius: 16,
+                        backgroundColor: colorScheme(context).surface,
+                        child: Center(
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).secondary,
                           ),
                         ),
-                      )),
-            ],
-          )
-        ],
-      ),
-    );
+                      )
+                    ],
+                  ),
+                ),
+              )
+            ]),
+          ],
+        ));
   }
 }

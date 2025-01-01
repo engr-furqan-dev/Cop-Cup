@@ -17,6 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerContactUsPage extends StatelessWidget {
   SellerContactUsPage({super.key});
@@ -30,7 +31,7 @@ class SellerContactUsPage extends StatelessWidget {
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBar(
-        title: 'Contact Us',
+        title: AppLocalizations.of(context)!.contactUsTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -71,7 +72,7 @@ class SellerContactUsPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Name',
+                    AppLocalizations.of(context)!.nameHint,
                     style: textTheme(context)
                         .titleSmall
                         ?.copyWith(color: colorScheme(context).onSurface),
@@ -102,7 +103,7 @@ class SellerContactUsPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Email',
+                    AppLocalizations.of(context)!.emailHint,
                     style: textTheme(context)
                         .titleSmall
                         ?.copyWith(color: colorScheme(context).onSurface),
@@ -131,7 +132,7 @@ class SellerContactUsPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Message',
+                    AppLocalizations.of(context)!.messageFieldLabel,
                     style: textTheme(context)
                         .titleSmall
                         ?.copyWith(color: colorScheme(context).onSurface),
@@ -153,7 +154,7 @@ class SellerContactUsPage extends StatelessWidget {
                   borderColor: AppColor.appGreyColor.withOpacity(.15),
                   contentPadding:
                       EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-                  hint: 'Enter here message...',
+                  hint: AppLocalizations.of(context)!.messageFieldHint,
                   hintSize: 12,
                   hintColor: AppColor.appGreyColor.withOpacity(.7),
                 ),
@@ -164,7 +165,7 @@ class SellerContactUsPage extends StatelessWidget {
                   builder: (context, provider, child) => CustomButton(
                     height: 55,
                     arrowCircleRadius: 22,
-                    text: 'Submit',
+                    text: AppLocalizations.of(context)!.submitButton,
                     onPressed: () async {
                       if (_formkey.currentState!.validate()) {
                         final overlay = context.loaderOverlay;

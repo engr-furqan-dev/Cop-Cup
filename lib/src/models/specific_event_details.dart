@@ -13,9 +13,11 @@ class EventResponse {
     return EventResponse(
       success: json['success'],
       event: Event.fromJson(json['event']),
-      foodCategories: (json['food_categories'] as List)
-          .map((item) => FoodCategory.fromJson(item))
-          .toList(),
+      foodCategories: (json['food_categories'] is List)
+          ? (json['food_categories'] as List)
+              .map((item) => FoodCategory.fromJson(item))
+              .toList()
+          : [],
     );
   }
 

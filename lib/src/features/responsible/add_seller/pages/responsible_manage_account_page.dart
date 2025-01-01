@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../common/constants/static_data.dart';
 
@@ -54,7 +55,7 @@ class _ResponsibleManageAccountPageState
 
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Manage Accounts",
+        title: AppLocalizations.of(context)!.na_manageAccount,
         onLeadingPressed: () {
           context.pop();
         },
@@ -70,7 +71,7 @@ class _ResponsibleManageAccountPageState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Seller Accounts',
+                AppLocalizations.of(context)!.na_sellerAccounts,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w600),
@@ -92,7 +93,7 @@ class _ResponsibleManageAccountPageState
                             return AccountCard(
                               id: seller.id.toString(),
                               name: seller.name,
-                              role: 'Seller',
+                              role: AppLocalizations.of(context)!.role_seller,
                               selected: false,
                             );
                           },
@@ -102,7 +103,7 @@ class _ResponsibleManageAccountPageState
               ),
               SizedBox(height: 30),
               Text(
-                'Responsible Account',
+                AppLocalizations.of(context)!.na_responsibleAccounts,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 10),
@@ -119,14 +120,14 @@ class _ResponsibleManageAccountPageState
                   }
                   return ProfessionalCard(
                     name: professional.name,
-                    role: 'Responsible',
+                    role: AppLocalizations.of(context)!.roleResponsible,
                     selected: false,
                   );
                 },
               ),
               Spacer(),
               CustomButton(
-                text: 'Add Seller Account',
+                text: AppLocalizations.of(context)!.na_addSellerAccount,
                 onPressed: () {
                   context.pushNamed(AppRoute.addSellerAccount);
                 },

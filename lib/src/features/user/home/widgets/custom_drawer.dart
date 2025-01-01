@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -189,12 +190,7 @@ class DrawerItem extends StatelessWidget {
 }
 
 void _showLogoutBottomSheet(BuildContext context) {
-  Future<void> logoutUser(BuildContext context) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
-    context.goNamed(AppRoute.signInPage);
-  }
-
+  final AuthController authController = AuthController();
   final size = MediaQuery.of(context).size;
   showModalBottomSheet(
     context: context,
@@ -253,42 +249,56 @@ void _showLogoutBottomSheet(BuildContext context) {
                     ),
                   ),
                 ),
-                Consumer<AuthController>(
-                  builder: (context, provider, child) => SizedBox(
-                    width: size.width * 0.48,
-                    height: size.height * 0.07,
-                    child: ElevatedButton(
-                      onPressed: () {
-                        provider.logout(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorScheme(context).primary,
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(color: colorScheme(context).primary),
-                          borderRadius: BorderRadius.circular(30.0),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('Yes Logout ',
-                              style: textTheme(context).titleSmall?.copyWith(
-                                  color: colorScheme(context).surface,
-                                  fontWeight: FontWeight.w600)),
-                          CircleAvatar(
-                            radius: 15,
-                            backgroundColor: colorScheme(context).surface,
-                            child: Icon(
-                              Icons.arrow_forward,
-                              color: colorScheme(context).primary,
-                              size: 15.0,
-                            ),
-                          ),
-                        ],
+                SizedBox(
+                  width: size.width * 0.48,
+                  height: size.height * 0.07,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      authController.logout(
+                        context,
+                        (sucess) {
+                          showSnackbar(
+                            message: "Logout Sucessfully",
+                            isError: true,
+                          );
+                          context.pushNamed(AppRoute.signInPage,
+                              extra: {'role': 'user'});
+                        },
+                        (error) {
+                          showSnackbar(
+                            message: "Logout Failed",
+                            isError: true,
+                          );
+                        },
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: colorScheme(context).primary,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(color: colorScheme(context).primary),
+                        borderRadius: BorderRadius.circular(30.0),
                       ),
                     ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Yes Logout ',
+                            style: textTheme(context).titleSmall?.copyWith(
+                                color: colorScheme(context).surface,
+                                fontWeight: FontWeight.w600)),
+                        CircleAvatar(
+                          radius: 15,
+                          backgroundColor: colorScheme(context).surface,
+                          child: Icon(
+                            Icons.arrow_forward,
+                            color: colorScheme(context).primary,
+                            size: 15.0,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                )
+                ),
               ],
             ),
           ],

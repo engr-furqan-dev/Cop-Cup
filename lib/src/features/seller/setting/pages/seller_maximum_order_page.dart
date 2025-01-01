@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/seller/seller_order/prov
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerMaximumOrderPage extends StatefulWidget {
   const SellerMaximumOrderPage({super.key});
@@ -27,7 +28,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Maximum Order Limit',
+        title: AppLocalizations.of(context)!.na_maximumOrderLimit,
         onLeadingPressed: () {
           context.pop();
         },
@@ -53,7 +54,9 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
                   alignment: Alignment.centerLeft,
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 5.0),
-                    child: Text('Set up your maximum orders limit..',
+                    child: Text(
+                        AppLocalizations.of(context)!
+                            .set_up_maximum_orders_limit,
                         style: textTheme(context).labelLarge?.copyWith(
                             color: AppColor.appGreyColor,
                             fontWeight: FontWeight.w600,
@@ -69,7 +72,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 5.0),
                     child: Text(
-                      'Orders Limit',
+                      AppLocalizations.of(context)!.orders_limit,
                       style: textTheme(context).titleSmall?.copyWith(
                           color: colorScheme(context).onSurface,
                           fontWeight: FontWeight.w500),
@@ -106,7 +109,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
                 ),
                 Consumer<SellerOrderProvider>(
                   builder: (context, provider, child) => CustomButton(
-                    text: 'Save',
+                    text: AppLocalizations.of(context)!.save,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         final String limit = orderLimitController.text.trim();

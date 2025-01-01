@@ -41,7 +41,7 @@ class ForgotPasswordPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Select which contact details should we use\nto reset your password',
+                AppLocalizations.of(context)!.forgotPasswordInstruction,
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),
@@ -49,7 +49,7 @@ class ForgotPasswordPage extends StatelessWidget {
               const SizedBox(height: 20),
               _contactOption(
                 context: context,
-                title: 'Via Email',
+                title: AppLocalizations.of(context)!.viaEmail,
                 controller: provider.emailController,
                 hintText: 'priscilla.frank26@gmail.com',
                 validationType: ValidationType.email,
@@ -59,7 +59,7 @@ class ForgotPasswordPage extends StatelessWidget {
               const SizedBox(height: 20),
               _contactOption(
                 context: context,
-                title: 'Via SMS',
+                title: AppLocalizations.of(context)!.viaSms,
                 controller: provider.phoneController,
                 hintText: '(+1) 480-894-5529',
                 validationType: ValidationType.phoneNumber,

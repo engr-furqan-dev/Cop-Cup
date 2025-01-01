@@ -40,7 +40,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Reset Password',
+        title: AppLocalizations.of(context)!.resetPasswordTitle,
         onLeadingPressed: () {
           context.pop();
         },
@@ -53,7 +53,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Reset your password to regain access to your account.',
+                AppLocalizations.of(context)!.resetPasswordDescription,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w500),
@@ -182,7 +182,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
               CustomButton(
                 iconColor: colorScheme(context).primary,
                 arrowCircleColor: colorScheme(context).surface,
-                text: 'Reset Password',
+                text: AppLocalizations.of(context)!.resetPasswordButton,
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () async {
                   if (_formKey.currentState?.validate() ?? false) {

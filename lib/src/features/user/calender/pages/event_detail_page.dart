@@ -11,6 +11,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/widgets/fo
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../routes/go_router.dart';
 
@@ -66,7 +67,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Order History',
+        title: AppLocalizations.of(context)!.orderHistory,
       ),
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
@@ -76,7 +77,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
           children: [
             SizedBox(height: 10),
             Text(
-              "Food List",
+              AppLocalizations.of(context)!.foodList,
               style: textTheme(context).headlineLarge?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
