@@ -55,7 +55,7 @@ class _ResponsibleCreateNewPinPageState
                 height: 100,
               ),
               OTPTextField(
-                obscureText: true,
+                obscureText: false,
                 controller: otpFieldController,
                 length: 4,
                 width: MediaQuery.of(context).size.width,

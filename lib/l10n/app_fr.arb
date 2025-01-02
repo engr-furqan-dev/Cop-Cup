@@ -976,9 +976,77 @@
   "@orders": {
     "description": "Étiquette pour l'élément de menu qui mène à la page des commandes."
   },
+  "all_events": "Tous les événements",
+  "@all_events": {
+    "description": "Titre de la page pour tous les événements."
+  },
   "seller_role": "Vendeur",
   "@seller_role": {
     "description": "Role of a seller account."
+  },
+  "event_details": "Détails de l'événement",
+  "@event_details": {
+    "description": "Titre de la page des détails de l'événement."
+  },
+  "edit_event": "Modifier l'événement",
+  "@edit_event": {
+    "description": "Texte du bouton pour modifier les détails de l'événement."
+  },
+  "add_bank_account": "Ajouter un compte bancaire",
+  "@add_bank_account": {
+    "description": "Titre pour la page d'ajout de compte bancaire."
+  },
+  "bank_name": "Nom de la banque",
+  "@bank_name": {
+    "description": "Étiquette pour le champ du nom de la banque."
+  },
+  "account_number": "Numéro de compte",
+  "@account_number": {
+    "description": "Étiquette pour le champ du numéro de compte."
+  },
+  "account_type": "Type de compte",
+  "@account_type": {
+    "description": "Étiquette pour le champ du type de compte."
+  },
+  "account_holder_name": "Nom du titulaire du compte",
+  "@account_holder_name": {
+    "description": "Étiquette pour le champ du nom du titulaire du compte."
+  },
+  "all_event_categories": "Toutes les catégories d'événements",
+  "@all_event_categories": {
+    "description": "Titre pour la page de toutes les catégories d'événements."
+  },
+  "order_list": "Liste des commandes",
+  "@order_list": {
+    "description": "Titre de la page de la liste des commandes."
+  },
+  "app_language": "Langue de l'application",
+  "@app_language": {
+    "description": "Titre pour la page de langue de l'application."
+  },
+  "select_language": "Sélectionner la langue",
+  "@select_language": {
+    "description": "Texte pour sélectionner une langue."
+  },
+  "update_item": "Mettre à jour l'article",
+  "@update_item": {
+    "description": "Text for updating an item."
+  },
+  "manage_food_items": "Gérer les articles alimentaires",
+  "@manage_food_items": {
+    "description": "Titre pour la page de gestion des articles alimentaires."
+  },
+  "edit_item": "Modifier l'article",
+  "@edit_item": {
+    "description": "Text for editing an item."
+  },
+  "email_address": "Adresse e-mail",
+  "@email_address": {
+    "description": "Étiquette pour le champ de l'adresse e-mail."
+  },
+  "select_event_catagory": "Sélectionnez une catégorie d'événement",
+  "@select_event_catagory": {
+    "description": "Message pour sélectionner une catégorie d'événement."
   },
   "add_events": "Ajouter des événements",
   "@add_events": {

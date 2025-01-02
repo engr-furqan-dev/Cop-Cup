@@ -19,6 +19,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/constants/global_variable.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditSellerPage extends StatefulWidget {
   const EditSellerPage({super.key});
@@ -110,12 +111,12 @@ class _EditSellerPageState extends State<EditSellerPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final user =
+      final seller =
           Provider.of<SellerAuthController>(context, listen: false).seller;
-      if (user != null) {
-        name.text = user.name ?? '';
-        email.text = user.email ?? '';
-        _controller.text = user.contactNumber ?? '';
+      if (seller != null) {
+        name.text = seller.name ?? '';
+        email.text = seller.email ?? '';
+        _controller.text = seller.contactNumber ?? '';
       }
       getEvents();
     });
@@ -139,13 +140,13 @@ class _EditSellerPageState extends State<EditSellerPage> {
 
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Edit Seller Profile",
+        title: AppLocalizations.of(context)!.na_editSellerProfile,
         onLeadingPressed: () {
           context.pop();
         },
       ),
       body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
+          padding: const EdgeInsets.all(12.0),
           child: Form(
             key: _formKey,
             child: Column(children: [
@@ -201,7 +202,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                 height: 50,
               ),
               CustomTextFormField(
-                hint: 'James',
+                hint: AppLocalizations.of(context)!.nameHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.name,
                 borderRadius: 12,
@@ -221,7 +222,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Email',
+                hint: AppLocalizations.of(context)!.emailHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.email,
                 borderRadius: 12,
@@ -247,60 +248,6 @@ class _EditSellerPageState extends State<EditSellerPage> {
               const SizedBox(
                 height: 20,
               ),
-              Consumer<PasswordVisibilityProvider>(
-                builder: (context, visibilityProvider, child) {
-                  return CustomTextFormField(
-                    obscureText: visibilityProvider.isPasswordObscured,
-                    hint: 'Password',
-                    autoValidateMode: AutovalidateMode.onUserInteraction,
-                    validationType: ValidationType.password,
-                    borderRadius: 12,
-                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                    controller: visibilityProvider.password,
-                    filled: true,
-                    fillColor: colorScheme(context).surface,
-                    borderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
-                    height: 60,
-                    focusBorderColor:
-                        colorScheme(context).onSurface.withOpacity(.10),
-                    contentPadding: const EdgeInsets.symmetric(
-                        vertical: 20, horizontal: 10),
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: SvgPicture.asset(
-                        AppIcons.lockIcon,
-                        height: 19,
-                      ),
-                    ),
-                    suffixIcon: Padding(
-                      padding: const EdgeInsets.all(15.0),
-                      child: GestureDetector(
-                        onTap: () {
-                          visibilityProvider.togglePasswordVisibility();
-                        },
-                        child: visibilityProvider.isPasswordObscured
-                            ? Icon(
-                                Icons.visibility_off_outlined,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.8),
-                              )
-                            : Icon(
-                                Icons.visibility_outlined,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.8),
-                              ),
-                      ),
-                    ),
-                    isDense: true,
-                  );
-                },
-              ),
-              SizedBox(
-                height: 20,
-              ),
               Container(
                 width: double.infinity,
                 height: size.height * 0.07,
@@ -315,7 +262,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedEvent,
-                    hint: Text('Select Event'),
+                    hint: Text(AppLocalizations.of(context)!.select_event),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: events.map((event) {
@@ -351,7 +298,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                 return CustomButton(
                   iconColor: colorScheme(context).secondary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Save Changes',
+                  text: AppLocalizations.of(context)!.na_saveChanges,
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () async {
                     log(_provider.password.text);

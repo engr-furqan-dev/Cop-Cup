@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
@@ -37,12 +38,12 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Form(
           key: _formKey,
-          child: Consumer<SellerAuthController>(
-              builder: (context, sellerData, child) {
-            log(sellerData.seller.toString());
+          child:
+              Consumer<UserDataProvider>(builder: (context, sellerData, child) {
+            log(sellerData.user.toString());
             log('${StaticData.userId}');
 
-            final user = sellerData.seller;
+            final user = sellerData.user;
             log(user.toString());
             log(user?.image.toString() ?? '');
             if (user == null) {
@@ -116,7 +117,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
 
                         provider.orderLimit(
                           context: context,
-                          eventId: sellerData.seller!.eventId!,
+                          eventId: sellerData.user!.eventId!,
                           orderLimit: int.parse(limit),
                         );
                       }

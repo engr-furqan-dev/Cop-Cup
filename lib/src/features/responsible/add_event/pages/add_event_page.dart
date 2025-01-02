@@ -19,6 +19,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddEventPage extends StatefulWidget {
   const AddEventPage({super.key});
@@ -101,7 +102,7 @@ class _AddEventPageState extends State<AddEventPage> {
     eventaddress.text = locationController.location;
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Add Event",
+        title: AppLocalizations.of(context)!.add_events,
         onLeadingPressed: () {
           context.pop();
         },
@@ -147,7 +148,7 @@ class _AddEventPageState extends State<AddEventPage> {
                               height: 20,
                             ),
                             Text(
-                              'Upload Icon',
+                              AppLocalizations.of(context)!.na_uploadIcon,
                               style: textTheme(context).titleMedium?.copyWith(
                                   fontSize: 16,
                                   color: colorScheme(context).onSurface),
@@ -166,7 +167,7 @@ class _AddEventPageState extends State<AddEventPage> {
               CustomTextFormField(
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Event Name'),
-                hint: 'Event Name',
+                hint: AppLocalizations.of(context)!.na_eventName,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
@@ -198,7 +199,13 @@ class _AddEventPageState extends State<AddEventPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedCategory,
-                    hint: Text('Select Category'),
+                    hint: Text(
+                      AppLocalizations.of(context)!.select_event_catagory,
+                      style: textTheme(context).bodyLarge?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.7),
+                          fontWeight: FontWeight.w700),
+                    ),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: categories.map((category) {
@@ -210,7 +217,7 @@ class _AddEventPageState extends State<AddEventPage> {
                               color: colorScheme(context)
                                   .onSurface
                                   .withOpacity(0.7),
-                              fontWeight: FontWeight.w500),
+                              fontWeight: FontWeight.w700),
                         ),
                       );
                     }).toList(),
@@ -231,7 +238,7 @@ class _AddEventPageState extends State<AddEventPage> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Address',
+                hint: AppLocalizations.of(context)!.na_eventAddress,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Address'),
                 autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -266,7 +273,7 @@ class _AddEventPageState extends State<AddEventPage> {
                   child: DropdownButton<String>(
                     underline: SizedBox.shrink(),
                     value: selectedDay,
-                    hint: Text('Select Opening Day'),
+                    hint: Text(AppLocalizations.of(context)!.na_openingDays),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: daysOfWeek.map((day) {
@@ -296,7 +303,7 @@ class _AddEventPageState extends State<AddEventPage> {
               CustomTextFormField(
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Description'),
-                hint: 'Description',
+                hint: (AppLocalizations.of(context)!.description),
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
@@ -319,7 +326,7 @@ class _AddEventPageState extends State<AddEventPage> {
                 builder: (context, provider, child) => CustomButton(
                   iconColor: colorScheme(context).secondary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Create Event',
+                  text: (AppLocalizations.of(context)!.na_createEvent),
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () async {
                     if (_formKey.currentState?.validate() ?? false) {

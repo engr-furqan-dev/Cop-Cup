@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_buton.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AllFoodCatagoriesPage extends StatefulWidget {
   const AllFoodCatagoriesPage({super.key});
@@ -38,7 +39,7 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBar(
-          title: 'All Categories',
+          title: AppLocalizations.of(context)!.allCategoriesTitle,
           onLeadingPressed: () {
             Navigator.pop(context);
           },
@@ -126,7 +127,7 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                 height: 55,
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
-                text: 'Add Category',
+                text: AppLocalizations.of(context)!.na_addCategory,
                 onPressed: () {
                   context.pushNamed(AppRoute.addFoodCatagoryPage);
                 },

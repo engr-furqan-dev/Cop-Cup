@@ -2,7 +2,6 @@
 import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -45,13 +44,12 @@ class _SignInPageState extends State<SignInPage> {
   @override
   void initState() {
     super.initState();
-
-    _saveCredentials();
+    email.text = 'zargulkhan920@gmail.com';
+    password.text = 'Zargul@12';
   }
 
   bool _rememberMe = false;
   bool _isPasswordVisible = false;
-  // // Load saved email and password when the screen is initialized
   Future<void> _loadSavedCredentials() async {
     email.text = await SharedPrefHelper.getString(emailText) ?? '';
     password.text = await SharedPrefHelper.getString(passwordText) ?? '';
@@ -276,24 +274,22 @@ class _SignInPageState extends State<SignInPage> {
                 onPressed: () async {
                   final overlay = context.loaderOverlay;
 
-                  if (_formKey.currentState!.validate()) {
+                  if (_formKey.currentState!.validate() ?? false) {
                     overlay.show();
                     try {
                       await authcontroller.loginUser(
-                        email: email.text,
-                        password: password.text,
+                        email: email.text.trim(),
+                        password: password.text.trim(),
                         onSuccess: (message) async {
                           overlay.hide();
-                          showSnackbar(message: 'Success: $message');
 
                           Provider.of<UserDataProvider>(context, listen: false)
                               .getUsersData();
-                          _onLoginPressed();
-
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
                           log('FCM Token: $fcmToken');
                           _onLoginPressed();
+                          showSnackbar(message: 'Success: $message');
                         },
                         onError: (error) {
                           overlay.hide();
@@ -336,7 +332,8 @@ class _SignInPageState extends State<SignInPage> {
                       await authcontroller.signInWithGoogle(context, 'user');
 
                   if (isSuccess) {
-                    context.pushNamed(AppRoute.userBottomNavBar);
+                    MyAppRouter.clearAndNavigate(
+                        context, AppRoute.userBottomNavBar);
                   } else {
                     print("not logged in");
                   }

@@ -69,10 +69,12 @@ class FoodCatagoryController with ChangeNotifier {
 
   //! Add food Category
 
-  Future<void> addFoodCatagory(
-      {required BuildContext context,
-      required String name,
-      required File image}) async {
+  Future<void> addFoodCatagory({
+    required BuildContext context,
+    required String name,
+    required File image,
+    required int eventid,
+  }) async {
     final token = StaticData.accessToken;
     if (token == null || token.isEmpty) {
       showSnackbar(
@@ -84,6 +86,7 @@ class FoodCatagoryController with ChangeNotifier {
     final bool result = await _foodCategoryRepository.addFoodCatagory(
       name: name,
       image: image,
+      eventid: eventid,
     );
     if (result) {
       context.loaderOverlay.hide();
@@ -98,11 +101,13 @@ class FoodCatagoryController with ChangeNotifier {
   }
 
   //! Update Food Category
-  Future<void> updateFoodCatagory(
-      {required BuildContext context,
-      required String name,
-      required File image,
-      required int id}) async {
+  Future<void> updateFoodCatagory({
+    required BuildContext context,
+    required String name,
+    required File image,
+    required int id,
+    required int eventid,
+  }) async {
     context.loaderOverlay.show();
 
     final bool result = await _foodCategoryRepository
@@ -110,6 +115,7 @@ class FoodCatagoryController with ChangeNotifier {
           name: name,
           image: image,
           id: id,
+          eventid: eventid,
         )
         .whenComplete(getFoodCategoryList);
     if (result) {

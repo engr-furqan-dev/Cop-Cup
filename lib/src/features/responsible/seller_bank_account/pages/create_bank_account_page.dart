@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/controller/seller_bank_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CreateSellerBankAccount extends StatefulWidget {
   const CreateSellerBankAccount({super.key});
@@ -30,7 +31,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
     final controller = Provider.of<SellerBankAccountController>(context);
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Add Bank Account",
+        title: AppLocalizations.of(context)!.add_bank_account,
         onLeadingPressed: () {
           context.pop();
         },
@@ -43,7 +44,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Bank Name",
+                AppLocalizations.of(context)!.bank_name,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w500),
@@ -52,7 +53,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Bank Name',
+                hint: AppLocalizations.of(context)!.bank_name,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Account Number'),
@@ -73,7 +74,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 10,
               ),
               Text(
-                "Account Number",
+                AppLocalizations.of(context)!.account_number,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w500),
@@ -82,7 +83,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Account Number',
+                hint: AppLocalizations.of(context)!.account_number,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Account Number'),
@@ -103,7 +104,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 10,
               ),
               Text(
-                "Account Type",
+                AppLocalizations.of(context)!.account_type,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w500),
@@ -112,7 +113,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Account Type',
+                hint: AppLocalizations.of(context)!.account_type,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Account Type'),
@@ -133,7 +134,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 10,
               ),
               Text(
-                "Account Holder Name",
+                AppLocalizations.of(context)!.account_holder_name,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w500),
@@ -142,7 +143,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 20,
               ),
               CustomTextFormField(
-                hint: 'Account Holder Name',
+                hint: AppLocalizations.of(context)!.account_holder_name,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, 'Account Holder Name'),
@@ -163,7 +164,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 10,
               ),
               Text(
-                "Email Address",
+                AppLocalizations.of(context)!.email_address,
                 style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontWeight: FontWeight.w500),
@@ -172,7 +173,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                 height: 20,
               ),
               CustomTextFormField(
-                  hint: 'Email Address',
+                  hint: AppLocalizations.of(context)!.email_address,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validationType: ValidationType.email,
                   borderRadius: 12,
@@ -193,7 +194,7 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
               CustomButton(
                   iconColor: colorScheme(context).secondary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Save',
+                  text: AppLocalizations.of(context)!.save,
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () {
                     controller.createSellerBankAccount(

@@ -620,7 +620,7 @@
   "@createYourNewPassword": {
     "description": "Header text prompting the user to create a new password."
   },
-  "addPinNumber": "Add a Pin Number to Make Your Account more Secure",
+  "addPinNumber": "Add a Pin Number to Make Your Account\nmore Secure",
   "@addPinNumber": {
     "description": "Description text prompting the user to add a PIN for enhanced security."
   },
@@ -1060,6 +1060,30 @@
   "@add_event_category": {
     "description": "Label for the menu item that links to the add event category page."
   },
+  "order_list": "Order List",
+  "@order_list": {
+    "description": "Title for the order list page."
+  },
+  "manage_food_items": "Manage Food Items",
+  "@manage_food_items": {
+    "description": "Title for the manage food items page."
+  },
+  "app_language": "App Language",
+  "@app_language": {
+    "description": "Title for the app language page."
+  },
+  "select_language": "Select Language",
+  "@select_language": {
+    "description": "Text for selecting a language."
+  },
+  "update_item": "Update Item",
+  "@update_item": {
+    "description": "Text for updating an item."
+  },
+  "edit_item": "Edit Item",
+  "@edit_item": {
+    "description": "Text for editing an item."
+  },
   "item_created_successfully": "Item created successfully",
   "@item_created_successfully": {
     "description": "Message shown when the item is created successfully."
@@ -1144,6 +1168,10 @@
   "@na_sellerAccountCreated": {
     "description": "Message displayed after a seller account is successfully created."
   },
+  "select_event_catagory": "Select Event Catagory",
+  "@select_event_catagory": {
+    "description": "Message select event catagory."
+  },
   "na_createAccount": "Create Account",
   "@na_createAccount": {
     "description": "Text on the button to create a new seller account."
@@ -1215,6 +1243,42 @@
   "na_createEvent": "Create Event",
   "@na_createEvent": {
     "description": "Button text for creating a new event."
+  },
+  "add_bank_account": "Add Bank Account",
+  "@add_bank_account": {
+    "description": "Title for the add bank account page."
+  },
+  "bank_name": "Bank Name",
+  "@bank_name": {
+    "description": "Label for the bank name field."
+  },
+  "account_number": "Account Number",
+  "@account_number": {
+    "description": "Label for the account number field."
+  },
+  "account_type": "Account Type",
+  "@account_type": {
+    "description": "Label for the account type field."
+  },
+  "account_holder_name": "Account Holder Name",
+  "@account_holder_name": {
+    "description": "Label for the account holder name field."
+  },
+  "email_address": "Email Address",
+  "@email_address": {
+    "description": "Label for the email address field."
+  },
+  "all_events": "All Events",
+  "@all_events": {
+    "description": "Title for the all events page."
+  },
+  "event_details": "Event Details",
+  "@event_details": {
+    "description": "Title for the event details page."
+  },
+  "edit_event": "Edit Event",
+  "@edit_event": {
+    "description": "Button text to edit the event details."
   },
   "na_addPaymentMethod": "Add Payment method",
   "@na_addPaymentMethod": {
@@ -1343,6 +1407,10 @@
   "na_categoryName": "Category Name",
   "@na_categoryName": {
     "description": "Label for the input field where the user enters the category name."
+  },
+  "all_event_categories": "All Event Categories",
+  "@all_event_categories": {
+    "description": "Title for the all event categories page."
   },
   "na_categoryNameValidation": "Please enter a category name",
   "@na_categoryNameValidation": {

@@ -194,7 +194,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                               height: 20,
                             ),
                             Text(
-                              'Upload Icon',
+                              AppLocalizations.of(context)!.na_uploadIcon,
                               style: textTheme(context).titleMedium?.copyWith(
                                   fontSize: 16,
                                   color: colorScheme(context).onSurface),

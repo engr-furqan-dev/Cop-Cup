@@ -1,9 +1,7 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
 import 'dart:developer';
-
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -19,19 +17,29 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class ResponsibleSignInPage extends StatelessWidget {
+class ResponsibleSignInPage extends StatefulWidget {
   final String role;
-  ResponsibleSignInPage({
-    required this.role,
+  const ResponsibleSignInPage({
     super.key,
+    required this.role,
   });
 
+  @override
+  State<ResponsibleSignInPage> createState() => _ResponsibleSignInPageState();
+}
+
+class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final authcontroller = AuthController();
+  @override
+  void initState() {
+    emailController.text = 'zargulkhan123@gmail.com';
+    passwordController.text = 'Zaree@12';
+    super.initState();
+  }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -187,7 +195,7 @@ class ResponsibleSignInPage extends StatelessWidget {
                       context.pushNamed(AppRoute.responsibleforgotPasswordPage,
                           extra: {
                             'email': emailController.text,
-                            'role': role,
+                            'role': widget.role,
                           });
                     },
                     child: Text(
@@ -212,19 +220,20 @@ class ResponsibleSignInPage extends StatelessWidget {
                     overlay.show();
                     try {
                       await authcontroller.loginUser(
-                        email: emailController.text.trim(),
-                        password: passwordController.text.trim(),
+                        email: emailController.text,
+                        password: passwordController.text,
                         onSuccess: (message) async {
                           overlay.hide();
                           showSnackbar(message: 'Sucess$message');
                           Provider.of<UserDataProvider>(context, listen: false)
                               .getUsersData();
-                          // saveResponsibleLoginState();
+
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
                           log('FcmToken${fcmToken}');
-                          context.pushReplacementNamed(
-                              AppRoute.responsibleBottomBar);
+
+                          MyAppRouter.clearAndNavigate(
+                              context, AppRoute.responsibleBottomBar);
                         },
                         onError: (error) {
                           overlay.hide();

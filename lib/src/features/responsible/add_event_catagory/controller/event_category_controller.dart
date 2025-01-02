@@ -30,6 +30,15 @@ class EventCategoryController with ChangeNotifier {
     print(_eventCategoryList);
   }
 
+  Future<void> getUserCategoryList() async {
+    _isEventCategoryLoading = true;
+    notifyListeners();
+    _eventCategoryList = await _eventCategoryRepository.getUsersEventCategory();
+    _isEventCategoryLoading = false;
+    notifyListeners();
+    print(_eventCategoryList);
+  }
+
   //! Selected Category
   String? _selectedCategory;
   String? get selectedCategory => _selectedCategory;

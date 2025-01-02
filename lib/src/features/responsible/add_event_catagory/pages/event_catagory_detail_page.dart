@@ -44,6 +44,7 @@ class EventCatagoryDetailPage extends StatelessWidget {
               ),
               child: Image.network(
                 category.image!,
+                fit: BoxFit.cover,
               ),
             ),
             Padding(

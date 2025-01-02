@@ -15,6 +15,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_seller/s
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
@@ -38,7 +39,7 @@ class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Create New Pin',
+        title: AppLocalizations.of(context)!.createNewPin,
         onLeadingPressed: () {
           context.pop();
         },
@@ -49,7 +50,7 @@ class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Add a Pin Number to Make Your Account \nmore Secure',
+              AppLocalizations.of(context)!.addPinNumber,
               style: textTheme(context).bodySmall?.copyWith(
                   color: AppColor.appGreyColor, fontWeight: FontWeight.w500),
             ),
@@ -57,7 +58,7 @@ class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
               height: 100,
             ),
             OTPTextField(
-              obscureText: true,
+              obscureText: false,
               controller: otpFieldController,
               length: 4,
               width: MediaQuery.of(context).size.width,
@@ -82,7 +83,7 @@ class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
               height: 130,
             ),
             CustomButton(
-              text: 'Continue',
+              text: AppLocalizations.of(context)!.continueButton,
               onPressed: () {
                 if (pinCode.length == 4) {
                   sellerauthcontroller.verifyOtp(
@@ -112,7 +113,8 @@ class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
                                         ),
                                       ),
                                       Text(
-                                        "Congratulations",
+                                        AppLocalizations.of(context)!
+                                            .congratulations,
                                         style: textTheme(context)
                                             .titleLarge
                                             ?.copyWith(
@@ -126,7 +128,8 @@ class _SellerCreatePinPageState extends State<SellerCreatePinPage> {
                                         height: 20,
                                       ),
                                       Text(
-                                        "Seller account has been created",
+                                        AppLocalizations.of(context)!
+                                            .na_sellerAccountCreated,
                                         style: textTheme(context)
                                             .bodyLarge
                                             ?.copyWith(

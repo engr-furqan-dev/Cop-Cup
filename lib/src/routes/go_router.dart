@@ -13,6 +13,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_event_ca
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/pages/update_food_catagory.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/edit_food_item_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/food_item_detail_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/edit_responsible_account.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_choose_language.dart';
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/create_bank_account_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/forgot_password_page.dart';
@@ -24,6 +25,7 @@ import 'package:flutter_application_copcup/src/features/responsible/delivery_cha
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/delivery_charges_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_change_password_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/pages/seller_choose_language_page.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/otp_verify_with_phone.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/user_chat_page.dart';
 import 'package:flutter_application_copcup/src/features/user/events/pages/all_events_page.dart';
@@ -33,7 +35,6 @@ import 'package:flutter_application_copcup/src/features/user/home/pages/google_m
 import 'package:flutter_application_copcup/src/features/user/profile/pages/otp_verify_delete_user.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/user_choose_language_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
-import 'package:flutter_application_copcup/src/features/get_started/pages/choose_language_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/pages/all_food_catagories_page.dart';
@@ -281,6 +282,18 @@ class MyAppRouter {
         builder: (context, state) {
           var data = state.extra as Map<String, dynamic>;
           return OtpVerifyWithEmailPage(
+            email: data['email'] as String,
+            userProfile: data['userProfile'] as UserProfile,
+            password: data['password'] as String,
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoute.otpVerificationPhonePage,
+        path: '/${AppRoute.otpVerificationPhonePage}',
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return OtpVerifyWithPhonePage(
             email: data['email'] as String,
             userProfile: data['userProfile'] as UserProfile,
             password: data['password'] as String,
@@ -1108,6 +1121,15 @@ class MyAppRouter {
         path: '/${AppRoute.responsibleChangePassword}',
       ),
       GoRoute(
+        name: AppRoute.editResponsibleProfile,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleEditProfilePage(),
+        ),
+        path: '/${AppRoute.editResponsibleProfile}',
+      ),
+      GoRoute(
         name: AppRoute.specificEventDetailPage,
         path: '/${AppRoute.specificEventDetailPage}',
         pageBuilder: (context, state) {
@@ -1158,6 +1180,7 @@ class AppRoute {
   static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
   static const String signInPage = 'signin-page';
   static const String signUpPage = 'signUpPage';
+  static const String otpVerificationPhonePage = 'otpVerificationPhonePage';
   static const String forgotPasswordPage = 'forgotPasswordPage';
   static const String otpWithEmailPage = 'otpWithEmailPage';
   static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
@@ -1235,7 +1258,7 @@ class AppRoute {
   static const String selectCardPage = 'selectCardPage';
   static const String productDetailPage = 'productDetailPage';
   //Responsible
-
+  static const String editResponsibleProfile = 'editResponsibleProfile';
   static const String responsibleHomePage = 'responsible-home-page';
   static const String responsibleStock = 'responsible-stock';
   static const String responsibleBottomBar = 'responsible-bottom-bar';

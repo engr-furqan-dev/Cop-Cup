@@ -1,10 +1,9 @@
-import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/widgets/bar_chart_file.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleSalesReportPage extends StatefulWidget {
   const ResponsibleSalesReportPage({super.key});
@@ -25,17 +24,17 @@ class _ResponsibleSalesReportPageState
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: ResponsibleAppBar(
-          title: "Sales Report",
+          title: AppLocalizations.of(context)!.sales_report,
           onLeadingPressed: () {
             context.pop();
           },
         ),
         body: SingleChildScrollView(
-            padding: const EdgeInsets.all(12.0),
+            padding: const EdgeInsets.all(10.0),
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text('Total Amount',
+                  Text(AppLocalizations.of(context)!.na_totalAmount,
                       style: textTheme(context).titleSmall?.copyWith(
                           color:
                               colorScheme(context).onSurface.withOpacity(0.4),
@@ -61,7 +60,7 @@ class _ResponsibleSalesReportPageState
                       padding:
                           EdgeInsets.symmetric(horizontal: 40, vertical: 12),
                     ),
-                    child: Text('Withdraw',
+                    child: Text(AppLocalizations.of(context)!.na_withdraw,
                         style: textTheme(context).bodyLarge?.copyWith(
                             color: colorScheme(context).surface,
                             fontWeight: FontWeight.w500)),
@@ -86,7 +85,7 @@ class _ResponsibleSalesReportPageState
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('Items Sold',
+                            Text(AppLocalizations.of(context)!.na_itemsSold,
                                 style: textTheme(context)
                                     .headlineMedium
                                     ?.copyWith(
@@ -94,7 +93,7 @@ class _ResponsibleSalesReportPageState
                                         fontWeight: FontWeight.w700)),
                             Container(
                               height: 40,
-                              width: 130,
+                              width: 120,
                               decoration: BoxDecoration(
                                 border: Border.all(
                                   color: colorScheme(context)
@@ -102,14 +101,15 @@ class _ResponsibleSalesReportPageState
                                       .withOpacity(0.4),
                                 ),
                               ),
-                              child: Center(
-                                child: ValueListenableBuilder<String>(
-                                  valueListenable:
-                                      _selectedValue, 
-                                  builder: (context, value, child) {
-                                    return DropdownButton<String>(
+                              child: ValueListenableBuilder<String>(
+                                valueListenable: _selectedValue,
+                                builder: (context, value, child) {
+                                  return Padding(
+                                    padding: const EdgeInsets.all(3.0),
+                                    child: DropdownButton<String>(
+                                      isExpanded: true,
                                       underline: SizedBox.shrink(),
-                                      value: value, 
+                                      value: value,
                                       items: <String>[
                                         'This month',
                                         'Last month',
@@ -117,18 +117,26 @@ class _ResponsibleSalesReportPageState
                                       ].map((String value) {
                                         return DropdownMenuItem<String>(
                                           value: value,
-                                          child: Text(value),
+                                          child: Text(
+                                            value,
+                                            style: textTheme(context)
+                                                .labelSmall
+                                                ?.copyWith(
+                                                    fontWeight: FontWeight.w500,
+                                                    color: colorScheme(context)
+                                                        .onSurface
+                                                        .withOpacity(0.6)),
+                                          ),
                                         );
                                       }).toList(),
                                       onChanged: (String? newValue) {
                                         if (newValue != null) {
-                                          _selectedValue.value =
-                                              newValue; 
+                                          _selectedValue.value = newValue;
                                         }
                                       },
-                                    );
-                                  },
-                                ),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                           ],
@@ -184,7 +192,8 @@ class _ResponsibleSalesReportPageState
                                               colorScheme(context).secondary),
                                       SizedBox(width: 8),
                                       Text(
-                                        'By Category',
+                                        AppLocalizations.of(context)!
+                                            .na_byCategory,
                                         style: TextStyle(
                                             fontSize: 14, color: Colors.black),
                                       ),
@@ -206,7 +215,8 @@ class _ResponsibleSalesReportPageState
                                           backgroundColor: Colors.green),
                                       SizedBox(width: 8),
                                       Text(
-                                        'Most Sold Item',
+                                        AppLocalizations.of(context)!
+                                            .na_mostSoldItem,
                                         style: TextStyle(
                                             fontSize: 14, color: Colors.black),
                                       ),
@@ -226,7 +236,7 @@ class _ResponsibleSalesReportPageState
                         SizedBox(height: 20),
                         Container(
                           width: double.infinity,
-                          padding: EdgeInsets.all(16),
+                          padding: EdgeInsets.all(5),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(12),
@@ -246,7 +256,8 @@ class _ResponsibleSalesReportPageState
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    "Seller's Activity",
+                                    AppLocalizations.of(context)!
+                                        .na_sellersActivity,
                                     style: textTheme(context)
                                         .headlineMedium
                                         ?.copyWith(
@@ -256,7 +267,7 @@ class _ResponsibleSalesReportPageState
                                   ),
                                   Container(
                                     height: 40,
-                                    width: 120,
+                                    width: 110,
                                     decoration: BoxDecoration(
                                       border: Border.all(
                                         color: Theme.of(context)
@@ -284,7 +295,19 @@ class _ResponsibleSalesReportPageState
                                             ].map((String value) {
                                               return DropdownMenuItem<String>(
                                                 value: value,
-                                                child: Text(value),
+                                                child: Text(
+                                                  value,
+                                                  style: textTheme(context)
+                                                      .labelSmall
+                                                      ?.copyWith(
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .onSurface
+                                                              .withOpacity(
+                                                                  0.6)),
+                                                ),
                                               );
                                             }).toList(),
                                             onChanged: (newValue) {
@@ -333,13 +356,16 @@ class _ResponsibleSalesReportPageState
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
-                                  Text('Top Products',
-                                      style: textTheme(context)
-                                          .headlineMedium
-                                          ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface,
-                                              fontWeight: FontWeight.w700)),
+                                  Text(
+                                      AppLocalizations.of(context)!
+                                          .na_topProducts,
+                                      style:
+                                          textTheme(context)
+                                              .headlineMedium
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                  fontWeight: FontWeight.w700)),
                                 ],
                               ),
                               SizedBox(height: 10),

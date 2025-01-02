@@ -16,6 +16,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../common/utils/validations.dart';
 
@@ -101,13 +102,13 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "Manage Events",
+        title: AppLocalizations.of(context)!.manage_events,
         onLeadingPressed: () {
           context.pop();
         },
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(12.0),
         child: Form(
           key: _formKey,
           child: Column(
@@ -139,7 +140,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                                   ),
                                   const SizedBox(height: 20),
                                   Text(
-                                    'Upload Icon',
+                                    AppLocalizations.of(context)!.na_uploadIcon,
                                     style: textTheme(context)
                                         .titleMedium
                                         ?.copyWith(
@@ -219,7 +220,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedCategory,
-                    hint: Text('Select Category'),
+                    hint: Text(
+                        AppLocalizations.of(context)!.select_event_catagory),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: categories.map((category) {
@@ -286,7 +288,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                   child: DropdownButton<String>(
                     underline: SizedBox.shrink(),
                     value: selectedDay,
-                    hint: Text('Select Opening Day'),
+                    hint: Text(AppLocalizations.of(context)!.na_openingDays),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: daysOfWeek.map((day) {
@@ -340,7 +342,7 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                 builder: (context, provider, child) => CustomButton(
                   iconColor: colorScheme(context).secondary,
                   arrowCircleColor: colorScheme(context).surface,
-                  text: 'Save Changes',
+                  text: AppLocalizations.of(context)!.na_saveChanges,
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () {
                     if (_formKey.currentState!.validate() &&

@@ -20,6 +20,7 @@ import 'package:provider/provider.dart';
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditFoodItemPage extends StatefulWidget {
   final FoodItemModel foodItem;
@@ -152,7 +153,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Edit Item',
+        title: AppLocalizations.of(context)!.edit_item,
         onLeadingPressed: () {
           Navigator.pop(context);
         },
@@ -197,7 +198,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                                   height: 20,
                                 ),
                                 Text(
-                                  'Upload Icon',
+                                  AppLocalizations.of(context)!.na_uploadIcon,
                                   style: textTheme(context)
                                       .titleMedium
                                       ?.copyWith(
@@ -218,7 +219,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Item Name',
+                hint: AppLocalizations.of(context)!.item_name,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: itemName,
@@ -241,7 +242,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                 padding: const EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  hint: 'Item Price',
+                  hint: AppLocalizations.of(context)!.item_price,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                   controller: itemPrice,
@@ -279,7 +280,8 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedFoodCategory,
-                    hint: Text('Select Food Category'),
+                    hint: Text(
+                        AppLocalizations.of(context)!.select_food_category),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: foodcategories.map((foodcategory) {
@@ -325,7 +327,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                   child: DropdownButton(
                     underline: SizedBox.shrink(),
                     value: selectedEvent,
-                    hint: Text('Select Event'),
+                    hint: Text(AppLocalizations.of(context)!.select_event),
                     isExpanded: true,
                     icon: Icon(Icons.arrow_drop_down),
                     items: events.map((event) {
@@ -370,7 +372,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                   child: DropdownButton<int>(
                     value: selectedAlcoholType,
                     hint: Text(
-                      'Alcoholic',
+                      AppLocalizations.of(context)!.alcoholic,
                       style: textTheme(context).bodyLarge?.copyWith(
                           color:
                               colorScheme(context).onSurface.withOpacity(0.7),
@@ -385,7 +387,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                       DropdownMenuItem<int>(
                         value: 0,
                         child: Text(
-                          "Non-Alcoholic",
+                          AppLocalizations.of(context)!.non_alcoholic,
                           style: textTheme(context).bodyLarge?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -396,7 +398,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                       DropdownMenuItem<int>(
                         value: 1,
                         child: Text(
-                          "Alcoholic",
+                          AppLocalizations.of(context)!.alcoholic,
                           style: textTheme(context).bodyLarge?.copyWith(
                               color: colorScheme(context)
                                   .onSurface
@@ -421,7 +423,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                 padding: EdgeInsets.symmetric(vertical: 15),
                 child: CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  hint: 'Item Description',
+                  hint: AppLocalizations.of(context)!.item_description,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                   controller: itemDescription,
@@ -464,7 +466,8 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              startTime ?? 'Start Time',
+                              startTime ??
+                                  AppLocalizations.of(context)!.start_time,
                               style: TextStyle(
                                 color: colorScheme(context)
                                     .onSurface
@@ -506,7 +509,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              endTime ?? 'End Time',
+                              endTime ?? AppLocalizations.of(context)!.end_time,
                               style: TextStyle(
                                 color: colorScheme(context)
                                     .onSurface
@@ -539,7 +542,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                   height: 55,
                   iconColor: colorScheme(context).secondary,
                   backgroundColor: colorScheme(context).secondary,
-                  text: 'Update Item',
+                  text: AppLocalizations.of(context)!.update_item,
                   onPressed: () {
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {

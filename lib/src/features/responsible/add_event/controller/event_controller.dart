@@ -26,27 +26,19 @@ class EventController with ChangeNotifier {
   List<EventModel> _eventList = [];
   List<EventModel> get eventList => _eventList;
 
-  // List<EventModel> _filteredEvents = [];
-  // List<EventModel> get filteredEvents => _filteredEvents;
-  // // Future<void> fetchAndFilterEvents(int categoryId) async {
-  // //   _eventList = await _eventRepository.getAllEvents();
-  // //   print("All Events: $_eventList");
-
-  // //   await Future.delayed(Duration(seconds: 4));
-
-  // //   _filteredEvents = _eventList
-  // //       .where((event) =>
-  // //           event.eventCategoryId != null &&
-  // //           event.eventCategoryId == categoryId)
-  // //       .toList();
-
-  // //   notifyListeners();
-  // // }
-
   Future<void> getEventList() async {
     _isEventLoading = true;
     notifyListeners();
     _eventList = await _eventRepository.getAllEvents();
+    _isEventLoading = false;
+    notifyListeners();
+    print(_eventList);
+  }
+
+  Future<void> getUserEventList() async {
+    _isEventLoading = true;
+    notifyListeners();
+    _eventList = await _eventRepository.getUserEvents();
     _isEventLoading = false;
     notifyListeners();
     print(_eventList);

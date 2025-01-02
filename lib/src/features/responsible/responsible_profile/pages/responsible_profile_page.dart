@@ -329,7 +329,7 @@ void _showLogoutBottomSheet(BuildContext context) {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SizedBox(
-                  width: size.width * 0.4,
+                  width: size.width * 0.42,
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
@@ -375,7 +375,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                         (sucess) {
                           showSnackbar(
                             message: "Logout Sucessfully",
-                            isError: true,
+                            isError: false,
                           );
                           context.pushNamed(AppRoute.responsiblesignInPage,
                               extra: {'role': 'professional'});

@@ -111,18 +111,6 @@ class _ResponsibleUpdateCategoryPageState
                                     fit: BoxFit.fill,
                                   ),
                                 )),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Text(
-                                  'Upload Icon',
-                                  style: textTheme(context)
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontSize: 16,
-                                          color:
-                                              colorScheme(context).onSurface),
-                                )
                               ],
                             )
                       : Image.file(

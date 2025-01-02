@@ -15,6 +15,7 @@ import '../../../../common/utils/image_picker_dialog.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
 import '../../../../routes/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddEventCatagoryPage extends StatefulWidget {
   const AddEventCatagoryPage({super.key});
@@ -62,7 +63,7 @@ class _ResponsibleCreateItemPageState extends State<AddEventCatagoryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Add Event Category',
+        title: AppLocalizations.of(context)!.add_event_category,
         onLeadingPressed: () {
           Navigator.pop(context);
         },
@@ -105,7 +106,7 @@ class _ResponsibleCreateItemPageState extends State<AddEventCatagoryPage> {
                               height: 20,
                             ),
                             Text(
-                              'Upload Icon',
+                              AppLocalizations.of(context)!.na_uploadIcon,
                               style: textTheme(context).titleMedium?.copyWith(
                                   fontSize: 16,
                                   color: colorScheme(context).onSurface),
@@ -123,7 +124,7 @@ class _ResponsibleCreateItemPageState extends State<AddEventCatagoryPage> {
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Category Name',
+                hint: AppLocalizations.of(context)!.na_categoryName,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: catagoryName,
@@ -147,7 +148,7 @@ class _ResponsibleCreateItemPageState extends State<AddEventCatagoryPage> {
                   height: 55,
                   iconColor: colorScheme(context).secondary,
                   backgroundColor: colorScheme(context).secondary,
-                  text: 'Add Category',
+                  text: AppLocalizations.of(context)!.na_addCategory,
                   onPressed: () {
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {

@@ -36,9 +36,12 @@ class ApiEndpoints {
   static const String deleteEventCategory = '$baseUrl/delete-event-category';
   static const String addEventCategory = '$baseUrl/create-event-category';
   static const String updateEventCategory = '$baseUrl/update-event-category';
+  static const String userEventCatagory =
+      '$baseUrl/event-category/userEventCategories';
 
   /// ############################# [Event] #############################
   static const String allEvents = '$baseUrl/allEvents';
+  static const String userEvents = '$baseUrl/events/user_events';
   static const String addEvent = '$baseUrl/createEvent';
   static const String updateEvent = '$baseUrl/updateEvent';
   static const String deleteEvent = '$baseUrl/deleteEvent/';

@@ -308,7 +308,7 @@ class ProfessionalCard extends StatelessWidget {
               backgroundColor: Colors.green,
               child: IconButton(
                 onPressed: () {
-                  context.pushNamed(AppRoute.editProfilePage);
+                  context.pushNamed(AppRoute.editResponsibleProfile);
                 },
                 icon: Icon(
                   Icons.edit,

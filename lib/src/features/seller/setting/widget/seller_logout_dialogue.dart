@@ -81,7 +81,7 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
                     (sucess) {
                       showSnackbar(
                         message: "Logout Sucessfully",
-                        isError: true,
+                        isError: false,
                       );
                       context.pushNamed(AppRoute.sellerSignIn,
                           extra: {'role': 'seller'});

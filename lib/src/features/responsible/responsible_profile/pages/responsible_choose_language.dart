@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/features/app_localiztion/provider
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../common/widgets/custom_buton.dart';
 
@@ -31,7 +32,7 @@ class ResponsibleChooseLanguagePageState
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: "App Language",
+        title: AppLocalizations.of(context)!.app_language,
         onLeadingPressed: () {
           Navigator.of(context).pop();
         },
@@ -106,7 +107,7 @@ class ResponsibleChooseLanguagePageState
             CustomButton(
               iconColor: colorScheme(context).secondary,
               arrowCircleColor: colorScheme(context).surface,
-              text: 'Select Language',
+              text: AppLocalizations.of(context)!.select_language,
               backgroundColor: colorScheme(context).secondary,
               onPressed: () {
                 if (appLanguageNotifier.locale.languageCode.isNotEmpty) {

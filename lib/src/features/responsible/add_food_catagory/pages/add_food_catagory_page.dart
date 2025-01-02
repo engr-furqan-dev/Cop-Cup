@@ -1,5 +1,6 @@
 // ignore_for_file: unused_field
 
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,7 +8,11 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/image_picker_dialog.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
+import 'package:flutter_application_copcup/src/models/event_category_model.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:image_picker/image_picker.dart';
@@ -16,6 +21,7 @@ import 'package:provider/provider.dart';
 import '../../../../common/utils/validations.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_textfield.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddFoodCatagoryPage extends StatefulWidget {
   const AddFoodCatagoryPage({super.key});
@@ -58,12 +64,35 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
   final ImagePicker _picker = ImagePicker();
   XFile? _selectedImage;
   final _formKey = GlobalKey<FormState>();
+  List<EventModel> events = [];
+  int? selectedEventId;
+  String? selectedEvent;
+
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEvents();
+    });
+    super.initState();
+  }
+
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    if (mounted) {
+      setState(() {
+        events = provider.eventList;
+        print(provider.eventList);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
         appBar: CustomAppBar(
-          title: 'Add Category',
+          title: AppLocalizations.of(context)!.na_addCategory,
           onLeadingPressed: () {
             Navigator.pop(context);
           },
@@ -107,7 +136,7 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
                               height: 20,
                             ),
                             Text(
-                              'Upload Icon',
+                              AppLocalizations.of(context)!.na_uploadIcon,
                               style: textTheme(context).titleMedium?.copyWith(
                                   fontSize: 16,
                                   color: colorScheme(context).onSurface),
@@ -125,7 +154,7 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
               ),
               CustomTextFormField(
                 autoValidateMode: AutovalidateMode.onUserInteraction,
-                hint: 'Category Name',
+                hint: AppLocalizations.of(context)!.na_categoryName,
                 borderRadius: 12,
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: catagoryName,
@@ -142,19 +171,66 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
                     Validation.fieldValidation(value, 'Category Name'),
               ),
               SizedBox(
-                height: 280,
+                height: 20,
+              ),
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton(
+                    underline: SizedBox.shrink(),
+                    value: selectedEvent,
+                    hint: Text(AppLocalizations.of(context)!.select_event),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: events.map((event) {
+                      return DropdownMenuItem(
+                        value: event.eventName,
+                        child: Text(
+                          event.eventName,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedEvent = value;
+                        selectedEventId = events
+                            .firstWhere((event) => event.eventName == value)
+                            .id;
+                        print('$selectedEventId');
+                      });
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 240,
               ),
               Consumer<FoodCatagoryController>(
                 builder: (context, provider, child) => CustomButton(
                   height: 55,
                   iconColor: colorScheme(context).secondary,
                   backgroundColor: colorScheme(context).secondary,
-                  text: 'Add Category',
+                  text: AppLocalizations.of(context)!.na_addCategory,
                   onPressed: () async {
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {
                       final String name = catagoryName.text.trim();
+                      final id = selectedEventId;
                       provider.addFoodCatagory(
+                        eventid: id!,
                         context: context,
                         name: name,
                         image: File(_selectedImage!.path),

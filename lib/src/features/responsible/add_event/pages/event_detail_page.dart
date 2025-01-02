@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EventDetailsPage extends StatelessWidget {
   final EventModel eventModel;
@@ -19,7 +20,7 @@ class EventDetailsPage extends StatelessWidget {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'Event Details',
+        title: AppLocalizations.of(context)!.event_details,
         onLeadingPressed: () {
           context.pop();
         },
@@ -86,7 +87,7 @@ class EventDetailsPage extends StatelessWidget {
             ),
             SizedBox(height: 5),
             Text(
-              "Description",
+              AppLocalizations.of(context)!.description,
               style: textTheme(context).headlineLarge?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
@@ -106,7 +107,7 @@ class EventDetailsPage extends StatelessWidget {
             CustomButton(
                 iconColor: colorScheme(context).primary,
                 arrowCircleColor: colorScheme(context).surface,
-                text: 'Edit Event',
+                text: AppLocalizations.of(context)!.edit_event,
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () async {
                   context.pushNamed(AppRoute.responsibleManageEventsPage,

@@ -102,17 +102,17 @@ class UserDataProvider extends ChangeNotifier {
       required File profileimage,
       required String name,
       required String email,
-      required String password,
       required String contact_number,
+      required String countryCode,
       required int id}) async {
     context.loaderOverlay.show();
 
     final bool result = await updateProfileRepoData(
+      countryCode: countryCode,
       name: name,
       profileImage: profileimage,
       id: id,
       email: email,
-      password: password,
       contact_number: contact_number,
     ).whenComplete(getUsersData);
     if (result) {
@@ -130,8 +130,8 @@ class UserDataProvider extends ChangeNotifier {
     required int id,
     required String name,
     required String email,
-    required String password,
     required String contact_number,
+    required String countryCode,
   }) async {
     try {
       final token = StaticData.accessToken;
@@ -142,8 +142,8 @@ class UserDataProvider extends ChangeNotifier {
       final data = {
         'name': name,
         'email': email,
-        'password': password,
         'contact_number': contact_number,
+        'country_code': countryCode,
       };
 
       final response = await _apiHelper.postFileRequest(

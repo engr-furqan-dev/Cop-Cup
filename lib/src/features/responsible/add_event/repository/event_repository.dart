@@ -32,6 +32,26 @@ class EventRepository {
     }
   }
 
+  Future<List<EventModel>> getUserEvents() async {
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.userEvents,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['data'];
+
+        return data.map((e) => EventModel.fromJson(e)).toList();
+      } else {
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching Events: $e');
+      return [];
+    }
+  }
+
   Future<EventResponse> getEventDetails(int id) async {
     try {
       final token = StaticData.accessToken;
