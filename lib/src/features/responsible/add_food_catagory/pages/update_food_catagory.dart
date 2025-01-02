@@ -3,7 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
+import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 
 import 'package:flutter_svg/svg.dart';
@@ -15,6 +17,7 @@ import '../../../../common/constants/global_variable.dart';
 import '../../../../common/utils/image_picker_dialog.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class UpdateFoodCatagoryPage extends StatefulWidget {
   final FoodCatagoryModel foodcatagory;
@@ -59,14 +62,33 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
     );
   }
 
+  List<EventModel> events = [];
+  int? selectedEventId;
+  String? selectedEvent;
+
   @override
   void initState() {
-    catagoryName.text = widget.foodcatagory.categoryName!;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getEvents();
+      catagoryName.text = widget.foodcatagory.categoryName!;
+    });
     super.initState();
+  }
+
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getEventList();
+    if (mounted) {
+      setState(() {
+        events = provider.eventList;
+        print(provider.eventList);
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Update Category',
@@ -152,6 +174,51 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
                     Validation.fieldValidation(value, 'Updated Category Name'),
               ),
               SizedBox(
+                height: 20,
+              ),
+              Container(
+                width: double.infinity,
+                height: size.height * 0.07,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: colorScheme(context).onSurface.withOpacity(.10),
+                  ),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: DropdownButton(
+                    underline: SizedBox.shrink(),
+                    value: selectedEvent,
+                    hint: Text(AppLocalizations.of(context)!.select_event),
+                    isExpanded: true,
+                    icon: Icon(Icons.arrow_drop_down),
+                    items: events.map((event) {
+                      return DropdownMenuItem(
+                        value: event.eventName,
+                        child: Text(
+                          event.eventName,
+                          style: textTheme(context).bodyLarge?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.7),
+                              fontWeight: FontWeight.w500),
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedEvent = value;
+                        selectedEventId = events
+                            .firstWhere((event) => event.eventName == value)
+                            .id;
+                        print('$selectedEventId');
+                      });
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(
                 height: 280,
               ),
               Consumer<FoodCatagoryController>(
@@ -164,7 +231,9 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {
                       final String name = catagoryName.text.trim();
+                      final id = selectedEventId;
                       provider.updateFoodCatagory(
+                        eventid: id!,
                         id: widget.foodcatagory.id!,
                         context: context,
                         name: name,

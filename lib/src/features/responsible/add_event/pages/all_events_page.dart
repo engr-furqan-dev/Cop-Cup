@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/features/user/home/provider/catag
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AllEventPage extends StatefulWidget {
   const AllEventPage({super.key});
@@ -37,7 +38,7 @@ class _AllEventPageState extends State<AllEventPage> {
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: 'All Events',
+        title: AppLocalizations.of(context)!.all_events,
         onLeadingPressed: () {
           context.pop();
         },

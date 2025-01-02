@@ -38,6 +38,34 @@ class EventCategoryRepository {
     }
   }
 
+  Future<List<EventCategoryModel>> getUsersEventCategory() async {
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.userEventCatagory,
+      );
+      log('${response.body}');
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['data'];
+
+        return data
+            .map(
+              (e) => EventCategoryModel.fromJson(e),
+            )
+            .toList();
+      } else {
+        // final message = response.body ?? "Failed to send OTP";
+        // log('Failed to send OTP: $message');
+        // return OtpResponse(success: false, mesage: message);
+        return [];
+      }
+    } catch (e) {
+      log('Error fetching Events: $e');
+      return [];
+    }
+  }
+
   Future<bool> addEventCategory(
       {required String name, required File image}) async {
     try {

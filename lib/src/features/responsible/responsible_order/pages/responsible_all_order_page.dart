@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/all_orders_tab.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleAllOrderPage extends StatefulWidget {
   const ResponsibleAllOrderPage({super.key});
@@ -18,7 +19,7 @@ class _ResponsibleAllOrderPageState extends State<ResponsibleAllOrderPage> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: CustomAppBar(
-        title: "Order List",
+        title: AppLocalizations.of(context)!.order_list,
         onLeadingPressed: () {
           context.pop();
         },

@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_buton.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AllEventCatagories extends StatefulWidget {
   const AllEventCatagories({super.key});
@@ -39,7 +40,7 @@ class _AllEventCatagoriesState extends State<AllEventCatagories> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBar(
-          title: 'All Event Categories',
+          title: AppLocalizations.of(context)!.all_event_categories,
           onLeadingPressed: () {
             Navigator.pop(context);
           },
@@ -113,7 +114,7 @@ class _AllEventCatagoriesState extends State<AllEventCatagories> {
                               category.categoryName!,
                               style: textTheme(context).labelLarge?.copyWith(
                                   letterSpacing: 0.2,
-                                  fontSize: 12,
+                                  fontSize: 10,
                                   color: colorScheme(context).onSurface),
                             )
                           ],
@@ -127,7 +128,7 @@ class _AllEventCatagoriesState extends State<AllEventCatagories> {
                 height: 55,
                 iconColor: colorScheme(context).secondary,
                 backgroundColor: colorScheme(context).secondary,
-                text: 'Add Category',
+                text: AppLocalizations.of(context)!.na_addCategory,
                 onPressed: () {
                   context.pushNamed(AppRoute.addEventCatagoryPage);
                 },

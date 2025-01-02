@@ -1,12 +1,14 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/auth_services.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/forgot_password_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
@@ -16,6 +18,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../../../../../common/widgets/custom_app_bar.dart';
 import '../../../../../common/widgets/custom_buton.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -34,6 +37,33 @@ class SelectSignUpMethod extends StatefulWidget {
 }
 
 class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
+  Future registerUser(String number) async {
+    final countryCode = widget.user.countryCode;
+    String formattedNumber = number.replaceAll(RegExp(r'[^0-9]'), '');
+
+    FirebaseAuth _auth = FirebaseAuth.instance;
+
+    _auth.verifyPhoneNumber(
+      phoneNumber: formattedNumber,
+      timeout: const Duration(seconds: 60),
+      verificationCompleted: (phoneAuthCredential) {},
+      verificationFailed: (error) {
+        print(error);
+      },
+      codeSent: (verificationId, forceResendingToken) {
+        context.pushNamed(AppRoute.otpVerificationPhonePage, extra: {
+          'email': widget.user.email,
+          'userProfile': widget.user,
+          'password': widget.password,
+        });
+
+        print("code sent");
+        print(verificationId);
+      },
+      codeAutoRetrievalTimeout: (verificationId) {},
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     log("User Data: ${widget.user.toJson()}");
@@ -72,7 +102,8 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
               _contactOption(
                 context: context,
                 title: 'Via SMS',
-                controller: provider.phoneController,
+                controller: provider.phoneController
+                  ..text = widget.user.phonenumber,
                 hintText: widget.user.phonenumber,
                 validationType: ValidationType.phoneNumber,
                 isSelected: provider.selectedOption == 'phone',
@@ -120,24 +151,8 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                             showSnackbar(message: error, isError: true);
                           },
                         );
-                      } else if (provider.selectedOption == 'contact_number') {
-                        // await authcontroller.sendotp(
-                        //   context: context,
-                        //   phone: provider.phoneController.text,
-                        //   onSuccess: (message) {
-
-                        //     context.pushNamed(
-                        //       AppRoute.otpVerificationPhonePage,
-                        //       extra: provider.phoneController.text,
-                        //     );
-                        //     overlay.hide();
-                        //     showSnackbar(message: message, isError: false);
-                        //   },
-                        //   onError: (error) {
-                        //     overlay.hide();
-                        //     showSnackbar(message: error, isError: true);
-                        //   },
-                        // );
+                      } else if (provider.selectedOption == 'phone') {
+                        registerUser(widget.user.phonenumber);
                       }
                     } catch (e) {
                       overlay.hide();

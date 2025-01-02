@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/features/responsible/delivery_cha
 
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AllDeliveryChargesPage extends StatefulWidget {
   const AllDeliveryChargesPage({super.key});
@@ -33,7 +34,7 @@ class _AllDeliveryChargesPageState extends State<AllDeliveryChargesPage> {
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: "All Delivery Charges",
+        title: AppLocalizations.of(context)!.all_delivery_charges,
         onLeadingPressed: () {
           context.pop();
         },

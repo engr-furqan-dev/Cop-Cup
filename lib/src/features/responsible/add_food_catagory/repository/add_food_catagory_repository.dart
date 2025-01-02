@@ -65,14 +65,14 @@ class FoodCatagoryRepository {
   }
 
   Future<bool> addFoodCatagory(
-      {required String name, required File image}) async {
+      {required String name, required File image, required int eventid}) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
 
-      final data = {'category_name': name};
+      final data = {'category_name': name, 'event_id': eventid.toString()};
       final response = await _apiHelper.postFileRequest(
         authToken: token,
         data: data,
@@ -93,13 +93,20 @@ class FoodCatagoryRepository {
   }
 
   Future<bool> updateFoodCategory(
-      {required String name, required File image, required int id}) async {
+      {required String name,
+      required File image,
+      required int id,
+      required int eventid}) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
         throw Exception('Authorization token is missing or expired');
       }
-      final data = {'category_name': name, '_method': 'put'};
+      final data = {
+        'category_name': name,
+        '_method': 'put',
+        'event_id': eventid.toString()
+      };
       final response = await _apiHelper.postFileRequest(
         authToken: StaticData.accessToken,
         data: data,

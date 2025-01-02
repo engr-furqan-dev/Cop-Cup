@@ -1,18 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
-import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../user/auth/widgets/custom_sigi_in_button.dart';
 
-class SigInMethodSelectionPage extends StatelessWidget {
+class SigInMethodSelectionPage extends StatefulWidget {
   const SigInMethodSelectionPage({super.key});
 
+  @override
+  State<SigInMethodSelectionPage> createState() =>
+      _SigInMethodSelectionPageState();
+}
+
+class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
+  final AuthController authController = AuthController();
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -56,7 +61,17 @@ class SigInMethodSelectionPage extends StatelessWidget {
             CustomSigInButton(
               svgIconPath: AppIcons.googleIcon,
               text: 'Continue with Google',
-              onPressed: () {},
+              onPressed: () async {
+                bool isSuccess =
+                    await authController.signInWithGoogle(context, 'user');
+
+                if (isSuccess) {
+                  MyAppRouter.clearAndNavigate(
+                      context, AppRoute.userBottomNavBar);
+                } else {
+                  print("not logged in");
+                }
+              },
             ),
             const SizedBox(height: 10),
             CustomSigInButton(

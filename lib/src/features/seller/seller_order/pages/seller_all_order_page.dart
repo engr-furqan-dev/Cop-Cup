@@ -38,7 +38,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
 
     return Scaffold(
       appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.myOrder,
+        title: AppLocalizations.of(context)!.orders,
         // onLeadingPressed: () {
         //   context.pop();
         // },
@@ -67,7 +67,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                   tabs: [
                     Tab(text: AppLocalizations.of(context)!.allOrders),
                     Tab(text: AppLocalizations.of(context)!.completed),
-                    Tab(text: AppLocalizations.of(context)!.cancelOrder),
+                    Tab(text: AppLocalizations.of(context)!.cancelled),
                   ],
                 ),
               ),

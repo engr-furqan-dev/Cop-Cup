@@ -343,11 +343,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     onPressed: () async {
                       if (_formKey.currentState?.validate() ?? false) {
                         await userdataProvider.updateProfileControllerData(
+                          countryCode: countryPickerProvider.selectedPrefix,
                           context: context,
                           profileimage: _selectedImage!,
                           name: name.text,
                           email: email.text,
-                          password: _provider.password.text,
                           contact_number: _controller.text,
                           id: userdataProvider.user!.id,
                         );

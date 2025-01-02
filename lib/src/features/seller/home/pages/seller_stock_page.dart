@@ -8,7 +8,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -340,64 +339,9 @@ class _SellerStockPageState extends State<SellerStockPage> {
                                       ),
                                       Row(
                                         children: [
-                                          GestureDetector(
-                                            onTap: () async {
-                                              provider
-                                                  .selectItem(foodItem.name!);
-                                              final result =
-                                                  await context.pushNamed(
-                                                AppRoute.foodItemDetailPage,
-                                                extra: foodItem,
-                                              );
-                                              print(result);
-                                              if (result == true) {
-                                                await provider
-                                                    .getFoodItemList();
-                                              }
-                                            },
-                                            child: Container(
-                                              height: 20,
-                                              width: 20,
-                                              child: Center(
-                                                  child: SvgPicture.asset(
-                                                AppIcons.editIcon,
-                                                height: 10,
-                                              )),
-                                              decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: AppColor.kellyGreen),
-                                            ),
-                                          ),
                                           SizedBox(
                                             width: 8,
                                           ),
-                                          Consumer<FoodItemController>(
-                                              builder: (context, provider,
-                                                      child) =>
-                                                  GestureDetector(
-                                                    onTap: () {
-                                                      provider.deleteFoodItem(
-                                                        context: context,
-                                                        id: foodItem.id!
-                                                            .toString(),
-                                                      );
-                                                    },
-                                                    child: Container(
-                                                      height: 20,
-                                                      width: 20,
-                                                      child: Center(
-                                                          child:
-                                                              SvgPicture.asset(
-                                                        AppIcons.deleteIcon1,
-                                                        height: 10,
-                                                      )),
-                                                      decoration: BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          color: AppColor
-                                                              .redColor),
-                                                    ),
-                                                  )),
                                         ],
                                       ),
                                     ]),
@@ -444,6 +388,144 @@ class _SellerStockPageState extends State<SellerStockPage> {
           ],
         ),
       ),
+    );
+  }
+
+  void showStockDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        final size = MediaQuery.of(context).size;
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(30),
+            child: Container(
+              height: 450,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.network(
+                    'https://img.freepik.com/free-vector/isolated-delicious-hamburger-cartoon_1308-134213.jpg?semt=ais_hybrid',
+                    height: 150,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'Drills',
+                    style: textTheme(context)
+                        .titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w600, fontSize: 24),
+                  ),
+                  SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      'You have successfully placed an order party with friends. Enjoy the event!',
+                      textAlign: TextAlign.center,
+                      style: textTheme(context).bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  SizedBox(
+                    width: size.width * 0.6,
+                    height: size.height * 0.08,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text("This Product is out of stock "),
+                            backgroundColor: colorScheme(context).secondary,
+                          ),
+                        );
+                        context.pop();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).surface,
+                        shape: RoundedRectangleBorder(
+                          side:
+                              BorderSide(color: colorScheme(context).secondary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(width: 20),
+                          Text('Out Of Stock',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).secondary,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).secondary,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).surface,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  SizedBox(
+                    width: size.width * 0.6,
+                    height: size.height * 0.08,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content:
+                              Text("Request for stock submitted succesfully"),
+                          backgroundColor: colorScheme(context).secondary,
+                        ));
+                        context.pop();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).secondary,
+                        shape: RoundedRectangleBorder(
+                          side:
+                              BorderSide(color: colorScheme(context).secondary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(width: 20),
+                          Text('Bring Back To Stock',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).surface,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).surface,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).primary,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

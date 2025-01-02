@@ -28,7 +28,7 @@ class _AllEventPageState extends State<AllEventsDisplayPage> {
 
   getEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getUserEventList();
     print(provider.eventList);
   }
 

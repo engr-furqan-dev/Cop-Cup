@@ -33,6 +33,7 @@ class _UserHomePageState extends State<UserHomePage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getEventsCategory();
+      getEvents();
       Provider.of<LocationController>(context, listen: false)
           .getCurrentLocation();
       getEvents();
@@ -42,12 +43,12 @@ class _UserHomePageState extends State<UserHomePage> {
   getEventsCategory() async {
     final provider =
         Provider.of<EventCategoryController>(context, listen: false);
-    await provider.getCategoryList();
+    await provider.getUserCategoryList();
   }
 
   getEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getUserEventList();
     print(provider.eventList);
   }
 
@@ -105,6 +106,7 @@ class _UserHomePageState extends State<UserHomePage> {
       body: RefreshIndicator(
         onRefresh: () async {
           await getEventsCategory();
+          await getEvents();
         },
         child: SingleChildScrollView(
           child: Column(

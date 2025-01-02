@@ -497,7 +497,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                         (sucess) {
                           showSnackbar(
                             message: "Logout Sucessfully",
-                            isError: true,
+                            isError: false,
                           );
                           context.pushNamed(AppRoute.signInPage,
                               extra: {'role': 'user'});

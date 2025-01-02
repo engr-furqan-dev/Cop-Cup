@@ -19,7 +19,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SellerSigninPage extends StatefulWidget {
@@ -39,8 +38,8 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
 
   @override
   void initState() {
-    emailController.text = 'lutuvehy@logsmarter.net';
-    passwordController.text = 'Jabran@12';
+    emailController.text = 'votupegy@thetechnext.net';
+    passwordController.text = 'Jabran@123';
     super.initState();
   }
 
@@ -223,8 +222,8 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
                           log('FcmToken${fcmToken}');
-                          context
-                              .pushReplacementNamed(AppRoute.sellerBottomBar);
+                          MyAppRouter.clearAndNavigate(
+                              context, AppRoute.sellerBottomBar);
                         },
                         onError: (error) {
                           overlay.hide();
