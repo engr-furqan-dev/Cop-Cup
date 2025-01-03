@@ -38,8 +38,8 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
 
   @override
   void initState() {
-    emailController.text = 'votupegy@thetechnext.net';
-    passwordController.text = 'Jabran@123';
+    emailController.text = 'lolufa@azuretechtalk.net';
+    passwordController.text = 'Hamza@12';
     super.initState();
   }
 

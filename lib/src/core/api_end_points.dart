@@ -80,6 +80,8 @@ class ApiEndpoints {
   static const String allSellers = '$baseUrl/allSellers';
   static const String allProfessionals = '$baseUrl/allprofessionals';
   static const String professionalDetails = '$baseUrl/professionalDetail';
+  static const String changeEmail = '$baseUrl/email/change-request';
+  static const String verifyEmail = '$baseUrl/email/verify';
 
   /// ############################# [Cart] #############################
   static const String addToCart = '$baseUrl/addToCart';
@@ -111,6 +113,7 @@ class ApiEndpoints {
   static const String targetOrder = '$baseUrl/order';
   static const String cancelOrder = '$baseUrl/order';
   static const String verifyQrCode = '$baseUrl/order/verify-qr-code';
+  static const String userTransaction = '$baseUrl/user/transactions';
 
   /// ############################# [Coupons] #############################
   static const String generateCoupon = '$baseUrl/coupons/generate';

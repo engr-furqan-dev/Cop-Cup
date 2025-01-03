@@ -18,6 +18,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -35,6 +36,29 @@ class _AddEventPageState extends State<AddEventPage> {
 
   List<EventCategoryModel> categories = [];
   List<String> daysOfWeek = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  String? startDate;
+  String? endDate;
+
+  Future<void> _pickDate(BuildContext context, String dateType) async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000), // Set the minimum date
+      lastDate: DateTime(2100), // Set the maximum date
+    );
+
+    if (pickedDate != null) {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+
+      setState(() {
+        if (dateType == 'start') {
+          startDate = formattedDate;
+        } else if (dateType == 'end') {
+          endDate = formattedDate;
+        }
+      });
+    }
+  }
 
   @override
   void initState() {
@@ -319,6 +343,98 @@ class _AddEventPageState extends State<AddEventPage> {
                 isDense: true,
                 maxline: 6,
               ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        _pickDate(context, 'start');
+                      },
+                      child: Container(
+                        padding:
+                            EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: colorScheme(context).surface,
+                          border: Border.all(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.1),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              startDate ?? 'Start Date',
+                              style: TextStyle(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                                fontSize: 16,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Icon(
+                              Icons.date_range,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.6),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 16),
+                    GestureDetector(
+                      onTap: () {
+                        _pickDate(context, 'end');
+                      },
+                      child: Container(
+                        padding:
+                            EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: colorScheme(context).surface,
+                          border: Border.all(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(0.1),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              endDate ?? 'End Date',
+                              style: TextStyle(
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.8),
+                                fontSize: 16,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            SizedBox(
+                              width: 20,
+                            ),
+                            Icon(
+                              Icons.date_range,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.6),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               SizedBox(
                 height: 90,
               ),
@@ -338,6 +454,8 @@ class _AddEventPageState extends State<AddEventPage> {
                       final day = selectedDay;
                       final id = selectedCatgoryId;
                       bool success = await provider.createEvent(
+                          start_Date: startDate!,
+                          end_Date: endDate!,
                           event_name: eventName,
                           image: File(_selectedImage!.path),
                           address: eventAddress,

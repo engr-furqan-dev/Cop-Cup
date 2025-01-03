@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_repository/responsible_auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
@@ -15,6 +16,7 @@ class ResponsibleAuthController extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
   Future<void> registerresponsible({
+    required File bannerImage,
     required BuildContext context,
     required String companyName,
     required String buinessType,
@@ -26,7 +28,13 @@ class ResponsibleAuthController extends ChangeNotifier {
   }) async {
     try {
       final bool isRegistered = await _repository.registerResponsible(
-          phonenumber, companyName, buinessType, kbisnumber, address);
+        bannerImage,
+        phonenumber,
+        companyName,
+        buinessType,
+        kbisnumber,
+        address,
+      );
 
       if (isRegistered) {
         onSuccess('Registration successful ');
@@ -58,6 +66,48 @@ class ResponsibleAuthController extends ChangeNotifier {
         onSuccess('OTP has been verified');
       } else {
         onError('Invalid OTP, Please try again.');
+      }
+    } catch (e) {
+      onError('Error: ${e.toString()}');
+    }
+  }
+
+  Future<void> changeEmail({
+    required String newEmail,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+    required BuildContext context,
+  }) async {
+    try {
+      bool emailChange = await _repository.changeEmail(
+        newEmail: newEmail,
+      );
+
+      if (emailChange) {
+        onSuccess('chnage Email');
+      } else {
+        onError('Invalid email, Please try again.');
+      }
+    } catch (e) {
+      onError('Error: ${e.toString()}');
+    }
+  }
+
+  Future<void> changeEmailVerifyOtp({
+    required String verificationCode,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+    required BuildContext context,
+  }) async {
+    try {
+      bool emailChange = await _repository.changeEmailVerifyOtp(
+        verificationCode: verificationCode,
+      );
+
+      if (emailChange) {
+        onSuccess('Verify Otp And Changed Email');
+      } else {
+        onError('Invalid email, Please try again.');
       }
     } catch (e) {
       onError('Error: ${e.toString()}');

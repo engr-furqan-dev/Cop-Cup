@@ -23,7 +23,7 @@ class SellerMaximumOrderPage extends StatefulWidget {
 class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
   TextEditingController orderLimitController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-
+  final SellerAuthController sellerAuthController = SellerAuthController();
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -38,12 +38,12 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Form(
           key: _formKey,
-          child:
-              Consumer<UserDataProvider>(builder: (context, sellerData, child) {
-            log(sellerData.user.toString());
+          child: Consumer<SellerAuthController>(
+              builder: (context, sellerData, child) {
+            log(sellerData.seller.toString());
             log('${StaticData.userId}');
 
-            final user = sellerData.user;
+            final user = sellerData.seller;
             log(user.toString());
             log(user?.image.toString() ?? '');
             if (user == null) {
@@ -117,7 +117,8 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
 
                         provider.orderLimit(
                           context: context,
-                          eventId: sellerData.user!.eventId!,
+                          eventId: int.parse(
+                              sellerAuthController.seller!.eventId.toString()),
                           orderLimit: int.parse(limit),
                         );
                       }

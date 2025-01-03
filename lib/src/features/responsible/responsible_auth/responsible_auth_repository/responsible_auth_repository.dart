@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
@@ -11,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class ResponsibleRepository {
   final ApiHelper _apiHelper = ApiHelper();
   Future<bool> registerResponsible(
+    File bannerImage,
     String companyName,
     String buinessType,
     String address,
@@ -33,7 +35,9 @@ class ResponsibleRepository {
       await prefs.setString('data', json.encode(data));
       log('responsible data saved ');
 
-      final response = await _apiHelper.postRequest(
+      final response = await _apiHelper.postFileRequest(
+        file: bannerImage,
+        key: 'banner_image',
         endpoint: ApiEndpoints.addProfessionalAccount,
         data: data,
         authToken: token,
@@ -66,6 +70,66 @@ class ResponsibleRepository {
       log('REQUEST DATA: $data');
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.professionalVerifyPin,
+        data: data,
+      );
+
+      log('RESPONSE STATUS CODE: ${response.statusCode}');
+      log('RESPONSE BODY: ${response.body}');
+
+      if (response.statusCode == 200) {
+        log('OTP verified successfully');
+        return true;
+      } else {
+        log('Failed to verify OTP: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Error verifying OTP: $e');
+      return false;
+    }
+  }
+
+  Future<bool> changeEmail({
+    required String newEmail,
+  }) async {
+    try {
+      final data = {
+        'new_email': newEmail,
+      };
+
+      log('REQUEST DATA: $data');
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.changeEmail,
+        data: data,
+      );
+
+      log('RESPONSE STATUS CODE: ${response.statusCode}');
+      log('RESPONSE BODY: ${response.body}');
+
+      if (response.statusCode == 200) {
+        log('Email Changed successfully');
+        return true;
+      } else {
+        log('Failed to chnage email: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Error changing email: $e');
+      return false;
+    }
+  }
+
+  Future<bool> changeEmailVerifyOtp({
+    required String verificationCode,
+  }) async {
+    try {
+      final data = {
+        'verification_code': verificationCode,
+      };
+
+      log('REQUEST DATA: $data');
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.verifyEmail,
         data: data,
       );
 

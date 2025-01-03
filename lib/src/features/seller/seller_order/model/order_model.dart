@@ -65,70 +65,52 @@ import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 class OrderModel {
   final int id;
   final int userId;
-  final String amount;
-  final String status;
-  final String stripeSessionId;
+  final String? amount; // Nullable
+  final String? status; // Nullable
+  final String? stripeSessionId; // Nullable
   final int sellerId;
-  final String qrCodePath;
+  final String? qrCodePath; // Nullable
   final DateTime createdAt;
   final DateTime updatedAt;
-  final String confirmationToken;
+  final String? confirmationToken; // Nullable
   final List<OrderItemModel> orderItems;
 
   OrderModel({
     required this.id,
     required this.userId,
-    required this.amount,
-    required this.status,
-    required this.stripeSessionId,
+    this.amount,
+    this.status,
+    this.stripeSessionId,
     required this.sellerId,
-    required this.qrCodePath,
+    this.qrCodePath,
     required this.createdAt,
     required this.updatedAt,
-    required this.confirmationToken,
+    this.confirmationToken,
     required this.orderItems,
   });
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     var orderItemsJson = json['order_items'] as List<dynamic>?;
-    log(orderItemsJson.toString()); // To check the orderItemsJson content
 
     List<OrderItemModel> orderItems = [];
-
     if (orderItemsJson != null) {
       orderItems = orderItemsJson
           .map((item) => OrderItemModel.fromJson(item as Map<String, dynamic>))
           .toList();
     }
     return OrderModel(
-      id: json['id'],
-      userId: json['user_id'],
-      amount: json['amount'],
-      status: json['status'],
-      stripeSessionId: json['stripe_session_id'],
-      sellerId: json['seller_id'],
-      qrCodePath: json['qr_code_path'],
+      id: json['id'] ?? 0,
+      userId: json['user_id'] ?? 0,
+      amount: json['amount'] as String?,
+      status: json['status'] as String?,
+      stripeSessionId: json['stripe_session_id'] as String?,
+      sellerId: json['seller_id'] ?? 0,
+      qrCodePath: json['qr_code_path'] as String?,
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
-      confirmationToken: json['confirmation_token'],
+      confirmationToken: json['confirmation_token'] as String?,
       orderItems: orderItems,
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'user_id': userId,
-      'amount': amount,
-      'status': status,
-      'stripe_session_id': stripeSessionId,
-      'seller_id': sellerId,
-      'qr_code_path': qrCodePath,
-      'created_at': createdAt.toIso8601String(),
-      'updated_at': updatedAt.toIso8601String(),
-      'confirmation_token': confirmationToken,
-      'order_items': orderItems.map((item) => item.toJson()).toList(),
-    };
   }
 }
 
@@ -137,7 +119,7 @@ class OrderItemModel {
   final int orderId;
   final int foodItemId;
   final int quantity;
-  final String price;
+  final String? price; // Nullable
   final DateTime createdAt;
   final DateTime updatedAt;
   final FoodItemModel? foodItem;
@@ -147,7 +129,7 @@ class OrderItemModel {
     required this.orderId,
     required this.foodItemId,
     required this.quantity,
-    required this.price,
+    this.price,
     required this.createdAt,
     required this.updatedAt,
     this.foodItem,
@@ -155,29 +137,16 @@ class OrderItemModel {
 
   factory OrderItemModel.fromJson(Map<String, dynamic> json) {
     return OrderItemModel(
-      id: json['id'],
-      orderId: json['order_id'],
-      foodItemId: json['foodItem_id'],
-      quantity: json['quantity'],
-      price: json['price'],
+      id: json['id'] ?? 0,
+      orderId: json['order_id'] ?? 0,
+      foodItemId: json['foodItem_id'] ?? 0,
+      quantity: json['quantity'] ?? 0,
+      price: json['price'] as String?,
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
       foodItem: json['food_item'] != null
           ? FoodItemModel.fromJson(json['food_item'])
           : null,
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'order_id': orderId,
-      'foodItem_id': foodItemId,
-      'quantity': quantity,
-      'price': price,
-      'created_at': createdAt.toIso8601String(),
-      'updated_at': updatedAt.toIso8601String(),
-      'food_item': foodItem,
-    };
   }
 }

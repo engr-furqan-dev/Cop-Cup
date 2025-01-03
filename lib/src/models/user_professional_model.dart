@@ -58,6 +58,7 @@ class UserProfessionalModel {
     if (!image.contains('http')) {
       image = ApiEndpoints.baseImageUrl + image;
     }
+
     String qrcode = json['qr_code'] ?? '';
     if (qrcode.isNotEmpty && !qrcode.contains('http')) {
       qrcode = ApiEndpoints.baseImageUrl + qrcode;
@@ -121,8 +122,10 @@ class Professional {
   final String kbisNumber;
   final String createdAt;
   final String updatedAt;
+  final String? bannerImage;
 
   Professional({
+    required this.bannerImage,
     required this.id,
     required this.userId,
     required this.companyName,
@@ -136,7 +139,13 @@ class Professional {
 
   // fromJson method
   factory Professional.fromJson(Map<String, dynamic> json) {
+    String bannerImage = json['banner_image'] ??
+        'https://images.pexels.com/photos/771742/pexels-photo-771742.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500';
+    if (!bannerImage.contains('http')) {
+      bannerImage = ApiEndpoints.baseImageUrl + bannerImage;
+    }
     return Professional(
+      bannerImage: bannerImage,
       id: json['id'],
       userId: json['user_id'],
       companyName: json['company_name'],

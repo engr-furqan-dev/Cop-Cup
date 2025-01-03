@@ -170,7 +170,7 @@ class _TrackOrderState extends State<TrackOrder> {
                                         SvgPicture.network(
                                           Uri.parse(ApiEndpoints.baseImageUrl)
                                               .resolve(provider.allUserOrders
-                                                  .first.qrCodePath)
+                                                  .first.qrCodePath!)
                                               .toString(),
                                           height: 190,
                                           width: 190,
@@ -191,7 +191,7 @@ class _TrackOrderState extends State<TrackOrder> {
                                         Center(
                                           child: Text(
                                               provider.allUserOrders.first
-                                                  .confirmationToken,
+                                                  .confirmationToken!,
                                               style: textTheme(context)
                                                   .titleSmall
                                                   ?.copyWith(

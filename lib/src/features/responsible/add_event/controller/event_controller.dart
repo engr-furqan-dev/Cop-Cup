@@ -76,16 +76,20 @@ class EventController with ChangeNotifier {
   //! Add Event
 
   // Add a new event
-  Future<bool> createEvent({
-    required String event_name,
-    required File image,
-    required String address,
-    required List<String> days,
-    required String description,
-    required int event_category_id,
-  }) async {
+  Future<bool> createEvent(
+      {required String event_name,
+      required File image,
+      required String address,
+      required List<String> days,
+      required String description,
+      required int event_category_id,
+      required String start_Date,
+      required String end_Date,
+      required}) async {
     try {
       final bool isAdded = await _eventRepository.addEvent(
+        end_Date: end_Date,
+        start_Date: start_Date,
         event_name: event_name,
         image: image,
         address: address,
@@ -111,11 +115,15 @@ class EventController with ChangeNotifier {
     required String description,
     required int event_category_id,
     required int id,
+    required String start_Date,
+    required String end_Date,
   }) async {
     context.loaderOverlay.show();
 
     final isUpdated = await _eventRepository
         .updateEvent(
+          end_Date: end_Date,
+          start_Date: start_Date,
           event_name: event_name,
           image: image,
           address: address,

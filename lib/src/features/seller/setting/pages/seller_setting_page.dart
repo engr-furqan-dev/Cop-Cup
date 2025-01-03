@@ -1,6 +1,5 @@
 import 'dart:developer';
-
-import 'package:cached_network_image/cached_network_image.dart';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -10,13 +9,13 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import 'package:flutter_application_copcup/src/features/seller/setting/provider/seller_setting_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/seller_logout_dialogue.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 class SellerSettingPage extends StatefulWidget {
@@ -39,6 +38,105 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
   getSeller() async {
     final provider = Provider.of<SellerAuthController>(context, listen: false);
     await provider.getSellerData();
+  }
+
+  final SellerAuthController sellerAuthController = SellerAuthController();
+
+  final ImagePicker _picker = ImagePicker();
+  File? _selectedImage;
+  Future<void> _showImagePickerDialog() async {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Select Image"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text("Take Photo"),
+              onTap: () async {
+                final pickedFile = await _picker.pickImage(
+                  source: ImageSource.camera,
+                );
+                if (pickedFile != null) {
+                  await _cropImage(File(pickedFile.path));
+                }
+                Navigator.pop(context);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo),
+              title: const Text("Choose from Gallery"),
+              onTap: () async {
+                final pickedFile = await _picker.pickImage(
+                  source: ImageSource.gallery,
+                );
+                if (pickedFile != null) {
+                  await _cropImage(File(pickedFile.path));
+                }
+                try {
+                  final response = await sellerAuthController
+                      .updateSellerProfileControllerData(
+                    image: _selectedImage!,
+                    email: sellerAuthController.seller!.email,
+                    context: context,
+                    eventid: int.parse(
+                        sellerAuthController.seller!.eventId.toString()),
+                    id: sellerAuthController.seller!.id,
+                    name: sellerAuthController.seller!.name,
+                    onError: (error) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                            content:
+                                Text('Profile image updated successfully')),
+                      );
+                    },
+                    onSuccess: (message) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                            content: Text('Failed to update profile image')),
+                      );
+                    },
+                    password: '',
+                  );
+                } catch (error) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text('Error updating profile image')),
+                  );
+                }
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _cropImage(File imageFile) async {
+    final croppedFile = await ImageCropper().cropImage(
+      sourcePath: imageFile.path,
+      compressFormat: ImageCompressFormat.jpg,
+      compressQuality: 100,
+      uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+          toolbarColor: Theme.of(context).primaryColor,
+          toolbarWidgetColor: Colors.white,
+          initAspectRatio: CropAspectRatioPreset.square,
+          lockAspectRatio: true,
+        ),
+        IOSUiSettings(
+          title: 'Crop Image',
+        ),
+      ],
+    );
+    if (croppedFile != null) {
+      setState(() {
+        _selectedImage = File(croppedFile.path);
+      });
+    }
   }
 
   @override
@@ -81,7 +179,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     height: 70,
                                   ),
                                   Text(
-                                    user.name ?? '',
+                                    user.name,
                                     style: textTheme(context)
                                         .titleLarge
                                         ?.copyWith(
@@ -92,7 +190,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     height: 5,
                                   ),
                                   Text(
-                                    user.email ?? '',
+                                    user.email,
                                     style: textTheme(context)
                                         .titleLarge
                                         ?.copyWith(
@@ -348,102 +446,22 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                       ],
                     ),
                   ),
-                  Consumer<SellerSettingProvider>(
-                    builder: (context, value, child) => Stack(
+                  Consumer<SellerAuthController>(
+                      builder: (context, sellerauthcontroller, child) {
+                    return Stack(
                       alignment: Alignment.bottomRight,
                       children: [
                         CircleAvatar(
                           radius: 40,
-                          backgroundImage: CachedNetworkImageProvider(
-                            user.image ??
-                                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                          ),
-                          child: CachedNetworkImage(
-                            imageUrl: user.image ??
-                                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                            imageBuilder: (context, imageProvider) =>
-                                CircleAvatar(
-                              radius: 50,
-                              backgroundImage: imageProvider,
-                            ),
-                            placeholder: (context, url) =>
-                                CircularProgressIndicator(),
-                            errorWidget: (context, url, error) =>
-                                Icon(Icons.error),
-                          ),
+                          backgroundImage: _selectedImage == null
+                              ? NetworkImage(
+                                  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                )
+                              : FileImage(_selectedImage!) as ImageProvider,
                         ),
                         CustomContainer(
                           onTap: () {
-                            showModalBottomSheet(
-                              context: context,
-                              shape: Border.all(),
-                              builder: (context) => CustomContainer(
-                                  height: m.height * 0.2,
-                                  color: colorScheme(context).surface,
-                                  child: Column(
-                                    children: [
-                                      SizedBox(
-                                        height: 20,
-                                      ),
-                                      Text(
-                                        AppLocalizations.of(context)!
-                                            .pick_image,
-                                        style: textTheme(context)
-                                            .titleSmall
-                                            ?.copyWith(
-                                                color: colorScheme(context)
-                                                    .onSurface),
-                                      ),
-                                      SizedBox(
-                                        height: 20,
-                                      ),
-                                      Column(
-                                        children: List.generate(2, (index) {
-                                          return Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: GestureDetector(
-                                              onTap: () {
-                                                value.selectImageIndex(index);
-                                                value.pickImageFromGallery();
-                                                Navigator.pop(context);
-                                              },
-                                              child: Row(
-                                                children: [
-                                                  SizedBox(
-                                                    width: 30,
-                                                  ),
-                                                  index == 0
-                                                      ? Icon(Icons
-                                                          .camera_alt_outlined)
-                                                      : SvgPicture.asset(
-                                                          AppIcons.galleryIcon,
-                                                          color: colorScheme(
-                                                                  context)
-                                                              .onSurface,
-                                                        ),
-                                                  SizedBox(
-                                                    width: 20,
-                                                  ),
-                                                  Text(
-                                                    index == 0
-                                                        ? 'Camera'
-                                                        : 'Gallery',
-                                                    style: textTheme(context)
-                                                        .titleSmall
-                                                        ?.copyWith(
-                                                            color: colorScheme(
-                                                                    context)
-                                                                .onSurface),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          );
-                                        }),
-                                      ),
-                                    ],
-                                  )),
-                            );
+                            _showImagePickerDialog();
                           },
                           height: 28,
                           width: 28,
@@ -458,8 +476,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                           color: colorScheme(context).surface,
                         )
                       ],
-                    ),
-                  ),
+                    );
+                  }),
                 ],
               ),
             ));

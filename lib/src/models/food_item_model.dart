@@ -14,12 +14,14 @@ class FoodItemModel {
   final DateTime? updatedAt;
   final int isAlcoholic;
   final EventModel? event;
+  final int? quantity;
 
   FoodItemModel({
     this.id,
     this.createdAt,
     this.updatedAt,
     this.event,
+    this.quantity,
     required this.name,
     required this.image,
     required this.foodCategoryId,
@@ -34,6 +36,7 @@ class FoodItemModel {
   factory FoodItemModel.fromJson(Map<String, dynamic> json) {
     return FoodItemModel(
       id: json['id'] as int?,
+      quantity: json['quantity'] as int?,
       name: json['name'] as String? ?? '',
       image: json['image'] as String? ??
           'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg',
@@ -63,6 +66,7 @@ class FoodItemModel {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
+      'quantity': quantity,
       'name': name,
       'image': image,
       'food_category_id': foodCategoryId,
