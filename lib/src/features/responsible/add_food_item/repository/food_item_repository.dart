@@ -47,6 +47,7 @@ class FoodItemRepository {
     required String description,
     required String start_time,
     required String end_time,
+    required int quantity,
   }) async {
     try {
       final token = StaticData.accessToken;
@@ -63,6 +64,7 @@ class FoodItemRepository {
         'end_time': end_time,
         'event_id': eventid.toString(),
         'foodcategory_id': foodcategoryid.toString(),
+        'quantity': quantity.toString(),
       };
 
       final response = await _apiHelper.postFileRequest(
@@ -95,6 +97,7 @@ class FoodItemRepository {
     required String description,
     required String start_time,
     required String end_time,
+    required int quantity,
   }) async {
     try {
       final token = StaticData.accessToken;
@@ -112,6 +115,7 @@ class FoodItemRepository {
         'event_id': eventid.toString(),
         'foodcategory_id': foodcategoryid.toString(),
         '_method': "put",
+        'quantity': quantity.toString(),
       };
 
       log('Request Data: $data');

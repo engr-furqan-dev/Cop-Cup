@@ -87,6 +87,8 @@ class EventRepository {
     required List<String> days,
     required String description,
     required int event_category_id,
+    required String start_Date,
+    required String end_Date,
   }) async {
     try {
       final data = {
@@ -95,6 +97,8 @@ class EventRepository {
         'address': address,
         'description': description,
         'days': jsonEncode(days),
+        'start_date': start_Date,
+        'end_date': end_Date,
       };
       final response = await _apiHelper.postFileRequest(
         authToken: StaticData.accessToken,
@@ -122,14 +126,17 @@ class EventRepository {
     }
   }
 
-  Future<bool> updateEvent(
-      {required String event_name,
-      required File image,
-      required String address,
-      required List<String> days,
-      required String description,
-      required int event_category_id,
-      required int id}) async {
+  Future<bool> updateEvent({
+    required String event_name,
+    required File image,
+    required String address,
+    required List<String> days,
+    required String description,
+    required int event_category_id,
+    required int id,
+    required String start_Date,
+    required String end_Date,
+  }) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
@@ -143,6 +150,8 @@ class EventRepository {
         'description': description,
         'days': days.toString(),
         '_method': 'put',
+        'start_date': start_Date,
+        'end_date': end_Date,
       };
       final response = await _apiHelper.postFileRequest(
         authToken: token,

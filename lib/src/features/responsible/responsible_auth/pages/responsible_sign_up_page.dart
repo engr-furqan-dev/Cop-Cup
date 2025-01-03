@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
@@ -7,16 +10,21 @@ import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.da
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
-
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
-class ResponsibleSignUpPage extends StatelessWidget {
-  ResponsibleSignUpPage({
-    super.key,
-  });
+class ResponsibleSignUpPage extends StatefulWidget {
+  const ResponsibleSignUpPage({super.key});
 
+  @override
+  State<ResponsibleSignUpPage> createState() => _ResponsibleSignUpPageState();
+}
+
+class _ResponsibleSignUpPageState extends State<ResponsibleSignUpPage> {
   final email = TextEditingController();
   final companyName = TextEditingController();
   final mangerName = TextEditingController();
@@ -25,6 +33,45 @@ class ResponsibleSignUpPage extends StatelessWidget {
   final address = TextEditingController();
   final kbIs = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final ImagePicker _picker = ImagePicker();
+  XFile? _selectedImage;
+  Future<void> _showImagePickerDialog() async {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Select Image Source'),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              final pickedFile =
+                  await _picker.pickImage(source: ImageSource.camera);
+              if (pickedFile != null) {
+                setState(() {
+                  _selectedImage = pickedFile;
+                });
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('Camera'),
+          ),
+          TextButton(
+            onPressed: () async {
+              final pickedFile =
+                  await _picker.pickImage(source: ImageSource.gallery);
+              if (pickedFile != null) {
+                setState(() {
+                  _selectedImage = pickedFile;
+                });
+              }
+              Navigator.pop(context);
+            },
+            child: const Text('Gallery'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -58,6 +105,54 @@ class ResponsibleSignUpPage extends StatelessWidget {
                 style: textTheme(context).bodyLarge?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.8),
                     fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              GestureDetector(
+                onTap: _showImagePickerDialog,
+                child: Container(
+                  height: 220,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: colorScheme(context).surface,
+                    boxShadow: [
+                      BoxShadow(
+                        color: colorScheme(context).outline.withOpacity(0.3),
+                        offset: const Offset(3, 3),
+                        blurRadius: 6,
+                      ),
+                    ],
+                  ),
+                  child: _selectedImage == null
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(
+                                child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: SvgPicture.asset(
+                                AppIcons.uploadIcon,
+                                fit: BoxFit.fill,
+                              ),
+                            )),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              'Upload Image',
+                              style: textTheme(context).titleMedium?.copyWith(
+                                  fontSize: 16,
+                                  color: colorScheme(context).onSurface),
+                            )
+                          ],
+                        )
+                      : Image.file(
+                          File(_selectedImage!.path),
+                          fit: BoxFit.cover,
+                        ),
+                ),
               ),
               const SizedBox(
                 height: 20,
@@ -179,6 +274,7 @@ class ResponsibleSignUpPage extends StatelessWidget {
                     final ResponsibleAuthController responsibleAuthController =
                         ResponsibleAuthController();
                     responsibleAuthController.registerresponsible(
+                      bannerImage: File(_selectedImage!.path),
                       context: context,
                       companyName: companyName.text,
                       buinessType: businessType.text,

@@ -48,6 +48,7 @@ class FoodItemController with ChangeNotifier {
     required String description,
     required String start_time,
     required String end_time,
+    required int quantity,
   }) async {
     final token = StaticData.accessToken;
     if (token == null || token.isEmpty) {
@@ -57,6 +58,7 @@ class FoodItemController with ChangeNotifier {
     }
 
     final bool result = await _foodItemRepository.addFoodItem(
+      quantity: quantity,
       name: name,
       image: image,
       foodcategoryid: foodcategory_id,
@@ -90,11 +92,13 @@ class FoodItemController with ChangeNotifier {
     required String description,
     required String start_time,
     required String end_time,
+    required int quantity,
   }) async {
     context.loaderOverlay.show();
 
     final bool result = await _foodItemRepository
         .updateFoodItem(
+          quantity: quantity,
           name: name,
           image: image,
           id: id,

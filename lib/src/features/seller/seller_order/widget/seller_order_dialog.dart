@@ -207,7 +207,7 @@ sellerOrderDialog({
                                 width: m.width / 6,
                                 child: Center(
                                   child: Text(
-                                    foodItem.price,
+                                    foodItem.price!,
                                     // '\$${order.orderItems[index].price}',
                                     style: textTheme(context)
                                         .bodySmall
@@ -222,7 +222,7 @@ sellerOrderDialog({
                                 width: m.width / 6,
                                 child: Center(
                                   child: Text(
-                                    (double.parse(foodItem.price) *
+                                    (double.parse(foodItem.price!) *
                                             foodItem.quantity)
                                         .toStringAsFixed(2),
                                     style: textTheme(context)
@@ -287,7 +287,7 @@ sellerOrderDialog({
                           : value.confirmOrder(
                               context: context,
                               orderId: order.id,
-                              token: order.confirmationToken,
+                              token: order.confirmationToken!,
                             );
                       // value.acceptOrdertrue(true);
                     },

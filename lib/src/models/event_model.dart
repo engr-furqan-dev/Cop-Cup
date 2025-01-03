@@ -10,9 +10,13 @@ class EventModel {
   final String description;
   final String? createdAt;
   final String? updatedAt;
+  final DateTime? startDate;
+  final DateTime? endDate;
 
   // Constructor
   EventModel({
+    required this.endDate,
+    required this.startDate,
     required this.id,
     required this.image,
     required this.eventName,
@@ -27,6 +31,12 @@ class EventModel {
   // Factory method to create an Event object from JSON
   factory EventModel.fromJson(Map<String, dynamic> json) {
     return EventModel(
+      startDate: json['start_date'] != null
+          ? DateTime.tryParse(json['start_date'] as String)
+          : null,
+      endDate: json['end_date'] != null
+          ? DateTime.tryParse(json['end_date'] as String)
+          : null,
       id: json['id'],
       image: json['image'],
       eventName: json['event_name'],
@@ -41,6 +51,8 @@ class EventModel {
 
   Map<String, dynamic> toJson() {
     return {
+      'end_date': endDate,
+      'start_date': startDate,
       'id': id,
       'image': image,
       'event_name': eventName,

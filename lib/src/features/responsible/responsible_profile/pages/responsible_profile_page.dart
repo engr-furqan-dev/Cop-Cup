@@ -32,6 +32,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
 
           final user = provider.user;
           log(user.toString());
+          log('Baner image-----------${user?.professional.first.bannerImage}');
           log(user?.image.toString() ?? '');
           if (user == null) {
             return Center(child: CircularProgressIndicator());
@@ -50,8 +51,9 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         decoration: BoxDecoration(
                           image: DecorationImage(
                             image: NetworkImage(
-                              'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZXZlbnR8ZW58MHx8MHx8fDA%3D', // Replace with your image URL or asset
-                            ),
+                                // user
+                                //       .professional.first.bannerImage ??
+                                'https://static.vecteezy.com/system/resources/thumbnails/037/814/719/small_2x/ai-generated-autumn-leaves-in-the-forest-nature-background-photo.jpg'),
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -154,6 +156,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           AppLocalizations.of(context)!.all_delivery_charges,
                           () {
                             context.pushNamed(AppRoute.allDeliveryCharges);
+                          },
+                        ),
+                        buildMenuItem(
+                          AppIcons.emailIcon,
+                          'Change Email',
+                          () {
+                            context.pushNamed(AppRoute.changeEmailPage);
                           },
                         ),
                         buildMenuItem(

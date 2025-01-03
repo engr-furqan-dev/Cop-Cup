@@ -125,6 +125,8 @@ import '../features/responsible/add_food_item/pages/create_food_item_page.dart';
 import '../features/responsible/add_event_catagory/pages/event_catagory_detail_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
+import '../features/responsible/responsible_profile/email_change/pages/email_enter_page.dart';
+import '../features/responsible/responsible_profile/email_change/pages/otp_verify_email.dart';
 import '../features/responsible/responsible_profile/pages/responsible_change_password_page.dart';
 import '../features/user/profile/pages/change_password_page.dart';
 import 'error_route.dart';
@@ -1130,6 +1132,24 @@ class MyAppRouter {
         path: '/${AppRoute.editResponsibleProfile}',
       ),
       GoRoute(
+        name: AppRoute.changeEmailPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: EmailChangePage(),
+        ),
+        path: '/${AppRoute.changeEmailPage}',
+      ),
+      GoRoute(
+        name: AppRoute.changeEmailOtpVerifyPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: EmailChangeVerifyOtpPage(),
+        ),
+        path: '/${AppRoute.changeEmailOtpVerifyPage}',
+      ),
+      GoRoute(
         name: AppRoute.specificEventDetailPage,
         path: '/${AppRoute.specificEventDetailPage}',
         pageBuilder: (context, state) {
@@ -1292,6 +1312,8 @@ class AppRoute {
   static const String responsibleotpVerificationEmailPage =
       'responsibleotpVerificationEmailPage';
   static const String responsiblechangePasswordPage = 'changePasswordPage';
+  static const String changeEmailPage = 'changeEmailPage';
+  static const String changeEmailOtpVerifyPage = 'changeEmailOtpVerifyPage';
 
   // events
   static const addEventsPage = 'addEventsPage';

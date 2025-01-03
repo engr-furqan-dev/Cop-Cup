@@ -35,8 +35,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
   final TextEditingController itemType = TextEditingController();
   final itemName = TextEditingController();
   final itemPrice = TextEditingController();
-  final itemCatagory = TextEditingController();
-
+  final itemQuantity = TextEditingController();
   final itemDescription = TextEditingController();
 
   List<FoodCatagoryModel> foodcategories = [];
@@ -434,6 +433,31 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   maxline: 5,
                 ),
               ),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 15),
+                child: CustomTextFormField(
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  hint: AppLocalizations.of(context)!.na_sellerHomeQuantity,
+                  borderRadius: 12,
+                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  controller: itemQuantity,
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
+                  height: 60,
+                  focusBorderColor:
+                      colorScheme(context).onSurface.withOpacity(.10),
+                  contentPadding:
+                      EdgeInsets.symmetric(vertical: 16, horizontal: 10),
+                  isDense: true,
+                  validator: (value) =>
+                      Validation.fieldValidation(value, 'Item Quantity'),
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
+                ),
+              ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
@@ -545,6 +569,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
 
                       Provider.of<FoodItemController>(context, listen: false)
                           .addFoodItem(
+                              quantity: int.parse(itemQuantity.text.trim()),
                               name: itemName.text.trim(),
                               image: File(_selectedImage!.path),
                               foodcategory_id: id!,

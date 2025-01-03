@@ -15,6 +15,7 @@ import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -95,6 +96,30 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
         },
       ),
     );
+  }
+
+  String? startDate;
+  String? endDate;
+
+  Future<void> _pickDate(BuildContext context, String dateType) async {
+    DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000), // Set the minimum date
+      lastDate: DateTime(2100), // Set the maximum date
+    );
+
+    if (pickedDate != null) {
+      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+
+      setState(() {
+        if (dateType == 'start') {
+          startDate = formattedDate;
+        } else if (dateType == 'end') {
+          endDate = formattedDate;
+        }
+      });
+    }
   }
 
   @override
@@ -350,6 +375,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                       final day = selectedDay;
                       final id = selectedCatgoryId;
                       provider.updateEvent(
+                          start_Date: startDate!,
+                          end_Date: endDate!,
                           context: context,
                           id: widget.event.id,
                           event_name: eventname.text,

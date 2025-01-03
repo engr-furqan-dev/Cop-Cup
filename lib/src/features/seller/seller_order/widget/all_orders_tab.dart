@@ -215,7 +215,7 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 8, vertical: 4),
                                       color: AppColor.greenish.withOpacity(.22),
-                                      child: Text(order.status,
+                                      child: Text(order.status!,
                                           style: textTheme(context)
                                               .bodySmall
                                               ?.copyWith(
