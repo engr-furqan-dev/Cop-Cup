@@ -55,14 +55,14 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
           );
         }
 
-        print("Inside consumer--------${provider.eventDetails}");
-
         if (provider.eventDetails == null) {
-          return Center(child: Text("No Food Catagory found"));
+          return Center(
+            child: CircularProgressIndicator(),
+          );
         }
 
         final event = provider.eventDetails!.event;
-        print('event----$event');
+
         final foodList = provider.eventDetails!.foodCategories;
 
         return Container(

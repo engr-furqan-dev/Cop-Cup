@@ -82,6 +82,8 @@ class ApiEndpoints {
   static const String professionalDetails = '$baseUrl/professionalDetail';
   static const String changeEmail = '$baseUrl/email/change-request';
   static const String verifyEmail = '$baseUrl/email/verify';
+  static const String editProfessionalAccount =
+      '$baseUrl/edit-professional-account';
 
   /// ############################# [Cart] #############################
   static const String addToCart = '$baseUrl/addToCart';

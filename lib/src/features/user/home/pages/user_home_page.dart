@@ -12,6 +12,7 @@ import 'package:flutter_application_copcup/src/features/user/home/provider/catag
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -52,11 +53,13 @@ class _UserHomePageState extends State<UserHomePage> {
     print(provider.eventList);
   }
 
+  final SearchEventController searchEventController = SearchEventController();
+  final CategoryProvider catagoryProvider = CategoryProvider();
+  final LocationController locationController = LocationController();
+  final TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
-    final categoryProvider = Provider.of<CategoryProvider>(context);
-    final locationController = Provider.of<LocationController>(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: colorScheme(context).primary,
@@ -142,8 +145,9 @@ class _UserHomePageState extends State<UserHomePage> {
                             ),
                             Flexible(
                               child: Padding(
-                                padding: const EdgeInsets.all(8.0),
+                                padding: const EdgeInsets.all(10.0),
                                 child: TextField(
+                                  controller: searchController,
                                   decoration: InputDecoration(
                                     hintText: AppLocalizations.of(context)!
                                         .searchTitleHome,
@@ -192,13 +196,20 @@ class _UserHomePageState extends State<UserHomePage> {
                             ),
                             Padding(
                               padding: const EdgeInsets.all(5.0),
-                              child: CircleAvatar(
-                                radius: 20,
-                                backgroundColor: colorScheme(context).primary,
-                                child: SvgPicture.asset(
-                                  AppIcons.filterIcon,
-                                  height: 14,
-                                  width: 14,
+                              child: GestureDetector(
+                                onTap: () {
+                                  final query = searchController.text.trim();
+                                  searchEventController.searchEvents(
+                                      eventName: query);
+                                },
+                                child: CircleAvatar(
+                                  radius: 20,
+                                  backgroundColor: colorScheme(context).primary,
+                                  child: SvgPicture.asset(
+                                    AppIcons.filterIcon,
+                                    height: 14,
+                                    width: 14,
+                                  ),
                                 ),
                               ),
                             ),

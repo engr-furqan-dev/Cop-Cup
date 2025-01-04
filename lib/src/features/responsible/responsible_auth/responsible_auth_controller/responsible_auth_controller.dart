@@ -47,6 +47,39 @@ class ResponsibleAuthController extends ChangeNotifier {
     }
   }
 
+  Future<void> editResponsibleAccount({
+    // required File bannerImage,
+    required BuildContext context,
+    required String companyName,
+    required String buinessType,
+    required String phonenumber,
+    required String address,
+    required String kbisnumber,
+    required String email,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
+  }) async {
+    try {
+      final bool isRegistered = await _repository.editResponsibleProfile(
+          // bannerImage,
+          phonenumber,
+          companyName,
+          buinessType,
+          kbisnumber,
+          address,
+          email);
+
+      if (isRegistered) {
+        onSuccess('responsible account updated successful ');
+      } else {
+        onError('Updated failed ');
+      }
+    } catch (e) {
+      log('Error in updating responsible: $e');
+      onError('An unexpected error occurred: $e');
+    }
+  }
+
   Future<void> verifyOtp({
     required String email,
     required Function(String message) onSuccess,

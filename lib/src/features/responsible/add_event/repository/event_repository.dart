@@ -26,8 +26,8 @@ class EventRepository {
       } else {
         return [];
       }
-    } catch (e) {
-      log('Error fetching Events: $e');
+    } catch (e, stc) {
+      log('Error fetching Events: $e,\n$stc');
       return [];
     }
   }

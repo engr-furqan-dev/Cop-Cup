@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/draw
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/chat_screen.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/user_info_page.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_otp_verify_with_email_page.dart';
+import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_otp_with_phone_page.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_select_sign_up_method.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_sign_up_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/pages/all_events_page.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_food_ite
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/pages/food_item_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/pages/edit_responsible_account.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_choose_language.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_update_account.dart';
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/create_bank_account_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/otp_with_email_page.dart';
@@ -108,7 +110,7 @@ import 'package:flutter_application_copcup/src/features/user/profile/pages/edit_
 import 'package:flutter_application_copcup/src/features/user/profile/pages/notification_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/terms_condition_page.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/pages/transaction_page.dart';
+import 'package:flutter_application_copcup/src/features/user/transaction/pages/transaction_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
@@ -1150,6 +1152,26 @@ class MyAppRouter {
         path: '/${AppRoute.changeEmailOtpVerifyPage}',
       ),
       GoRoute(
+        name: AppRoute.responsibleUpdateAccount,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: ResponsibleUpdateAccountPage(),
+        ),
+        path: '/${AppRoute.responsibleUpdateAccount}',
+      ),
+      GoRoute(
+          name: AppRoute.professionalOtpWithPhonePage,
+          path: '/${AppRoute.professionalOtpWithPhonePage}',
+          builder: (context, state) {
+            var data = state.extra as Map<String, dynamic>;
+            return ProfessionalOtpVerifyWithPhonePage(
+              email: data['email'] as String,
+              userProfile: data['userProfile'] as UserProfile,
+              password: data['password'] as String,
+            );
+          }),
+      GoRoute(
         name: AppRoute.specificEventDetailPage,
         path: '/${AppRoute.specificEventDetailPage}',
         pageBuilder: (context, state) {
@@ -1213,6 +1235,9 @@ class AppRoute {
   static const String ProfessionalSignUpPage = 'ProfessionalSignUpPage';
   static const String ProfessionalOtpWithEmailPage =
       'ProfessionalOtpWithEmailPage';
+  static const String professionalOtpWithPhonePage =
+      'professionalOtpWithPhonePage';
+  static const String responsibleUpdateAccount = 'responsibleUpdateAccount';
 
   /// bottom Nav bar
   static const String userBottomNavBar = 'userBottomNavBar';

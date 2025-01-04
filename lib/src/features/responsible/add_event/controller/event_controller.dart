@@ -47,28 +47,25 @@ class EventController with ChangeNotifier {
   bool _isEventLoadings = false;
   bool get isEventLoadings => _isEventLoadings;
 
-  bool _isFoodCategoriesLoading = false;
-  bool get isFoodCategoriesLoading => _isFoodCategoriesLoading;
+  bool _isEventDetailLoading = false;
+  bool get isEventDetailLoading => _isEventDetailLoading;
 
   EventResponse? _eventDetails;
   EventResponse? get eventDetails => _eventDetails;
 
   Future<void> getEventAndFoodCategories(int id) async {
-    _isEventLoading = true;
+    _isEventDetailLoading = true;
     notifyListeners();
 
     try {
       _eventDetails = await _eventRepository.getEventDetails(id);
       print('event details ----------$_eventDetails');
       notifyListeners();
-
-      // _foodCategories = await _eventRepository.getFoodCategories(id);
     } catch (e) {
       print("Error fetching event or food categories: $e");
       _eventDetails = null;
-      // _foodCategories = [];
     } finally {
-      _isEventLoading = false;
+      _isEventDetailLoading = false;
       notifyListeners();
     }
   }

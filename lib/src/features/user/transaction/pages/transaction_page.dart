@@ -1,46 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/model/transaction_model.dart';
+import 'package:flutter_application_copcup/src/features/user/transaction/controller/transcation_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
 
-class TransactionPage extends StatelessWidget {
+class TransactionPage extends StatefulWidget {
   const TransactionPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final List<Transaction> transactions = [
-      Transaction(
-        name: 'Virginia',
-        amount: 'Rs 2340,00',
-        date: '03 Oct 2024, 04:30',
-        imageUrl:
-            'https://media.istockphoto.com/id/1392528328/photo/portrait-of-smiling-handsome-man-in-white-t-shirt-standing-with-crossed-arms.jpg?s=612x612&w=0&k=20&c=6vUtfKvHhNsK9kdNWb7EJlksBDhBBok1bNjNRULsAYs=',
-      ),
-      Transaction(
-        name: 'John D. Doe',
-        amount: 'Rs 1850,00',
-        date: '04 Oct 2024, 10:15',
-        imageUrl:
-            'https://media.istockphoto.com/id/613557584/photo/portrait-of-a-beautifull-smiling-man.jpg?s=612x612&w=0&k=20&c=hkCg5CrmTKOApePbPOyo1U9GexEfIJOJqoLXJIvcN8E=',
-      ),
-      Transaction(
-        name: 'Jane S. Smith',
-        amount: 'Rs 2100,00',
-        date: '05 Oct 2024, 11:00',
-        imageUrl:
-            'https://img.freepik.com/free-photo/stylish-handsome-indian-man-tshirt-pastel-wall_496169-1571.jpg',
-      ),
-      Transaction(
-        name: 'Albert T. Brown',
-        amount: 'Rs 2650,00',
-        date: '06 Oct 2024, 09:45',
-        imageUrl:
-            'https://www.shutterstock.com/image-photo/handsome-smiling-young-man-folded-260nw-2069457431.jpg',
-      ),
-    ];
+  State<TransactionPage> createState() => _TransactionPageState();
+}
 
+class _TransactionPageState extends State<TransactionPage> {
+  @override
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getUserTranscation();
+    });
+
+    super.initState();
+  }
+
+  getUserTranscation() async {
+    final provider = Provider.of<TranscationController>(context, listen: false);
+    await provider.getUserTransactions();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBar(
           title: 'Transactions',
@@ -62,18 +51,36 @@ class TransactionPage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: ListView.builder(
-                  itemCount: transactions.length,
-                  itemBuilder: (context, index) {
-                    final transaction = transactions[index];
-                    return TransactionCard(
-                      name: transaction.name,
-                      amount: transaction.amount,
-                      date: transaction.date,
-                      imageUrl: transaction.imageUrl,
+                child: Consumer<TranscationController>(
+                    builder: (context, transaction, child) {
+                  if (transaction.isUserTransactionLoading) {
+                    return Center(
+                      child: CircularProgressIndicator(),
                     );
-                  },
-                ),
+                  }
+
+                  if (transaction.userTransactionList == null) {
+                    return Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+
+                  final userTransaction = transaction.userTransactionList;
+
+                  return ListView.builder(
+                    itemCount: userTransaction.length,
+                    itemBuilder: (context, index) {
+                      final transaction = userTransaction[index];
+                      return TransactionCard(
+                        name: transaction.user.name,
+                        amount: transaction.amount.toString(),
+                        date: transaction.createdAt,
+                        imageUrl:
+                            'https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500',
+                      );
+                    },
+                  );
+                }),
               ),
             ])));
   }

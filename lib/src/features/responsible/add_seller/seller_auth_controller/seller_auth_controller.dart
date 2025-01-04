@@ -139,7 +139,7 @@ class SellerAuthController extends ChangeNotifier {
     required File image,
     required String name,
     required String email,
-    required String password,
+    // required String password,
     required int eventid,
     required int id,
     required Function(String message) onSuccess,
@@ -153,7 +153,7 @@ class SellerAuthController extends ChangeNotifier {
           profileImage: image,
           id: id,
           email: email,
-          password: password,
+          // password: password,
           eventid: eventid,
         )
         .whenComplete(getSellerData);

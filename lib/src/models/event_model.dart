@@ -28,24 +28,25 @@ class EventModel {
     required this.updatedAt,
   });
 
-  // Factory method to create an Event object from JSON
   factory EventModel.fromJson(Map<String, dynamic> json) {
     return EventModel(
+      id: int.parse(json['id'].toString()),
+      image: json['image'] as String,
+      eventName: json['event_name'] as String,
+      eventCategoryId: json['event_category_id'] != null
+          ? int.tryParse(json['event_category_id'].toString())
+          : null,
+      address: json['address'] as String,
+      days: json['days'] != null ? List<String>.from(json['days']) : [],
+      description: json['description'] as String,
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
       startDate: json['start_date'] != null
           ? DateTime.tryParse(json['start_date'] as String)
           : null,
       endDate: json['end_date'] != null
           ? DateTime.tryParse(json['end_date'] as String)
           : null,
-      id: json['id'],
-      image: json['image'],
-      eventName: json['event_name'],
-      eventCategoryId: json['event_category_id'],
-      address: json['address'],
-      days: json['days'] is List ? List<String>.from(json['days']) : [],
-      description: json['description'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
     );
   }
 

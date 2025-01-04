@@ -5,16 +5,13 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-
 import '../../../../common/constants/app_images.dart';
 import '../../../../common/constants/global_variable.dart';
 import '../../../../common/utils/image_picker_dialog.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
-import '../../../../routes/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AddEventCatagoryPage extends StatefulWidget {

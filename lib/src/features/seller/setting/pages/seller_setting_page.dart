@@ -75,37 +75,6 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                 if (pickedFile != null) {
                   await _cropImage(File(pickedFile.path));
                 }
-                try {
-                  final response = await sellerAuthController
-                      .updateSellerProfileControllerData(
-                    image: _selectedImage!,
-                    email: sellerAuthController.seller!.email,
-                    context: context,
-                    eventid: int.parse(
-                        sellerAuthController.seller!.eventId.toString()),
-                    id: sellerAuthController.seller!.id,
-                    name: sellerAuthController.seller!.name,
-                    onError: (error) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                            content:
-                                Text('Profile image updated successfully')),
-                      );
-                    },
-                    onSuccess: (message) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                            content: Text('Failed to update profile image')),
-                      );
-                    },
-                    password: '',
-                  );
-                } catch (error) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Error updating profile image')),
-                  );
-                }
-                Navigator.pop(context);
               },
             ),
           ],
@@ -144,13 +113,15 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: Consumer<SellerAuthController>(builder: (context, provider, child) {
-        log(provider.seller.toString());
         log('${StaticData.userId}');
 
-        final user = provider.seller;
-        log(user.toString());
-        log(user?.image.toString() ?? '');
-        if (user == null) {
+        final sellerData = provider.seller;
+
+        log(sellerData?.image.toString() ?? '');
+        log(sellerData!.email);
+        log(sellerData.name);
+        log(sellerData.eventId.toString());
+        if (sellerData == null) {
           return Center(child: CircularProgressIndicator());
         }
         return Padding(
@@ -179,7 +150,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     height: 70,
                                   ),
                                   Text(
-                                    user.name,
+                                    sellerData.name,
                                     style: textTheme(context)
                                         .titleLarge
                                         ?.copyWith(
@@ -190,7 +161,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     height: 5,
                                   ),
                                   Text(
-                                    user.email,
+                                    sellerData.email,
                                     style: textTheme(context)
                                         .titleLarge
                                         ?.copyWith(
@@ -452,16 +423,43 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                       alignment: Alignment.bottomRight,
                       children: [
                         CircleAvatar(
-                          radius: 40,
-                          backgroundImage: _selectedImage == null
-                              ? NetworkImage(
+                            radius: 40,
+                            backgroundImage: NetworkImage(
+                              sellerData.image ??
                                   'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                )
-                              : FileImage(_selectedImage!) as ImageProvider,
-                        ),
+                            )
+                            // : FileImage(_selectedImage!) as ImageProvider,
+                            ),
                         CustomContainer(
-                          onTap: () {
+                          onTap: () async {
                             _showImagePickerDialog();
+
+                            await sellerAuthController
+                                .updateSellerProfileControllerData(
+                                    image: _selectedImage!,
+                                    email: sellerData.email,
+                                    context: context,
+                                    eventid: int.parse(
+                                        sellerData.eventId.toString()),
+                                    id: sellerData.id,
+                                    name: sellerData.name,
+                                    // password: 'Hamza@12',
+                                    onError: (error) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                            content:
+                                                Text('Error updating Image')),
+                                      );
+                                    },
+                                    onSuccess: (message) {
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                            content: Text(
+                                                'Profile Image Updated Successfully')),
+                                      );
+                                    });
                           },
                           height: 28,
                           width: 28,

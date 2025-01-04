@@ -441,7 +441,7 @@ class _SellerHomePageState extends State<SellerHomePage> {
                     child: Row(
                       children: [
                         Text(
-                          'Sort by:Oldest to Nearest',
+                          'Sort by:Oldest to Newest',
                           style: textTheme(context).bodySmall?.copyWith(
                               letterSpacing: 0,
                               fontSize: 11,

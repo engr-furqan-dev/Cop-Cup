@@ -8,11 +8,18 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
-class EventDetailsPage extends StatelessWidget {
+class EventDetailsPage extends StatefulWidget {
   final EventModel eventModel;
-
   const EventDetailsPage({super.key, required this.eventModel});
+
+  @override
+  State<EventDetailsPage> createState() => _EventDetailsPageState();
+}
+
+class _EventDetailsPageState extends State<EventDetailsPage> {
+  bool isAddressExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +43,7 @@ class EventDetailsPage extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
                 image: DecorationImage(
-                  image: NetworkImage("${eventModel.image}"),
+                  image: NetworkImage("${widget.eventModel.image}"),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -45,7 +52,7 @@ class EventDetailsPage extends StatelessWidget {
               height: 20,
             ),
             Text(
-              eventModel.eventName,
+              widget.eventModel.eventName,
               style: textTheme(context).headlineLarge?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,
@@ -63,7 +70,19 @@ class EventDetailsPage extends StatelessWidget {
                 ),
                 SizedBox(width: 5),
                 Text(
-                  eventModel.days.toString(),
+                  widget.eventModel.days.toString(),
+                  style: textTheme(context).titleSmall?.copyWith(
+                        fontSize: 14,
+                        color: colorScheme(context).onSurface.withOpacity(0.3),
+                        fontWeight: FontWeight.w400,
+                      ),
+                ),
+                SizedBox(width: 5),
+                Text(
+                  widget.eventModel.startDate != null
+                      ? DateFormat("dd MMM, hh:mm a")
+                          .format(widget.eventModel.startDate!)
+                      : "No Date",
                   style: textTheme(context).titleSmall?.copyWith(
                         fontSize: 14,
                         color: colorScheme(context).onSurface.withOpacity(0.3),
@@ -76,12 +95,33 @@ class EventDetailsPage extends StatelessWidget {
               children: [
                 Icon(Icons.location_on, size: 16),
                 SizedBox(width: 5),
-                Text(
-                  eventModel.address,
-                  style: textTheme(context).titleMedium?.copyWith(
-                        color: colorScheme(context).onSurface.withOpacity(0.5),
-                        fontWeight: FontWeight.w600,
-                      ),
+                Expanded(
+                  child: Text(
+                    widget.eventModel.address,
+                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
+                    maxLines: isAddressExpanded ? null : 2,
+                    style: textTheme(context).titleMedium?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.5),
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                ),
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      isAddressExpanded = !isAddressExpanded;
+                    });
+                  },
+                  child: Text(
+                    isAddressExpanded ? 'See Less' : 'See More',
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -96,7 +136,7 @@ class EventDetailsPage extends StatelessWidget {
             ),
             SizedBox(height: 3),
             Text(
-              eventModel.description,
+              widget.eventModel.description,
               style: textTheme(context).titleSmall?.copyWith(
                     color: colorScheme(context).onSurface.withOpacity(0.5),
                     fontWeight: FontWeight.w400,
@@ -111,7 +151,7 @@ class EventDetailsPage extends StatelessWidget {
                 backgroundColor: colorScheme(context).primary,
                 onPressed: () async {
                   context.pushNamed(AppRoute.responsibleManageEventsPage,
-                      extra: eventModel);
+                      extra: widget.eventModel);
                 }),
             SizedBox(height: 20),
           ],

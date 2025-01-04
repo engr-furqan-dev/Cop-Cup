@@ -54,6 +54,7 @@ import 'package:flutter_application_copcup/src/features/user/home/provider/favou
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/transaction/controller/transcation_controller.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_application_copcup/src/theme/app_theme.dart';
@@ -65,7 +66,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await SharedPrefHelper.getInitialValue();
 
   await Firebase.initializeApp(
@@ -132,6 +132,7 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (_) => SearchEventController()),
       ChangeNotifierProvider(create: (_) => UserManageController()),
       ChangeNotifierProvider(create: (_) => PromoCodeController()),
+      ChangeNotifierProvider(create: (_) => TranscationController()),
     ],
     child: DevicePreview(enabled: !kReleaseMode, builder: (context) => MyApp()),
   ));

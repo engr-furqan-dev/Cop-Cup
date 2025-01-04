@@ -57,6 +57,55 @@ class ResponsibleRepository {
     }
   }
 
+  Future<bool> editResponsibleProfile(
+    // File bannerImage,
+    String companyName,
+    String buinessType,
+    String address,
+    String phonenumber,
+    String kbisnumber,
+    String email,
+  ) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+      final data = {
+        'company_name': companyName,
+        'business_type': buinessType,
+        'phone_number': phonenumber,
+        'address': address,
+        'kbis_number': kbisnumber,
+        '_method': 'put',
+        'email': email,
+      };
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('data', json.encode(data));
+      log('responsible data saved ');
+
+      final response = await _apiHelper.postRequest(
+        // file: bannerImage,
+        // key: 'banner_image',
+        endpoint: ApiEndpoints.editProfessionalAccount,
+        data: data,
+        authToken: token,
+      );
+
+      if (response.statusCode == 200) {
+        log('responsible account updated succesfully');
+
+        return true;
+      } else {
+        log('Request failed with status ');
+        return false;
+      }
+    } catch (e) {
+      log('Error during update: $e');
+      return false;
+    }
+  }
+
   Future<bool> verifyOtp({
     required String otpCode,
     required String email,
@@ -100,6 +149,7 @@ class ResponsibleRepository {
       log('REQUEST DATA: $data');
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.changeEmail,
+        authToken: StaticData.accessToken,
         data: data,
       );
 
@@ -130,6 +180,7 @@ class ResponsibleRepository {
       log('REQUEST DATA: $data');
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.verifyEmail,
+        authToken: StaticData.accessToken,
         data: data,
       );
 
