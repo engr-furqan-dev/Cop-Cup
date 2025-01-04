@@ -38,13 +38,10 @@ class SelectSignUpMethod extends StatefulWidget {
 
 class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
   Future registerUser(String number) async {
-    final countryCode = widget.user.countryCode;
-    String formattedNumber = number.replaceAll(RegExp(r'[^0-9]'), '');
-
     FirebaseAuth _auth = FirebaseAuth.instance;
 
     _auth.verifyPhoneNumber(
-      phoneNumber: formattedNumber,
+      phoneNumber: widget.user.phonenumber,
       timeout: const Duration(seconds: 60),
       verificationCompleted: (phoneAuthCredential) {},
       verificationFailed: (error) {
@@ -153,6 +150,9 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                         );
                       } else if (provider.selectedOption == 'phone') {
                         registerUser(widget.user.phonenumber);
+                        overlay.hide();
+                        showSnackbar(
+                            message: 'Otp send Successfully', isError: false);
                       }
                     } catch (e) {
                       overlay.hide();

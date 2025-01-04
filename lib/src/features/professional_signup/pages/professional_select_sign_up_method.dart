@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -35,6 +36,30 @@ class ProfessionalSelectSignUpMethod extends StatefulWidget {
 }
 
 class _SelectSignUpMethodState extends State<ProfessionalSelectSignUpMethod> {
+  Future registerUser(String number) async {
+    FirebaseAuth _auth = FirebaseAuth.instance;
+
+    _auth.verifyPhoneNumber(
+      phoneNumber: widget.professional.phonenumber,
+      timeout: const Duration(seconds: 60),
+      verificationCompleted: (phoneAuthCredential) {},
+      verificationFailed: (error) {
+        print(error);
+      },
+      codeSent: (verificationId, forceResendingToken) {
+        context.pushNamed(AppRoute.professionalOtpWithPhonePage, extra: {
+          'email': widget.professional.email,
+          'userProfile': widget.professional,
+          'password': widget.password,
+        });
+
+        print("code sent");
+        print(verificationId);
+      },
+      codeAutoRetrievalTimeout: (verificationId) {},
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<ForgotPasswordProvider>(context);
@@ -122,24 +147,11 @@ class _SelectSignUpMethodState extends State<ProfessionalSelectSignUpMethod> {
                             showSnackbar(message: error, isError: true);
                           },
                         );
-                      } else if (provider.selectedOption == 'contact_number') {
-                        // await authcontroller.sendotp(
-                        //   context: context,
-                        //   phone: provider.phoneController.text,
-                        //   onSuccess: (message) {
-
-                        //     context.pushNamed(
-                        //       AppRoute.otpVerificationPhonePage,
-                        //       extra: provider.phoneController.text,
-                        //     );
-                        //     overlay.hide();
-                        //     showSnackbar(message: message, isError: false);
-                        //   },
-                        //   onError: (error) {
-                        //     overlay.hide();
-                        //     showSnackbar(message: error, isError: true);
-                        //   },
-                        // );
+                      } else if (provider.selectedOption == 'phone') {
+                        registerUser(widget.professional.phonenumber);
+                        overlay.hide();
+                        showSnackbar(
+                            message: 'Otp send Successfully', isError: false);
                       }
                     } catch (e) {
                       overlay.hide();

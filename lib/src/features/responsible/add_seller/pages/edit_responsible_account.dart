@@ -114,20 +114,22 @@ class ResponsibleEditProfilePageState
     print(provider.professional);
   }
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   final countryPickerProvider =
-  //       Provider.of<CountryPickerProvider>(context, listen: false);
-  //   final responsible =
-  //       Provider.of<UserDataProvider>(context, listen: false).user;
-  //   if (responsible != null) {
-  //     name.text = responsible.name ?? '';
-  //     email.text = responsible.email ?? '';
-  //     _controller.text = responsible.professional.first.phoneNumber ?? '';
-  //   }
-  // }
+  @override
+  void initState() {
+    super.initState();
+    final countryPickerProvider =
+        Provider.of<CountryPickerProvider>(context, listen: false);
+    final responsible =
+        Provider.of<ResponsibleAuthController>(context, listen: false)
+            .professional;
+    if (responsible != null) {
+      name.text = responsible.name ?? '';
+      email.text = responsible.email ?? '';
+      _controller.text = responsible.professional.first.phoneNumber ?? '';
+    }
+  }
 
+  final UserDataProvider userDataProvider = UserDataProvider();
   @override
   Widget build(BuildContext context) {
     final countryPickerProvider = Provider.of<CountryPickerProvider>(
@@ -334,22 +336,22 @@ class ResponsibleEditProfilePageState
                   hint: "(+1) 724-848-1225",
                 ),
                 SizedBox(height: 80),
-                Consumer<UserDataProvider>(
-                    builder: (context, userdataProvider, child) {
+                Consumer<ResponsibleAuthController>(
+                    builder: (context, responsible, child) {
                   return CustomButton(
                     text: AppLocalizations.of(context)!.na_saveChanges,
                     backgroundColor: colorScheme(context).primary,
                     iconColor: colorScheme(context).primary,
                     onPressed: () async {
                       if (_formKey.currentState?.validate() ?? false) {
-                        await userdataProvider.updateProfileControllerData(
+                        await userDataProvider.updateProfileControllerData(
                           countryCode: countryPickerProvider.selectedPrefix,
                           context: context,
                           profileimage: _selectedImage!,
                           name: name.text,
                           email: email.text,
                           contact_number: _controller.text,
-                          id: userdataProvider.user!.id,
+                          id: responsible.professional!.id,
                         );
 
                         context.pushNamed(AppRoute.responsibleBottomBar);

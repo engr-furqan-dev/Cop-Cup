@@ -4,7 +4,6 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/review_bottom_sheet.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
@@ -26,7 +25,10 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
-      if (provider.allOrders.isEmpty) {
+      if (provider.allUserOrders.isEmpty && widget.isUser) {
+        provider.getUserAllOrders(context: context);
+      }
+      if (provider.allOrders.isEmpty && !widget.isUser) {
         provider.getAllOrders(context: context);
       }
     });
@@ -37,19 +39,28 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
     await provider.getAllOrders(context: context);
   }
 
+  Future<void> getUserAllOrders() async {
+    final provider = Provider.of<SellerOrderProvider>(context, listen: false);
+    await provider.getUserAllOrders(context: context);
+  }
+
   @override
   Widget build(BuildContext context) {
     return RefreshIndicator(
-      onRefresh: () => getAllOrders(),
+      onRefresh: () {
+        return widget.isUser ? getUserAllOrders() : getAllOrders();
+      },
       child: Consumer<SellerOrderProvider>(
         builder: (context, provider, child) {
-          if (provider.isAllOrdersLoading) {
+          if (widget.isUser
+              ? provider.isAllUserOrdersLoading
+              : provider.isAllOrdersLoading) {
             return Center(
               child: CircularProgressIndicator(),
             );
           }
 
-          final data = provider.allOrders
+          final data = provider.allUserOrders
               .where(
                 (order) => order.status == "Ready for Pickup",
               )
@@ -64,7 +75,7 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
           return ListView.builder(
               itemCount: data.length,
               itemBuilder: (context, index) {
-                final order = provider.allOrders[index];
+                final order = provider.allUserOrders[index];
                 return Container(
                   margin: const EdgeInsets.only(bottom: 20),
                   padding: const EdgeInsets.all(15),
@@ -255,11 +266,12 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                                       return InkWell(
                                         onTap: () {
                                           print(provider
-                                              .allOrders.first.sellerId);
+                                              .allUserOrders.first.sellerId);
                                           print(StaticData.userId);
                                           chatProvider.createChatRoom(members: [
                                             StaticData.userId,
-                                            provider.allOrders.first.sellerId,
+                                            provider
+                                                .allUserOrders.first.sellerId,
                                           ], type: "private", context: context);
                                         },
                                         child: Column(

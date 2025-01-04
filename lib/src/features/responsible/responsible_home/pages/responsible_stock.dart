@@ -108,7 +108,7 @@ class _SellerStockPageState extends State<ResponsibleStock> {
             ),
             Text(
               AppLocalizations.of(context)!.manage_catagory,
-              style: textTheme(context).labelLarge?.copyWith(
+              style: textTheme(context).titleSmall?.copyWith(
                   letterSpacing: 0.2,
                   fontSize: 16,
                   color: colorScheme(context).onSurface),

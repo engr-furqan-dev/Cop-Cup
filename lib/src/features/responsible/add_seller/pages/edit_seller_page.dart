@@ -313,7 +313,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                         image: _selectedImage!,
                         name: name.text,
                         email: email.text,
-                        password: _provider.password.text,
+                        // password: _provider.password.text,
                         id: sellerauthcontroller.seller!.id,
                         onSuccess: (message) async {
                           overlay.hide();

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common/utils/custom_snack_bar.dart';
+import '../../../user/profile/provider/user_data_provider.dart';
 
 class ResponsibleProfilePage extends StatefulWidget {
   const ResponsibleProfilePage({super.key});
@@ -50,9 +51,8 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         width: double.infinity,
                         decoration: BoxDecoration(
                           image: DecorationImage(
-                            image: NetworkImage(
-                                // user
-                                //       .professional.first.bannerImage ??
+                            image: NetworkImage(user
+                                    .professional.first.bannerImage ??
                                 'https://static.vecteezy.com/system/resources/thumbnails/037/814/719/small_2x/ai-generated-autumn-leaves-in-the-forest-nature-background-photo.jpg'),
                             fit: BoxFit.cover,
                           ),
@@ -177,6 +177,14 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           AppLocalizations.of(context)!.sales_report,
                           () {
                             context.pushNamed(AppRoute.responsibleSalesReport);
+                          },
+                        ),
+                        buildMenuItem(
+                          AppIcons.adminUserManagement,
+                          'Update Responsible Account',
+                          () {
+                            context
+                                .pushNamed(AppRoute.responsibleUpdateAccount);
                           },
                         ),
                         // buildMenuItem(

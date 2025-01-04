@@ -343,6 +343,9 @@ class _AddEventPageState extends State<AddEventPage> {
                 isDense: true,
                 maxline: 6,
               ),
+              SizedBox(
+                height: 20,
+              ),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(

@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
-
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
@@ -30,13 +29,31 @@ class OtpVerifyWithPhonePage extends StatefulWidget {
   });
 
   @override
-  State<OtpVerifyWithPhonePage> createState() => _ResponsibleOtpPhoneState();
+  State<OtpVerifyWithPhonePage> createState() => OtpVerifyWithPhonePageState();
 }
 
-class _ResponsibleOtpPhoneState extends State<OtpVerifyWithPhonePage> {
+class OtpVerifyWithPhonePageState extends State<OtpVerifyWithPhonePage> {
   OtpFieldController otpFieldController = OtpFieldController();
   final authcontroller = AuthController();
   String otpField = "";
+  String _verificationId = '';
+  void verifyPhoneNumber(String phoneNumber) {
+    FirebaseAuth _auth = FirebaseAuth.instance;
+    _auth.verifyPhoneNumber(
+      phoneNumber: phoneNumber,
+      verificationCompleted: (PhoneAuthCredential credential) async {},
+      verificationFailed: (FirebaseAuthException e) {
+        print('Verification failed: ${e.message}');
+      },
+      codeSent: (String verificationId, int? resendToken) {
+        _verificationId = verificationId;
+      },
+      codeAutoRetrievalTimeout: (String verificationId) {
+        _verificationId = verificationId;
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,7 +69,7 @@ class _ResponsibleOtpPhoneState extends State<OtpVerifyWithPhonePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "We sent a reset link to your phone number, enter 4 digit code that mentioned in the SMS.",
+              "We sent a reset link to your phone number, enter 6  digit code that mentioned in the SMS.",
               style: textTheme(context).bodyLarge?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.8),
                   fontWeight: FontWeight.w700),
@@ -61,7 +78,7 @@ class _ResponsibleOtpPhoneState extends State<OtpVerifyWithPhonePage> {
               height: 100,
             ),
             OTPTextField(
-              obscureText: true,
+              obscureText: false,
               controller: otpFieldController,
               length: 6,
               width: MediaQuery.of(context).size.width,
@@ -87,14 +104,21 @@ class _ResponsibleOtpPhoneState extends State<OtpVerifyWithPhonePage> {
               iconColor: colorScheme(context).primary,
               arrowCircleColor: colorScheme(context).surface,
               text: 'Verify',
-              backgroundColor: colorScheme(context).secondary,
+              backgroundColor: colorScheme(context).primary,
               onPressed: () {
                 if (otpField.length == 6) {
+                  print('Verification ID: ${_verificationId}');
+                  verifyPhoneNumber(widget.userProfile!.phonenumber);
                   FirebaseAuth _auth = FirebaseAuth.instance;
                   var credential = PhoneAuthProvider.credential(
-                      verificationId: widget.userProfile!.id.toString(),
-                      smsCode: otpField);
+                      verificationId: _verificationId, smsCode: otpField);
+
                   _auth.signInWithCredential(credential).then((result) {
+                    print('Verification ID: ${_verificationId}');
+                    authcontroller.signInWithGoogle(
+                      context,
+                      'user',
+                    );
                     showDialog(
                       context: context,
                       builder: (BuildContext context) {

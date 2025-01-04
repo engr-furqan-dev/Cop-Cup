@@ -151,7 +151,7 @@ class SellerAuthRepository {
     required int id,
     required String name,
     required String email,
-    required String password,
+    // required String password,
     required int eventid,
   }) async {
     try {
@@ -163,7 +163,7 @@ class SellerAuthRepository {
       final data = {
         'name': name,
         'email': email,
-        'password': password,
+        // 'password': password,
         'event_id': eventid.toString(),
         '_method': 'put',
       };

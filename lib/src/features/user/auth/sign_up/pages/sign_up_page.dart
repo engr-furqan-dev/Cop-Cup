@@ -251,12 +251,6 @@ class _SignUpPageState extends State<SignUpPage> {
                             color: colorScheme(context).onSurface,
                           ),
                           const SizedBox(width: 5),
-                          Text(
-                            countryPickerProvider.selectedPrefix,
-                            style: textTheme(context)
-                                .bodyLarge
-                                ?.copyWith(color: colorScheme(context).surface),
-                          ),
                         ],
                       ),
                     ),
@@ -275,13 +269,15 @@ class _SignUpPageState extends State<SignUpPage> {
 
                       if (_formKey.currentState?.validate() ?? false) {
                         overlay.show();
+
                         try {
                           final user = UserProfile(
                             countryCode: countryPickerProvider.selectedPrefix,
                             name: name.text,
                             surname: surName.text,
                             email: email.text,
-                            phonenumber: _controller.text,
+                            phonenumber:
+                                "${countryPickerProvider.selectedPrefix}${_controller.text}",
                             id: 1,
                             profileImage: '',
                             role: 'user',
@@ -305,7 +301,8 @@ class _SignUpPageState extends State<SignUpPage> {
                             surname: surName.text,
                             email: email.text,
                             password: password.text,
-                            contactNumber: _controller.text,
+                            contactNumber:
+                                "+${countryPickerProvider.selectedPrefix}${_controller.text}",
                           );
                         } finally {
                           overlay.hide();
