@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-ColorScheme colorSchemeLight = const ColorScheme(
+ColorScheme colorSchemeLight = ColorScheme(
   brightness: Brightness.light,
   primary: Color(0xff462B9C),
   onPrimary: Colors.white,

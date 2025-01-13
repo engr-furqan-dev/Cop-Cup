@@ -137,7 +137,7 @@ class _WithdrawPayementPageState extends State<WithdrawPayementPage> {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             colors: [Color(0xFF0052D4), Color(0xFF65A3E1)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,

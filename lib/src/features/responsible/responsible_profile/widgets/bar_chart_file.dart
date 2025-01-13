@@ -9,7 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 class BarChartSample1 extends StatefulWidget {
   BarChartSample1({super.key});
 
-  List<Color> get availableColors => const <Color>[
+  List<Color> get availableColors => <Color>[
         AppColor.contentColorPurple,
         AppColor.contentColorPurple,
         AppColor.contentColorPurple,

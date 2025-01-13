@@ -39,13 +39,13 @@ class LinearGraph extends StatelessWidget {
         horizontalInterval: 1,
         verticalInterval: 1,
         getDrawingHorizontalLine: (value) {
-          return const FlLine(
+          return FlLine(
             color: AppColor.alfalaBankColor,
             strokeWidth: 1,
           );
         },
         getDrawingVerticalLine: (value) {
-          return const FlLine(
+          return FlLine(
             color: AppColor.alfalaBankColor,
             strokeWidth: 1,
           );
@@ -124,13 +124,13 @@ class LinearGraph extends StatelessWidget {
         verticalInterval: 1,
         horizontalInterval: 1,
         getDrawingVerticalLine: (value) {
-          return const FlLine(
+          return FlLine(
             color: Color(0xff37434d),
             strokeWidth: 1,
           );
         },
         getDrawingHorizontalLine: (value) {
-          return const FlLine(
+          return FlLine(
             color: Color(0xff37434d),
             strokeWidth: 1,
           );
@@ -161,7 +161,7 @@ class LinearGraph extends StatelessWidget {
       ),
       borderData: FlBorderData(
         show: true,
-        border: Border.all(color: const Color(0xff37434d)),
+        border: Border.all(color: Color(0xff37434d)),
       ),
       minX: 0,
       maxX: 11,

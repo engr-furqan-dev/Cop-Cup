@@ -72,14 +72,14 @@ dependencies:
   fpdart: ^1.1.1
   google_maps_flutter: 
   geolocator: ^13.0.2
-  flutter_slidable: ^3.1.1
+  flutter_slidable: ^3.1.1  
  
 
   flutter_localizations:
     sdk: flutter
   intl: 0.19.0
   responsive_framework: ^1.5.1
-  # circular_chart_flutter: ^0.0.2
+  circular_chart_flutter: ^0.0.2
 
 
 
