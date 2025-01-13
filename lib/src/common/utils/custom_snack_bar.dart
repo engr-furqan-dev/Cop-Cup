@@ -52,7 +52,7 @@ void showSnackbar({
     duration: Duration(milliseconds: !longLength ? 800 : 2000),
     backgroundColor: isError
         ? appTheme.colorScheme.error
-        : backgroundColor ?? const Color(0xFF424242),
+        : backgroundColor ?? Color(0xFF424242),
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(10),
     ),
