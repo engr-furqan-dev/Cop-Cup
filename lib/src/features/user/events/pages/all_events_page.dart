@@ -67,7 +67,9 @@ class _AllEventPageState extends State<AllEventsDisplayPage> {
                     print(provider.eventList);
 
                     final events = provider.eventList[index];
-
+                    if (provider.eventList.isEmpty) {
+                      return Center(child: Text('No events found'));
+                    }
                     return Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 10),
