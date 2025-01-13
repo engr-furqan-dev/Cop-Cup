@@ -4,6 +4,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/features/user/transaction/controller/transcation_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class TransactionPage extends StatefulWidget {
@@ -101,6 +102,15 @@ class TransactionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    String formatDate(String date) {
+      try {
+        final parsedDate = DateTime.parse(date);
+        return DateFormat('MMMM d, yyyy').format(parsedDate);
+      } catch (e) {
+        return date;
+      }
+    }
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(20),
@@ -139,7 +149,7 @@ class TransactionCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 19),
             child: Text(
-              date,
+              formatDate(date),
               style: textTheme(context).bodySmall?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.5),
                   fontWeight: FontWeight.w400),

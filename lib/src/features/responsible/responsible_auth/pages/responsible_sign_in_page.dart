@@ -36,8 +36,8 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
   final authcontroller = AuthController();
   @override
   void initState() {
-    emailController.text = 'mafepa@cyclelove.cc';
-    passwordController.text = 'Zaree@12';
+    emailController.text = 'zargulkhan123@gmail.com';
+    passwordController.text = 'Zargul@12';
     super.initState();
   }
 
@@ -231,7 +231,7 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
                           log('FcmToken${fcmToken}');
-
+                          // context.pushNamed(AppRoute.responsibleBottomBar);
                           MyAppRouter.clearAndNavigate(
                               context, AppRoute.responsibleBottomBar);
                         },

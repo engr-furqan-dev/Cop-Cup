@@ -1,12 +1,10 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
-import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
 
 class EventRepository {
@@ -16,6 +14,26 @@ class EventRepository {
     try {
       final response = await _apiHelper.getRequest(
         endpoint: ApiEndpoints.allEvents,
+      );
+
+      if (response.statusCode == 200) {
+        final responseBody = jsonDecode(response.body);
+        final List data = responseBody['data'];
+
+        return data.map((e) => EventModel.fromJson(e)).toList();
+      } else {
+        return [];
+      }
+    } catch (e, stc) {
+      log('Error fetching Events: $e,\n$stc');
+      return [];
+    }
+  }
+
+  Future<List<EventModel>> getSpecificCatagoryEvents() async {
+    try {
+      final response = await _apiHelper.getRequest(
+        endpoint: ApiEndpoints.specificCatagoryEvents,
       );
 
       if (response.statusCode == 200) {

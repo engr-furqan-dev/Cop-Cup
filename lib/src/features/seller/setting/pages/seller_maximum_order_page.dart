@@ -7,7 +7,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
@@ -117,8 +116,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
 
                         provider.orderLimit(
                           context: context,
-                          eventId: int.parse(
-                              sellerAuthController.seller!.eventId.toString()),
+                          eventId: 4,
                           orderLimit: int.parse(limit),
                         );
                       }

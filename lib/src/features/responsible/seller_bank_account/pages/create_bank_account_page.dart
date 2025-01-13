@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.da
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/controller/seller_bank_controller.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -197,24 +198,25 @@ class _CreateSellerBankAccountState extends State<CreateSellerBankAccount> {
                   text: AppLocalizations.of(context)!.save,
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () {
-                    controller.createSellerBankAccount(
-                      context: context,
-                      bankName: bankname.text,
-                      accountNumber: accountnumber.text,
-                      accountType: accounttype.text,
-                      accountHolderName: accountholdername.text,
-                      email: email.text,
-                      onSuccess: (message) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(message)),
-                        );
-                      },
-                      onError: (error) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(error)),
-                        );
-                      },
-                    );
+                    context.pushNamed(AppRoute.salaryCard);
+                    // controller.createSellerBankAccount(
+                    //   context: context,
+                    //   bankName: bankname.text,
+                    //   accountNumber: accountnumber.text,
+                    //   accountType: accounttype.text,
+                    //   accountHolderName: accountholdername.text,
+                    //   email: email.text,
+                    //   onSuccess: (message) {
+                    //     ScaffoldMessenger.of(context).showSnackBar(
+                    //       SnackBar(content: Text(message)),
+                    //     );
+                    //   },
+                    //   onError: (error) {
+                    //     ScaffoldMessenger.of(context).showSnackBar(
+                    //       SnackBar(content: Text(error)),
+                    //     );
+                    //   },
+                    // );
                   }),
             ],
           ),

@@ -6,8 +6,10 @@ import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/section_header.dart';
 import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class FindEventsPage extends StatefulWidget {
@@ -164,16 +166,12 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                     padding: const EdgeInsets.only(right: 10),
                                     child: GestureDetector(
                                       onTap: () async {
-                                        // eventcontroller
-                                        //     .selectEvent(event.eventName);
-                                        // final result = await context.pushNamed(
-                                        //   AppRoute.specificEventDetailPage,
-                                        //   extra: event,
-                                        // );
-                                        // print(result);
-                                        // if (result == true) {
-                                        //   await eventcontroller.getEventList();
-                                        // }
+                                        eventcontroller
+                                            .selectEvent(event.eventName);
+                                        final result = await context.pushNamed(
+                                          AppRoute.specificEventDetailPage,
+                                          extra: event.id,
+                                        );
                                       },
                                       child: Container(
                                         width: 170,

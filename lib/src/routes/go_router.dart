@@ -18,6 +18,8 @@ import 'package:flutter_application_copcup/src/features/responsible/add_seller/p
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_choose_language.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_update_account.dart';
 import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/create_bank_account_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/salary_card.dart';
+import 'package:flutter_application_copcup/src/features/responsible/seller_bank_account/pages/withdraw_payement_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/forgot_password_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/otp_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/pages/seller_forgot_password/pages/reset_password_page.dart';
@@ -1193,6 +1195,28 @@ class MyAppRouter {
           );
         },
       ),
+      GoRoute(
+        name: AppRoute.salaryCard,
+        path: '/${AppRoute.salaryCard}',
+        pageBuilder: (context, state) {
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: SalaryCard(),
+          );
+        },
+      ),
+      GoRoute(
+        name: AppRoute.withDrawPayement,
+        path: '/${AppRoute.withDrawPayement}',
+        pageBuilder: (context, state) {
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: WithdrawPayementPage(amount: state.extra as int),
+          );
+        },
+      ),
     ],
     errorPageBuilder: (context, state) {
       return const MaterialPage(child: ErrorPage());
@@ -1277,7 +1301,11 @@ class AppRoute {
   static const String sellerStockPage = 'sellerStockPage';
   static const String sellerCategoryPage = 'sellerCategoryPage';
   static const String sellerOrderPage = 'sellerOrderPage';
+  // seller Account
   static const String createSellerBankAccount = 'createSellerBankAccount';
+  static const String salaryCard = 'salaryCard';
+  static const String withDrawPayement = 'withDrawPayement';
+
   // calender
   static const String myCartPage = 'myCartPage';
   static const String payementMethodPage = 'payementMethodPage';

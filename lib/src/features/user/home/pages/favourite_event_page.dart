@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 
 import 'package:flutter_application_copcup/src/models/event_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -98,21 +100,29 @@ class EventCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final favoritesController = Provider.of<FavouriteController>(context);
+    final eventController = Provider.of<EventController>(context);
     final isFavorite = favoritesController.isFavorite(event.id.toString());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Stack(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Image.network(
-                event.image.startsWith('http')
-                    ? event.image
-                    : "${ApiEndpoints.baseImageUrl}${event.image}",
-                height: 110,
-                width: double.infinity,
-                fit: BoxFit.cover,
+            GestureDetector(
+              onTap: () {
+                eventController.selectEvent(event.eventName);
+                context.pushNamed(AppRoute.specificEventDetailPage,
+                    extra: event.id);
+              },
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.network(
+                  event.image.startsWith('http')
+                      ? event.image
+                      : "${ApiEndpoints.baseImageUrl}${event.image}",
+                  height: 110,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             Positioned(

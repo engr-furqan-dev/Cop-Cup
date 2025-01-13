@@ -140,6 +140,40 @@ class FoodItemController with ChangeNotifier {
     }
   }
 
+  Future<void> inStockFoodItem({
+    required BuildContext context,
+    required String id,
+  }) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _foodItemRepository.deleteFoodItem(id: id);
+
+    context.loaderOverlay.hide();
+    if (result) {
+      showSnackbar(message: "Food item in stock ");
+      notifyListeners();
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
+    }
+  }
+
+  Future<void> outStockFoodItem({
+    required BuildContext context,
+    required String id,
+  }) async {
+    context.loaderOverlay.show();
+
+    final bool result = await _foodItemRepository.deleteFoodItem(id: id);
+
+    context.loaderOverlay.hide();
+    if (result) {
+      showSnackbar(message: "Food item out of stock ");
+      notifyListeners();
+    } else {
+      showSnackbar(message: "Something went wrong", isError: true);
+    }
+  }
+
   List<FoodItemModel> _foodItems = [];
   List<FoodCatagoryModel> _foodCategories = [];
 

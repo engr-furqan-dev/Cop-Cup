@@ -16,6 +16,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 
 class ResponsibleSignUpPage extends StatefulWidget {
   const ResponsibleSignUpPage({super.key});
@@ -264,143 +265,147 @@ class _ResponsibleSignUpPageState extends State<ResponsibleSignUpPage> {
               SizedBox(
                 height: 55,
               ),
-              CustomButton(
-                iconColor: colorScheme(context).secondary,
-                arrowCircleColor: colorScheme(context).surface,
-                text: 'Sign up',
-                backgroundColor: colorScheme(context).secondary,
-                onPressed: () {
-                  if (_formKey.currentState?.validate() ?? false) {
-                    final ResponsibleAuthController responsibleAuthController =
-                        ResponsibleAuthController();
-                    responsibleAuthController.registerresponsible(
-                      bannerImage: File(_selectedImage!.path),
-                      context: context,
-                      companyName: companyName.text,
-                      buinessType: businessType.text,
-                      phonenumber: phoneNo.text,
-                      address: address.text,
-                      kbisnumber: kbIs.text,
-                      onSuccess: (message) async {
-                        showSnackbar(message: 'Sucess$message');
-                        showGeneralDialog(
-                          context: context,
-                          barrierDismissible: true,
-                          barrierLabel: MaterialLocalizations.of(context)
-                              .modalBarrierDismissLabel,
-                          barrierColor: Colors.black45,
-                          transitionDuration: const Duration(milliseconds: 200),
-                          pageBuilder: (BuildContext buildContext,
-                              Animation animation,
-                              Animation secondaryAnimation) {
-                            return Center(
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                  color: Colors.white,
-                                ),
-                                width: MediaQuery.of(context).size.width * 0.7,
-                                height:
-                                    MediaQuery.of(context).size.height * 0.3,
-                                padding: EdgeInsets.all(20),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Center(
-                                      child: Text(
-                                        'Alert!',
-                                        style: textTheme(context)
-                                            .titleLarge
-                                            ?.copyWith(
-                                                color: colorScheme(context)
-                                                    .onSurface,
-                                                fontWeight: FontWeight.w600),
+              Consumer<ResponsibleAuthController>(
+                  builder: (context, provider, child) {
+                return CustomButton(
+                  iconColor: colorScheme(context).secondary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  text: 'Sign up',
+                  backgroundColor: colorScheme(context).secondary,
+                  onPressed: () {
+                    if (_formKey.currentState?.validate() ?? false) {
+                      provider.registerresponsible(
+                        bannerImage: File(_selectedImage!.path),
+                        companyName: companyName.text,
+                        buinessType: businessType.text,
+                        phonenumber: phoneNo.text,
+                        address: address.text,
+                        kbisnumber: kbIs.text,
+                        context: context,
+                        onSuccess: (message) async {
+                          showSnackbar(message: 'Sucess$message');
+                          showGeneralDialog(
+                            context: context,
+                            barrierDismissible: true,
+                            barrierLabel: MaterialLocalizations.of(context)
+                                .modalBarrierDismissLabel,
+                            barrierColor: Colors.black45,
+                            transitionDuration:
+                                const Duration(milliseconds: 200),
+                            pageBuilder: (BuildContext buildContext,
+                                Animation animation,
+                                Animation secondaryAnimation) {
+                              return Center(
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(12),
+                                    color: Colors.white,
+                                  ),
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.7,
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.3,
+                                  padding: EdgeInsets.all(20),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Center(
+                                        child: Text(
+                                          'Alert!',
+                                          style: textTheme(context)
+                                              .titleLarge
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                  fontWeight: FontWeight.w600),
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(height: 20),
-                                    Center(
-                                      child: Text(
-                                        'Your account is in preview, You’ll receive an email when you are eligible for this.',
-                                        style: textTheme(context)
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: colorScheme(context)
-                                                    .onSurface,
-                                                fontWeight: FontWeight.w400),
+                                      SizedBox(height: 20),
+                                      Center(
+                                        child: Text(
+                                          'Your account is in preview, You’ll receive an email when you are eligible for this.',
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .onSurface,
+                                                  fontWeight: FontWeight.w400),
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 30),
-                                    SizedBox(
-                                      width: size.width * 0.7,
-                                      height: size.height * 0.07,
-                                      child: ElevatedButton(
-                                        onPressed: () {},
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor:
-                                              colorScheme(context).secondary,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(30.0),
+                                      const SizedBox(height: 30),
+                                      SizedBox(
+                                        width: size.width * 0.7,
+                                        height: size.height * 0.07,
+                                        child: ElevatedButton(
+                                          onPressed: () {},
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor:
+                                                colorScheme(context).secondary,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(30.0),
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              SizedBox(width: 20),
+                                              Text(
+                                                'Done',
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                        color:
+                                                            colorScheme(context)
+                                                                .surface,
+                                                        fontWeight:
+                                                            FontWeight.w600),
+                                              ),
+                                              CircleAvatar(
+                                                radius: 15,
+                                                backgroundColor:
+                                                    colorScheme(context)
+                                                        .surface,
+                                                child: Icon(
+                                                  Icons.arrow_forward,
+                                                  color: colorScheme(context)
+                                                      .secondary,
+                                                  size: 15.0,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            SizedBox(width: 20),
-                                            Text(
-                                              'Done',
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .surface,
-                                                      fontWeight:
-                                                          FontWeight.w600),
-                                            ),
-                                            CircleAvatar(
-                                              radius: 15,
-                                              backgroundColor:
-                                                  colorScheme(context).surface,
-                                              child: Icon(
-                                                Icons.arrow_forward,
-                                                color: colorScheme(context)
-                                                    .secondary,
-                                                size: 15.0,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
+                              );
+                            },
+                          );
+
+                          Future.delayed(Duration(seconds: 4), () {
+                            Navigator.of(context).pop();
+                            context.pushReplacementNamed(
+                                AppRoute.responsibleOtpCreateNewPin);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                    'Your account request has been approved'),
+                                duration: Duration(seconds: 2),
                               ),
                             );
-                          },
-                        );
-
-                        Future.delayed(Duration(seconds: 4), () {
-                          Navigator.of(context).pop();
-                          context.pushReplacementNamed(
-                              AppRoute.responsibleOtpCreateNewPin);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                  'Your account request has been approved'),
-                              duration: Duration(seconds: 2),
-                            ),
-                          );
-                        });
-                      },
-                      onError: (error) {
-                        showSnackbar(message: error, isError: true);
-                      },
-                    );
-                  }
-                },
-              ),
+                          });
+                        },
+                        onError: (error) {
+                          showSnackbar(message: error, isError: true);
+                        },
+                      );
+                    }
+                  },
+                );
+              }),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,

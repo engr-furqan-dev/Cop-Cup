@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class PopularEvent {
   final int id;
   final String eventName;
@@ -25,7 +27,12 @@ class PopularEvent {
       description: json['description'],
       imageUrl: json['image'],
       favoritesCount: json['favorites_count'],
-      days: json['days'] != null ? List<String>.from(json['days']) : null,
+      days: json['days'] is List
+          ? List<String>.from(json['days']) // Handles a proper list
+          : (json['days'] is String
+              ? List<String>.from(
+                  jsonDecode(json['days'])) // Handles a JSON string
+              : []), // Fallback for unexpected cases
     );
   }
 }
