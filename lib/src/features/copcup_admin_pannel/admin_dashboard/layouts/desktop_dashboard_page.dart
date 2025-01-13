@@ -200,11 +200,11 @@ class _DesktopDashboardPageState extends State<DesktopDashboardPage> {
                         padding: const EdgeInsets.symmetric(horizontal: 10.0),
                         child: GestureDetector(
                           onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => CircularChartWidget(),
-                                ));
+                            // Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //       builder: (context) => CircularChartWidget(),
+                            //     ));
                             log('message');
                           },
                           child: Text(
@@ -287,9 +287,9 @@ class _DesktopDashboardPageState extends State<DesktopDashboardPage> {
                         ),
                       ),
                       Spacer(),
-                      CircularChartWidget(
-                        height: m.height * 0.28,
-                      ),
+                      // CircularChartWidget(
+                      //   height: m.height * 0.28,
+                      // ),
                       Align(
                         alignment: Alignment.centerRight,
                         child: Padding(

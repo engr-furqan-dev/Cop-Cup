@@ -58,7 +58,7 @@ class EventCard extends StatelessWidget {
                       colorScheme(context).surface.withOpacity(0.2),
                   child: IconButton(
                     onPressed: () async {
-                      if (favoritesController.isFavoritesLoading) return;
+                      // if (favoritesController.isFavoritesLoading) return;
 
                       // Toggle favorite status
                       if (isFavorite) {

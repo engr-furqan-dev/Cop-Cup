@@ -95,21 +95,21 @@ class UserQrScanPageState extends State<UserQrScanPage> {
               SizedBox(
                 height: 35,
               ),
-              CustomContainer(
-                borderRadius: 100,
-                color: colorScheme(context).primary,
-                padding: EdgeInsets.symmetric(vertical: 16),
-                width: MediaQuery.of(context).size.width - 50,
-                child: Center(
-                  child: Text(
-                    'Scan',
-                    style: textTheme(context).bodyMedium?.copyWith(
-                        color: colorScheme(context).surface,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600),
-                  ),
-                ),
-              )
+              // CustomContainer(
+              //   borderRadius: 100,
+              //   color: colorScheme(context).primary,
+              //   padding: EdgeInsets.symmetric(vertical: 16),
+              //   width: MediaQuery.of(context).size.width - 50,
+              //   child: Center(
+              //     child: Text(
+              //       'Scan',
+              //       style: textTheme(context).bodyMedium?.copyWith(
+              //           color: colorScheme(context).surface,
+              //           fontSize: 18,
+              //           fontWeight: FontWeight.w600),
+              //     ),
+              //   ),
+              // )
             ],
           ),
         ));

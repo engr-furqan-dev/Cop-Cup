@@ -258,9 +258,9 @@ class DashboardTabletLayout extends StatelessWidget {
                             ),
                           ),
                           Spacer(),
-                          CircularChartWidget(
-                            height: m.height * 0.25,
-                          ),
+                          // CircularChartWidget(
+                          //   height: m.height * 0.25,
+                          // ),
                           Align(
                             alignment: Alignment.centerRight,
                             child: Padding(

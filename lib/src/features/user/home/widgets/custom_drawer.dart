@@ -260,8 +260,9 @@ void _showLogoutBottomSheet(BuildContext context) {
                             message: "Logout Sucessfully",
                             isError: true,
                           );
-                          context.pushNamed(AppRoute.signInPage,
-                              extra: {'role': 'user'});
+                          // context.pushNamed(AppRoute.signInPage,
+                          //     extra: {'role': 'user'});
+                           context.goNamed(AppRoute.sigInMethodSelectionPage);
                         },
                         (error) {
                           showSnackbar(

@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -53,7 +53,9 @@ class _AllEventPageState extends State<AllEventsDisplayPage> {
               Consumer<EventController>(builder: (context, provider, child) {
                 if (provider.isEventLoading) {
                   return Center(
-                    child: CircularProgressIndicator(),
+                    child: CustomShimmer(
+                      height: size.height,
+                    ),
                   );
                 }
                 return ListView.builder(

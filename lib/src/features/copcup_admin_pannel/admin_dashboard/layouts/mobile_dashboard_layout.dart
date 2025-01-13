@@ -268,9 +268,9 @@ class MobileDashboardLayout extends StatelessWidget {
                       ),
                     ),
                     Spacer(),
-                    CircularChartWidget(
-                      height: m.height * 0.22,
-                    ),
+                    // CircularChartWidget(
+                    //   height: m.height * 0.22,
+                    // ),
                     Align(
                       alignment: Alignment.centerRight,
                       child: Padding(

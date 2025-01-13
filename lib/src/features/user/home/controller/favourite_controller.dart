@@ -35,38 +35,38 @@ class FavouriteController with ChangeNotifier {
       return;
     }
 
-    context.loaderOverlay.show();
+    // context.loaderOverlay.show();
 
     final bool result =
         await favouritesRepository.addFavorite(id: event.id.toString());
 
     if (result) {
       _favoriteEvents.add(event);
-      context.loaderOverlay.hide();
-      showSnackbar(message: "Event added to favorites successfully");
+      // context.loaderOverlay.hide();
+      // showSnackbar(message: "Event added to favorites successfully");
       notifyListeners();
       getFavoritesList();
     } else {
-      context.loaderOverlay.hide();
-      showSnackbar(message: "Something went wrong", isError: true);
+      // context.loaderOverlay.hide();
+      // showSnackbar(message: "Something went wrong", isError: true);
     }
   }
 
   //! Remove Event from Favorites
   Future<void> removeFavorite(
       {required BuildContext context, required String id}) async {
-    context.loaderOverlay.show();
+    // context.loaderOverlay.show();
 
     final bool result = await favouritesRepository.removeFavorite(id: id);
 
     if (result) {
-      context.loaderOverlay.hide();
+      // context.loaderOverlay.hide();
       _favoriteEvents.removeWhere((event) => event.id == id);
-      showSnackbar(message: "Event removed from favorites successfully");
+      // showSnackbar(message: "Event removed from favorites successfully");
       notifyListeners();
       getFavoritesList();
     } else {
-      context.loaderOverlay.hide();
+      // context.loaderOverlay.hide();
       showSnackbar(message: "Something went wrong", isError: true);
     }
   }

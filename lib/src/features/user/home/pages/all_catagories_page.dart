@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/catagory_item.dart';
@@ -19,15 +20,22 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
 
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getEventsCatagory();
+      getEventsCategory();
+      getEvents();
     });
     super.initState();
   }
 
-  getEventsCatagory() async {
+  getEventsCategory() async {
     final provider =
         Provider.of<EventCategoryController>(context, listen: false);
-    await provider.getCategoryList();
+    await provider.getUserCategoryList();
+  }
+
+  getEvents() async {
+    final provider = Provider.of<EventController>(context, listen: false);
+    await provider.getUserEventList();
+    print(provider.eventList);
   }
 
   @override

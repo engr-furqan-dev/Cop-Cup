@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/location_controller.dart';
@@ -115,7 +116,7 @@ class _UserHomePageState extends State<UserHomePage> {
           child: Column(
             children: [
               Container(
-                height: size.height * 0.2,
+                height: size.height * 0.1,
                 decoration: BoxDecoration(
                   color: colorScheme(context).primary,
                   borderRadius: BorderRadius.only(
@@ -123,94 +124,83 @@ class _UserHomePageState extends State<UserHomePage> {
                     bottomRight: Radius.circular(30),
                   ),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 7, vertical: 10),
-                child: Row(
+                padding: const EdgeInsets.symmetric(horizontal: 7),
+                child: Column(
                   children: [
-                    Expanded(
-                      child: Container(
-                        height: 68,
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        padding: const EdgeInsets.symmetric(horizontal: 9),
-                        child: Row(
-                          children: [
-                            SvgPicture.asset(
-                              AppIcons.searchGreyIcon,
-                              height: 15,
-                              width: 15,
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: TextField(
+                          onTap: () {
+                            context.pushNamed(AppRoute.searchPage);
+                          },
+                          readOnly: true,
+                          controller: searchController,
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: Colors.white,
+                            prefixIcon: Padding(
+                              padding: const EdgeInsets.all(10.0),
+                              child: SvgPicture.asset(
+                                AppIcons.searchGreyIcon,
+                                height: 10,
+                                width: 10,
+                                color: colorScheme(context)
+                                    .onSurface
+                                    .withOpacity(0.3),
+                              ),
                             ),
-                            Flexible(
-                              child: Padding(
-                                padding: const EdgeInsets.all(10.0),
-                                child: TextField(
-                                  controller: searchController,
-                                  decoration: InputDecoration(
-                                    hintText: AppLocalizations.of(context)!
-                                        .searchTitleHome,
-                                    hintStyle: textTheme(context)
-                                        .labelSmall
-                                        ?.copyWith(
-                                            fontSize: 10,
-                                            color: colorScheme(context)
-                                                .onSurface
-                                                .withOpacity(0.3),
-                                            fontWeight: FontWeight.w400),
-                                    border: InputBorder.none,
-                                  ),
-                                  maxLines: 2,
+                            hintText:
+                                AppLocalizations.of(context)!.searchTitleHome,
+                            hintStyle: textTheme(context).labelSmall?.copyWith(
+                                  fontSize: 10,
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(0.3),
+                                  fontWeight: FontWeight.w400,
                                 ),
-                              ),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
                             ),
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                right: 3,
-                                top: 20,
-                                bottom: 20,
-                              ),
-                              child: VerticalDivider(
-                                color: const Color.fromARGB(255, 214, 210, 210),
-                                thickness: 2,
-                              ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
                             ),
-                            GestureDetector(
-                                onTap: () {
-                                  context.pushNamed(AppRoute.googleMapPage);
-                                },
-                                child: const Icon(Icons.location_on_outlined,
-                                    color: Colors.grey)),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
+                            ),
+                            disabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Align(
+                      alignment: Alignment.bottomLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            left: 8, bottom: 10, right: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              color: Colors.white,
+                              size: 20,
+                            ),
+                            SizedBox(width: 5),
                             Flexible(
                               child: Text(
                                 locationController.location,
                                 style: textTheme(context).labelSmall?.copyWith(
                                       fontSize: 10,
-                                      color: colorScheme(context)
-                                          .onSurface
-                                          .withOpacity(0.3),
+                                      color: Colors.white,
                                       fontWeight: FontWeight.w400,
                                     ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(5.0),
-                              child: GestureDetector(
-                                onTap: () {
-                                  final query = searchController.text.trim();
-                                  searchEventController.searchEvents(
-                                      eventName: query);
-                                },
-                                child: CircleAvatar(
-                                  radius: 20,
-                                  backgroundColor: colorScheme(context).primary,
-                                  child: SvgPicture.asset(
-                                    AppIcons.filterIcon,
-                                    height: 14,
-                                    width: 14,
-                                  ),
-                                ),
                               ),
                             ),
                           ],
@@ -259,7 +249,7 @@ class _UserHomePageState extends State<UserHomePage> {
                 builder: (context, provider, child) {
                   if (provider.isEventCategoryLoading) {
                     return Center(
-                      child: CircularProgressIndicator(),
+                      child: CustomShimmer(),
                     );
                   }
                   if (provider.eventCategoryList == null ||
@@ -270,7 +260,8 @@ class _UserHomePageState extends State<UserHomePage> {
                     height: 110,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 10, horizontal: 10),
                       itemCount: provider.eventCategoryList.length,
                       itemBuilder: (context, index) {
                         print(provider.eventCategoryList);
@@ -347,8 +338,9 @@ class _UserHomePageState extends State<UserHomePage> {
                 },
               ),
               Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -384,7 +376,7 @@ class _UserHomePageState extends State<UserHomePage> {
                 print("is changing");
                 if (provider.isEventLoading) {
                   return Center(
-                    child: CircularProgressIndicator(),
+                    child: CustomShimmer(),
                   );
                 }
                 if (provider.eventList == null || provider.eventList.isEmpty) {

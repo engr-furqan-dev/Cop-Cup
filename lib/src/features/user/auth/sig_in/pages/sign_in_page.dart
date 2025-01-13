@@ -278,8 +278,8 @@ class _SignInPageState extends State<SignInPage> {
                     overlay.show();
                     try {
                       await authcontroller.loginUser(
-                        email: email.text.trim(),
-                        password: password.text.trim(),
+                        email: email.text,
+                        password: password.text,
                         onSuccess: (message) async {
                           overlay.hide();
 
