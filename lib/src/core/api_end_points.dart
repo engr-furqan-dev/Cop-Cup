@@ -30,6 +30,10 @@ class ApiEndpoints {
   static const String deleteFoodItem = '$baseUrl/delete-food-item';
   static const String updateFoodItem = '$baseUrl/update-food-item';
   static const String searchFoodItem = '$baseUrl/search/food';
+  static const String foodItemss = '$baseUrl/food-item';
+
+  static const String outOfStockFoodItem = '/out-of-stock';
+  static const String InStockFoodItem = '/in-stock';
 
   /// ############################# [Event Categories] #############################
   static const String allEventsCategory = '$baseUrl/all-event-categories';
@@ -64,6 +68,8 @@ class ApiEndpoints {
   static const String foodItem = 'items';
   static const String user = '$baseUrl/user/';
   static const String deleteUser = '$baseUrl/deleteUser';
+  static const String specificCatagoryEvents =
+      '$baseUrl/categoryWithSpecifiedEvents';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';

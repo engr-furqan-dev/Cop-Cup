@@ -78,7 +78,6 @@ class CartController with ChangeNotifier {
       print("cart is $_cart");
       if (_cart != null) {
         _cartItemList.clear();
-
         _cartItemList.addAll(_cart!.cartItems);
       }
       notifyListeners();

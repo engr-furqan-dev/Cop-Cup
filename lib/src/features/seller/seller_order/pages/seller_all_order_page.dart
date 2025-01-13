@@ -79,7 +79,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                   AllOrdersTab(
                     isUser: false,
                   ),
-                  CompletedOrderTab(),
+                  CompletedOrderTab(isUser: false),
                   CancelledOrderTab(),
                 ],
               ),

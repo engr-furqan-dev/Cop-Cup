@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -25,6 +27,7 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
+      log('-------------${widget.isUser}');
       if (provider.allUserOrders.isEmpty && widget.isUser) {
         provider.getUserAllOrders(context: context);
       }
@@ -60,22 +63,25 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
             );
           }
 
-          final data = provider.allUserOrders
-              .where(
-                (order) => order.status == "Ready for Pickup",
-              )
-              .toList();
+          final data = widget.isUser
+              ? provider.allUserOrders
+              : provider.allOrders
+                  .where(
+                    (order) => order.status == "Ready for Pickup",
+                  )
+                  .toList();
 
           if (data.isEmpty) {
             return Center(
               child: Text("No Completed Order"),
             );
           }
-
           return ListView.builder(
               itemCount: data.length,
               itemBuilder: (context, index) {
-                final order = provider.allUserOrders[index];
+                final order = widget.isUser
+                    ? provider.allUserOrders[index]
+                    : provider.allOrders[index];
                 return Container(
                   margin: const EdgeInsets.only(bottom: 20),
                   padding: const EdgeInsets.all(15),
@@ -265,13 +271,15 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                                     builder: (context, chatProvider, child) {
                                       return InkWell(
                                         onTap: () {
-                                          print(provider
-                                              .allUserOrders.first.sellerId);
-                                          print(StaticData.userId);
+                                          // print(provider
+                                          //     .allUserOrders.first.sellerId);
+                                          // print(StaticData.userId);
                                           chatProvider.createChatRoom(members: [
                                             StaticData.userId,
-                                            provider
-                                                .allUserOrders.first.sellerId,
+                                            widget.isUser
+                                                ? provider.allUserOrders[index]
+                                                    .sellerId
+                                                : provider.allOrders[index].id
                                           ], type: "private", context: context);
                                         },
                                         child: Column(

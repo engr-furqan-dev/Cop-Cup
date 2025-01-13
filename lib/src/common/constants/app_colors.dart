@@ -51,4 +51,6 @@ class AppColor {
   static const Color jazzCashBankColor = Color(0xfffdeceb);
   static const Color ublBankColor = Color(0xffe5f1f9);
   static const Color easyPassaBankColor = Color(0xffe5f9ee);
+  static const Color lightGreishShade = Color(0xffF3F6FA);
+  static const Color lightBlueShade = Color(0xff3D70FF);
 }

@@ -121,7 +121,7 @@ class _PayementMethodState extends State<PayementMethod> {
                         width: 30,
                       ),
                       Text(AppLocalizations.of(context)!.addNewCard,
-                          style: textTheme(context).titleMedium?.copyWith(
+                          style: textTheme(context).titleSmall?.copyWith(
                               color: colorScheme(context).primary,
                               fontWeight: FontWeight.w600)),
                       CircleAvatar(

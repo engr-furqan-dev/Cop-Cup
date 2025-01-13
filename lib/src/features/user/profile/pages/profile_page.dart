@@ -435,7 +435,7 @@ void _showLogoutBottomSheet(BuildContext context) {
     backgroundColor: Colors.white,
     builder: (BuildContext context) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 30),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 30),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -451,7 +451,7 @@ void _showLogoutBottomSheet(BuildContext context) {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SizedBox(
-                  width: size.width * 0.4,
+                  width: size.width * 0.43,
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
@@ -488,7 +488,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                   ),
                 ),
                 SizedBox(
-                  width: size.width * 0.48,
+                  width: size.width * 0.5,
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () async {
@@ -523,7 +523,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                         Text(AppLocalizations.of(context)!.logoutOption,
                             style: textTheme(context).bodyLarge?.copyWith(
                                 color: colorScheme(context).surface,
-                                fontWeight: FontWeight.w600)),
+                                fontWeight: FontWeight.w500)),
                         CircleAvatar(
                           radius: 15,
                           backgroundColor: colorScheme(context).surface,

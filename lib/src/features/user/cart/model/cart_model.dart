@@ -24,8 +24,9 @@ class CartModel {
       status: json['status'],
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
-      cartItems: (json['cartitems'] as List?)
-              ?.map((item) => CartItemModel.fromJson(item))
+      cartItems: (json['cartitems'] as List<dynamic>?)
+              ?.map((item) =>
+                  CartItemModel.fromJson(item as Map<String, dynamic>))
               .toList() ??
           [],
     );

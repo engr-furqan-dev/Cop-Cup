@@ -116,8 +116,7 @@ class _SellerMaximumOrderPageState extends State<SellerMaximumOrderPage> {
 
                         provider.orderLimit(
                           context: context,
-                          eventId: int.parse(
-                              sellerAuthController.seller!.eventId.toString()),
+                          eventId: 4,
                           orderLimit: int.parse(limit),
                         );
                       }

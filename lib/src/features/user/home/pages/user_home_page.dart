@@ -354,6 +354,7 @@ class _UserHomePageState extends State<UserHomePage> {
                   children: [
                     Text(AppLocalizations.of(context)!.nearestEvents,
                         style: textTheme(context).titleMedium?.copyWith(
+                            fontSize: 17,
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.9),
                             fontWeight: FontWeight.w600)),

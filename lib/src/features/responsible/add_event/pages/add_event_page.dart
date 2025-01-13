@@ -43,20 +43,36 @@ class _AddEventPageState extends State<AddEventPage> {
     DateTime? pickedDate = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime(2000), // Set the minimum date
-      lastDate: DateTime(2100), // Set the maximum date
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
     );
 
     if (pickedDate != null) {
-      String formattedDate = DateFormat('yyyy-MM-dd').format(pickedDate);
+      TimeOfDay? pickedTime = await showTimePicker(
+        context: context,
+        initialTime: TimeOfDay.fromDateTime(pickedDate),
+      );
 
-      setState(() {
-        if (dateType == 'start') {
-          startDate = formattedDate;
-        } else if (dateType == 'end') {
-          endDate = formattedDate;
-        }
-      });
+      if (pickedTime != null) {
+        DateTime combinedDateTime = DateTime(
+          pickedDate.year,
+          pickedDate.month,
+          pickedDate.day,
+          pickedTime.hour,
+          pickedTime.minute,
+        );
+
+        String formattedDate =
+            DateFormat('yyyy-MM-dd HH:mm:ss').format(combinedDateTime);
+
+        setState(() {
+          if (dateType == 'start') {
+            startDate = formattedDate;
+          } else if (dateType == 'end') {
+            endDate = formattedDate;
+          }
+        });
+      }
     }
   }
 
