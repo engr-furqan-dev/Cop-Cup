@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
 
 class PaymentMethodProvider extends ChangeNotifier {
   String _selectedPaymentMethod = '';

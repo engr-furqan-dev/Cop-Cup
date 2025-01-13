@@ -1,4 +1,3 @@
-import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
 
 class FoodCatagoryModel {
   final int? id;

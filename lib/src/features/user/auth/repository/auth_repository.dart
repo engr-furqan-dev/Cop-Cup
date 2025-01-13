@@ -9,7 +9,6 @@ import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 import '../../../../common/constants/static_data.dart';
 

@@ -9,7 +9,6 @@ import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/most_popular_events_model.dart';
 import 'package:flutter_application_copcup/src/models/near_by_event_response.dart';
 import 'package:flutter_application_copcup/src/models/recent_search_model.dart';
-import 'package:http/http.dart';
 
 class SearchEventRepository {
   ApiHelper _apiHelper = ApiHelper();

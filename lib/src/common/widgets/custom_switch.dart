@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
-import 'package:provider/provider.dart';
 
 class CustomSwitch extends StatelessWidget {
   final Color? activeTrackColor;

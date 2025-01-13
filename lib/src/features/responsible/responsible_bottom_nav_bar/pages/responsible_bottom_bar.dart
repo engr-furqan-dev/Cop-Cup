@@ -5,9 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/features/responsible/professional_qr/professional_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_support_request_page.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
-import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_qr_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 
 import 'package:flutter_svg/svg.dart';

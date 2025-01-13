@@ -58,7 +58,6 @@
 //   }
 // }
 
-import 'dart:developer';
 
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 

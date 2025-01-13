@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:developer';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/card_widget.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/circular_chart_widget.dart';
@@ -9,8 +8,6 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admi
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/widget/linear_graph.dart';
 // import 'dart:html' as html;
 
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:go_router/go_router.dart';
 
 class DesktopDashboardPage extends StatefulWidget {
   const DesktopDashboardPage({super.key});

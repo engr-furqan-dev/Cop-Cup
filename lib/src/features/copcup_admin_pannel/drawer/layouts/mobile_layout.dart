@@ -4,7 +4,6 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/cont
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_mobile_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/mobile_dashboard_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/mobile_setting.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/layouts/mobile_support_page.dart';
 import 'package:provider/provider.dart';
 
 // ignore: must_be_immutable

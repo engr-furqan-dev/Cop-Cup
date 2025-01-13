@@ -1,6 +1,5 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member, unused_field
 
-import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';

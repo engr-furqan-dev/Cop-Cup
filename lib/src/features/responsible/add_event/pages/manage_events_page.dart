@@ -144,9 +144,9 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: _selectedImage == null
-                        ? widget.event.image!.isNotEmpty
+                        ? widget.event.image.isNotEmpty
                             ? Image.network(
-                                widget.event.image!,
+                                widget.event.image,
                                 height: 180,
                                 width: double.infinity,
                                 fit: BoxFit.cover,

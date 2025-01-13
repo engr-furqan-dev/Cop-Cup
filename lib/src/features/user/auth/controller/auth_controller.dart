@@ -9,8 +9,6 @@ import 'package:flutter_application_copcup/src/common/utils/shared_preference_he
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:go_router/go_router.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();

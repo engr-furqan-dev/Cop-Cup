@@ -58,6 +58,7 @@ class _MoneyTransferPageState extends State<MoneyTransferPage> {
                     } else if (!value.accountNumberRegex.hasMatch(validator)) {
                       return 'Account number must be 10 digits';
                     }
+                    return null;
                   },
                   keyboardType: TextInputType.number,
                   autovalidateMode: AutovalidateMode.onUserInteraction,

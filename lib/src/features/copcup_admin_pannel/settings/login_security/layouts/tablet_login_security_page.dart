@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 
@@ -110,6 +109,7 @@ class TabletLoginSecurityPage extends StatelessWidget {
                   } else if (newPasswrdCtrl.text != val) {
                     return 'Password not match ?';
                   }
+                  return null;
                 },
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 controller: confirmPasswrdCtrl,

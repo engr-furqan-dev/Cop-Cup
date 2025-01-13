@@ -4,11 +4,9 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/model/chat_message_model.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:provider/provider.dart';
 
 class UserInfoPage extends StatelessWidget {
   final String image;

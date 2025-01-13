@@ -8,7 +8,6 @@ import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/cont
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_tablet_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/tablet_setting.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/layouts/tablet_support_page.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:provider/provider.dart';
 

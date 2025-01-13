@@ -1,6 +1,5 @@
 // ignore_for_file: must_be_immutable
 
-import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -104,6 +103,7 @@ class AdminLoginSecurityPage extends StatelessWidget {
                   } else if (newPasswrdCtrl.text != val) {
                     return 'Password not match ?';
                   }
+                  return null;
                 },
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 controller: confirmPasswrdCtrl,

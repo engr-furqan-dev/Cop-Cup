@@ -110,6 +110,7 @@ class MobileLoginSecurityPage extends StatelessWidget {
                   } else if (newPasswrdCtrl.text != val) {
                     return 'Password not match ?';
                   }
+                  return null;
                 },
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 controller: confirmPasswrdCtrl,
