@@ -1,9 +1,8 @@
 // ignore_for_file: use_key_in_widget_constructors
-
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/pages/event_detail_page.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
@@ -20,7 +19,7 @@ class UserBottomNavBar extends StatelessWidget {
     UserHomePage(),
     FindEventsPage(),
     UserQrScanPage(),
-    EventDetailPage(),
+    AllOrdersPage(),
     ProfilePage(),
   ];
 
@@ -146,7 +145,7 @@ class UserBottomNavBar extends StatelessWidget {
 
     return badges.Badge(
       badgeContent: Text(
-        '3',
+        '2',
         style: TextStyle(color: Colors.white, fontSize: 12),
       ),
       position: BadgePosition.topEnd(top: 0, end: 3),

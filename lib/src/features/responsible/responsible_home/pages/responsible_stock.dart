@@ -1,5 +1,4 @@
 // ignore_for_file: override_on_non_overriding_member
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -11,6 +10,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.d
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -22,10 +22,10 @@ class ResponsibleStock extends StatefulWidget {
   ResponsibleStock({super.key});
 
   @override
-  State<ResponsibleStock> createState() => _SellerStockPageState();
+  State<ResponsibleStock> createState() => ResponsibleStockPageState();
 }
 
-class _SellerStockPageState extends State<ResponsibleStock> {
+class ResponsibleStockPageState extends State<ResponsibleStock> {
   TextEditingController searchController = TextEditingController();
 
   @override
@@ -268,10 +268,9 @@ class _SellerStockPageState extends State<ResponsibleStock> {
                     return Stack(
                       children: [
                         CustomContainer(
-                          onTap: () async {},
-                          // onTap: () {
-                          //   // showStockDialog(context);
-                          // },
+                          onTap: () {
+                            showStockDialog(context, foodItem);
+                          },
                           height: 235,
                           color: colorScheme(context).surface,
                           boxShadow: [
@@ -469,6 +468,148 @@ class _SellerStockPageState extends State<ResponsibleStock> {
           ],
         ),
       ),
+    );
+  }
+
+  void showStockDialog(BuildContext context, FoodItemModel fooditem) {
+    final FoodItemController foodItemController = FoodItemController();
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        final size = MediaQuery.of(context).size;
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(30),
+            child: Container(
+              height: 450,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.network(
+                    fooditem.image!,
+                    height: 150,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    fooditem.name!,
+                    style: textTheme(context)
+                        .titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w600, fontSize: 24),
+                  ),
+                  SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      'You have successfully placed an order party with friends. Enjoy the event!',
+                      textAlign: TextAlign.center,
+                      style: textTheme(context).bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  SizedBox(
+                    width: size.width * 0.6,
+                    height: size.height * 0.08,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        foodItemController.outStockFoodItem(
+                            context: context, id: fooditem.id.toString());
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text("This Product is out of stock "),
+                            backgroundColor: colorScheme(context).secondary,
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).surface,
+                        shape: RoundedRectangleBorder(
+                          side:
+                              BorderSide(color: colorScheme(context).secondary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(width: 20),
+                          Text('Out Of Stock',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).secondary,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).secondary,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).surface,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  SizedBox(
+                    width: size.width * 0.6,
+                    height: size.height * 0.08,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        foodItemController.inStockFoodItem(
+                            context: context, id: fooditem.id.toString());
+                        // ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        //   content:
+                        //       Text("Request for stock submitted succesfully"),
+                        //   backgroundColor: colorScheme(context).secondary,
+                        // ));
+                        // context.pop();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: colorScheme(context).secondary,
+                        shape: RoundedRectangleBorder(
+                          side:
+                              BorderSide(color: colorScheme(context).secondary),
+                          borderRadius: BorderRadius.circular(30.0),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          SizedBox(width: 20),
+                          Text('Bring Back To Stock',
+                              style: textTheme(context).bodySmall?.copyWith(
+                                  color: colorScheme(context).surface,
+                                  fontWeight: FontWeight.w600)),
+                          CircleAvatar(
+                            radius: 15,
+                            backgroundColor: colorScheme(context).surface,
+                            child: Icon(
+                              Icons.arrow_forward,
+                              color: colorScheme(context).primary,
+                              size: 15.0,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

@@ -443,7 +443,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                         sellerData.eventId.toString()),
                                     id: sellerData.id,
                                     name: sellerData.name,
-                                    // password: 'Hamza@12',
+                                    password: 'Hamza@12',
                                     onError: (error) {
                                       ScaffoldMessenger.of(context)
                                           .showSnackBar(

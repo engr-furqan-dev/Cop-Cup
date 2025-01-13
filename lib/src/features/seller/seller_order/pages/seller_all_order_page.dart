@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/all_orders_tab.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/completed_order_tab.dart';
@@ -80,7 +79,7 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
                   AllOrdersTab(
                     isUser: false,
                   ),
-                  CompletedOrderTab(),
+                  CompletedOrderTab(isUser: false),
                   CancelledOrderTab(),
                 ],
               ),

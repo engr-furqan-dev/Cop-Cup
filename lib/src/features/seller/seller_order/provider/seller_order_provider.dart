@@ -134,7 +134,7 @@ class SellerOrderProvider with ChangeNotifier {
         eventId: eventId, orderLimit: orderLimit);
 
     result.fold(
-      (failure) => showSnackbar(message: 'No Limit', isError: true),
+      (failure) => showSnackbar(message: 'No Limit', isError: false),
       (success) {
         showSnackbar(message: success);
         Navigator.pop(context);

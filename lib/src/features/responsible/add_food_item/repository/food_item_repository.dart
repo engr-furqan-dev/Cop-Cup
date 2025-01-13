@@ -162,6 +162,44 @@ class FoodItemRepository {
     }
   }
 
+  Future<bool> InStockFoodItem({required String id}) async {
+    try {
+      final response = await _apiHelper.patchRequest(
+        authToken: StaticData.accessToken,
+        endpoint:
+            "${ApiEndpoints.foodItemss}/$id${ApiEndpoints.InStockFoodItem}",
+      );
+
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log('Error fetching Events: $e');
+      return true;
+    }
+  }
+
+  Future<bool> OutStockFoodItem({required String id}) async {
+    try {
+      final response = await _apiHelper.patchRequest(
+        authToken: StaticData.accessToken,
+        endpoint:
+            "${ApiEndpoints.foodItemss}/$id${ApiEndpoints.outOfStockFoodItem}",
+      );
+
+      if (response.statusCode == 200) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      log('Error fetching Events: $e');
+      return true;
+    }
+  }
+
   Future<Map<String, dynamic>> searchFood(String query) async {
     final token = StaticData.accessToken;
     if (token == null || token.isEmpty) {

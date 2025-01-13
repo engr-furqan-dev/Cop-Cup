@@ -193,46 +193,46 @@ class _SellerHomePageState extends State<SellerHomePage> {
                     ],
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: CustomContainer(
-                    boxShadow: [
-                      BoxShadow(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(.10),
-                          offset: Offset(0, 3),
-                          blurRadius: 12)
-                    ],
-                    child: CustomTextFormField(
-                      fillColor: colorScheme(context).surface,
-                      borderRadius: 15,
-                      hint: AppLocalizations.of(context)!.searchBarHint,
-                      hintColor: AppColor.appGreyColor.withOpacity(.5),
-                      prefixIcon: Padding(
-                        padding: const EdgeInsets.all(12.0),
-                        child: SvgPicture.asset(AppIcons.searchIcon),
-                      ),
-                      suffixIcon: SizedBox(
-                        width: 55,
-                        height: 40,
-                        child: Center(
-                          child: CustomContainer(
-                            height: 39,
-                            width: 39,
-                            borderRadius: 10,
-                            color: colorScheme(context).secondary,
-                            child: Center(
-                                child: SvgPicture.asset(
-                              AppIcons.moreIcon,
-                              height: 22,
-                            )),
-                          ),
-                        ),
-                      ),
-                      contentPadding: EdgeInsets.symmetric(vertical: 20),
-                    ),
-                  ),
-                )
+                // Padding(
+                //   padding: EdgeInsets.symmetric(horizontal: 20.0),
+                //   child: CustomContainer(
+                //     boxShadow: [
+                //       BoxShadow(
+                //           color:
+                //               colorScheme(context).onSurface.withOpacity(.10),
+                //           offset: Offset(0, 3),
+                //           blurRadius: 12)
+                //     ],
+                //     child: CustomTextFormField(
+                //       fillColor: colorScheme(context).surface,
+                //       borderRadius: 15,
+                //       hint: AppLocalizations.of(context)!.searchBarHint,
+                //       hintColor: AppColor.appGreyColor.withOpacity(.5),
+                //       prefixIcon: Padding(
+                //         padding: const EdgeInsets.all(12.0),
+                //         child: SvgPicture.asset(AppIcons.searchIcon),
+                //       ),
+                //       suffixIcon: SizedBox(
+                //         width: 55,
+                //         height: 40,
+                //         child: Center(
+                //           child: CustomContainer(
+                //             height: 39,
+                //             width: 39,
+                //             borderRadius: 10,
+                //             color: colorScheme(context).secondary,
+                //             child: Center(
+                //                 child: SvgPicture.asset(
+                //               AppIcons.moreIcon,
+                //               height: 22,
+                //             )),
+                //           ),
+                //         ),
+                //       ),
+                //       contentPadding: EdgeInsets.symmetric(vertical: 20),
+                //     ),
+                //   ),
+                // )
               ],
             ),
             SizedBox(
