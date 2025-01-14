@@ -148,6 +148,7 @@ class MyAppRouter {
           child: const SplashScreen(),
         ),
       ),
+
       GoRoute(
         name: AppRoute.signInPage,
         path: '/${AppRoute.signInPage}',

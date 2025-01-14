@@ -78,6 +78,9 @@ class _SignInPageState extends State<SignInPage> {
 
   void _onLoginPressed() async {
     _loadSavedCredentials();
+    var getemail = await SharedPrefHelper.getString(emailText);
+    log('---------${getemail}');
+
     await _saveCredentials();
 
     navigate();

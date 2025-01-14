@@ -1,4 +1,6 @@
 // ignore_for_file: unused_local_variable, must_be_immutable
+import 'dart:developer';
+
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -200,8 +202,9 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                   CustomTextFormField(
                     controller: _controller,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (value) =>
-                        Validation.fieldValidation(value, 'Country'),
+                    validator: (value) => Validation.phoneValidation(
+                      value,
+                    ),
                     textStyle: textTheme(context).bodyLarge?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.7),
                         fontWeight: FontWeight.w700),
@@ -233,7 +236,7 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                               country.flagEmoji,
                               '+${country.phoneCode}',
                             );
-                            _controller.text = '+${country.phoneCode} ';
+                            // _controller.text = '+${country.phoneCode} ';
                             _controller.selection = TextSelection.fromPosition(
                               TextPosition(offset: _controller.text.length),
                             );
@@ -244,7 +247,7 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const SizedBox(width: 10),
-                          Text(countryPickerProvider.selectedFlag),
+                          Text(countryPickerProvider.selectedPrefix),
                           const SizedBox(width: 3),
                           Icon(
                             Icons.keyboard_arrow_down,
@@ -271,6 +274,7 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                     text: 'Sign up',
                     backgroundColor: colorScheme(context).primary,
                     onPressed: () async {
+                      log('the current number is --------------------------\n${_controller.text}');
                       final overlay = context.loaderOverlay;
 
                       if (_formKey.currentState?.validate() ?? false) {
@@ -292,7 +296,7 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                               showSnackbar(message: error, isError: true);
                             },
                             onSuccess: (message) {
-                              context.pushNamed(
+                              context.goNamed(
                                 AppRoute.professionalSigInMethodSelectionPage,
                                 extra: {
                                   'professional': professional,

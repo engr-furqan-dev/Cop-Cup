@@ -47,7 +47,7 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
         print(error);
       },
       codeSent: (verificationId, forceResendingToken) {
-        context.pushNamed(AppRoute.otpVerificationPhonePage, extra: {
+        context.goNamed(AppRoute.otpVerificationPhonePage, extra: {
           'email': widget.user.email,
           'userProfile': widget.user,
           'password': widget.password,
@@ -131,7 +131,7 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                           context: context,
                           email: provider.emailController.text,
                           onSuccess: (message) {
-                            context.pushNamed(
+                            context.goNamed(
                               AppRoute.otpVerificationEmailPage,
                               extra: {
                                 'email': provider.emailController.text,

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -17,6 +18,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ResponsibleHomePage extends StatefulWidget {
   const ResponsibleHomePage({super.key});
@@ -123,9 +125,26 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                                           shape: BoxShape.circle,
                                         ),
                                         child: ClipOval(
-                                          child: Image.network(
-                                            user.image ?? '',
-                                            fit: BoxFit.cover,
+                                          child: CachedNetworkImage(
+                                            imageUrl: user.image ??
+                                                StaticData.defultImage,
+                                            imageBuilder:
+                                                (context, imageProvider) =>
+                                                    CircleAvatar(
+                                              radius: 42,
+                                              backgroundImage: imageProvider,
+                                            ),
+                                            placeholder: (context, url) =>
+                                                Shimmer.fromColors(
+                                              baseColor: Colors.grey[300]!,
+                                              highlightColor: Colors.grey[100]!,
+                                              child: CircleAvatar(
+                                                radius: 42,
+                                              ),
+                                            ),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
                                           ),
                                         ),
                                       ),

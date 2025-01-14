@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -17,6 +18,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class SellerSettingPage extends StatefulWidget {
   const SellerSettingPage({super.key});
@@ -423,44 +425,64 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                       alignment: Alignment.bottomRight,
                       children: [
                         CircleAvatar(
-                            radius: 40,
-                            backgroundImage: NetworkImage(
-                              sellerData.image ??
-                                  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                            )
-                            // : FileImage(_selectedImage!) as ImageProvider,
-                            ),
-                        CustomContainer(
-                          onTap: () async {
-                            _showImagePickerDialog();
+                          radius: 40,
+                          // backgroundImage:    NetworkImage(
+                          //   sellerData.image ??
+                          //       'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                          // ),
 
-                            await sellerAuthController
-                                .updateSellerProfileControllerData(
-                                    image: _selectedImage!,
-                                    email: sellerData.email,
-                                    context: context,
-                                    eventid: int.parse(
-                                        sellerData.eventId.toString()),
-                                    id: sellerData.id,
-                                    name: sellerData.name,
-                                    password: 'Hamza@12',
-                                    onError: (error) {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                            content:
-                                                Text('Error updating Image')),
-                                      );
-                                    },
-                                    onSuccess: (message) {
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                            content: Text(
-                                                'Profile Image Updated Successfully')),
-                                      );
-                                    });
-                          },
+                          child: CachedNetworkImage(
+                            imageUrl: sellerData.image ??
+                                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                            imageBuilder: (context, imageProvider) =>
+                                CircleAvatar(
+                              radius: 50,
+                              backgroundImage: imageProvider,
+                            ),
+                            placeholder: (context, url) => Shimmer.fromColors(
+                              baseColor: Colors.grey[300]!,
+                              highlightColor: Colors.grey[100]!,
+                              child: CircleAvatar(
+                                radius: 50,
+                              ),
+                            ),
+                            errorWidget: (context, url, error) =>
+                                Icon(Icons.error),
+                          ),
+                          // : FileImage(_selectedImage!) as ImageProvider,
+                        ),
+                        CustomContainer(
+                          // onTap: () async {
+                          //   _showImagePickerDialog();
+
+                          //   await sellerAuthController
+                          //       .updateSellerProfileControllerData(
+                          //           image: _selectedImage!,
+                          //           email: sellerData.email,
+                          //           context: context,
+                          //           eventid: int.parse(
+                          //               sellerData.eventId.toString()),
+                          //           id: sellerData.id,
+                          //           name: sellerData.name,
+                          //           password: 'Hamza@12',
+                          //           onError: (error) {
+                          //             ScaffoldMessenger.of(context)
+                          //                 .showSnackBar(
+                          //               SnackBar(
+                          //                   content:
+                          //                       Text('Error updating Image')),
+                          //             );
+                          //           },
+                          //           onSuccess: (message) {
+                          //             ScaffoldMessenger.of(context)
+                          //                 .showSnackBar(
+                          //               SnackBar(
+                          //                   content: Text(
+                          //                       'Profile Image Updated Successfully')),
+                          //             );
+                          //           });
+                          // },
+
                           height: 28,
                           width: 28,
                           borderRadius: 8,

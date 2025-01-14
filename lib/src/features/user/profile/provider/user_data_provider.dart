@@ -99,7 +99,7 @@ class UserDataProvider extends ChangeNotifier {
 
   Future<void> updateProfileControllerData(
       {required BuildContext context,
-      required File profileimage,
+      required dynamic profileimage,
       required String name,
       required String email,
       required String contact_number,
@@ -126,7 +126,7 @@ class UserDataProvider extends ChangeNotifier {
   }
 
   Future<bool> updateProfileRepoData({
-    required File profileImage,
+    required dynamic profileImage,
     required int id,
     required String name,
     required String email,

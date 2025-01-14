@@ -97,10 +97,23 @@ class _UserHomePageState extends State<UserHomePage> {
                 if (user == null) {
                   return Center(child: CircularProgressIndicator());
                 }
-                return CircleAvatar(
-                  backgroundImage: NetworkImage(user.image ??
-                      'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+                return CachedNetworkImage(
+                  imageUrl: user.image ?? StaticData.defultImage,
+                  imageBuilder: (context, imageProvider) => CircleAvatar(
+                    backgroundImage: imageProvider,
+                  ),
+                  placeholder: (context, url) => Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.grey[100]!,
+                    child: CircleAvatar(),
+                  ),
+                  errorWidget: (context, url, error) => Icon(Icons.error),
                 );
+
+                // CircleAvatar(
+                //   backgroundImage: NetworkImage(user.image ??
+                //       'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+                // );
               }),
             ),
           )

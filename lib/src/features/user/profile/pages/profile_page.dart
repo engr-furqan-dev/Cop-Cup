@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../seller/setting/provider/seller_setting_provider.dart';
 import '../provider/user_data_provider.dart';
 
@@ -46,6 +48,8 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    log('-|||||||-------------------${StaticData.email}');
+    log('--ZZZZZZZZZZZZZ------------------${SharedPrefHelper.getString(emailText)}');
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.profilePageTitle,
@@ -53,254 +57,267 @@ class _ProfilePageState extends State<ProfilePage> {
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
-          child:
-              Consumer<UserDataProvider>(builder: (context, provider, child) {
-            log(provider.user.toString());
-            log('${StaticData.userId}');
+            child: Column(
+          children: [
+            Consumer<UserDataProvider>(builder: (context, provider, child) {
+              log(provider.user.toString());
+              log('${StaticData.userId}');
 
-            final user = provider.user;
-            log(user.toString());
+              final user = provider.user;
+              log(user.toString());
 
-            log(user?.image.toString() ?? '');
-            if (user == null) {
-              return Center(child: CircularProgressIndicator());
-            }
-            return Column(
-              children: [
-                Center(
-                  child: Stack(
-                    children: [
-                      Container(
-                        height: 110,
-                        width: 130,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border:
-                              Border.all(color: colorScheme(context).primary),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            CircleAvatar(
-                              radius: 50,
-                              backgroundImage: CachedNetworkImageProvider(
-                                user.image ??
-                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                              ),
-                              child: CachedNetworkImage(
-                                imageUrl: user.image ??
-                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                imageBuilder: (context, imageProvider) =>
-                                    CircleAvatar(
-                                  radius: 50,
-                                  backgroundImage: imageProvider,
-                                ),
-                                placeholder: (context, url) =>
-                                    CircularProgressIndicator(),
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.error),
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  user.name ?? 'Name not available',
-                  style: textTheme(context).headlineMedium?.copyWith(
-                      fontSize: 24,
-                      color: colorScheme(context).onSurface,
-                      fontWeight: FontWeight.w600),
-                ),
-                SizedBox(height: 10),
-                Text(
-                  user.email ?? 'Email not available',
-                  style: textTheme(context).bodySmall?.copyWith(
-                      fontSize: 13,
-                      color: colorScheme(context).onSurface.withOpacity(0.4),
-                      fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: () {
-                    context.pushNamed(AppRoute.editProfilePage);
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: colorScheme(context).primary,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                  child: Text(
-                    AppLocalizations.of(context)!.editProfileTitle,
-                    style: textTheme(context).labelSmall?.copyWith(
-                        color: colorScheme(context).surface,
-                        fontWeight: FontWeight.w400),
-                  ),
-                ),
-                SizedBox(height: 20),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    AppLocalizations.of(context)!.generalInformationTitle,
-                    style: textTheme(context).headlineSmall?.copyWith(
-                        color: colorScheme(context).onSurface,
-                        fontWeight: FontWeight.w500),
-                  ),
-                ),
-                SizedBox(height: 10),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.editProfilePage);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.profileInActiveIcon,
-                    title: AppLocalizations.of(context)!.editProfileTitle,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 10),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.notificationsPage);
-                  },
-                  child: Consumer<SellerSettingProvider>(
-                    builder: (context, value, child) => CustomContainer(
-                      borderColor:
-                          colorScheme(context).onSurface.withOpacity(0.15),
-                      borderRadius: 12,
-                      height: 60,
-                      child: Row(
+              log(user?.image.toString() ?? '');
+              if (user == null) {
+                return SizedBox(
+                    height: 100,
+                    child: Center(child: CircularProgressIndicator()));
+              }
+              log('.........................................${user.image}');
+
+              return SizedBox(
+                child: Column(
+                  children: [
+                    Center(
+                      child: Stack(
                         children: [
-                          SizedBox(
-                            width: 10,
+                          Container(
+                            height: 110,
+                            width: 130,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                  color: colorScheme(context).primary),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                CircleAvatar(
+                                  radius: 50,
+                                  backgroundImage: CachedNetworkImageProvider(
+                                    user.image ??
+                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                  ),
+                                  child: CachedNetworkImage(
+                                    imageUrl: user.image ??
+                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                    imageBuilder: (context, imageProvider) =>
+                                        CircleAvatar(
+                                      radius: 50,
+                                      backgroundImage: imageProvider,
+                                    ),
+                                    placeholder: (context, url) =>
+                                        Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: CircleAvatar(
+                                        radius: 50,
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.error),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
-                          CircleAvatar(
-                              backgroundColor: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.2),
-                              radius: 20,
-                              child: Center(
-                                  child: SvgPicture.asset(
-                                AppIcons.fillBellIcon,
-                                height: 15,
-                              ))),
-                          SizedBox(
-                            width: 15,
-                          ),
-                          Text(AppLocalizations.of(context)!.notificationTitle,
-                              style: textTheme(context).bodyMedium?.copyWith(
-                                  color: AppColor.appGreyColor,
-                                  fontWeight: FontWeight.w600)),
-                          Spacer(),
-                          CustomSwitch(
-                            activeTrackColor: colorScheme(context).primary,
-                            value: value.settingSwitch,
-                            onChanged: (val) {
-                              value.settingSwitchToggle();
-                            },
-                          )
                         ],
                       ),
                     ),
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.changePasswordPage);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.lockIcon,
-                    title: AppLocalizations.of(context)!.changePasswordTitle,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
+                    SizedBox(height: 10),
+                    Text(
+                      user.name ?? 'Name not available',
+                      style: textTheme(context).headlineMedium?.copyWith(
+                          fontSize: 24,
+                          color: colorScheme(context).onSurface,
+                          fontWeight: FontWeight.w600),
                     ),
-                  ),
-                ),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.chooseLanguagePage);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.languageXaIcon,
-                    title: AppLocalizations.of(context)!.languageOption,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
+                    SizedBox(height: 10),
+                    Text(
+                      user.email ?? 'Email not available',
+                      style: textTheme(context).bodySmall?.copyWith(
+                          fontSize: 13,
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.4),
+                          fontWeight: FontWeight.w700),
                     ),
+                  ],
+                ),
+              );
+            }),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () {
+                context.pushNamed(AppRoute.editProfilePage);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorScheme(context).primary,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20),
+                ),
+              ),
+              child: Text(
+                AppLocalizations.of(context)!.editProfileTitle,
+                style: textTheme(context).labelSmall?.copyWith(
+                    color: colorScheme(context).surface,
+                    fontWeight: FontWeight.w400),
+              ),
+            ),
+            SizedBox(height: 20),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                AppLocalizations.of(context)!.generalInformationTitle,
+                style: textTheme(context).headlineSmall?.copyWith(
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w500),
+              ),
+            ),
+            SizedBox(height: 10),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(AppRoute.editProfilePage);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.profileInActiveIcon,
+                title: AppLocalizations.of(context)!.editProfileTitle,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
+                ),
+              ),
+            ),
+            SizedBox(height: 10),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(AppRoute.notificationsPage);
+              },
+              child: Consumer<SellerSettingProvider>(
+                builder: (context, value, child) => CustomContainer(
+                  borderColor: colorScheme(context).onSurface.withOpacity(0.15),
+                  borderRadius: 12,
+                  height: 60,
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 10,
+                      ),
+                      CircleAvatar(
+                          backgroundColor:
+                              colorScheme(context).onSurface.withOpacity(0.2),
+                          radius: 20,
+                          child: Center(
+                              child: SvgPicture.asset(
+                            AppIcons.fillBellIcon,
+                            height: 15,
+                          ))),
+                      SizedBox(
+                        width: 15,
+                      ),
+                      Text(AppLocalizations.of(context)!.notificationTitle,
+                          style: textTheme(context).bodyMedium?.copyWith(
+                              color: AppColor.appGreyColor,
+                              fontWeight: FontWeight.w600)),
+                      Spacer(),
+                      CustomSwitch(
+                        activeTrackColor: colorScheme(context).primary,
+                        value: value.settingSwitch,
+                        onChanged: (val) {
+                          value.settingSwitchToggle();
+                        },
+                      )
+                    ],
                   ),
                 ),
-                GestureDetector(
-                  onTap: () {
-                    _showDeleteBottomSheet(context);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.deleteIcon1,
-                    title: AppLocalizations.of(context)!.deleteAccountOption,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
-                    ),
-                  ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(AppRoute.changePasswordPage);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.lockIcon,
+                title: AppLocalizations.of(context)!.changePasswordTitle,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
                 ),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.transactionPage);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.profileInActiveIcon,
-                    title: AppLocalizations.of(context)!.transactionOption,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
-                    ),
-                  ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(AppRoute.chooseLanguagePage);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.languageXaIcon,
+                title: AppLocalizations.of(context)!.languageOption,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
                 ),
-                GestureDetector(
-                  onTap: () {
-                    context.pushNamed(AppRoute.termsConditionPage);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.termsConditionIcon,
-                    title: AppLocalizations.of(context)!.termsConditionOption,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
-                    ),
-                  ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                _showDeleteBottomSheet(context);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.deleteIcon1,
+                title: AppLocalizations.of(context)!.deleteAccountOption,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
                 ),
-                GestureDetector(
-                  onTap: () {
-                    _showLogoutBottomSheet(context);
-                  },
-                  child: SettingsOption(
-                    imagesvg: AppIcons.logOutIcon,
-                    title: AppLocalizations.of(context)!.logoutOption,
-                    trailing: Icon(
-                      Icons.arrow_forward,
-                      color: colorScheme(context).primary,
-                      size: 18,
-                    ),
-                  ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(AppRoute.transactionPage);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.profileInActiveIcon,
+                title: AppLocalizations.of(context)!.transactionOption,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
                 ),
-              ],
-            );
-          }),
-        ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                context.pushNamed(AppRoute.termsConditionPage);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.termsConditionIcon,
+                title: AppLocalizations.of(context)!.termsConditionOption,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
+                ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                _showLogoutBottomSheet(context);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.logOutIcon,
+                title: AppLocalizations.of(context)!.logoutOption,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
+                ),
+              ),
+            ),
+          ],
+        )),
       ),
     );
   }
