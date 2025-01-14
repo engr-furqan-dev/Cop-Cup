@@ -2,6 +2,7 @@
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
@@ -14,7 +15,13 @@ import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/prov
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:badges/badges.dart' as badges;
 
-class UserBottomNavBar extends StatelessWidget {
+class UserBottomNavBar extends StatefulWidget {
+  @override
+  State<UserBottomNavBar> createState() => _UserBottomNavBarState();
+}
+
+class _UserBottomNavBarState extends State<UserBottomNavBar> {
+  int? orderCount;
   final List<Widget> _pages = [
     UserHomePage(),
     FindEventsPage(),
@@ -38,6 +45,16 @@ class UserBottomNavBar extends StatelessWidget {
     AppIcons.calenderActiveIcon,
     AppIcons.profileActiveIcon,
   ];
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final sellerProvider =
+          Provider.of<SellerOrderProvider>(context, listen: false);
+      sellerProvider.getUserAllOrders(context: context);
+      orderCount = sellerProvider.allUserOrders.length;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -143,22 +160,33 @@ class UserBottomNavBar extends StatelessWidget {
     final navigationProvider = Provider.of<NavigationProvider>(context);
     bool isActive = navigationProvider.currentIndex == index;
 
-    return badges.Badge(
-      badgeContent: Text(
-        '2',
-        style: TextStyle(color: Colors.white, fontSize: 12),
-      ),
-      position: BadgePosition.topEnd(top: 0, end: 3),
-      child: IconButton(
-        icon: SvgPicture.asset(
-          isActive ? _activeIcons[index] : _inactiveIcons[index],
-          width: 24,
-          height: 24,
-        ),
-        onPressed: () {
-          navigationProvider.setCurrentIndex(index);
-        },
-      ),
-    );
+    return orderCount == null
+        ? IconButton(
+            icon: SvgPicture.asset(
+              isActive ? _activeIcons[index] : _inactiveIcons[index],
+              width: 24,
+              height: 24,
+            ),
+            onPressed: () {
+              navigationProvider.setCurrentIndex(index);
+            },
+          )
+        : badges.Badge(
+            badgeContent: Text(
+              orderCount.toString(),
+              style: TextStyle(color: Colors.white, fontSize: 12),
+            ),
+            position: BadgePosition.topEnd(top: 0, end: 3),
+            child: IconButton(
+              icon: SvgPicture.asset(
+                isActive ? _activeIcons[index] : _inactiveIcons[index],
+                width: 24,
+                height: 24,
+              ),
+              onPressed: () {
+                navigationProvider.setCurrentIndex(index);
+              },
+            ),
+          );
   }
 }

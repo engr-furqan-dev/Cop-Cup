@@ -56,7 +56,8 @@ class FavouriteController with ChangeNotifier {
   Future<void> removeFavorite(
       {required BuildContext context, required String id}) async {
     // context.loaderOverlay.show();
-
+    favoriteEvents.removeWhere((event) => event.id.toString() == id);
+    notifyListeners();
     final bool result = await favouritesRepository.removeFavorite(id: id);
 
     if (result) {
@@ -64,21 +65,19 @@ class FavouriteController with ChangeNotifier {
       _favoriteEvents.removeWhere((event) => event.id == id);
       // showSnackbar(message: "Event removed from favorites successfully");
       notifyListeners();
-      getFavoritesList();
+      // getFavoritesList();
     } else {
       // context.loaderOverlay.hide();
-      showSnackbar(message: "Something went wrong", isError: true);
+      // showSnackbar(message: "Something went wrong", isError: true);
     }
   }
 
-  //! Check if Event is in Favorites
   bool isFavorite(String eventId) {
-    // Check if the eventId exists in the favorite events list
     for (var event in _favoriteEvents) {
       if (event.id == eventId) {
-        return true; // Event is a favorite
+        return true;
       }
     }
-    return false; // Event is not a favorite
+    return false;
   }
 }

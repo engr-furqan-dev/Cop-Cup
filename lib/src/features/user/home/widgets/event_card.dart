@@ -19,9 +19,10 @@ class EventCard extends StatelessWidget {
     final EventController eventController = EventController();
     return Consumer<FavouriteController>(
       builder: (context, favoritesController, child) {
-        final isFavorite = favoritesController.favoriteEvents
+        // Determine if the event is favorited or not
+        bool isFavorite = favoritesController.favoriteEvents
             .any((favEvent) => favEvent.id == event.id);
-        log(isFavorite.toString());
+        
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           child: Stack(
@@ -33,7 +34,6 @@ class EventCard extends StatelessWidget {
                     AppRoute.specificEventDetailPage,
                     extra: event.id,
                   );
-                  print(result);
                   if (result == true) {
                     await eventController.getEventList();
                   }
@@ -58,18 +58,22 @@ class EventCard extends StatelessWidget {
                       colorScheme(context).surface.withOpacity(0.2),
                   child: IconButton(
                     onPressed: () async {
-                      // if (favoritesController.isFavoritesLoading) return;
+                      // Immediately toggle the favorite status in the UI
+                      isFavorite = !isFavorite;
 
-                      // Toggle favorite status
+                      // Notify the controller to update the list
+                      favoritesController.notifyListeners();
+
+                      // Call the API in the background to update the favorite status
                       if (isFavorite) {
-                        await favoritesController.removeFavorite(
-                          context: context,
-                          id: event.id.toString(),
-                        );
-                      } else {
                         await favoritesController.addFavorite(
                           context: context,
                           event: event,
+                        );
+                      } else {
+                        await favoritesController.removeFavorite(
+                          context: context,
+                          id: event.id.toString(),
                         );
                       }
                     },
