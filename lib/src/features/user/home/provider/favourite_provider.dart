@@ -17,6 +17,4 @@ class FavoritesProvider with ChangeNotifier {
   bool isFavorite(String eventTitle) {
     return _favoriteEvents.contains(eventTitle);
   }
-
-
 }

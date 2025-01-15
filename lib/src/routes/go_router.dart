@@ -1101,11 +1101,13 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.allEventsPages,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: AllEventsDisplayPage(),
-        ),
+        builder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return AllEventsDisplayPage(
+            title: data['title'] as String,
+            events: data["events"] as List<EventModel>,
+          );
+        },
         path: '/${AppRoute.allEventsPages}',
       ),
       GoRoute(

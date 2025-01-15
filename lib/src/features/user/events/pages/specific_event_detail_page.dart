@@ -5,6 +5,7 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -49,15 +50,9 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
 
     return Scaffold(
       body: Consumer<EventController>(builder: (context, provider, child) {
-        if (provider.isEventLoadings) {
+        if (provider.isEventLoadings && provider.eventDetails == null) {
           return Center(
-            child: CircularProgressIndicator(),
-          );
-        }
-
-        if (provider.eventDetails == null) {
-          return Center(
-            child: CircularProgressIndicator(),
+            child: CustomShimmer(),
           );
         }
 

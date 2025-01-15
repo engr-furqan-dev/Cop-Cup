@@ -137,7 +137,7 @@ class EventCards extends StatelessWidget {
                         context: context, id: event.id.toString());
                   },
                   icon: Icon(
-                    isFavorite ? Icons.favorite : Icons.favorite_outline,
+                    isFavorite ? Icons.favorite_outline : Icons.favorite,
                     size: 19,
                     color: Colors.red,
                   ),

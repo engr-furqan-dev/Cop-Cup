@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -29,6 +31,8 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
   @override
   void initState() {
     super.initState();
+
+    log('user vaue${widget.isUser}');
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
       if (provider.allUserOrders.isEmpty && widget.isUser) {
@@ -54,7 +58,7 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () {
-        return widget.isUser ? getUserAllOrders() : getAllOrders();
+        return widget.isUser  ? getUserAllOrders() : getAllOrders();
       },
       child: Consumer<SellerOrderProvider>(
         builder: (context, provider, child) {

@@ -19,39 +19,13 @@ class SearchEventController with ChangeNotifier {
 
   bool _isEventLoading = false;
   bool get isEventLoading => _isEventLoading;
-
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
   List<EventModel> _eventList = [];
   List<EventModel> get eventList => _eventList;
 
-  Future<void> getMostRecentEventList() async {
-    _isEventLoading = true;
-    notifyListeners();
-    _eventList = await searchEventRepository.getMostRecentEvents();
-    _isEventLoading = false;
-    notifyListeners();
-    print(_eventList);
-  }
-
-  bool _isLatestOrderLoading = false;
-  bool get isLatestOrderloading => _isLatestOrderLoading;
-  OrderModel? _latestOrder;
-  OrderModel? get latestOrder => _latestOrder;
-
-  Future<void> gettheLatestOrder() async {
-    _isLatestOrderLoading = true;
-    notifyListeners();
-
-    try {
-      _latestOrder = await searchEventRepository.getLatestOrder();
-      print(_latestOrder);
-    } catch (e) {
-      print('Error fetching the latest order: $e');
-      _latestOrder = null;
-    } finally {
-      _isLatestOrderLoading = false;
-      notifyListeners();
-    }
-  }
+  List<RecentSearch> _recentSearches = [];
+  List<RecentSearch> get recentSearches => _recentSearches;
 
   Future<void> searchEvents({
     String? eventName,
@@ -76,12 +50,6 @@ class SearchEventController with ChangeNotifier {
     }
   }
 
-  bool _isLoading = false;
-  bool get isLoading => _isLoading;
-
-  List<RecentSearch> _recentSearches = [];
-  List<RecentSearch> get recentSearches => _recentSearches;
-
   Future<void> fetchRecentSearches() async {
     _isLoading = true;
     notifyListeners();
@@ -90,23 +58,6 @@ class SearchEventController with ChangeNotifier {
       _recentSearches = await searchEventRepository.getRecentSearches();
     } catch (e) {
       debugPrint('Error fetching recent searches: $e');
-    } finally {
-      _isLoading = false;
-      notifyListeners();
-    }
-  }
-
-  List<PopularEvent> _popularEvents = [];
-  List<PopularEvent> get popularEvents => _popularEvents;
-
-  Future<void> fetchMostPopularEvents() async {
-    _isLoading = true;
-    notifyListeners();
-
-    try {
-      _popularEvents = await searchEventRepository.getMostPopularEvents();
-    } catch (e) {
-      debugPrint('Error fetching most popular events: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -127,10 +78,96 @@ class SearchEventController with ChangeNotifier {
     }
   }
 
+  Future<void> deleteRecentSearches({
+    required BuildContext context,
+    required String id,
+  }) async {
+    // context.loaderOverlay.show();
+
+    final bool result =
+        await searchEventRepository.deleteRecentSearches(id: id);
+    notifyListeners();
+    // context.loaderOverlay.hide();
+
+    if (result) {
+      _recentSearches = await searchEventRepository.getAllRecentSearches();
+      notifyListeners();
+      // Optionally show success message via a snackbar
+      // showSnackbar(message: "Recent Search deleted successfully");
+    } else {
+      // Handle error, show snackbar or any other feedback
+      // showSnackbar(message: "Something went wrong", isError: true);
+    }
+  }
+
+  // Future<void> getMostRecentEventList() async {
+  //   _isEventLoading = true;
+  //   notifyListeners();
+  //   _eventList = await searchEventRepository.getMostRecentEvents();
+  //   _isEventLoading = false;
+  //   notifyListeners();
+  //   print(_eventList);
+  // }
+
+  bool _isLatestOrderLoading = false;
+  bool get isLatestOrderloading => _isLatestOrderLoading;
+  OrderModel? _latestOrder;
+  OrderModel? get latestOrder => _latestOrder;
+
+  Future<void> gettheLatestOrder() async {
+    _isLatestOrderLoading = true;
+    notifyListeners();
+
+    try {
+      _latestOrder = await searchEventRepository.getLatestOrder();
+      print(_latestOrder);
+    } catch (e) {
+      print('Error fetching the latest order: $e');
+      _latestOrder = null;
+    } finally {
+      _isLatestOrderLoading = false;
+      notifyListeners();
+    }
+  }
+
+  List<PopularEvent> _popularEvents = [];
+  List<PopularEvent> get popularEvents => _popularEvents;
+  List<EventModel> _recentEvents = [];
+  List<EventModel> get recentEvents => _recentEvents;
+
+  Future<void> fetchMostPopularEvents() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      _popularEvents = await searchEventRepository.getMostPopularEvents();
+    } catch (e) {
+      debugPrint('Error fetching most popular events: $e');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> fetchMostRecentEvents() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      _recentEvents = await searchEventRepository.getMostRecentEvents();
+    } catch (e) {
+      debugPrint('Error fetching most popular events: $e');
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
   List<Event> _eventsResponse = [];
   List<Event> get eventsResponse => _eventsResponse;
   String _status = 'Fetching events...';
   String get status => _status;
+
   Future<void> fetchNearbyEvents() async {
     _isLoading = true;
     notifyListeners();
@@ -146,24 +183,6 @@ class SearchEventController with ChangeNotifier {
     } finally {
       _isLoading = false;
       notifyListeners();
-    }
-  }
-
-  Future<void> deleteRecentSearches({
-    required BuildContext context,
-    required String id,
-  }) async {
-    context.loaderOverlay.show();
-
-    final bool result =
-        await searchEventRepository.deleteRecentSearches(id: id);
-
-    context.loaderOverlay.hide();
-    if (result) {
-      showSnackbar(message: "Recent Search deleted successfully");
-      notifyListeners();
-    } else {
-      showSnackbar(message: "Something went wrong", isError: true);
     }
   }
 }

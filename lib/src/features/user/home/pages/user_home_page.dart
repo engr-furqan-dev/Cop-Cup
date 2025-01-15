@@ -38,7 +38,8 @@ class _UserHomePageState extends State<UserHomePage> {
       getEvents();
       Provider.of<LocationController>(context, listen: false)
           .getCurrentLocation();
-      getEvents();
+
+      // getEvents();
     });
   }
 
@@ -113,315 +114,291 @@ class _UserHomePageState extends State<UserHomePage> {
           await getEvents();
         },
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Container(
-                height: size.height * 0.1,
-                decoration: BoxDecoration(
-                  color: colorScheme(context).primary,
-                  borderRadius: BorderRadius.only(
-                    bottomLeft: Radius.circular(30),
-                    bottomRight: Radius.circular(30),
+          child: Consumer2<EventController, EventCategoryController>(
+              builder: (context, eventProvider, categoryProvider, child) {
+            return Column(
+              children: [
+                Container(
+                  height: size.height * 0.1,
+                  decoration: BoxDecoration(
+                    color: colorScheme(context).primary,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(30),
+                      bottomRight: Radius.circular(30),
+                    ),
                   ),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 7),
-                child: Column(
-                  children: [
-                    Flexible(
-                      child: Padding(
-                        padding: const EdgeInsets.all(10.0),
-                        child: TextField(
-                          onTap: () {
-                            context.pushNamed(AppRoute.searchPage);
-                          },
-                          readOnly: true,
-                          controller: searchController,
-                          decoration: InputDecoration(
-                            filled: true,
-                            fillColor: Colors.white,
-                            prefixIcon: Padding(
-                              padding: const EdgeInsets.all(10.0),
-                              child: SvgPicture.asset(
-                                AppIcons.searchGreyIcon,
-                                height: 10,
-                                width: 10,
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.3),
-                              ),
-                            ),
-                            hintText:
-                                AppLocalizations.of(context)!.searchTitleHome,
-                            hintStyle: textTheme(context).labelSmall?.copyWith(
-                                  fontSize: 10,
+                  padding: const EdgeInsets.symmetric(horizontal: 7),
+                  child: Column(
+                    children: [
+                      Flexible(
+                        child: Padding(
+                          padding: const EdgeInsets.all(10.0),
+                          child: TextField(
+                            onTap: () {
+                              context.pushNamed(AppRoute.searchPage);
+                            },
+                            readOnly: true,
+                            controller: searchController,
+                            decoration: InputDecoration(
+                              filled: true,
+                              fillColor: Colors.white,
+                              prefixIcon: Padding(
+                                padding: const EdgeInsets.all(10.0),
+                                child: SvgPicture.asset(
+                                  AppIcons.searchGreyIcon,
+                                  height: 10,
+                                  width: 10,
                                   color: colorScheme(context)
                                       .onSurface
                                       .withOpacity(0.3),
-                                  fontWeight: FontWeight.w400,
                                 ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              borderSide: BorderSide.none,
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              borderSide: BorderSide.none,
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              borderSide: BorderSide.none,
-                            ),
-                            disabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              borderSide: BorderSide.none,
+                              ),
+                              hintText:
+                                  AppLocalizations.of(context)!.searchTitleHome,
+                              hintStyle:
+                                  textTheme(context).labelSmall?.copyWith(
+                                        fontSize: 10,
+                                        color: colorScheme(context)
+                                            .onSurface
+                                            .withOpacity(0.3),
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                borderSide: BorderSide.none,
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                borderSide: BorderSide.none,
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                borderSide: BorderSide.none,
+                              ),
+                              disabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(20),
+                                borderSide: BorderSide.none,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    Align(
-                      alignment: Alignment.bottomLeft,
-                      child: Padding(
-                        padding: const EdgeInsets.only(
-                            left: 8, bottom: 10, right: 10),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Icon(
-                              Icons.location_on_outlined,
-                              color: Colors.white,
-                              size: 20,
-                            ),
-                            SizedBox(width: 5),
-                            Flexible(
-                              child: Text(
-                                locationController.location,
-                                style: textTheme(context).labelSmall?.copyWith(
-                                      fontSize: 10,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w400,
-                                    ),
+                      Align(
+                        alignment: Alignment.bottomLeft,
+                        child: Padding(
+                          padding: const EdgeInsets.only(
+                              left: 8, bottom: 10, right: 10),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Icon(
+                                Icons.location_on_outlined,
+                                color: Colors.white,
+                                size: 20,
                               ),
+                              SizedBox(width: 5),
+                              Flexible(
+                                child: Text(
+                                  locationController.location,
+                                  style:
+                                      textTheme(context).labelSmall?.copyWith(
+                                            fontSize: 10,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w400,
+                                          ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(AppLocalizations.of(context)!.eventsCategoriesTitle,
+                          style: textTheme(context).titleMedium?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.9),
+                              fontWeight: FontWeight.w600)),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          context.pushNamed(AppRoute.allCatagoriesPage);
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              AppLocalizations.of(context)!.seeAllButton,
+                              style: textTheme(context).labelMedium?.copyWith(
+                                  color: colorScheme(context).primary,
+                                  fontWeight: FontWeight.w800),
                             ),
+                            const SizedBox(width: 5),
+                            const Icon(Icons.arrow_forward_ios, size: 15),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                categoryProvider.isEventCategoryLoading
+                    ? const Center(child: CustomShimmer())
+                    : categoryProvider.eventCategoryList == null ||
+                            categoryProvider.eventCategoryList.isEmpty
+                        ? const Center(child: Text("No Event Catagory found"))
+                        : Container(
+                            height: 110,
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 10),
+                              itemCount:
+                                  categoryProvider.eventCategoryList.length,
+                              itemBuilder: (context, index) {
+                                print(categoryProvider.eventCategoryList);
+
+                                final category =
+                                    categoryProvider.eventCategoryList[index];
+                                // final isSelected =
+                                //     categoryProvider.selectedCategory!.categoryName ==
+                                //         category.categoryName;
+
+                                return GestureDetector(
+                                  onTap: () {
+                                    // categoryProvider.selectCategory(category);
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 2),
+                                    child: Column(
+                                      children: [
+                                        Container(
+                                          height: 60,
+                                          width: 60,
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .surface,
+                                            shape: BoxShape.circle,
+                                            border: Border.all(
+                                              color:
+                                                  // isSelected
+                                                  //     ? Colors.purple
+                                                  // :
+                                                  Colors.grey,
+                                              width: 2,
+                                            ),
+                                          ),
+                                          child: ClipOval(
+                                            child: CachedNetworkImage(
+                                              imageUrl: "${category.image}",
+                                              height: double.infinity,
+                                              width: double.infinity,
+                                              fit: BoxFit.cover,
+                                              placeholder: (context, url) =>
+                                                  Shimmer.fromColors(
+                                                baseColor: Colors.grey[300]!,
+                                                highlightColor:
+                                                    Colors.grey[100]!,
+                                                child: Container(
+                                                  height: double.infinity,
+                                                  width: double.infinity,
+                                                  color: Colors.grey[300],
+                                                ),
+                                              ),
+                                              errorWidget:
+                                                  (context, url, error) =>
+                                                      Icon(Icons.error),
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          category.categoryName!,
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight:
+                                                // isSelected
+                                                //     ? FontWeight.bold
+                                                // :
+                                                FontWeight.normal,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(AppLocalizations.of(context)!.nearestEvents,
+                          style: textTheme(context).titleMedium?.copyWith(
+                              fontSize: 17,
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.9),
+                              fontWeight: FontWeight.w600)),
+                      TextButton(
+                        onPressed: () {
+                          context.pushNamed(AppRoute.allEventsPages, extra: {
+                            "title":
+                                "${AppLocalizations.of(context)!.nearestEvents}",
+                            "events": eventProvider.eventList
+                          });
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              AppLocalizations.of(context)!.seeAllButton,
+                              style: textTheme(context).labelMedium?.copyWith(
+                                  color: colorScheme(context).primary,
+                                  fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(width: 5),
+                            const Icon(Icons.arrow_forward_ios, size: 15),
                           ],
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(AppLocalizations.of(context)!.eventsCategoriesTitle,
-                        style: textTheme(context).titleMedium?.copyWith(
-                            color:
-                                colorScheme(context).onSurface.withOpacity(0.9),
-                            fontWeight: FontWeight.w600)),
-                    SizedBox(
-                      width: 10,
-                    ),
-                    TextButton(
-                      onPressed: () {
-                        context.pushNamed(AppRoute.allCatagoriesPage);
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            AppLocalizations.of(context)!.seeAllButton,
-                            style: textTheme(context).labelMedium?.copyWith(
-                                color: colorScheme(context).primary,
-                                fontWeight: FontWeight.w800),
+                eventProvider.isEventLoading
+                    ? const Center(child: CustomShimmer())
+                    : eventProvider.eventList == null ||
+                            eventProvider.eventList.isEmpty
+                        ? const Center(child: Text("No events found"))
+                        : ListView.builder(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            itemCount: eventProvider.eventList.length,
+                            itemBuilder: (context, index) {
+                              // print("event data is ${eventList[index]}");
+                              final events = eventProvider.eventList[index];
+                              return EventCard(event: events);
+                            },
                           ),
-                          const SizedBox(width: 5),
-                          const Icon(Icons.arrow_forward_ios, size: 15),
-                        ],
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              Consumer<EventCategoryController>(
-                builder: (context, provider, child) {
-                  if (provider.isEventCategoryLoading) {
-                    return Center(
-                      child: CustomShimmer(),
-                    );
-                  }
-                  if (provider.eventCategoryList == null ||
-                      provider.eventCategoryList.isEmpty) {
-                    return Center(child: Text("No Event Catagory found"));
-                  }
-                  return Container(
-                    height: 110,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 10),
-                      itemCount: provider.eventCategoryList.length,
-                      itemBuilder: (context, index) {
-                        print(provider.eventCategoryList);
-
-                        final category = provider.eventCategoryList[index];
-                        // final isSelected =
-                        //     categoryProvider.selectedCategory!.categoryName ==
-                        //         category.categoryName;
-
-                        return GestureDetector(
-                          onTap: () {
-                            // categoryProvider.selectCategory(category);
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: Column(
-                              children: [
-                                Container(
-                                  height: 60,
-                                  width: 60,
-                                  decoration: BoxDecoration(
-                                    color:
-                                        Theme.of(context).colorScheme.surface,
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color:
-                                          // isSelected
-                                          //     ? Colors.purple
-                                          // :
-                                          Colors.grey,
-                                      width: 2,
-                                    ),
-                                  ),
-                                  child: ClipOval(
-                                    child: CachedNetworkImage(
-                                      imageUrl: "${category.image}",
-                                      height: double.infinity,
-                                      width: double.infinity,
-                                      fit: BoxFit.cover,
-                                      placeholder: (context, url) =>
-                                          Shimmer.fromColors(
-                                        baseColor: Colors.grey[300]!,
-                                        highlightColor: Colors.grey[100]!,
-                                        child: Container(
-                                          height: double.infinity,
-                                          width: double.infinity,
-                                          color: Colors.grey[300],
-                                        ),
-                                      ),
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.error),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 5),
-                                Text(
-                                  category.categoryName!,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight:
-                                        // isSelected
-                                        //     ? FontWeight.bold
-                                        // :
-                                        FontWeight.normal,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  );
-                },
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(AppLocalizations.of(context)!.nearestEvents,
-                        style: textTheme(context).titleMedium?.copyWith(
-                            fontSize: 17,
-                            color:
-                                colorScheme(context).onSurface.withOpacity(0.9),
-                            fontWeight: FontWeight.w600)),
-                    TextButton(
-                      onPressed: () {
-                        context.pushNamed(AppRoute.allEventsPages);
-                      },
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            AppLocalizations.of(context)!.seeAllButton,
-                            style: textTheme(context).labelMedium?.copyWith(
-                                color: colorScheme(context).primary,
-                                fontWeight: FontWeight.w800),
-                          ),
-                          const SizedBox(width: 5),
-                          const Icon(Icons.arrow_forward_ios, size: 15),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Consumer2<EventController, CategoryProvider>(
-                  builder: (context, provider, categoryProvider, child) {
-                print("is changing");
-                if (provider.isEventLoading) {
-                  return Center(
-                    child: CustomShimmer(),
-                  );
-                }
-                if (provider.eventList == null || provider.eventList.isEmpty) {
-                  return Center(child: Text("No events found"));
-                }
-
-                // List<EventModel> eventList = provider.eventList;
-                // print(
-                //     "event List: ${eventList} and event category is ${eventList}");
-                // if (categoryProvider.selectedCategory != null) {
-                //   print(categoryProvider.selectedCategory!.id);
-
-                //   eventList = provider.eventList
-                //       .where(
-                //         (event) =>
-                //             event.eventName ==
-                //             categoryProvider.selectedCategory!.categoryName,
-                //       )
-                //       .toList();
-                // }
-                // print("event list is ${eventList}");
-                // if (eventList.isEmpty || eventList == []) {
-                //   return Center(
-                //     child: Text(
-                //       "no event found",
-                //       style: TextStyle(color: Colors.black),
-                //     ),
-                //   );
-                // }
-                return ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  itemCount: provider.eventList.length,
-                  itemBuilder: (context, index) {
-                    // print("event data is ${eventList[index]}");
-
-                    final events = provider.eventList[index];
-
-                    return EventCard(event: events);
-                  },
-                );
-              }),
-            ],
-          ),
+              ],
+            );
+          }),
         ),
       ),
     );
