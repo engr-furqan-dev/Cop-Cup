@@ -30,9 +30,11 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
       log('-------------${widget.isUser}');
       if (provider.allUserOrders.isEmpty && widget.isUser) {
         provider.getUserAllOrders(context: context);
+         
       }
       if (provider.allOrders.isEmpty && !widget.isUser) {
         provider.getAllOrders(context: context);
+         
       }
     });
   }

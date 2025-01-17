@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_order_dialog.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -32,14 +34,18 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
   void initState() {
     super.initState();
 
-    log('user vaue${widget.isUser}');
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      log('-------------}');
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
-      if (provider.allUserOrders.isEmpty && widget.isUser) {
-        provider.getUserAllOrders(context: context);
+      if (widget.isUser) {
+        await provider.getUserAllOrders(context: context);
+        log('data user -------------${provider.allUserOrders.length}');
+        log('user value ----------------${widget.isUser}');
       }
-      if (provider.allOrders.isEmpty && !widget.isUser) {
-        provider.getAllOrders(context: context);
+      if (!widget.isUser) {
+        await provider.getAllOrders(context: context);
+        log('data all -------------${provider.allOrders.length}');
+        log('user value ----------------${widget.isUser}');
       }
     });
   }
@@ -58,7 +64,7 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () {
-        return widget.isUser  ? getUserAllOrders() : getAllOrders();
+        return widget.isUser ? getUserAllOrders() : getAllOrders();
       },
       child: Consumer<SellerOrderProvider>(
         builder: (context, provider, child) {
@@ -287,7 +293,42 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                                   fontWeight: FontWeight.w600),
                                         ),
                                       ],
-                                    )
+                                    ),
+                                    Consumer<ChatController>(
+                                    builder: (context, chatProvider, child) {
+                                      return InkWell(
+                                        onTap: () {
+                                          // print(provider
+                                          //     .allUserOrders.first.sellerId);
+                                          // print(StaticData.userId);
+                                          chatProvider.createChatRoom(members: [
+                                            StaticData.userId,
+                                            widget.isUser
+                                                ? provider.allUserOrders[index]
+                                                    .sellerId
+                                                : provider.allOrders[index].id
+                                          ], type: "private", context: context);
+                                          // chatProvider.updateReceiver(newReceiver: );
+                                        },
+                                        child: Column(
+                                          children: [
+                                            Image.asset(
+                                              AppImages.messageImage,
+                                              height: 30,
+                                              width: 30,
+                                            ),
+                                            Text(
+                                              'Message',
+                                              style: TextStyle(
+                                                  fontSize: 5,
+                                                  color: colorScheme(context)
+                                                      .primary),
+                                            )
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  )
                                   ]),
                             ],
                           ),

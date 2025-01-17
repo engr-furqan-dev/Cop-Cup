@@ -29,8 +29,9 @@ class ChatController with ChangeNotifier {
     );
     result.fold((failure) => showSnackbar(message: failure, isError: true),
         (success) {
-      showSnackbar(message: success);
-      context.pushNamed(AppRoute.inbox);
+      // showSnackbar(message: success);
+      
+      context.pushNamed(AppRoute.userChat, extra: success.id);
     });
     context.loaderOverlay.hide();
     notifyListeners();
@@ -52,7 +53,6 @@ class ChatController with ChangeNotifier {
       (failure) => showSnackbar(message: 'No Chats ', isError: false),
       (allChatRoomsData) => _chatRooms = allChatRoomsData,
     );
-
     _isChatRoomLoading = false;
     notifyListeners();
   }

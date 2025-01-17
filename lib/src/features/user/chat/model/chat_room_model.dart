@@ -196,3 +196,41 @@ class ChatRoomLinkModel {
     );
   }
 }
+
+class ChatRoomModel {
+  final String type;
+  final int createdBy;
+  final String updatedAt;
+  final String createdAt;
+  final int id;
+
+  ChatRoomModel({
+    required this.type,
+    required this.createdBy,
+    required this.updatedAt,
+    required this.createdAt,
+    required this.id,
+  });
+
+  // Method to convert object to map
+  Map<String, dynamic> toMap() {
+    return {
+      'type': type,
+      'created_by': createdBy,
+      'updated_at': updatedAt,
+      'created_at': createdAt,
+      'id': id,
+    };
+  }
+
+  // Factory constructor to create object from map
+  factory ChatRoomModel.fromMap(Map<String, dynamic> map) {
+    return ChatRoomModel(
+      type: map['type'] ?? '',
+      createdBy: map['created_by'] ?? 0,
+      updatedAt: map['updated_at'] ?? '',
+      createdAt: map['created_at'] ?? '',
+      id: map['id'] ?? 0,
+    );
+  }
+}
