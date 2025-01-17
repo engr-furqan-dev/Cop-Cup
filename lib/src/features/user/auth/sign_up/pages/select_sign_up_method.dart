@@ -127,9 +127,11 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                       await prefs.setString('data', json.encode(dataToSave));
 
                       if (provider.selectedOption == 'email') {
-                        await authcontroller.sendotp(
-                          context: context,
-                          email: provider.emailController.text,
+                        await authcontroller.registerUser(
+                          countryCode: widget.user.countryCode.toString(),
+                          onError: (error) {
+                            showSnackbar(message: error, isError: true);
+                          },
                           onSuccess: (message) {
                             context.goNamed(
                               AppRoute.otpVerificationEmailPage,
@@ -139,14 +141,36 @@ class _SelectSignUpMethodState extends State<SelectSignUpMethod> {
                                 'password': widget.password,
                               },
                             );
+
                             overlay.hide();
                             showSnackbar(message: message, isError: false);
                           },
-                          onError: (error) {
-                            overlay.hide();
-                            showSnackbar(message: error, isError: true);
-                          },
+                          name: widget.user.name,
+                          surname: widget.user.surname,
+                          email: widget.user.email,
+                          password: widget.password,
+                          contactNumber: widget.user.phonenumber,
                         );
+                        // await authcontroller.sendotp(
+                        //   context: context,
+                        //   email: provider.emailController.text,
+                        //   onSuccess: (message) {
+                        //     context.goNamed(
+                        //       AppRoute.otpVerificationEmailPage,
+                        //       extra: {
+                        //         'email': provider.emailController.text,
+                        //         'userProfile': widget.user,
+                        //         'password': widget.password,
+                        //       },
+                        //     );
+                        //     overlay.hide();
+                        //     showSnackbar(message: message, isError: false);
+                        //   },
+                        //   onError: (error) {
+                        //     overlay.hide();
+                        //     showSnackbar(message: error, isError: true);
+                        //   },
+                        // );
                       } else if (provider.selectedOption == 'phone') {
                         registerUser(widget.user.phonenumber);
                         overlay.hide();

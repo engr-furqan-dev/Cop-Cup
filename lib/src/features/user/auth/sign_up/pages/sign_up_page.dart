@@ -209,7 +209,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         color: colorScheme(context).onSurface.withOpacity(0.7),
                         fontWeight: FontWeight.w700),
                     borderRadius: 12,
-                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                    hintColor: colorScheme(context).onSurface.withOpacity(0.6),
                     filled: true,
                     fillColor: colorScheme(context).surface,
                     borderColor:
@@ -257,7 +257,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         ],
                       ),
                     ),
-                    hint: 'Enter phone Number',
+                    hint: '${countryPickerProvider.selectedPrefix}',
                   ),
                   const SizedBox(
                     height: 30,
@@ -285,28 +285,31 @@ class _SignUpPageState extends State<SignUpPage> {
                             profileImage: '',
                             role: 'user',
                           );
-
-                          await authcontroller.registerUser(
-                            countryCode: countryPickerProvider.selectedPrefix,
-                            onError: (error) {
-                              showSnackbar(message: error, isError: true);
-                            },
-                            onSuccess: (message) {
-                              context.goNamed(
-                                AppRoute.selectSignUpMethod,
-                                extra: {
-                                  'user': user,
-                                  'password': password.text
-                                },
-                              );
-                            },
-                            name: name.text,
-                            surname: surName.text,
-                            email: email.text,
-                            password: password.text,
-                            contactNumber:
-                                "+${countryPickerProvider.selectedPrefix}${_controller.text}",
+                          context.goNamed(
+                            AppRoute.selectSignUpMethod,
+                            extra: {'user': user, 'password': password.text},
                           );
+                          // await authcontroller.registerUser(
+                          //   countryCode: countryPickerProvider.selectedPrefix,
+                          //   onError: (error) {
+                          //     showSnackbar(message: error, isError: true);
+                          //   },
+                          //   onSuccess: (message) {
+                          //     context.goNamed(
+                          //       AppRoute.selectSignUpMethod,
+                          //       extra: {
+                          //         'user': user,
+                          //         'password': password.text
+                          //       },
+                          //     );
+                          //   },
+                          //   name: name.text,
+                          //   surname: surName.text,
+                          //   email: email.text,
+                          //   password: password.text,
+                          //   contactNumber:
+                          //       "+${countryPickerProvider.selectedPrefix}${_controller.text}",
+                          // );
                         } finally {
                           overlay.hide();
                         }

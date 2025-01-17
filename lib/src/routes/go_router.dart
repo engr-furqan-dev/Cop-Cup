@@ -727,14 +727,19 @@ class MyAppRouter {
         path: '/${AppRoute.responsibleManageEventsPage}',
       ),
       GoRoute(
-        name: AppRoute.editSellerPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: EditSellerPage(),
-        ),
-        path: '/${AppRoute.editSellerPage}',
-      ),
+          name: AppRoute.editSellerPage,
+          path: '/${AppRoute.editSellerPage}',
+          pageBuilder: (context, state) {
+            var data = state.extra as Map<String, dynamic>;
+
+            return buildPageWithFadeTransition(
+              context: context,
+              state: state,
+              child: EditSellerPage(
+                userProfessionalModel: data['userProfessionalModel'],
+              ),
+            );
+          }),
       GoRoute(
         name: AppRoute.responsibleOrderPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(

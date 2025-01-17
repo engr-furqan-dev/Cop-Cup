@@ -25,6 +25,14 @@ class ResponsibleProfilePage extends StatefulWidget {
 
 class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    Provider.of<UserDataProvider>(context, listen: false).getUser();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
@@ -33,12 +41,12 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
           log('${StaticData.userId}');
 
           final user = provider.user;
-          log(user.toString());
-          log('Baner image-----------${user?.professional.first.bannerImage}');
+          // log('Baner image-----------${user?.professional.first.bannerImage}');
           log(user?.image.toString() ?? '');
           if (user == null) {
             return Center(child: CircularProgressIndicator());
           }
+          log(user.name);
           return Stack(
             children: [
               Column(
@@ -73,12 +81,12 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             ),
                           ),
                           placeholder: (context, url) => Shimmer.fromColors(
-                            baseColor: Colors.grey[300]!,
-                            highlightColor: Colors.grey[100]!,
-                            child: CircleAvatar(
-                              radius: 50,
-                            ),
-                          ),
+                              baseColor: Colors.grey[300]!,
+                              highlightColor: Colors.grey[100]!,
+                              child: Container(
+                                height: 200,
+                                width: double.infinity,
+                              )),
                           errorWidget: (context, url, error) =>
                               Icon(Icons.error),
                         ),
@@ -181,13 +189,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                                 .pushNamed(AppRoute.responsibleManageAccount);
                           },
                         ),
-                        buildMenuItem(
-                          AppIcons.boxIcon,
-                          AppLocalizations.of(context)!.na_modifyEstablishment,
-                          () {
-                            context.pushNamed(AppRoute.editSellerPage);
-                          },
-                        ),
+                        // buildMenuItem(
+                        //   AppIcons.boxIcon,
+                        //   AppLocalizations.of(context)!.na_modifyEstablishment,
+                        //   () {
+                        //     context.pushNamed(AppRoute.editSellerPage);
+                        //   },
+                        // ),
                         buildMenuItem(
                           AppIcons.boxIcon,
                           AppLocalizations.of(context)!.all_delivery_charges,
@@ -431,7 +439,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                             message: "Logout Sucessfully",
                             isError: false,
                           );
-                          context.pushNamed(AppRoute.responsiblesignInPage,
+                          context.goNamed(AppRoute.sigInMethodSelectionPage,
                               extra: {'role': 'professional'});
                         },
                         (error) {

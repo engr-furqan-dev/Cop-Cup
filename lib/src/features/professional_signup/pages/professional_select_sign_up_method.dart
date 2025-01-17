@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -126,14 +127,15 @@ class _SelectSignUpMethodState extends State<ProfessionalSelectSignUpMethod> {
                       await prefs.setString('data', json.encode(dataToSave));
 
                       if (provider.selectedOption == 'email') {
-                        await authcontroller.sendotp(
-                          context: context,
-                          email: provider.emailController.text,
+                        await authcontroller.registerUser(
+                          onError: (error) {
+                            showSnackbar(message: error, isError: true);
+                          },
                           onSuccess: (message) {
                             context.goNamed(
                               AppRoute.ProfessionalOtpWithEmailPage,
                               extra: {
-                                'email': provider.emailController.text,
+                                'email': widget.professional.email,
                                 'userProfile': widget.professional,
                                 'password': widget.password,
                               },
@@ -141,11 +143,35 @@ class _SelectSignUpMethodState extends State<ProfessionalSelectSignUpMethod> {
                             overlay.hide();
                             showSnackbar(message: message, isError: false);
                           },
-                          onError: (error) {
-                            overlay.hide();
-                            showSnackbar(message: error, isError: true);
-                          },
+                          name: widget.professional.name,
+                          surname: widget.professional.surname,
+                          email: widget.professional.email,
+                          password: widget.password,
+                          contactNumber: widget.professional.phonenumber,
+                          countryCode:
+                              widget.professional.countryCode.toString(),
                         );
+                        log('password is ${widget.password}');
+                        // await authcontroller.sendotp(
+                        //   context: context,
+                        //   email: provider.emailController.text,
+                        //   onSuccess: (message) {
+                        //     context.goNamed(
+                        //       AppRoute.ProfessionalOtpWithEmailPage,
+                        //       extra: {
+                        //         'email': provider.emailController.text,
+                        //         'userProfile': widget.professional,
+                        //         'password': widget.password,
+                        //       },
+                        //     );
+                        //     overlay.hide();
+                        //     showSnackbar(message: message, isError: false);
+                        //   },
+                        //   onError: (error) {
+                        //     overlay.hide();
+                        //     showSnackbar(message: error, isError: true);
+                        //   },
+                        // );
                       } else if (provider.selectedOption == 'phone') {
                         registerUser(widget.professional.phonenumber);
                         overlay.hide();

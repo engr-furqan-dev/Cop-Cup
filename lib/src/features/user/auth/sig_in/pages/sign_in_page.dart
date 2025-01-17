@@ -50,11 +50,11 @@ class _SignInPageState extends State<SignInPage> {
 
   bool _rememberMe = false;
   bool _isPasswordVisible = false;
-  Future<void> _loadSavedCredentials() async {
-    email.text = await SharedPrefHelper.getString(emailText) ?? '';
-    password.text = await SharedPrefHelper.getString(passwordText) ?? '';
-    setState(() {});
-  }
+  // Future<void> _loadSavedCredentials() async {
+  //   email.text = await SharedPrefHelper.getString(emailText) ?? '';
+  //   password.text = await SharedPrefHelper.getString(passwordText) ?? '';
+  //   setState(() {});
+  // }
 
   Future<void> _saveCredentials() async {
     if (_rememberMe) {
@@ -77,7 +77,7 @@ class _SignInPageState extends State<SignInPage> {
   }
 
   void _onLoginPressed() async {
-    _loadSavedCredentials();
+    // _loadSavedCredentials();
     var getemail = await SharedPrefHelper.getString(emailText);
     log('---------${getemail}');
 
@@ -290,9 +290,17 @@ class _SignInPageState extends State<SignInPage> {
                               .getUsersData();
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
-                          log('FCM Token: $fcmToken');
-                          _onLoginPressed();
                           showSnackbar(message: 'Success: $message');
+                          _onLoginPressed();
+                          // Future.delayed(
+                          //   Duration(
+                          //     seconds: 2,
+                          //   ),
+                          //   () {
+                          //
+                          //   },
+                          // );
+                          log('FCM Token: $fcmToken');
                         },
                         onError: (error) {
                           overlay.hide();

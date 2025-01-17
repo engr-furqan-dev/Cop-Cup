@@ -82,7 +82,7 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
                         message: "Logout Sucessfully",
                         isError: false,
                       );
-                      context.pushNamed(AppRoute.sellerSignIn,
+                      context.goNamed(AppRoute.sigInMethodSelectionPage,
                           extra: {'role': 'seller'});
                     },
                     (error) {

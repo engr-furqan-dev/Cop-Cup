@@ -58,9 +58,13 @@ class UserDataProvider extends ChangeNotifier {
         _user = UserProfessionalModel.fromJson(responseBody['user']);
         log('${response}');
         log('${token}');
+        notifyListeners();
+
         return _user;
       } else {
         log('Failed to get user: ${response.statusCode}');
+        notifyListeners();
+
         return null;
       }
     } catch (e) {

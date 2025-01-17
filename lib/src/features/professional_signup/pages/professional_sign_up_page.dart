@@ -290,27 +290,33 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                             profileImage: '',
                             role: 'professional',
                           );
-
-                          await authcontroller.registerUser(
-                            onError: (error) {
-                              showSnackbar(message: error, isError: true);
+                          context.goNamed(
+                            AppRoute.professionalSigInMethodSelectionPage,
+                            extra: {
+                              'professional': professional,
+                              'password': password.text
                             },
-                            onSuccess: (message) {
-                              context.goNamed(
-                                AppRoute.professionalSigInMethodSelectionPage,
-                                extra: {
-                                  'professional': professional,
-                                  'password': password.text
-                                },
-                              );
-                            },
-                            name: name.text,
-                            surname: surName.text,
-                            email: email.text,
-                            password: password.text,
-                            contactNumber: _controller.text,
-                            countryCode: countryPickerProvider.selectedPrefix,
                           );
+                          // await authcontroller.registerUser(
+                          //   onError: (error) {
+                          //     showSnackbar(message: error, isError: true);
+                          //   },
+                          //   onSuccess: (message) {
+                          //     context.goNamed(
+                          //       AppRoute.professionalSigInMethodSelectionPage,
+                          //       extra: {
+                          //         'professional': professional,
+                          //         'password': password.text
+                          //       },
+                          //     );
+                          //   },
+                          //   name: name.text,
+                          //   surname: surName.text,
+                          //   email: email.text,
+                          //   password: password.text,
+                          //   contactNumber: _controller.text,
+                          //   countryCode: countryPickerProvider.selectedPrefix,
+                          // );
                         } finally {
                           overlay.hide();
                         }
