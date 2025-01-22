@@ -7,7 +7,7 @@ import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dar
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/admin_auth_controller/admin_Auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/admin_auth_controller/admin_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/widget/auth_widget.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';

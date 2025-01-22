@@ -7,9 +7,7 @@ import 'package:flutter_application_copcup/src/features/user/search_events/repos
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/near_by_event_response.dart';
 import 'package:flutter_application_copcup/src/models/recent_search_model.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 
-import '../../../../common/utils/custom_snack_bar.dart';
 import '../../../../models/most_popular_events_model.dart';
 
 class SearchEventController with ChangeNotifier {

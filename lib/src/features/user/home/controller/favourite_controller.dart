@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:flutter_application_copcup/src/features/user/home/repository/favourite_repository.dart';
 
 class FavouriteController with ChangeNotifier {

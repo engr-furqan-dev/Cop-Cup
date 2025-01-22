@@ -8,7 +8,6 @@ import 'package:flutter_svg/svg.dart';
 
 import 'package:provider/provider.dart';
 
-import '../../../common/widgets/custom_container.dart';
 
 class UserQrScanPage extends StatefulWidget {
   const UserQrScanPage({super.key});
