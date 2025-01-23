@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';

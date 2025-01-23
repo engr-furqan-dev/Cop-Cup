@@ -29,6 +29,7 @@ class _SearchPageState extends State<SearchPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<SearchEventController>(context, listen: false)
           .fetchRecentSearches();
+     
     });
   }
 
@@ -201,7 +202,7 @@ class _SearchPageState extends State<SearchPage> {
         : searchEventController.eventList.isEmpty
             ? const Center(child: Text("No Event Available"))
             : SizedBox(
-                height: size.height * 0.28,
+                height: size.height * 0.3,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: searchEventController.eventList.length,

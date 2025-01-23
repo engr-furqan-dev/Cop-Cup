@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/controller/aut
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class SellerLogOutDialogue extends StatefulWidget {
   const SellerLogOutDialogue({super.key});
@@ -75,9 +76,11 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
               ),
               CustomContainer(
                 onTap: () {
+                  context.loaderOverlay.show();
                   authController.logout(
                     context,
                     (sucess) {
+                      context.loaderOverlay.hide();
                       showSnackbar(
                         message: "Logout Sucessfully",
                         isError: false,
@@ -86,6 +89,7 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
                           extra: {'role': 'seller'});
                     },
                     (error) {
+                      context.loaderOverlay.hide();
                       showSnackbar(
                         message: "Logout Failed",
                         isError: true,

@@ -5,8 +5,10 @@ import 'package:flutter_application_copcup/src/common/constants/app_colors.dart'
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/review_bottom_sheet.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 
@@ -22,19 +24,21 @@ class CompletedOrderTab extends StatefulWidget {
 }
 
 class _CompletedOrderTabState extends State<CompletedOrderTab> {
+  late final userId;
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final provider = Provider.of<SellerOrderProvider>(context, listen: false);
       log('-------------${widget.isUser}');
+      userId = await SharedPrefHelper.getInt(userIdText);
+
+      log('data id -------------${userId}');
       if (provider.allUserOrders.isEmpty && widget.isUser) {
         provider.getUserAllOrders(context: context);
-         
       }
       if (provider.allOrders.isEmpty && !widget.isUser) {
         provider.getAllOrders(context: context);
-         
       }
     });
   }
@@ -269,20 +273,23 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                                       ),
                                     ),
                                   ),
-                                  Consumer<ChatController>(
-                                    builder: (context, chatProvider, child) {
+                                  Consumer2<ChatController, AuthController>(
+                                    builder: (context, chatProvider, userdata,
+                                        child) {
                                       return InkWell(
-                                        onTap: () {
+                                        onTap: () async {
                                           // print(provider
                                           //     .allUserOrders.first.sellerId);
-                                          // print(StaticData.userId);
+
+                                          log("id ${userId}");
                                           chatProvider.createChatRoom(members: [
-                                            StaticData.userId,
+                                            userId,
                                             widget.isUser
                                                 ? provider.allUserOrders[index]
                                                     .sellerId
                                                 : provider.allOrders[index].id
                                           ], type: "private", context: context);
+                                          // chatProvider.updateReceiver(newReceiver: );
                                         },
                                         child: Column(
                                           children: [

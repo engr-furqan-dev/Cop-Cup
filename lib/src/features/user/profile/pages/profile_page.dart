@@ -16,6 +16,7 @@ import 'package:flutter_application_copcup/src/features/user/profile/widgets/set
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:shimmer/shimmer.dart';
@@ -509,9 +510,11 @@ void _showLogoutBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () async {
-                      authController.logout(
+                       context.loaderOverlay.show();
+                     await  authController.logout(
                         context,
                         (sucess) {
+                           context.loaderOverlay.hide();
                           showSnackbar(
                             message: "Logout Sucessfully",
                             isError: false,
@@ -521,6 +524,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                           context.goNamed(AppRoute.sigInMethodSelectionPage);
                         },
                         (error) {
+                           context.loaderOverlay.hide();
                           showSnackbar(
                             message: "Logout Failed",
                             isError: true,

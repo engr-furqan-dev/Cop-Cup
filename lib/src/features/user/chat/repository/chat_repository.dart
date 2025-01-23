@@ -11,39 +11,40 @@ class ChatRepository {
   final ApiHelper _apiHelper = ApiHelper();
 
   //! Create Chat Room
-  Future<Either<String, ChatRoomModel>> createChatRoom({
-    required String type,
-    required List<int> members,
-  }) async {
-    print("token is ${StaticData.accessToken}");
-    try {
-      final data = {
-        "type": type,
-        "members": members,
-      };
-      final response = await _apiHelper.postRequest(
-        endpoint: "${ApiEndpoints.createChatRoom}",
-        data: data,
-        authToken: StaticData.accessToken,
-      );
+Future<Either<String, ChatRoomModel>> createChatRoom({
+  required String type,
+  required List<int> members,
+}) async {
+  print("token is ${StaticData.accessToken}");
+  try {
+    final data = {
+      "type": type,
+      "members": members,
+    };
+    log('data is ${data}');
+    final response = await _apiHelper.postRequest(
+      endpoint: "${ApiEndpoints.createChatRoom}",
+      data: data,
+      authToken: StaticData.accessToken,
+    );
 
-      if (response.statusCode == 200 || response.statusCode == 201) {
-        final responseBody = jsonDecode(response.body);
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      final responseBody = jsonDecode(response.body);
+      final chatRoomData = responseBody['chat_room'];
+      log('create chat Room response: ${responseBody['status']}');
+      final chatRoomModel = ChatRoomModel.fromMap(chatRoomData);
 
-        final data = responseBody['data'];
-        log('create chat Room response: ${responseBody['status']}');
-        final chatRoomModel = ChatRoomModel.fromMap(data);
-
-        return Right(chatRoomModel);
-      } else {
-        log("repository response is ${response.body}");
-        return Left("${response.statusCode}: Something went wrong");
-      }
-    } catch (e) {
-      log('Error create chat room: $e');
-      return Left('Error create chat room: $e');
+      return Right(chatRoomModel);
+    } else {
+      log("repository response is ${response.body}");
+      return Left("${response.statusCode}: Something went wrong");
     }
+  } catch (e) {
+    log('Error create chat room: $e');
+    return Left('Error create chat room: $e');
   }
+}
+
 
   //! Get List of Chat Room
   Future<Either<String, ChatRoomsModel>> getChatRooms() async {

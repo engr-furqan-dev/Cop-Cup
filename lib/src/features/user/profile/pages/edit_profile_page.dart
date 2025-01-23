@@ -21,7 +21,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
@@ -119,7 +118,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       name.text = user.name ?? '';
       email.text = user.email ?? '';
       _controller.text = user.contactNumber ?? '';
-      countryPickerProvider.selectedPrefixVaue = user!.countryCode!;
+      countryPickerProvider.selectedPrefixVaue = user.countryCode!;
 
       // if (user.countryCode != null) {
       //   final country = Country.parse(user.countryCode!);

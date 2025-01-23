@@ -125,16 +125,16 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                           SizedBox(
                             height: 15,
                           ),
-                          selectedSignupRoleBottomSheet(
-                              context: context,
-                              text: 'Seller',
-                              onTap: () {
-                                context.pushNamed(AppRoute.sellerSignIn,
-                                    extra: {"role": "seller"});
-                              }),
-                          SizedBox(
-                            height: 15,
-                          ),
+                          // selectedSignupRoleBottomSheet(
+                          //     context: context,
+                          //     text: 'Seller',
+                          //     onTap: () {
+                          //       context.pushNamed(AppRoute.sellerSignIn,
+                          //           extra: {"role": "seller"});
+                          //     }),
+                          // SizedBox(
+                          //   height: 15,
+                          // ),
                           selectedSignupRoleBottomSheet(
                               context: context,
                               text: 'Professional',

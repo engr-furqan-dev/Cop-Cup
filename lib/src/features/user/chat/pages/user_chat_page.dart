@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -25,6 +27,7 @@ class _UserChatPageState extends State<UserChatPage> {
   @override
   void initState() {
     super.initState();
+    log('id ----------- ${widget.chatRoomID}');
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final provider = Provider.of<ChatController>(context, listen: false);
       await provider.getAllMessages(
@@ -71,7 +74,7 @@ class _UserChatPageState extends State<UserChatPage> {
         ),
       ),
       appBar: CustomAppBar(
-        title: provider.receiver!.name,
+        title: "provider.receiver!.name",
         onLeadingPressed: () {
           context.pop();
         },

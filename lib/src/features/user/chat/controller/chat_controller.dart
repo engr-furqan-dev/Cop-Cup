@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/model/chat_room_model.dart';
@@ -29,7 +30,8 @@ class ChatController with ChangeNotifier {
     );
     result.fold((failure) => showSnackbar(message: failure, isError: true),
         (success) {
-      // showSnackbar(message: success);
+
+     log('success ${success.id}');
       
       context.pushNamed(AppRoute.userChat, extra: success.id);
     });

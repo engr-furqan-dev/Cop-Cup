@@ -128,7 +128,7 @@ class ResponsibleEditProfilePageState
       name.text = responsible.name ?? '';
       email.text = responsible.email ?? '';
       _controller.text = responsible.contactNumber ?? '';
-      countryPickerProvider.selectedPrefixVaue = responsible!.countryCode!;
+      countryPickerProvider.selectedPrefixVaue = responsible.countryCode!;
     }
   }
 

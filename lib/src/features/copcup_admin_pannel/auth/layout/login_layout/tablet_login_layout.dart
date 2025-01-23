@@ -20,8 +20,8 @@ import '../../../../../common/constants/global_variable.dart';
 class TabletLoginLayout extends StatelessWidget {
   TabletLoginLayout.TabletLoginLayoutPage({super.key});
 
-  TextEditingController emailCtrl = TextEditingController();
-  TextEditingController passwordCtrl = TextEditingController();
+  TextEditingController emailCtrl = TextEditingController(text: "zk550955@gmail.com");
+  TextEditingController passwordCtrl = TextEditingController(text: '12345678');
   final AdminAuthControllers adminAuthController = AdminAuthControllers();
   final _formKey = GlobalKey<FormState>();
   @override

@@ -123,7 +123,7 @@ class AuthRepositary {
         final responseBody = jsonDecode(response.body);
         String accessToken = responseBody['access_token'];
         int userId = responseBody['user']['id'];
-        log(userId.toString());
+        log("user id in repository ${userId.toString()}");
         StaticData.isLoggedIn = true;
         StaticData.accessToken = accessToken;
         StaticData.userId = userId;

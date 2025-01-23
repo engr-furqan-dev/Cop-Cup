@@ -178,7 +178,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                             eventcontroller.eventList.isEmpty
                         ? const Center(child: Text("No Event Available"))
                         : SizedBox(
-                            height: size.height * 0.28,
+                           height: size.height * 0.3,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: eventcontroller.eventList.length,
@@ -211,7 +211,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                             searchEventController.popularEvents.isEmpty
                         ? const Center(child: Text("No Popular Events"))
                         : SizedBox(
-                            height: size.height * 0.28,
+                            height: size.height * 0.3,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount:
@@ -246,7 +246,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                             searchEventController.recentEvents.isEmpty
                         ? const Center(child: Text("No Recent Events"))
                         : SizedBox(
-                            height: size.height * 0.28,
+                             height: size.height * 0.3,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount:
@@ -283,7 +283,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                         ? const Center(
                             child: Text("No latest orders available"))
                         : SizedBox(
-                            height: size.height * 0.25,
+                            height: size.height * 0.27,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: searchEventController

@@ -61,6 +61,7 @@ class _SignInPageState extends State<SignInPage> {
       await SharedPrefHelper.saveBool(isLoggedInText, true);
       await SharedPrefHelper.saveString(emailText, email.text);
       await SharedPrefHelper.saveString(passwordText, password.text);
+
     } else {
       await SharedPrefHelper.remove(emailText);
       await SharedPrefHelper.remove(passwordText);
@@ -287,6 +288,7 @@ class _SignInPageState extends State<SignInPage> {
 
                           Provider.of<UserDataProvider>(context, listen: false)
                               .getUsersData();
+                              
                           String? fcmToken =
                               await FirebaseMessaging.instance.getToken();
                           showSnackbar(message: 'Success: $message');

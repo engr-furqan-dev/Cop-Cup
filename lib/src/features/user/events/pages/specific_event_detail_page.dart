@@ -50,12 +50,16 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
 
     return Scaffold(
       body: Consumer<EventController>(builder: (context, provider, child) {
-        if (provider.isEventLoadings && provider.eventDetails == null) {
+        if (provider.isEventLoadings) {
           return Center(
-            child: CustomShimmer(),
+            child: CustomShimmer(height: size.height),
           );
         }
-
+        if (provider.eventDetails == null) {
+          return Center(
+            child: CustomShimmer(height: size.height,),
+          );
+        }
         final event = provider.eventDetails!.event;
 
         final foodList = provider.eventDetails!.foodCategories;

@@ -132,7 +132,7 @@ class _UserHomePageState extends State<UserHomePage> {
             return Column(
               children: [
                 Container(
-                  height: size.height * 0.1,
+                  height: size.height * 0.15,
                   decoration: BoxDecoration(
                     color: colorScheme(context).primary,
                     borderRadius: BorderRadius.only(
@@ -177,19 +177,19 @@ class _UserHomePageState extends State<UserHomePage> {
                                         fontWeight: FontWeight.w400,
                                       ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                               disabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                             ),

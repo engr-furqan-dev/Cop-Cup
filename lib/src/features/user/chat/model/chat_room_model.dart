@@ -203,6 +203,7 @@ class ChatRoomModel {
   final String updatedAt;
   final String createdAt;
   final int id;
+  final int archived;
 
   ChatRoomModel({
     required this.type,
@@ -210,6 +211,7 @@ class ChatRoomModel {
     required this.updatedAt,
     required this.createdAt,
     required this.id,
+    required this.archived,
   });
 
   // Method to convert object to map
@@ -220,12 +222,14 @@ class ChatRoomModel {
       'updated_at': updatedAt,
       'created_at': createdAt,
       'id': id,
+      'archived': archived
     };
   }
 
   // Factory constructor to create object from map
   factory ChatRoomModel.fromMap(Map<String, dynamic> map) {
     return ChatRoomModel(
+      archived: map["archived"] ?? 0,
       type: map['type'] ?? '',
       createdBy: map['created_by'] ?? 0,
       updatedAt: map['updated_at'] ?? '',
