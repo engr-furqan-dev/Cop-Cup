@@ -93,7 +93,7 @@ class ResponsibleUpdateAccountPageState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Update Professional Account",
+                "Create Professional Account",
                 style: textTheme(context).headlineSmall?.copyWith(
                     color: colorScheme(context).onSurface,
                     fontSize: 24,

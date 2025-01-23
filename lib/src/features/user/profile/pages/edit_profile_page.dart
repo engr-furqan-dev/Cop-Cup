@@ -1,6 +1,8 @@
 // ignore_for_file: unused_local_variable, unused_field
 
 import 'dart:io';
+import 'dart:developer' as dev;
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -19,7 +21,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl_phone_field/intl_phone_field.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -110,10 +114,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final countryPickerProvider =
         Provider.of<CountryPickerProvider>(context, listen: false);
     final user = Provider.of<UserDataProvider>(context, listen: false).user;
+
     if (user != null) {
       name.text = user.name ?? '';
       email.text = user.email ?? '';
       _controller.text = user.contactNumber ?? '';
+      countryPickerProvider.selectedPrefixVaue = user!.countryCode!;
 
       // if (user.countryCode != null) {
       //   final country = Country.parse(user.countryCode!);
@@ -125,6 +131,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
       //     _controller.text = '+${country.phoneCode} ';
       //   }
       // }
+    } else {
+      countryPickerProvider.selectedPrefixVaue = '+93';
     }
   }
 
@@ -167,22 +175,53 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           children: [
                             CircleAvatar(
                               radius: 50,
-                              backgroundImage: _selectedImage != null
-                                  ? FileImage(_selectedImage!) as ImageProvider
-                                  : (Provider.of<UserDataProvider>(context,
+                              child: _selectedImage != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(1000),
+                                      child: Image.file(
+                                        _selectedImage!,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : CachedNetworkImage(
+                                      imageUrl: Provider.of<UserDataProvider>(
+                                                  context,
                                                   listen: false)
                                               .user
-                                              ?.image !=
-                                          null
-                                      ? NetworkImage(
-                                          Provider.of<UserDataProvider>(context,
-                                                  listen: false)
-                                              .user!
-                                              .image!,
-                                        )
-                                      : const NetworkImage(
+                                              ?.image ??
                                           'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                        )),
+                                      imageBuilder: (context, imageProvider) =>
+                                          CircleAvatar(
+                                        radius: 50,
+                                        backgroundImage: imageProvider,
+                                      ),
+                                      placeholder: (context, url) =>
+                                          Shimmer.fromColors(
+                                        baseColor: Colors.grey[300]!,
+                                        highlightColor: Colors.grey[100]!,
+                                        child: CircleAvatar(
+                                          radius: 50,
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                              // backgroundImage: _selectedImage != null
+                              //     ? FileImage(_selectedImage!) as ImageProvider
+                              //     : (Provider.of<UserDataProvider>(context,
+                              //                     listen: false)
+                              //                 .user
+                              //                 ?.image !=
+                              //             null
+                              //         ? NetworkImage(
+                              //             Provider.of<UserDataProvider>(context,
+                              //                     listen: false)
+                              //                 .user!
+                              //                 .image!,
+                              //           )
+                              //         : const NetworkImage(
+                              //             'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                              //           )),
                             ),
                           ],
                         ),
@@ -272,8 +311,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 CustomTextFormField(
                   controller: _controller,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) =>
-                      Validation.fieldValidation(value, 'Country'),
+                  validator: (value) => Validation.phoneValidation(
+                    value,
+                  ),
                   textStyle: textTheme(context).bodyLarge?.copyWith(
                       color: colorScheme(context).onSurface.withOpacity(0.7),
                       fontWeight: FontWeight.w700),
@@ -304,10 +344,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
                             country.flagEmoji,
                             '+${country.phoneCode}',
                           );
-                          _controller.text = '+${country.phoneCode} ';
+                          // _controller.text = '+${country.phoneCode} ';
                           _controller.selection = TextSelection.fromPosition(
                             TextPosition(offset: _controller.text.length),
                           );
+                          dev.log(
+                              '-----------${country.displayName}\n---------------${country.displayName}----------------\n${_controller.selection}');
                         },
                       );
                     },
@@ -315,24 +357,75 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const SizedBox(width: 10),
-                        Text(countryPickerProvider.selectedFlag),
+                        Consumer<UserDataProvider>(
+                          builder: (context, value, child) => Text(
+                              value.user!.countryCode == null
+                                  ? value.user!.countryCode!
+                                  : countryPickerProvider.selectedPrefix),
+                        ),
                         const SizedBox(width: 3),
                         Icon(
                           Icons.keyboard_arrow_down,
                           color: colorScheme(context).onSurface,
                         ),
                         const SizedBox(width: 5),
-                        Text(
-                          countryPickerProvider.selectedPrefix,
-                          style: textTheme(context)
-                              .bodyLarge
-                              ?.copyWith(color: colorScheme(context).surface),
-                        ),
+                        // Text(
+                        //   countryPickerProvider.selectedPrefix,
+                        //   style: textTheme(context)
+                        //       .bodyLarge
+                        //       ?.copyWith(color: colorScheme(context).onSurface),
+                        // ),
                       ],
                     ),
                   ),
                   hint: "(+1) 724-848-1225",
                 ),
+
+                // IntlPhoneField(
+                //   dropdownIconPosition: IconPosition.leading,
+                //   showDropdownIcon: false,
+                //   showCountryFlag: false,
+                //   controller: _controller,
+
+                //   validator: (value) => Validation.fieldValidation(
+                //       value!.completeNumber, 'Country'),
+                //   decoration: InputDecoration(
+                //     hintText: "(+1) 724-848-1225",
+                //     enabledBorder: OutlineInputBorder(
+                //       borderSide: BorderSide(
+                //         color: Colors.transparent,
+                //         width: 1,
+                //       ),
+                //       borderRadius: BorderRadius.circular(6),
+                //     ),
+                //     focusedBorder: OutlineInputBorder(
+                //       borderSide: BorderSide(
+                //         color: colorScheme(context).onSurface.withOpacity(.10),
+                //         width: 1,
+                //       ),
+                //       borderRadius: BorderRadius.circular(6),
+                //     ),
+                //     errorBorder: OutlineInputBorder(
+                //       borderSide: const BorderSide(
+                //         color: Colors.red,
+                //         width: 1,
+                //       ),
+                //       borderRadius: BorderRadius.circular(6),
+                //     ),
+                //     focusedErrorBorder: OutlineInputBorder(
+                //       borderSide: BorderSide(color: Colors.red),
+                //       borderRadius: BorderRadius.circular(6),
+                //     ),
+                //     disabledBorder: OutlineInputBorder(
+                //       borderSide: const BorderSide(
+                //         color: Colors.transparent,
+                //         width: 1,
+                //       ),
+                //       borderRadius: BorderRadius.circular(6),
+                //     ),
+                //   ),
+                // ),
+
                 SizedBox(height: 80),
                 Consumer<UserDataProvider>(
                     builder: (context, userdataProvider, child) {
@@ -341,16 +434,34 @@ class _EditProfilePageState extends State<EditProfilePage> {
                     backgroundColor: colorScheme(context).primary,
                     iconColor: colorScheme(context).primary,
                     onPressed: () async {
+                      var data = File(userdataProvider.user!.image!);
+                      dev.log(
+                          'the path of defult image is -------------${data}');
+
+                      dev.log('controller ---------------${_controller.text}');
                       if (_formKey.currentState?.validate() ?? false) {
+                        // await userdataProvider.updateProfileControllerData(
+                        //   countryCode: countryPickerProvider.selectedPrefix,
+                        //   context: context,
+                        //   profileimage: _selectedImage ??
+                        //       File(userdataProvider.user!.image!),
+                        //   name: name.text,
+                        //   email: email.text,
+                        //   contact_number: _controller.text,
+                        //   id: userdataProvider.user!.id,
+                        // );
                         await userdataProvider.updateProfileControllerData(
                           countryCode: countryPickerProvider.selectedPrefix,
                           context: context,
-                          profileimage: _selectedImage!,
+                          profileimage: _selectedImage != null
+                              ? File(_selectedImage!.path)
+                              : null, // Send null if no new image is selected
                           name: name.text,
                           email: email.text,
                           contact_number: _controller.text,
                           id: userdataProvider.user!.id,
                         );
+                        dev.log(_controller.text.toString());
 
                         context.pushNamed(AppRoute.userBottomNavBar);
                       }

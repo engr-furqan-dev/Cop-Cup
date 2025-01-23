@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -10,6 +11,7 @@ import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../common/utils/custom_snack_bar.dart';
 import '../../../user/profile/provider/user_data_provider.dart';
@@ -23,6 +25,14 @@ class ResponsibleProfilePage extends StatefulWidget {
 
 class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
   @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    Provider.of<UserDataProvider>(context, listen: false).getUser();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
@@ -31,12 +41,12 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
           log('${StaticData.userId}');
 
           final user = provider.user;
-          log(user.toString());
-          log('Baner image-----------${user?.professional.first.bannerImage}');
+          // log('Baner image-----------${user?.professional.first.bannerImage}');
           log(user?.image.toString() ?? '');
           if (user == null) {
             return Center(child: CircularProgressIndicator());
           }
+          log(user.name);
           return Stack(
             children: [
               Column(
@@ -49,12 +59,36 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         height: 200,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: NetworkImage(user
-                                    .professional.first.bannerImage ??
-                                'https://static.vecteezy.com/system/resources/thumbnails/037/814/719/small_2x/ai-generated-autumn-leaves-in-the-forest-nature-background-photo.jpg'),
-                            fit: BoxFit.cover,
+                            // image: DecorationImage(
+                            //   image: NetworkImage(user
+                            //           .professional.first.bannerImage ??
+                            //       'https://static.vecteezy.com/system/resources/thumbnails/037/814/719/small_2x/ai-generated-autumn-leaves-in-the-forest-nature-background-photo.jpg'),
+                            //   fit: BoxFit.cover,
+                            // ),
+
+                            ),
+                        child: CachedNetworkImage(
+                          imageUrl: user.professional.first.bannerImage ??
+                              StaticData.defultImage,
+                          imageBuilder: (context, imageProvider) => Container(
+                            height: 200,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
+                          placeholder: (context, url) => Shimmer.fromColors(
+                              baseColor: Colors.grey[300]!,
+                              highlightColor: Colors.grey[100]!,
+                              child: Container(
+                                height: 200,
+                                width: double.infinity,
+                              )),
+                          errorWidget: (context, url, error) =>
+                              Icon(Icons.error),
                         ),
                       ),
                       Positioned(
@@ -66,11 +100,23 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             CircleAvatar(
                               radius: 45,
                               backgroundColor: Colors.white,
-                              child: CircleAvatar(
-                                radius: 42,
-                                backgroundImage: NetworkImage(
-                                  user.image ?? '',
+                              child: CachedNetworkImage(
+                                imageUrl: user.image ?? StaticData.defultImage,
+                                imageBuilder: (context, imageProvider) =>
+                                    CircleAvatar(
+                                  radius: 42,
+                                  backgroundImage: imageProvider,
                                 ),
+                                placeholder: (context, url) =>
+                                    Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: CircleAvatar(
+                                    radius: 42,
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.error),
                               ),
                             ),
                             Positioned(
@@ -79,7 +125,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                               child: GestureDetector(
                                 onTap: () {},
                                 child: Container(
-                                  padding: EdgeInsets.all(6),
+                                  padding: EdgeInsets.all(4),
                                   decoration: BoxDecoration(
                                     border: Border.all(
                                         color: colorScheme(context).primary,
@@ -143,13 +189,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                                 .pushNamed(AppRoute.responsibleManageAccount);
                           },
                         ),
-                        buildMenuItem(
-                          AppIcons.boxIcon,
-                          AppLocalizations.of(context)!.na_modifyEstablishment,
-                          () {
-                            context.pushNamed(AppRoute.editSellerPage);
-                          },
-                        ),
+                        // buildMenuItem(
+                        //   AppIcons.boxIcon,
+                        //   AppLocalizations.of(context)!.na_modifyEstablishment,
+                        //   () {
+                        //     context.pushNamed(AppRoute.editSellerPage);
+                        //   },
+                        // ),
                         buildMenuItem(
                           AppIcons.boxIcon,
                           AppLocalizations.of(context)!.all_delivery_charges,
@@ -180,7 +226,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         ),
                         buildMenuItem(
                           AppIcons.adminUserManagement,
-                          'Update Responsible Account',
+                          'Create Professional Account',
                           () {
                             context
                                 .pushNamed(AppRoute.responsibleUpdateAccount);
@@ -393,7 +439,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                             message: "Logout Sucessfully",
                             isError: false,
                           );
-                          context.pushNamed(AppRoute.responsiblesignInPage,
+                          context.goNamed(AppRoute.sigInMethodSelectionPage,
                               extra: {'role': 'professional'});
                         },
                         (error) {

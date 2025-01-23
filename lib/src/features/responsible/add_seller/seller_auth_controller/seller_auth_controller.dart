@@ -136,7 +136,7 @@ class SellerAuthController extends ChangeNotifier {
 
   Future<void> updateSellerProfileControllerData({
     required BuildContext context,
-    required File image,
+    required dynamic image,
     required String name,
     required String email,
     required String password,

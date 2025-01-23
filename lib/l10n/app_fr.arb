@@ -916,7 +916,7 @@
   "@na_registerHere": {
     "description": "Texte du bouton pour accéder à la page d'inscription."
   },
-  "explore_responsible": "Explorez les choses en tant\nque Responsable !",
+  "explore_responsible": "Explorez les choses en tant\nque Professionnel !",
   "@explore_responsible": {
     "description": "Slogan sous la salutation sur la page d'accueil."
   },

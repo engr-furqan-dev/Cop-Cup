@@ -1,4 +1,6 @@
 // ignore_for_file: unused_local_variable, must_be_immutable
+import 'dart:developer';
+
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -200,13 +202,14 @@ class _SignUpPageState extends State<SignUpPage> {
                   CustomTextFormField(
                     controller: _controller,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (value) =>
-                        Validation.fieldValidation(value, 'Country'),
+                    validator: (value) => Validation.phoneValidation(
+                      value,
+                    ),
                     textStyle: textTheme(context).bodyLarge?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.7),
                         fontWeight: FontWeight.w700),
                     borderRadius: 12,
-                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                    hintColor: colorScheme(context).onSurface.withOpacity(0.6),
                     filled: true,
                     fillColor: colorScheme(context).surface,
                     borderColor:
@@ -233,7 +236,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               country.flagEmoji,
                               '+${country.phoneCode}',
                             );
-                            _controller.text = '+${country.phoneCode} ';
+                            // _controller.text = '+${country.phoneCode} ';
                             _controller.selection = TextSelection.fromPosition(
                               TextPosition(offset: _controller.text.length),
                             );
@@ -244,7 +247,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const SizedBox(width: 10),
-                          Text(countryPickerProvider.selectedFlag),
+                          Text(countryPickerProvider.selectedPrefix),
                           const SizedBox(width: 3),
                           Icon(
                             Icons.keyboard_arrow_down,
@@ -254,7 +257,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         ],
                       ),
                     ),
-                    hint: countryPickerProvider.selectedPrefix,
+                    hint: '${countryPickerProvider.selectedPrefix}',
                   ),
                   const SizedBox(
                     height: 30,
@@ -266,6 +269,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     backgroundColor: colorScheme(context).primary,
                     onPressed: () async {
                       final overlay = context.loaderOverlay;
+                      log('--------------Phonr numvber controller ${_controller.text}');
 
                       if (_formKey.currentState?.validate() ?? false) {
                         overlay.show();
@@ -276,34 +280,36 @@ class _SignUpPageState extends State<SignUpPage> {
                             name: name.text,
                             surname: surName.text,
                             email: email.text,
-                            phonenumber:
-                                "${countryPickerProvider.selectedPrefix}${_controller.text}",
+                            phonenumber: "${_controller.text}",
                             id: 1,
                             profileImage: '',
                             role: 'user',
                           );
-
-                          await authcontroller.registerUser(
-                            countryCode: countryPickerProvider.selectedPrefix,
-                            onError: (error) {
-                              showSnackbar(message: error, isError: true);
-                            },
-                            onSuccess: (message) {
-                              context.pushNamed(
-                                AppRoute.selectSignUpMethod,
-                                extra: {
-                                  'user': user,
-                                  'password': password.text
-                                },
-                              );
-                            },
-                            name: name.text,
-                            surname: surName.text,
-                            email: email.text,
-                            password: password.text,
-                            contactNumber:
-                                "+${countryPickerProvider.selectedPrefix}${_controller.text}",
+                          context.goNamed(
+                            AppRoute.selectSignUpMethod,
+                            extra: {'user': user, 'password': password.text},
                           );
+                          // await authcontroller.registerUser(
+                          //   countryCode: countryPickerProvider.selectedPrefix,
+                          //   onError: (error) {
+                          //     showSnackbar(message: error, isError: true);
+                          //   },
+                          //   onSuccess: (message) {
+                          //     context.goNamed(
+                          //       AppRoute.selectSignUpMethod,
+                          //       extra: {
+                          //         'user': user,
+                          //         'password': password.text
+                          //       },
+                          //     );
+                          //   },
+                          //   name: name.text,
+                          //   surname: surName.text,
+                          //   email: email.text,
+                          //   password: password.text,
+                          //   contactNumber:
+                          //       "+${countryPickerProvider.selectedPrefix}${_controller.text}",
+                          // );
                         } finally {
                           overlay.hide();
                         }

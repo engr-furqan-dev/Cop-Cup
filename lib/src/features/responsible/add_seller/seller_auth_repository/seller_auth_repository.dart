@@ -147,7 +147,7 @@ class SellerAuthRepository {
   }
 
   Future<bool> updateSellerProfileRepoData({
-    required File profileImage,
+    required dynamic profileImage,
     required int id,
     required String name,
     required String email,

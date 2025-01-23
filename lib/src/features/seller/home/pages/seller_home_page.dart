@@ -19,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shimmer/shimmer.dart';
 
 class SellerHomePage extends StatefulWidget {
   SellerHomePage({super.key});
@@ -130,10 +131,31 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                           shape: BoxShape.circle,
                                         ),
                                         child: ClipOval(
-                                          child: Image.network(
-                                            user.image ?? '',
-                                            fit: BoxFit.cover,
+                                          child: CachedNetworkImage(
+                                            imageUrl: user.image ??
+                                                StaticData.defultImage,
+                                            imageBuilder:
+                                                (context, imageProvider) =>
+                                                    CircleAvatar(
+                                              radius: 42,
+                                              backgroundImage: imageProvider,
+                                            ),
+                                            placeholder: (context, url) =>
+                                                Shimmer.fromColors(
+                                              baseColor: Colors.grey[300]!,
+                                              highlightColor: Colors.grey[100]!,
+                                              child: CircleAvatar(
+                                                radius: 42,
+                                              ),
+                                            ),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
                                           ),
+                                          // Image.network(
+                                          //   user.image ?? '',
+                                          //   fit: BoxFit.cover,
+                                          // ),
                                         ),
                                       ),
                                     )

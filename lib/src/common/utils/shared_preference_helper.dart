@@ -13,6 +13,7 @@ class SharedPrefHelper {
     _prefs = await SharedPreferences.getInstance();
 
     StaticData.accessToken = getString(accessTokenText) ?? '';
+    StaticData.email = getString(emailText) ?? '';
   }
 
   static Future<void> saveBool(String key, bool value) async {
