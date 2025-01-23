@@ -71,7 +71,6 @@ class _SignInPageState extends State<SignInPage> {
     await SharedPrefHelper.saveBool(isLoggedInText, true);
     Future.delayed(const Duration(seconds: 1), () {
       MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
-
       context.loaderOverlay.hide();
     });
   }
@@ -289,6 +288,7 @@ class _SignInPageState extends State<SignInPage> {
                               await FirebaseMessaging.instance.getToken();
                           log('FCM Token: $fcmToken');
                           _onLoginPressed();
+
                           showSnackbar(message: 'Success: $message');
                         },
                         onError: (error) {
