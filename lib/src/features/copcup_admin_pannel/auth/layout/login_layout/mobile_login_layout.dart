@@ -20,7 +20,8 @@ import '../../../../../common/constants/global_variable.dart';
 class MobileLoginLayoutPage extends StatelessWidget {
   MobileLoginLayoutPage({super.key});
 
-  TextEditingController emailCtrl = TextEditingController(text: "zk550955@gmail.com");
+  TextEditingController emailCtrl =
+      TextEditingController(text: "khawajasaim23@gmail.com");
   TextEditingController passwordCtrl = TextEditingController(text: '12345678');
   final AdminAuthControllers adminAuthController = AdminAuthControllers();
   @override
@@ -38,7 +39,7 @@ class MobileLoginLayoutPage extends StatelessWidget {
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
             child: CustomContainer(
-              width: m.width * 0.5,
+              width: m.width * 0.7,
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               borderRadius: 24,
               margin: EdgeInsets.only(right: 50),
@@ -315,30 +316,30 @@ class MobileLoginLayoutPage extends StatelessWidget {
                         SizedBox(
                           height: 5,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 5.0),
-                          child: RichText(
-                              text: TextSpan(children: [
-                            TextSpan(
-                              text: 'Don’t have an account?',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context)
-                                        .surface
-                                        .withOpacity(.8),
-                                    fontWeight: FontWeight.w300,
-                                    fontSize: m.width * .015,
-                                  ),
-                            ),
-                            TextSpan(
-                              text: ' Create Account',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context).surface,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: m.width * .015,
-                                  ),
-                            )
-                          ])),
-                        ),
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(vertical: 5.0),
+                        //   child: RichText(
+                        //       text: TextSpan(children: [
+                        //     TextSpan(
+                        //       text: 'Don’t have an account?',
+                        //       style: textTheme(context).bodySmall?.copyWith(
+                        //             color: colorScheme(context)
+                        //                 .surface
+                        //                 .withOpacity(.8),
+                        //             fontWeight: FontWeight.w300,
+                        //             fontSize: m.width * .015,
+                        //           ),
+                        //     ),
+                        //     TextSpan(
+                        //       text: ' Create Account',
+                        //       style: textTheme(context).bodySmall?.copyWith(
+                        //             color: colorScheme(context).surface,
+                        //             fontWeight: FontWeight.w500,
+                        //             fontSize: m.width * .015,
+                        //           ),
+                        //     )
+                        //   ])),
+                        // ),
                       ],
                     ),
                   ),

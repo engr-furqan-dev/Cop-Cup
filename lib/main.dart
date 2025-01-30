@@ -1,12 +1,15 @@
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_application_copcup/firebase_options.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/category_management/controller/category_management_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/create_category/controller/create_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/create_event_page/controller/create_event_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/event_category/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/event_management/controller/event_management_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/controller/promo_code_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/provider/manage_user_provider.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
@@ -66,17 +69,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPrefHelper.getInitialValue();
 
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // await Firebase.initializeApp(
+  //   options: DefaultFirebaseOptions.currentPlatform,
+  // );
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
-
-  final NotificationService notificationService = NotificationService();
-  await notificationService.initialize();
-  await notificationService.requestPermission();
-  await notificationService.enableAutoInit();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  // final NotificationService notificationService = NotificationService();
+  // await notificationService.initialize();
+  // await notificationService.requestPermission();
+  // await notificationService.enableAutoInit();
+  // FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (_) => RoleProvider()),
@@ -130,6 +132,11 @@ Future<void> main() async {
     ChangeNotifierProvider(create: (_) => UserManageController()),
     ChangeNotifierProvider(create: (_) => PromoCodeController()),
     ChangeNotifierProvider(create: (_) => TranscationController()),
+    ChangeNotifierProvider(create: (_) => SelectEventCategoryController()),
+    ChangeNotifierProvider(create: (_) => CreateEventController()),
+    ChangeNotifierProvider(create: (_) => CreateCategoryController()),
+    ChangeNotifierProvider(create: (_) => EventManagementProvider()),
+    ChangeNotifierProvider(create: (_) => CategoryManagementController()),
   ], child: MyApp()
 
       // DevicePreview(enabled: !kReleaseMode, builder: (context) => MyApp()),

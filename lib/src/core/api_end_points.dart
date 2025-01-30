@@ -163,4 +163,8 @@ class ApiEndpoints {
 
   static const String logoutAdmin = '$baseUrl/logout';
   static const String changePassword = '$baseUrl/change-password';
+
+  /// ############################  [ create event category] #########################
+  static const String createCategory = '$baseUrl/create-event-category';
+  static const String getCategory = '$baseUrl/all-event-categories';
 }

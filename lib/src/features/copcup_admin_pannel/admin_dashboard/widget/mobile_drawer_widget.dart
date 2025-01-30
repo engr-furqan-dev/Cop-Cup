@@ -14,8 +14,9 @@ class MobileDrawerWidget extends StatelessWidget {
   List<String> inActiveIcons = [
     AppIcons.inActiveDashboard,
     AppIcons.adminUserManagement,
+    AppIcons.inactiveEventIcon,
+    AppIcons.inactiveEventIcon,
     AppIcons.adimmSupportIcon,
-    AppIcons.adminSettingIcon,
     AppIcons.adminSettingIcon,
     AppIcons.adminLogoutIcon
   ];
@@ -23,8 +24,9 @@ class MobileDrawerWidget extends StatelessWidget {
   List<String> activeIcons = [
     AppIcons.adminDashboard,
     AppIcons.activeUserIcon,
+    AppIcons.eventMangementIcon,
+    AppIcons.eventMangementIcon,
     AppIcons.activeSupportIcon,
-    AppIcons.activeSettingIcon,
     AppIcons.activeSettingIcon,
     AppIcons.adminLogoutIcon
   ];
@@ -32,7 +34,8 @@ class MobileDrawerWidget extends StatelessWidget {
   List<String> dashBoardTextList = [
     'Dashboard',
     'User Management',
-    'Support',
+    'Event Management',
+    'Category management ',
     'Settings',
     'Settings',
     'Logout'

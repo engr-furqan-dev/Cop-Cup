@@ -42,8 +42,9 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
 
   @override
   void initState() {
-    emailCtrl.text = 'zk550955@gmail.com';
-    passwordCtrl.text = 'Zaree@123';
+    emailCtrl.text = 'khawajasaim23@gmail.com';
+
+    passwordCtrl.text = '12345678';
     // _checkUserStatus();
     super.initState();
   }
@@ -51,6 +52,7 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
   @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
+    final provider = Provider.of<AdminAuthController>(context);
     return Scaffold(
         body: CustomContainer(
       image: DecorationImage(
@@ -64,7 +66,7 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
               child: CustomContainer(
-                width: m.width * 0.3,
+                width: m.width * 0.4,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 borderRadius: 24,
                 margin: EdgeInsets.only(right: 50),
@@ -162,37 +164,37 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
                                 ),
                                 Consumer<AdminAuthController>(
                                   builder: (context, value, child) => SizedBox(
-                                    child: Row(
-                                      children: [
-                                        GestureDetector(
-                                          onTap: () {
-                                            value.hideToggleUpdate();
-                                          },
-                                          child: Icon(
-                                            value.hideToggle == false
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        value.hideToggleUpdate();
+                                      },
+                                      child: Row(
+                                        children: [
+                                          Icon(
+                                            value.hideToggle == true
                                                 ? Icons.visibility
                                                 : Icons.visibility_off,
                                             color: colorScheme(context).surface,
                                             size: m.width * 0.01,
                                           ),
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          value.hideToggle == false
-                                              ? 'UnHide'
-                                              : 'Hide',
-                                          style: textTheme(context)
-                                              .titleMedium
-                                              ?.copyWith(
-                                                color: colorScheme(context)
-                                                    .surface,
-                                                fontWeight: FontWeight.w400,
-                                                fontSize: m.width * .01,
-                                              ),
-                                        ),
-                                      ],
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text(
+                                            value.hideToggle == true
+                                                ? 'UnHide'
+                                                : 'Hide',
+                                            style: textTheme(context)
+                                                .titleMedium
+                                                ?.copyWith(
+                                                  color: colorScheme(context)
+                                                      .surface,
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: m.width * .01,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 )
@@ -205,6 +207,7 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
                           CustomTextFormField(
                             validator: (value) => Validation.fieldValidation(
                                 value, 'Please Enter Password'),
+                            obscureText: provider.hideToggle,
                             // validationType: ValidationType.password,
                             autoValidateMode:
                                 AutovalidateMode.onUserInteraction,
@@ -316,6 +319,7 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
                                   },
                                   onError: (error) {
                                     showSnackbar(message: error, isError: true);
+                                    overlay.hide();
                                   },
                                 );
                               }
@@ -338,27 +342,27 @@ class _DesktopLoginLayoutPageState extends State<DesktopLoginLayoutPage> {
                           SizedBox(
                             height: 12,
                           ),
-                          RichText(
-                              text: TextSpan(children: [
-                            TextSpan(
-                              text: 'Don’t have an account?',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context)
-                                        .surface
-                                        .withOpacity(.8),
-                                    fontWeight: FontWeight.w300,
-                                    fontSize: m.width * .01,
-                                  ),
-                            ),
-                            TextSpan(
-                              text: ' Create Account',
-                              style: textTheme(context).bodySmall?.copyWith(
-                                    color: colorScheme(context).surface,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: m.width * .01,
-                                  ),
-                            )
-                          ])),
+                          // RichText(
+                          //     text: TextSpan(children: [
+                          //   TextSpan(
+                          //     text: 'Don’t have an account?',
+                          //     style: textTheme(context).bodySmall?.copyWith(
+                          //           color: colorScheme(context)
+                          //               .surface
+                          //               .withOpacity(.8),
+                          //           fontWeight: FontWeight.w300,
+                          //           fontSize: m.width * .01,
+                          //         ),
+                          //   ),
+                          //   TextSpan(
+                          //     text: ' Create Account',
+                          //     style: textTheme(context).bodySmall?.copyWith(
+                          //           color: colorScheme(context).surface,
+                          //           fontWeight: FontWeight.w500,
+                          //           fontSize: m.width * .01,
+                          //         ),
+                          //   )
+                          // ])),
                           SizedBox(
                             height: 8,
                           ),

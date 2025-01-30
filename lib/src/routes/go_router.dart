@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_login_page.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_otp_verified.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/drawer/layouts/admin_dashboard.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/drawer/layouts/mobile_layouts.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/chat_screen.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/user_info_page.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_otp_verify_with_email_page.dart';
@@ -128,16 +128,16 @@ import '../features/responsible/responsible_home/pages/responsible_chat_page.dar
 import '../features/responsible/add_food_item/pages/create_food_item_page.dart';
 import '../features/responsible/add_event_catagory/pages/event_catagory_detail_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
+import '../features/responsible/responsible_profile/pages/responsible_change_password_page.dart';
+import '../features/responsible/responsible_profile/email_change/pages/otp_verify_email.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
 import '../features/responsible/responsible_profile/email_change/pages/email_enter_page.dart';
-import '../features/responsible/responsible_profile/email_change/pages/otp_verify_email.dart';
-import '../features/responsible/responsible_profile/pages/responsible_change_password_page.dart';
 import '../features/user/profile/pages/change_password_page.dart';
 import 'error_route.dart';
 
 class MyAppRouter {
   static final router = GoRouter(
-    initialLocation: '/${AppRoute.splashScreen}',
+    initialLocation: '/${AppRoute.adminLoginPage}',
     routes: [
       GoRoute(
         name: AppRoute.splashScreen,

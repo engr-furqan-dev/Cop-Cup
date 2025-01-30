@@ -75,6 +75,7 @@ class AppImages {
   static String chickenCurry = 'assets/images/chicken_curry.png';
   static String cuponImage = 'assets/images/cupon.png';
   static String masterCardImage = 'assets/images/master_card.png';
+  static String tickImages = 'assets/images/tick_images.png';
   static String payPalImage = 'assets/images/pay_pal.png';
   static String googleImage = 'assets/images/google.png';
   static const String masterCardsImageWithText = 'assets/images/card.png';
@@ -91,6 +92,7 @@ class AppImages {
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String eventMangementIcon = 'assets/icons/event_mangement_icon.svg';
   static String adminViewIcon = 'assets/icons/admin_view_icon.svg';
   static String adminEmailIcon = 'assets/icons/admin_email_icon.svg';
   static String audioCallIcon = 'assets/icons/audio_call_icon.svg';
@@ -102,6 +104,8 @@ class AppIcons {
 
   static String galleryIcon = 'assets/icons/gallery_icon.svg';
   static String visaIcon = 'assets/icons/visa_logo.svg';
+  static String inactiveEventIcon =
+      'assets/icons/inactive_event_mangement_icon.svg';
   static String masterCardIcon = 'assets/icons/master_card_logo.svg';
   static String americanExpressIcon = 'assets/icons/american_express_logo.svg';
   static String paypalIcon = 'assets/icons/paypal_logo.svg';

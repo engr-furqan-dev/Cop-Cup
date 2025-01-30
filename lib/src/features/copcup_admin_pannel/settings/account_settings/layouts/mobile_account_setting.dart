@@ -1,3 +1,4 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
@@ -52,42 +53,47 @@ class _MobileAccountSettingState extends State<MobileAccountSetting> {
                 SizedBox(
                   height: 10,
                 ),
-                CustomContainer(
-                  borderRadius: 18,
-                  height: m.height * 0.13,
-                  padding: EdgeInsets.symmetric(horizontal: 15),
-                  borderColor: AppColor.adminSettingColor,
-                  child: imageAvailable
-                      ? Image.memory(
-                          imageFile,
-                          fit: BoxFit.cover,
-                        )
-                      : GestureDetector(
-                          onTap: () async {
-                            // final image =
-                            //     await ImagePickerWeb.getImageAsBytes();
-                            // setState(() {
-                            //   imageFile = image!;
-                            //   imageAvailable = true;
-                            // });
-                          },
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              SvgPicture.asset(
-                                AppIcons.adminGalleryIcon,
-                                height: 20,
-                              ),
-                              Text(
-                                'Upload your\nphoto',
-                                textAlign: TextAlign.center,
-                                style: textTheme(context).bodySmall?.copyWith(
-                                    color: AppColor.adminSettingColor,
-                                    fontSize: 10),
-                              )
-                            ],
+                DottedBorder(
+                  borderType: BorderType.RRect,
+                  radius: Radius.circular(18),
+                  dashPattern: [8, 4],
+                  strokeWidth: 1,
+                  child: CustomContainer(
+                    borderRadius: 18,
+                    height: m.height * 0.15,
+                    width: 120,
+                    child: imageAvailable
+                        ? Image.memory(
+                            imageFile,
+                            fit: BoxFit.cover,
+                          )
+                        : GestureDetector(
+                            onTap: () async {
+                              // final image =
+                              //     await ImagePickerWeb.getImageAsBytes();
+                              // setState(() {
+                              //   imageFile = image!;
+                              //   imageAvailable = true;
+                              // });
+                            },
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              children: [
+                                SvgPicture.asset(
+                                  AppIcons.adminGalleryIcon,
+                                  height: 20,
+                                ),
+                                Text(
+                                  'Upload your\nphoto',
+                                  textAlign: TextAlign.center,
+                                  style: textTheme(context).bodySmall?.copyWith(
+                                      color: AppColor.adminSettingColor,
+                                      fontSize: 10),
+                                )
+                              ],
+                            ),
                           ),
-                        ),
+                  ),
                 ),
                 SizedBox(
                   height: 20,

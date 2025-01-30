@@ -41,7 +41,7 @@ class OtpMobileLayoutPage extends StatelessWidget {
                 child: BackdropFilter(
                   filter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
                   child: CustomContainer(
-                    width: m.width * 0.65,
+                    width: m.width * 0.7,
                     padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                     borderRadius: 24,
                     margin: EdgeInsets.only(right: 50),
@@ -87,7 +87,7 @@ class OtpMobileLayoutPage extends StatelessWidget {
                                 controller: otpFieldController,
                                 length: 6,
                                 width: MediaQuery.of(context).size.width,
-                                fieldWidth: m.width * .1,
+                                fieldWidth: m.width * .09,
                                 isDense: false,
                                 outlineBorderRadius: 12,
                                 spaceBetween: 6,

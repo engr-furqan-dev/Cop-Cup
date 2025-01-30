@@ -5,9 +5,12 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/contact_us_support/pages/contact_us_mobile.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_mobile_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/layouts/mobile_dashboard_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/category_management/page/category_management_mobile_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/contact_us_support/pages/contact_us_mobile.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/event_management/page/mobile_event_management.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/event_view_page/pages/event_view_mobile_layout.dart';
+import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/layouts/manage_user_mobile_layout.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/settings_layouts/mobile_setting.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
 import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/drawer/layouts/tablet_layout.dart';
@@ -68,7 +71,7 @@ class _AdminDashboardState extends State<AdminDashboard> {
               padding: const EdgeInsets.symmetric(horizontal: 15.0),
               child: Consumer<UserDataProvider>(
                   builder: (context, provider, child) {
-                log(provider.user!.id.toString());
+                // log(provider.user!.id.toString());
                 log('${StaticData.userId}');
 
                 final user = provider.user;
@@ -153,15 +156,18 @@ class _AdminDashboardState extends State<AdminDashboard> {
           )),
       body: ResponsiveLayout(
           mobileLayout: navigationProvider.currentIndex == 0
-              ? MobileDashboardLayout()
+              ? CategoryManagementMobileLayout() //MobileDashboardLayout()
               : navigationProvider.currentIndex == 1
                   ? ManageUserMobileLayout()
                   : navigationProvider.currentIndex == 2
-                      ? ContactUsMobileLayoutPage()
+                      ? MobileEventManagement()
                       : navigationProvider.currentIndex == 3
-                          ? MobileSettingLayout()
-                          : Center(
-                              child: Text('Are Your sure you want to logout')),
+                          ? CategoryManagementMobileLayout() // MobileSettingLayout()
+                          : navigationProvider.currentIndex == 4
+                              ? ContactUsMobileLayoutPage()
+                              : Center(
+                                  child:
+                                      Text('Are Your sure you want to logout')),
           tabletLayout: TabletLayouts(),
           desktopLayout: DashboardDesktopLayoutPage()),
     );
