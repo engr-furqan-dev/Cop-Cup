@@ -51,14 +51,20 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
   final _formKey = GlobalKey<FormState>();
   @override
   void initState() {
+    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getFoodCategory();
-      getEvents();
+      getProfessionalEvents();
       itemName.text = widget.foodItem.name!;
       itemPrice.text = widget.foodItem.price.toString();
       itemDescription.text = widget.foodItem.description!;
+      selectedAlcoholType = widget.foodItem.isAlcoholic;
+      itemQuantity.text = widget.foodItem.quantity.toString();
+      startTime =
+          DateFormat('yyyy-MM-dd HH:mm:ss').format(widget.foodItem.startTime!);
+      endTime =
+          DateFormat('yyyy-MM-dd HH:mm:ss').format(widget.foodItem.endTime!);
     });
-    super.initState();
   }
 
   getFoodCategory() async {
@@ -67,15 +73,22 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
     await provider.getFoodCategoryList();
     setState(() {
       foodcategories = provider.foodCategoryList;
+      selectedFoodCategory = foodcategories
+          .firstWhere(
+              (category) => category.id == widget.foodItem.foodCategoryId)
+          .categoryName;
       print(provider.foodCategoryList);
     });
   }
 
-  getEvents() async {
+  getProfessionalEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getProfessionalEvents();
     setState(() {
-      events = provider.eventList;
+      events = provider.professionalEventList;
+      selectedEvent = provider.professionalEventList
+          .firstWhere((event) => event.id == widget.foodItem.eventId)
+          .eventName;
       print(provider.eventList);
     });
   }
@@ -569,6 +582,7 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
                   backgroundColor: colorScheme(context).secondary,
                   text: AppLocalizations.of(context)!.update_item,
                   onPressed: () {
+                    print(_selectedImage);
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {
                       final id = selectedFoodCatgoryId;

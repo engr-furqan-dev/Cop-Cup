@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -96,7 +97,8 @@ class AuthRepositary {
     }
   }
 
-  Future<bool> loginUser({
+  //! ####################### Login #########################
+  Future<Either<String, String>> loginUser({
     required String email,
     required String password,
     required String fcmToken,
@@ -107,42 +109,35 @@ class AuthRepositary {
         'password': password,
         'fcm_token': fcmToken,
       };
-      log('Request Data: ${jsonEncode(data)}');
-      log('Endpoint: ${ApiEndpoints.login}');
 
       final response = await _apiHelper.postRequest(
         endpoint: ApiEndpoints.login,
         data: data,
       );
-      log('Response Status Code: ${response.statusCode}');
-      log('Response Body: ${response.body}');
 
-      if (response.statusCode == 200) {
-        log('Login successful for $email');
+      final responseBody = jsonDecode(response.body);
+      final statusCode = response.statusCode;
 
-        final responseBody = jsonDecode(response.body);
+      if (statusCode == 200 || response.statusCode == 201) {
         String accessToken = responseBody['access_token'];
         int userId = responseBody['user']['id'];
-        log("user id in repository ${userId.toString()}");
-        StaticData.isLoggedIn = true;
+
         StaticData.accessToken = accessToken;
         StaticData.userId = userId;
         await SharedPrefHelper.saveAccessToken(accessToken);
         await SharedPrefHelper.saveUserId(userId);
-
-        await SharedPrefHelper.saveBool(isLoggedInText, true);
-
-        return true;
+        return Right('Login successful');
       } else {
-        log('Login failed: ${response.body}');
-        return false;
+        final message = responseBody['message'];
+        return Left("$statusCode: $message");
       }
     } catch (e) {
       log('Login error: $e');
-      return false;
+      return Left('An error occurred while logging in: $e');
     }
   }
 
+  //! ####################### FORGOT PASSWORD #########################
   Future<OtpResponse> sendOtptoforgetPassword({
     required String email,
   }) async {
@@ -156,13 +151,13 @@ class AuthRepositary {
         data: data,
       );
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         final responseBody = jsonDecode(response.body);
         final message = responseBody["message"] ?? "OTP sent successfully";
         log('OTP sent successfully to $email');
         return OtpResponse(success: true, mesage: message);
       } else {
-        final message = response.body ?? "Failed to send OTP";
+        final message = response.body;
         log('Failed to send OTP: $message');
         return OtpResponse(success: false, mesage: message);
       }
@@ -173,6 +168,7 @@ class AuthRepositary {
     }
   }
 
+  //! ####################### VERIFY OTP FOR RESET PASSWORD #########################
   Future<bool> verifyOtpforResetPassword({
     required String token,
     required String email,
@@ -204,6 +200,7 @@ class AuthRepositary {
     }
   }
 
+  //! ####################### RESET PASSWORD #########################
   Future<bool> resetPassword({
     required String email,
     required String token,
@@ -276,7 +273,8 @@ class AuthRepositary {
     }
   }
 
-  Future<bool> logout() async {
+  //! ####################### LOGOUT ###########################
+  Future<Either<String, String>> logout() async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
@@ -288,19 +286,21 @@ class AuthRepositary {
         authToken: token,
       );
 
-      if (response.statusCode == 200) {
-        log('Logout successfully');
-        return true;
+      final statusCode = response.statusCode;
+      final resonseBody = jsonDecode(response.body);
+      if (statusCode == 200 || statusCode == 201) {
+        return Right("Logout Successfully");
       } else {
-        log('Request failed with status ${response.statusCode}');
-        return false;
+        final message = resonseBody['message'];
+        return Left("$statusCode: $message");
       }
-    } catch (e) {
-      print('Error during logout: $e');
-      return false;
+    } catch (e, stackTrace) {
+      log("Error while logout: $e, StackTrace: $stackTrace");
+      return Left("Error while Logout: $e");
     }
   }
 
+  //! ################### CONTINUE WITH GOOGLE ########################
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn();
   Future<User?> signInWithGoogle() async {
@@ -334,7 +334,9 @@ class AuthRepositary {
     return null;
   }
 
-  Future<void> loginWithFirebaseAPI(String firebaseToken, String role) async {
+  //! ################### LOGIN WITH FIREBASE API ########################
+  Future<Either<String, String>> loginWithFirebaseAPI(
+      String firebaseToken, String role) async {
     try {
       final token = firebaseToken;
       if (token == null || token.isEmpty) {
@@ -360,7 +362,9 @@ class AuthRepositary {
 
         await SharedPrefHelper.saveBool(isLoggedInText, true);
         log('Firebase login successful: ${response.body}');
+        return Right('Login successful');
       } else {
+        log('Failed to log in with Firebase: ${response.statusCode}');
         throw Exception(
             'Failed to log in with Firebase: ${response.statusCode}');
       }

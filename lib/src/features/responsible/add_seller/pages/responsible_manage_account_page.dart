@@ -6,7 +6,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -31,7 +31,7 @@ class _ResponsibleManageAccountPageState
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getSeller();
-      getResponsible();
+      // getResponsible();
     });
 
     super.initState();
@@ -40,15 +40,15 @@ class _ResponsibleManageAccountPageState
   getSeller() async {
     final provider = Provider.of<SellerAuthController>(context, listen: false);
     await provider.getSellerList();
-    print(provider.allSellerList);
+    print("sellers are ${provider.allSellerList}");
   }
 
-  getResponsible() async {
-    final provider =
-        Provider.of<ResponsibleAuthController>(context, listen: false);
-    await provider.getProfessionalData();
-    print(provider.professional);
-  }
+  // getResponsible() async {
+  //   final provider =
+  //       Provider.of<ResponsibleAuthController>(context, listen: false);
+  //   await provider.getProfessionalData();
+  //   print(provider.professional);
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -64,97 +64,115 @@ class _ResponsibleManageAccountPageState
       body: RefreshIndicator(
         onRefresh: () async {
           await getSeller();
-          await getResponsible();
+          // await getResponsible();
         },
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                AppLocalizations.of(context)!.na_sellerAccounts,
-                style: textTheme(context).titleSmall?.copyWith(
-                    color: colorScheme(context).onSurface,
-                    fontWeight: FontWeight.w600),
-              ),
-              SizedBox(height: 10),
-              Consumer<SellerAuthController>(
-                builder: (context, provider, child) {
-                  if (provider.isSelerLoading) {
-                    return CircularProgressIndicator();
-                  } else {
-                    return Container(
-                        height: 160,
-                        child: ListView.builder(
-                          itemCount: provider.allSellerList.length,
-                          itemBuilder: (context, index) {
-                            print(provider.allSellerList);
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.na_sellerAccounts,
+                      style: textTheme(context).titleSmall?.copyWith(
+                          color: colorScheme(context).onSurface,
+                          fontWeight: FontWeight.w600),
+                    ),
+                    SizedBox(height: 10),
+                    Consumer<SellerAuthController>(
+                      builder: (context, provider, child) {
+                        if (provider.isSelerLoading) {
+                          return Center(child: CircularProgressIndicator());
+                        }
 
-                            final seller = provider.allSellerList[index];
-                            log('the image of the selller is thsi ${seller.image}');
-                            UserProfessionalModel userProfessionalModel =
-                                UserProfessionalModel(
-                                    image: seller.image,
-                                    qrcode: seller.qrcode,
-                                    latitude: seller.latitude,
-                                    longitude: seller.longitude,
-                                    countryCode: seller.countryCode,
-                                    id: seller.id,
-                                    name: seller.name,
-                                    surName: seller.surName,
-                                    email: seller.email,
-                                    contactNumber: seller.contactNumber,
-                                    pin: seller.pin,
-                                    pinExpiresAt: seller.pinExpiresAt,
-                                    walletBalance: seller.walletBalance,
-                                    createdAt: seller.createdAt,
-                                    updatedAt: seller.updatedAt,
-                                    roles: seller.roles,
-                                    professional: seller.professional);
-                            log('....................${seller.email}-----${seller.id}');
-                            return AccountCard(
-                              image: seller.image.toString(),
-                              id: seller.id.toString(),
-                              name: seller.name,
-                              editOnTap: () {
-                                context
-                                    .pushNamed(AppRoute.editSellerPage, extra: {
-                                  'userProfessionalModel': userProfessionalModel
-                                });
+                        if (provider.allSellerList.isEmpty) {
+                          return Expanded(
+                            child: Center(
+                              child: Text("No Seller Found"),
+                            ),
+                          );
+                        }
+
+                        return Container(
+                            height: 160,
+                            child: ListView.builder(
+                              itemCount: provider.allSellerList.length,
+                              itemBuilder: (context, index) {
+                                print(provider.allSellerList);
+
+                                final seller = provider.allSellerList[index];
+                                log('the image of the selller is thsi ${seller.image}');
+                                UserProfessionalModel userProfessionalModel =
+                                    UserProfessionalModel(
+                                        image: seller.image,
+                                        qrcode: seller.qrcode,
+                                        latitude: seller.latitude,
+                                        longitude: seller.longitude,
+                                        countryCode: seller.countryCode,
+                                        id: seller.id,
+                                        name: seller.name,
+                                        surName: seller.surName,
+                                        email: seller.email,
+                                        contactNumber: seller.contactNumber,
+                                        pin: seller.pin,
+                                        pinExpiresAt: seller.pinExpiresAt,
+                                        walletBalance: seller.walletBalance,
+                                        createdAt: seller.createdAt,
+                                        updatedAt: seller.updatedAt,
+                                        roles: seller.roles,
+                                        professional: seller.professional);
+                                log('....................${seller.email}-----${seller.id}');
+                                return AccountCard(
+                                  image: seller.image.toString(),
+                                  id: seller.id.toString(),
+                                  name: seller.name,
+                                  editOnTap: () {
+                                    context.pushNamed(AppRoute.editSellerPage,
+                                        extra: {
+                                          'userProfessionalModel':
+                                              userProfessionalModel
+                                        });
+                                  },
+                                  role:
+                                      AppLocalizations.of(context)!.role_seller,
+                                  selected: false,
+                                );
                               },
-                              role: AppLocalizations.of(context)!.role_seller,
-                              selected: false,
-                            );
-                          },
-                        ));
-                  }
-                },
+                            ));
+                      },
+                    ),
+                  ],
+                ),
               ),
-              SizedBox(height: 30),
-              Text(
-                AppLocalizations.of(context)!.na_responsibleAccounts,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 10),
-              Consumer<ResponsibleAuthController>(
-                builder: (context, provider, child) {
-                  log(provider.professional.toString());
-                  log('${StaticData.userId}');
 
-                  final professional = provider.professional;
-                  log(professional.toString());
-                  log(professional?.image.toString() ?? '');
-                  if (professional == null) {
-                    return Center(child: CircularProgressIndicator());
-                  }
-                  return ProfessionalCard(
-                    image: professional.image.toString(),
-                    name: professional.name,
-                    role: AppLocalizations.of(context)!.roleResponsible,
-                    selected: false,
-                  );
-                },
-              ),
+              // SizedBox(height: 30),
+              // Text(
+              //   AppLocalizations.of(context)!.na_responsibleAccounts,
+              //   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              // ),
+              // SizedBox(height: 10),
+              // Consumer<ResponsibleAuthController>(
+              //   builder: (context, provider, child) {
+              //     log(provider.professional.toString());
+              //     log('${StaticData.userId}');
+
+              //     final professional = provider.professional;
+              //     log(professional.toString());
+              //     log(professional?.image.toString() ?? '');
+              //     if (professional == null) {
+              //       return Center(child: CircularProgressIndicator());
+              //     }
+              //     return ProfessionalCard(
+              //       image: professional.image.toString(),
+              //       name: professional.name,
+              //       role: AppLocalizations.of(context)!.roleResponsible,
+              //       selected: false,
+              //     );
+              //   },
+              // ),
               Spacer(),
               CustomButton(
                 text: AppLocalizations.of(context)!.na_addSellerAccount,

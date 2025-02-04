@@ -76,25 +76,29 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
               ),
               CustomContainer(
                 onTap: () {
-                  context.loaderOverlay.show();
                   authController.logout(
-                    context,
-                    (sucess) {
-                      context.loaderOverlay.hide();
-                      showSnackbar(
-                        message: "Logout Sucessfully",
-                        isError: false,
-                      );
-                      context.goNamed(AppRoute.sigInMethodSelectionPage,
-                          extra: {'role': 'seller'});
+                    context: context,
+                    onSuccess: () {
+                      Navigator.pop(context);
+                      MyAppRouter.clearAndNavigate(
+                          context, AppRoute.sigInMethodSelectionPage);
                     },
-                    (error) {
-                      context.loaderOverlay.hide();
-                      showSnackbar(
-                        message: "Logout Failed",
-                        isError: true,
-                      );
-                    },
+                    // (sucess) {
+                    //   context.loaderOverlay.hide();
+                    //   showSnackbar(
+                    //     message: "Logout Sucessfully",
+                    //     isError: false,
+                    //   );
+                    //   context.goNamed(AppRoute.sigInMethodSelectionPage,
+                    //       extra: {'role': 'seller'});
+                    // },
+                    // (error) {
+                    //   context.loaderOverlay.hide();
+                    //   showSnackbar(
+                    //     message: "Logout Failed",
+                    //     isError: true,
+                    //   );
+                    // },
                   );
                 },
                 height: 45,

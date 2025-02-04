@@ -70,6 +70,9 @@ class ApiEndpoints {
   static const String deleteUser = '$baseUrl/deleteUser';
   static const String specificCatagoryEvents =
       '$baseUrl/categoryWithSpecifiedEvents';
+  static const String associateEstablishmentWithEvent =
+      '$baseUrl/associate-establishment-with-event';
+  static const String professionalEvents = '$baseUrl/professionalEvents';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';

@@ -32,7 +32,7 @@ class AllOrdersTab extends StatefulWidget {
 }
 
 class _AllOrdersTabState extends State<AllOrdersTab> {
-   late  final userId;
+  late final userId;
   @override
   void initState() {
     super.initState();
@@ -49,7 +49,7 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
 //      final userData = await Provider.of<UserDataProvider>(context, listen: false)
 //           .getUsersData();
 
-       userId = await SharedPrefHelper.getInt(userIdText);
+      userId = await SharedPrefHelper.getInt(userIdText);
 
       log('data id -------------${userId}');
 
@@ -88,6 +88,8 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
           }
           final data =
               widget.isUser ? provider.allUserOrders : provider.allOrders;
+
+          print("data is $data");
 
           if (data.isEmpty) {
             Center(
@@ -132,7 +134,10 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                         ],
                       ),
                     )
-                  : Text("no order found"),
+                  : Text(
+                      "no order found",
+                      style: TextStyle(color: Colors.black),
+                    ),
             );
           }
 
@@ -233,7 +238,6 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                                   fontSize: 10))),
                                 ],
                               ),
-                             
                               SizedBox(
                                 height: 3,
                               ),
@@ -284,7 +288,8 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                                                   fontWeight: FontWeight.w600),
                                         ),
                                       ],
-                                    ), ]),
+                                    ),
+                                  ]),
                             ],
                           ),
                         )

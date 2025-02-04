@@ -57,6 +57,12 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                       );
                     }
 
+                    if (provider.foodCategoryList.isEmpty) {
+                      return Center(
+                        child: Text("No Category Found"),
+                      );
+                    }
+
                     return GridView.builder(
                       itemCount: provider.foodCategoryList.length,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

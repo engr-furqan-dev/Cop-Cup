@@ -43,7 +43,7 @@ class SellerAuthRepository {
 
         return true;
       } else {
-        log('Request failed with status ');
+        log('Request failed with status ${response.statusCode}');
         return false;
       }
     } catch (e) {

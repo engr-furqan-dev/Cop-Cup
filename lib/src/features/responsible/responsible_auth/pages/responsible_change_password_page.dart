@@ -18,12 +18,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class ResponsibleChangePasswordPage extends StatelessWidget {
   final String email;
   final String token;
-  final String role;
-  const ResponsibleChangePasswordPage(
-      {super.key,
-      required this.email,
-      required this.token,
-      required this.role});
+  const ResponsibleChangePasswordPage({
+    Key? key,
+    required this.email,
+    required this.token,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -60,6 +59,7 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
                   obscureText: visibilityProvider.isNewPasswordObscured,
                   hint: AppLocalizations.of(context)!.newPasswordLabel,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
+                  inputAction: TextInputAction.next,
                   validationType: ValidationType.password,
                   borderRadius: 12,
                   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
@@ -184,8 +184,8 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
 
                   final overlay = context.loaderOverlay;
                   overlay.show();
-                  context.pushNamed(AppRoute.responsiblesignInPage,
-                      extra: {'role': role});
+                  // context.pushNamed(AppRoute.responsiblesignInPage,
+                  //     extra: {'role': role});
                   try {
                     await authcontroller.resetPassword(
                       email: email,
@@ -197,8 +197,9 @@ class ResponsibleChangePasswordPage extends StatelessWidget {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(content: Text(message)),
                         );
-                        context.pushNamed(AppRoute.responsiblesignInPage,
-                            extra: {'role': role});
+                        context.pushNamed(
+                          AppRoute.responsiblesignInPage,
+                        );
                       },
                       onError: (error) {
                         overlay.hide();

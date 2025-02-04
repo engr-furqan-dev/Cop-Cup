@@ -51,7 +51,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getFoodCategory();
-      getEvents();
+      getProfessionalEvents();
     });
     super.initState();
   }
@@ -66,12 +66,12 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
     });
   }
 
-  getEvents() async {
+  getProfessionalEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getProfessionalEvents();
     if (mounted) {
       setState(() {
-        events = provider.eventList;
+        events = provider.professionalEventList;
         print(provider.eventList);
       });
     }
@@ -216,6 +216,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                 hintColor: colorScheme(context).onSurface.withOpacity(0.8),
                 controller: itemName,
                 filled: true,
+                inputAction: TextInputAction.next,
                 fillColor: colorScheme(context).surface,
                 borderColor: colorScheme(context).onSurface.withOpacity(.10),
                 height: 60,

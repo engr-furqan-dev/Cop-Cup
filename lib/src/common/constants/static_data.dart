@@ -17,4 +17,7 @@ class StaticData {
     String? loggedIn = window.localStorage['loggedIn'];
     return loggedIn == 'true'; // Return true if loggedIn is 'true'
   }
+
+  //!
+  static String role = '';
 }

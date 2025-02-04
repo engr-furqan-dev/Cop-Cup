@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
@@ -33,12 +35,12 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
   final GlobalKey<FormState> _formkey = GlobalKey<FormState>();
   final authcontroller = AuthController();
 
-  @override
-  void initState() {
-    emailController.text = 'volilijy@azuretechtalk.net';
-    passwordController.text = 'Zaree@12';
-    super.initState();
-  }
+  // @override
+  // void initState() {
+  //   emailController.text = 'volilijy@azuretechtalk.net';
+  //   passwordController.text = 'Zaree@12';
+  //   super.initState();
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +86,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   hint: AppLocalizations.of(context)!.emailHint,
                   borderRadius: 12,
+                  inputAction: TextInputAction.next,
                   hintColor: colorScheme(context).onSurface.withOpacity(.5),
                   controller: emailController,
                   filled: true,
@@ -215,11 +218,16 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                       overlay.show();
                       try {
                         await authcontroller.loginUser(
+                          context: context,
                           email: emailController.text.trim(),
                           password: passwordController.text.trim(),
-                          onSuccess: (message) async {
+                          onSuccess: () async {
+                            StaticData.isLoggedIn = true;
+                            SharedPrefHelper.saveBool(isLoggedInText, true);
+                            StaticData.role = 'seller';
+                            SharedPrefHelper.saveString(roleText, 'seller');
                             overlay.hide();
-                            showSnackbar(message: 'Sucess$message');
+                            // showSnackbar(message: 'Sucess$message');
                             Provider.of<SellerAuthController>(context,
                                     listen: false)
                                 .getSellerData();
@@ -229,10 +237,10 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                             MyAppRouter.clearAndNavigate(
                                 context, AppRoute.sellerBottomBar);
                           },
-                          onError: (error) {
-                            overlay.hide();
-                            showSnackbar(message: error, isError: true);
-                          },
+                          // onError: (error) {
+                          //   overlay.hide();
+                          //   showSnackbar(message: error, isError: true);
+                          // },
                         );
                       } catch (e) {
                         overlay.hide();

@@ -43,18 +43,17 @@ class _AddSellerPageState extends State<AddSellerPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getEvents();
+      getProfessionalEvents();
     });
     super.initState();
   }
 
-  getEvents() async {
+  getProfessionalEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getProfessionalEvents();
     if (mounted) {
       setState(() {
-        events = provider.eventList;
-        print(provider.eventList);
+        events = provider.professionalEventList;
       });
     }
   }
@@ -102,6 +101,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
               ),
               CustomTextFormField(
                 hint: AppLocalizations.of(context)!.nameHint,
+                inputAction: TextInputAction.next,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.name,
                 borderRadius: 12,
@@ -122,6 +122,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
               ),
               CustomTextFormField(
                 hint: AppLocalizations.of(context)!.surNameHint,
+                inputAction: TextInputAction.next,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) =>
                     Validation.fieldValidation(value, ' Sur Name'),
@@ -143,6 +144,7 @@ class _AddSellerPageState extends State<AddSellerPage> {
               ),
               CustomTextFormField(
                 hint: AppLocalizations.of(context)!.emailHint,
+                inputAction: TextInputAction.next,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.email,
                 borderRadius: 12,
@@ -258,7 +260,6 @@ class _AddSellerPageState extends State<AddSellerPage> {
                         selectedEventId = events
                             .firstWhere((event) => event.eventName == value)
                             .id;
-                        print('$selectedEventId');
                       });
                     },
                   ),
@@ -273,22 +274,23 @@ class _AddSellerPageState extends State<AddSellerPage> {
                   text: AppLocalizations.of(context)!.na_createAccount,
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () {
-                    if (_formKey.currentState?.validate() ?? false) {
-                      final eventid = selectedEventId;
+                    if (_formKey.currentState!.validate() &&
+                        selectedEventId != null) {
                       sellerAuthController.registerSellerAccount(
                         context: context,
                         name: name.text,
                         surname: surName.text,
                         email: email.text,
                         password: password.text,
-                        eventid: eventid!,
+                        eventid: selectedEventId!,
                         onSuccess: (message) async {
-                          showSnackbar(message: 'Sucess$message');
-
-                          context.pushNamed(
-                            AppRoute.sellerCreatePin,
-                            extra: {'email': email.text},
-                          );
+                          showSnackbar(message: '$message');
+                          sellerAuthController.getSellerList();
+                          context.pop();
+                          // context.pushNamed(
+                          //   AppRoute.sellerCreatePin,
+                          //   extra: {'email': email.text},
+                          // );
                         },
                         onError: (error) {
                           showSnackbar(message: error, isError: true);

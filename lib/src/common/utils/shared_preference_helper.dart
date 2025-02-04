@@ -14,14 +14,12 @@ class SharedPrefHelper {
 
     StaticData.accessToken = getString(accessTokenText) ?? '';
     StaticData.email = getString(emailText) ?? '';
+    StaticData.role = getString(roleText) ?? '';
+    StaticData.isLoggedIn = getBool(isLoggedInText) ?? false;
   }
 
   static Future<void> saveBool(String key, bool value) async {
     await _prefs.setBool(key, value);
-
-    if (key == isLoggedInText) {
-      StaticData.isLoggedIn = value;
-    }
   }
 
   static bool? getBool(String key) {

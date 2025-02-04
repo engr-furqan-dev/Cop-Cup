@@ -1,22 +1,22 @@
 // ignore_for_file: must_be_immutable
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:otp_text_field/otp_text_field.dart';
 import 'package:otp_text_field/style.dart';
 import 'package:provider/provider.dart';
 
 class ResponsibleCreateNewPinPage extends StatefulWidget {
+  final String email;
   const ResponsibleCreateNewPinPage({
     super.key,
+    required this.email,
   });
 
   @override
@@ -47,7 +47,7 @@ class _ResponsibleCreateNewPinPageState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Add a Pin Number to Make Your Account \nmore Secure',
+                'Add a Pin Number to Make Your Account more Secure',
                 style: textTheme(context).bodySmall?.copyWith(
                     color: AppColor.appGreyColor, fontWeight: FontWeight.w500),
               ),
@@ -70,11 +70,11 @@ class _ResponsibleCreateNewPinPageState
                 fieldStyle: FieldStyle.box,
                 onChanged: (pin) {
                   otp = pin;
-                  log("Current PIN: $pin");
+                  setState(() {});
                 },
                 onCompleted: (pin) {
                   otp = pin;
-                  log("Completed: $pin");
+                  setState(() {});
                 },
               ),
               SizedBox(
@@ -87,25 +87,25 @@ class _ResponsibleCreateNewPinPageState
                   onPressed: () {
                     if (otp.length == 4) {
                       responsibleAuthController.verifyOtp(
-                          email: userdataProvider.user!.email,
-                          onSuccess: (message) {
-                            log("Sucess$message");
-                            context.pushReplacementNamed(
-                                AppRoute.responsiblesignInPage,
-                                extra: {
-                                  'role': 'professional',
-                                });
-                          },
-                          onError: (error) {
-                            log("Error$error");
-                          },
+                          email: widget.email,
+                          // onSuccess: (message) {
+                          //   log("Sucess$message");
+                          //   context.pushReplacementNamed(
+                          //       AppRoute.responsiblesignInPage,
+                          //       extra: {
+                          //         'role': 'professional',
+                          //       });
+                          // },
+                          // onError: (error) {
+                          //   log("Error$error");
+                          // },
                           context: context,
                           otpCode: otp);
                     } else {
-                      log("Invalid OTP: Please enter a valid 6-digit OTP.");
                       showSnackbar(
-                          message: "Please enter a valid 6-digit OTP.",
-                          isError: true);
+                        message: "Please enter a valid 4-digit OTP.",
+                        isError: true,
+                      );
                     }
                   },
                   backgroundColor: colorScheme(context).secondary,

@@ -68,17 +68,17 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getEvents();
+      getProfessionalEvents();
     });
     super.initState();
   }
 
-  getEvents() async {
+  getProfessionalEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getProfessionalEvents();
     if (mounted) {
       setState(() {
-        events = provider.eventList;
+        events = provider.professionalEventList;
         print(provider.eventList);
       });
     }
@@ -223,7 +223,8 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
                   text: AppLocalizations.of(context)!.na_addCategory,
                   onPressed: () async {
                     if (_formKey.currentState!.validate() &&
-                        _selectedImage != null) {
+                        _selectedImage != null &&
+                        selectedEventId != null) {
                       final String name = catagoryName.text.trim();
                       final id = selectedEventId;
                       provider.addFoodCatagory(

@@ -154,4 +154,55 @@ class EventController with ChangeNotifier {
       showSnackbar(message: "somthing went wrong", isError: true);
     }
   }
+
+  //! ############ ASSOCIATE ESTABLISHMENT WITH EVENT ############
+  Future<void> associateEstablishmentWithEvent(
+      {required int eventId, required BuildContext context}) async {
+    try {
+      context.loaderOverlay.show();
+      notifyListeners();
+      final result = await _eventRepository.associateEstablishmentWithEvent(
+        eventId: eventId,
+      );
+
+      result.fold((error) {
+        showSnackbar(message: error, isError: true);
+      }, (message) {
+        showSnackbar(message: message);
+        context.pop(true);
+      });
+    } catch (e) {
+      print('Error associating establishment with event: $e');
+      showSnackbar(
+          message: 'An error occurred. Please try again.', isError: true);
+    } finally {
+      context.loaderOverlay.hide();
+      notifyListeners();
+    }
+  }
+
+  //! ############ ALL PROFESSIONAL EVENTS ############
+  bool _isProfessionalEventLoading = false;
+  bool get isProfessionalEventLoading => _isProfessionalEventLoading;
+  List<EventModel> _professionalEventList = [];
+  List<EventModel> get professionalEventList => _professionalEventList;
+  Future<void> getProfessionalEvents() async {
+    try {
+      _isProfessionalEventLoading = true;
+      notifyListeners();
+      final result = await _eventRepository.getProfessionalEvents();
+      result.fold((error) {
+        showSnackbar(message: error, isError: true);
+      }, (events) {
+        _professionalEventList = events;
+      });
+    } catch (e) {
+      print('Error getting professional events: $e');
+      showSnackbar(
+          message: 'An error occurred. Please try again.', isError: true);
+    } finally {
+      _isProfessionalEventLoading = false;
+      notifyListeners();
+    }
+  }
 }

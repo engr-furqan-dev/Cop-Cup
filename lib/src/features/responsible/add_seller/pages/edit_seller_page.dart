@@ -13,7 +13,6 @@ import 'package:flutter_application_copcup/src/features/responsible/add_seller/s
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
@@ -115,6 +114,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
 
   @override
   void initState() {
+    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final seller =
           Provider.of<SellerAuthController>(context, listen: false).seller;
@@ -122,17 +122,17 @@ class _EditSellerPageState extends State<EditSellerPage> {
       name.text = widget.userProfessionalModel.name ?? '';
       email.text = widget.userProfessionalModel.email ?? '';
       _controller.text = widget.userProfessionalModel.contactNumber ?? '';
+      // selectedEvent = widget.userProfessionalModel.
       // }
-      getEvents();
+      getProfessionalEvents();
     });
-    super.initState();
   }
 
-  getEvents() async {
+  getProfessionalEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getProfessionalEvents();
     setState(() {
-      events = provider.eventList;
+      events = provider.professionalEventList;
       print(provider.eventList);
     });
   }
@@ -458,7 +458,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                           overlay.hide();
                           showSnackbar(message: 'Sucess$message');
 
-                          context.pushNamed(AppRoute.responsibleBottomBar);
+                          context.pop();
                         },
                         onError: (error) {
                           log('${sellerauthcontroller.seller!.id}');

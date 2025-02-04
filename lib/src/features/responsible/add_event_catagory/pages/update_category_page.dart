@@ -63,6 +63,7 @@ class _ResponsibleUpdateCategoryPageState
   @override
   void initState() {
     catagoryName.text = widget.category.categoryName!;
+
     super.initState();
   }
 
@@ -141,7 +142,7 @@ class _ResponsibleUpdateCategoryPageState
                     Validation.fieldValidation(value, 'Updated Category Name'),
               ),
               SizedBox(
-                height: 280,
+                height: 100,
               ),
               Consumer<EventCategoryController>(
                 builder: (context, provider, child) => CustomButton(

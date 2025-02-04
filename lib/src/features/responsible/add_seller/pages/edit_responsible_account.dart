@@ -11,7 +11,7 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
@@ -109,12 +109,12 @@ class ResponsibleEditProfilePageState
     }
   }
 
-  getResponsible() async {
-    final provider =
-        Provider.of<ResponsibleAuthController>(context, listen: false);
-    await provider.getProfessionalData();
-    print(provider.professional);
-  }
+  // getResponsible() async {
+  //   final provider =
+  //       Provider.of<ResponsibleAuthController>(context, listen: false);
+  //   await provider.getProfessionalData();
+  //   print(provider.professional);
+  // }
 
   @override
   void initState() {

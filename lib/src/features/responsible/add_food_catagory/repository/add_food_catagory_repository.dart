@@ -92,11 +92,12 @@ class FoodCatagoryRepository {
     }
   }
 
-  Future<bool> updateFoodCategory(
-      {required String name,
-      required File image,
-      required int id,
-      required int eventid}) async {
+  Future<bool> updateFoodCategory({
+    required String name,
+    required File image,
+    required int id,
+    // required int eventid,
+  }) async {
     try {
       final token = StaticData.accessToken;
       if (token == null || token.isEmpty) {
@@ -105,7 +106,7 @@ class FoodCatagoryRepository {
       final data = {
         'category_name': name,
         '_method': 'put',
-        'event_id': eventid.toString()
+        // 'event_id': eventid.toString()
       };
       final response = await _apiHelper.postFileRequest(
         authToken: StaticData.accessToken,

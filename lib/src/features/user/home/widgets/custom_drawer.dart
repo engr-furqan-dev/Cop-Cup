@@ -254,26 +254,30 @@ void _showLogoutBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.loaderOverlay.show();
                       authController.logout(
-                        context,
-                        (sucess) {
-                          context.loaderOverlay.hide();
-                          showSnackbar(
-                            message: "Logout Sucessfully",
-                            isError: true,
-                          );
-                          // context.pushNamed(AppRoute.signInPage,
-                          //     extra: {'role': 'user'});
-                          context.goNamed(AppRoute.sigInMethodSelectionPage);
+                        context: context,
+                        onSuccess: () {
+                          MyAppRouter.clearAndNavigate(
+                              context, AppRoute.sigInMethodSelectionPage);
                         },
-                        (error) {
-                          context.loaderOverlay.hide();
-                          showSnackbar(
-                            message: "Logout Failed",
-                            isError: true,
-                          );
-                        },
+                        // context,
+                        // (sucess) {
+                        //   context.loaderOverlay.hide();
+                        //   showSnackbar(
+                        //     message: "Logout Sucessfully",
+                        //     isError: true,
+                        //   );
+                        //   // context.pushNamed(AppRoute.signInPage,
+                        //   //     extra: {'role': 'user'});
+                        //   context.goNamed(AppRoute.sigInMethodSelectionPage);
+                        // },
+                        // (error) {
+                        //   context.loaderOverlay.hide();
+                        //   showSnackbar(
+                        //     message: "Logout Failed",
+                        //     isError: true,
+                        //   );
+                        // },
                       );
                     },
                     style: ElevatedButton.styleFrom(

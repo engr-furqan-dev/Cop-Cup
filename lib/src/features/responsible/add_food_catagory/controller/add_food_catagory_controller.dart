@@ -105,7 +105,7 @@ class FoodCatagoryController with ChangeNotifier {
     required String name,
     required File image,
     required int id,
-    required int eventid,
+    // required int eventid,
   }) async {
     context.loaderOverlay.show();
 
@@ -114,7 +114,7 @@ class FoodCatagoryController with ChangeNotifier {
           name: name,
           image: image,
           id: id,
-          eventid: eventid,
+          // eventid: eventid,
         )
         .whenComplete(getFoodCategoryList);
     if (result) {

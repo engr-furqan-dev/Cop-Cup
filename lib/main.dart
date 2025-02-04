@@ -1,20 +1,12 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_copcup/firebase_options.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/notification_services.dart';
 import 'package:flutter_application_copcup/src/features/app_localiztion/provider/app_language_provider.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/category_management/controller/category_management_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/create_category/controller/create_category_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/create_event_page/controller/create_event_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/event_category/controller/event_category_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/event_management/controller/event_management_provider.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/settings/promo_codes/controller/promo_code_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/provider/manage_user_provider.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/provider/admin_auth_provider.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/admin_dashboard/provider/admin_dashboard_controller.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/user_management/controller/user_manage_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/get_started/provider/color_provider.dart';
@@ -23,7 +15,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_food_cat
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_home/provider/refund_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_payment_methid/provider/payment_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_order/provider/responsible_order_provider.dart';
@@ -69,9 +61,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SharedPrefHelper.getInitialValue();
 
-  // await Firebase.initializeApp(
-  //   options: DefaultFirebaseOptions.currentPlatform,
-  // );
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SystemChrome.setPreferredOrientations(
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
   // final NotificationService notificationService = NotificationService();
@@ -86,8 +78,6 @@ Future<void> main() async {
     ChangeNotifierProvider(create: (_) => SellerAuthProvider()),
     ChangeNotifierProvider(create: (_) => PasswordVisibilityProvider()),
     ChangeNotifierProvider(create: (_) => AuthController()),
-    ChangeNotifierProvider(create: (_) => AdminAuthController()),
-    ChangeNotifierProvider(create: (_) => ManageUserController()),
     ChangeNotifierProvider(create: (_) => FoodCategoryProvider()),
     ChangeNotifierProvider(create: (_) => CheckboxProvider()),
     ChangeNotifierProvider(create: (_) => CountryPickerProvider()),
@@ -96,8 +86,6 @@ Future<void> main() async {
     ChangeNotifierProvider(create: (_) => SellerHomeProvider()),
     ChangeNotifierProvider(create: (_) => FavoritesProvider()),
     ChangeNotifierProvider(create: (_) => SellerOrderProvider()),
-    ChangeNotifierProvider(create: (_) => AdminDashboardController()),
-    ChangeNotifierProvider(create: (_) => ManageUserController()),
     ChangeNotifierProvider(create: (_) => ResponsibleTransferProvider()),
     ChangeNotifierProvider(create: (_) => PaymentMethodProvider()),
     ChangeNotifierProvider(create: (_) => SellerSettingProvider()),
@@ -129,14 +117,7 @@ Future<void> main() async {
     ChangeNotifierProvider(create: (_) => ChatController()),
     ChangeNotifierProvider(create: (_) => LocationController()),
     ChangeNotifierProvider(create: (_) => SearchEventController()),
-    ChangeNotifierProvider(create: (_) => UserManageController()),
-    ChangeNotifierProvider(create: (_) => PromoCodeController()),
     ChangeNotifierProvider(create: (_) => TranscationController()),
-    ChangeNotifierProvider(create: (_) => SelectEventCategoryController()),
-    ChangeNotifierProvider(create: (_) => CreateEventController()),
-    ChangeNotifierProvider(create: (_) => CreateCategoryController()),
-    ChangeNotifierProvider(create: (_) => EventManagementProvider()),
-    ChangeNotifierProvider(create: (_) => CategoryManagementController()),
   ], child: MyApp()
 
       // DevicePreview(enabled: !kReleaseMode, builder: (context) => MyApp()),

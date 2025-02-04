@@ -1,17 +1,17 @@
 // ignore_for_file: must_be_immutable, override_on_non_overriding_member
-import 'dart:developer';
-import 'package:firebase_messaging/firebase_messaging.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/auth/seller_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -20,11 +20,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ResponsibleSignInPage extends StatefulWidget {
-  final String role;
-  const ResponsibleSignInPage({
-    super.key,
-    required this.role,
-  });
+  const ResponsibleSignInPage({super.key});
 
   @override
   State<ResponsibleSignInPage> createState() => _ResponsibleSignInPageState();
@@ -33,13 +29,6 @@ class ResponsibleSignInPage extends StatefulWidget {
 class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  final authcontroller = AuthController();
-  @override
-  void initState() {
-    emailController.text = 'zargulkhan123@gmail.com';
-    passwordController.text = 'Zargul@12';
-    super.initState();
-  }
 
   @override
   final _formkey = GlobalKey<FormState>();
@@ -65,12 +54,7 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  height: 30,
-                ),
-                SizedBox(
-                  height: 10,
-                ),
+                SizedBox(height: 40),
                 Text(
                   AppLocalizations.of(context)!.na_professionalAccount,
                   style: textTheme(context).headlineMedium!.copyWith(
@@ -87,14 +71,13 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                       fontWeight: FontWeight.w600,
                       fontSize: 13),
                 ),
-                SizedBox(
-                  height: 40,
-                ),
+                SizedBox(height: 40),
                 CustomTextFormField(
                   validationType: ValidationType.email,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   hint: AppLocalizations.of(context)!.emailHint,
                   borderRadius: 12,
+                  inputAction: TextInputAction.next,
                   hintColor: colorScheme(context).onSurface.withOpacity(.5),
                   controller: emailController,
                   filled: true,
@@ -114,9 +97,7 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                   ),
                   isDense: true,
                 ),
-                SizedBox(
-                  height: 20,
-                ),
+                SizedBox(height: 20),
                 CustomTextFormField(
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   hint: AppLocalizations.of(context)!.passwordHint,
@@ -198,12 +179,8 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                     Spacer(),
                     TextButton(
                       onPressed: () {
-                        context.pushNamed(
-                            AppRoute.responsibleforgotPasswordPage,
-                            extra: {
-                              'email': emailController.text,
-                              'role': widget.role,
-                            });
+                        context
+                            .pushNamed(AppRoute.responsibleforgotPasswordPage);
                       },
                       child: Text(
                         AppLocalizations.of(context)!.forgotPassword,
@@ -217,52 +194,62 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                 SizedBox(
                   height: 70,
                 ),
-                CustomButton(
-                  text: AppLocalizations.of(context)!.signInButton,
-                  height: 55,
-                  onPressed: () async {
-                    final overlay = context.loaderOverlay;
+                Consumer<AuthController>(
+                  builder: (context, authcontroller, child) => CustomButton(
+                    text: AppLocalizations.of(context)!.signInButton,
+                    height: 55,
+                    onPressed: () async {
+                      final overlay = context.loaderOverlay;
 
-                    if (_formkey.currentState!.validate()) {
-                      overlay.show();
-                      try {
-                        await authcontroller.loginUser(
-                          email: emailController.text,
-                          password: passwordController.text,
-                          onSuccess: (message) async {
-                            overlay.hide();
-                            showSnackbar(message: 'Sucess$message');
-                            Provider.of<UserDataProvider>(context,
-                                    listen: false)
-                                .getUsersData();
+                      if (_formkey.currentState!.validate()) {
+                        overlay.show();
+                        try {
+                          await authcontroller.loginUser(
+                              email: emailController.text,
+                              password: passwordController.text,
+                              context: context,
+                              onSuccess: () {
+                                StaticData.isLoggedIn = true;
+                                SharedPrefHelper.saveBool(isLoggedInText, true);
 
-                            String? fcmToken =
-                                await FirebaseMessaging.instance.getToken();
-                            log('FcmToken${fcmToken}');
-                            // context.pushNamed(AppRoute.responsibleBottomBar);
-                            MyAppRouter.clearAndNavigate(
-                                context, AppRoute.responsibleBottomBar);
-                          },
-                          onError: (error) {
-                            overlay.hide();
-                            showSnackbar(message: error, isError: true);
-                          },
-                        );
-                      } catch (e) {
+                                MyAppRouter.clearAndNavigate(
+                                    context, AppRoute.responsibleBottomBar);
+                              }
+                              // onSuccess: (message) async {
+                              //   overlay.hide();
+                              //   showSnackbar(message: 'Sucess$message');
+                              //   Provider.of<UserDataProvider>(context,
+                              //           listen: false)
+                              //       .getUsersData();
+
+                              //   String? fcmToken =
+                              //       await FirebaseMessaging.instance.getToken();
+                              //   log('FcmToken${fcmToken}');
+                              //   // context.pushNamed(AppRoute.responsibleBottomBar);
+                              //   MyAppRouter.clearAndNavigate(
+                              //       context, AppRoute.responsibleBottomBar);
+                              // },
+                              // onError: (error) {
+                              //   overlay.hide();
+                              //   showSnackbar(message: error, isError: true);
+                              // },
+                              );
+                        } catch (e) {
+                          overlay.hide();
+                          showSnackbar(
+                              message: 'An unexpected error occurred: $e',
+                              isError: true);
+                        }
+                      } else {
                         overlay.hide();
                         showSnackbar(
-                            message: 'An unexpected error occurred: $e',
+                            message: 'Please check the login credentials.',
                             isError: true);
                       }
-                    } else {
-                      overlay.hide();
-                      showSnackbar(
-                          message: 'Please check the login credentials.',
-                          isError: true);
-                    }
-                  },
-                  backgroundColor: colorScheme(context).secondary,
-                  iconColor: colorScheme(context).secondary,
+                    },
+                    backgroundColor: colorScheme(context).secondary,
+                    iconColor: colorScheme(context).secondary,
+                  ),
                 ),
                 SizedBox(
                   height: 20,

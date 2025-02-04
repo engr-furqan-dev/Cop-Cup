@@ -15,6 +15,7 @@ class FoodItemModel {
   final int isAlcoholic;
   final EventModel? event;
   final int? quantity;
+  final bool isInStock;
 
   FoodItemModel({
     this.id,
@@ -31,6 +32,7 @@ class FoodItemModel {
     this.startTime,
     this.endTime,
     required this.isAlcoholic,
+    required this.isInStock,
   });
 
   factory FoodItemModel.fromJson(Map<String, dynamic> json) {
@@ -60,6 +62,7 @@ class FoodItemModel {
       event: json['event'] != null
           ? EventModel.fromJson(json['event'] as Map<String, dynamic>)
           : null,
+      isInStock: (json['is_in_stock'] as int?) == 0 ? false : true,
     );
   }
 

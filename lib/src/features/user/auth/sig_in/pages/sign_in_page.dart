@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
@@ -17,18 +18,12 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../../common/widgets/custom_textfield.dart';
 
 class SignInPage extends StatefulWidget {
-  final String role;
-
-  const SignInPage({
-    required this.role,
-    super.key,
-  });
+  const SignInPage({super.key});
 
   @override
   State<SignInPage> createState() => _SignInPageState();
@@ -61,7 +56,6 @@ class _SignInPageState extends State<SignInPage> {
       await SharedPrefHelper.saveBool(isLoggedInText, true);
       await SharedPrefHelper.saveString(emailText, email.text);
       await SharedPrefHelper.saveString(passwordText, password.text);
-
     } else {
       await SharedPrefHelper.remove(emailText);
       await SharedPrefHelper.remove(passwordText);
@@ -247,13 +241,13 @@ class _SignInPageState extends State<SignInPage> {
                     children: [
                       TextButton(
                         onPressed: () {
-                          context.pushNamed(
-                            AppRoute.forgotPasswordPage,
-                            extra: {
-                              'email': email.text,
-                              'role': widget.role,
-                            },
-                          );
+                          // context.pushNamed(
+                          //   AppRoute.forgotPasswordPage,
+                          //   extra: {
+                          //     'email': email.text,
+                          //     'role': widget.role,
+                          //   },
+                          // );
                         },
                         child: Text(
                           AppLocalizations.of(context)!.forgotPassword,
@@ -274,57 +268,9 @@ class _SignInPageState extends State<SignInPage> {
                 arrowCircleColor: colorScheme(context).surface,
                 text: AppLocalizations.of(context)!.signInButton,
                 backgroundColor: colorScheme(context).primary,
-                onPressed: () async {
-                  final overlay = context.loaderOverlay;
-
-                  if (_formKey.currentState!.validate() ?? false) {
-                    overlay.show();
-                    try {
-                      await authcontroller.loginUser(
-                        email: email.text,
-                        password: password.text,
-                        onSuccess: (message) async {
-                          overlay.hide();
-
-                          Provider.of<UserDataProvider>(context, listen: false)
-                              .getUsersData();
-                              
-                          String? fcmToken =
-                              await FirebaseMessaging.instance.getToken();
-                          showSnackbar(message: 'Success: $message');
-                          _onLoginPressed();
-                          // Future.delayed(
-                          //   Duration(
-                          //     seconds: 2,
-                          //   ),
-                          //   () {
-                          //
-                          //   },
-                          // );
-                          log('FCM Token: $fcmToken');
-                        },
-                        onError: (error) {
-                          overlay.hide();
-                          showSnackbar(message: error, isError: true);
-                        },
-                      );
-                    } catch (e) {
-                      overlay.hide();
-                      showSnackbar(
-                          message: 'An unexpected error occurred: $e',
-                          isError: true);
-                    }
-                  } else {
-                    overlay.hide();
-                    showSnackbar(
-                        message: 'Please check the login credentials.',
-                        isError: true);
-                  }
-                },
+                onPressed: () async {},
               ),
-              const SizedBox(
-                height: 20,
-              ),
+              const SizedBox(height: 20),
               Center(
                 child: Text(
                   AppLocalizations.of(context)!.continueWithText,

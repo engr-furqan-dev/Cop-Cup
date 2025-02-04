@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
@@ -13,12 +14,7 @@ import 'package:otp_text_field/style.dart';
 
 class ResponsibleOtpEmailPage extends StatefulWidget {
   final String email;
-  final String role;
-  const ResponsibleOtpEmailPage({
-    super.key,
-    required this.email,
-    required this.role,
-  });
+  const ResponsibleOtpEmailPage({super.key, required this.email});
 
   @override
   State<ResponsibleOtpEmailPage> createState() =>
@@ -44,7 +40,7 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "We sent a reset link to your email, enter 4 digit code that mentioned in the email",
+              "We sent a reset link to your email, enter 6 digit code that mentioned in the email",
               style: textTheme(context).bodyLarge?.copyWith(
                   color: colorScheme(context).onSurface.withOpacity(0.6),
                   fontWeight: FontWeight.w700),
@@ -53,9 +49,13 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
               height: 100,
             ),
             OTPTextField(
-              obscureText: true,
+              // obscureText: true,
               controller: otpFieldController,
               length: 6,
+              keyboardType: TextInputType.number,
+              inputFormatter: [
+                FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
+              ],
               width: MediaQuery.of(context).size.width,
               fieldWidth: 45,
               isDense: false,
@@ -82,6 +82,7 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
               backgroundColor: colorScheme(context).secondary,
               onPressed: () async {
                 if (otpEnter.length == 6) {
+                  print("email is ${widget.email}");
                   await authcontroller.verifyOtpforgotPassword(
                     email: widget.email,
                     token: otpEnter,
@@ -97,12 +98,13 @@ class _ResponsibleOtpEmailPageState extends State<ResponsibleOtpEmailPage> {
                     },
                     onSuccess: (message) {
                       log("OTP Verification Success: $message");
-                      context.pushNamed(AppRoute.responsibleChangePasswordPage,
-                          extra: {
-                            'email': widget.email,
-                            'token': otpEnter,
-                            'role': widget.role
-                          });
+                      context.pushNamed(
+                        AppRoute.responsibleChangePasswordPage,
+                        extra: {
+                          'email': widget.email,
+                          'token': otpEnter,
+                        },
+                      );
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(message),

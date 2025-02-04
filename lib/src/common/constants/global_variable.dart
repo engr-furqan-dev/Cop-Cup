@@ -10,3 +10,5 @@ const String isLoggedInText = 'isLoggedIn';
 const String emailText = 'email';
 const String id = 'id';
 const String passwordText = 'password';
+
+const String roleText = 'roleText';
