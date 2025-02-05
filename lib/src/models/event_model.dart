@@ -4,10 +4,10 @@ class EventModel {
   final int id;
   final String image;
   final String eventName;
+  final String address;
   final String latitude;
   final String longitude;
   final int? eventCategoryId;
-  final String address;
   final List<String>? days;
   final String description;
   final String? createdAt;

@@ -119,7 +119,7 @@ class _UserHomePageState extends State<UserHomePage> {
             return Column(
               children: [
                 Container(
-                  height: size.height * 0.1,
+                  height: 120,
                   decoration: BoxDecoration(
                     color: colorScheme(context).primary,
                     borderRadius: BorderRadius.only(

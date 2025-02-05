@@ -1,4 +1,6 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:shimmer/shimmer.dart';
 
 class EventCardContainer extends StatelessWidget {
   final String imageUrl;
@@ -22,7 +24,7 @@ class EventCardContainer extends StatelessWidget {
         onTap: onTap,
         child: Card(
           elevation: 4,
-           shape: RoundedRectangleBorder(
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(25),
           ),
           child: Container(
@@ -30,7 +32,6 @@ class EventCardContainer extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               color: Colors.white,
-            
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,12 +41,29 @@ class EventCardContainer extends StatelessWidget {
                     topLeft: Radius.circular(20),
                     topRight: Radius.circular(20),
                   ),
-                  child: Image.network(
-                    imageUrl,
+                  child: CachedNetworkImage(
+                    imageUrl: imageUrl,
                     height: 137,
                     width: 177,
                     fit: BoxFit.cover,
+                    placeholder: (context, url) => Shimmer.fromColors(
+                      baseColor: Colors.grey[300]!,
+                      highlightColor: Colors.grey[100]!,
+                      child: Container(
+                        color: Colors.grey[300],
+                        height: 137,
+                        width: 177,
+                      ),
+                    ),
+                    errorWidget: (context, url, error) => Icon(
+                      Icons.error_outline,
+                      color: Colors.red,
+                    ),
                   ),
+
+                  // child: Image.network(
+                  //   imageUrl,
+                  // ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(8.0),
@@ -87,8 +105,7 @@ class EventCardContainer extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 8.0, bottom: 8.0),
                     child: CircleAvatar(
                       radius: 12,
-                      backgroundColor:
-                          Theme.of(context).colorScheme.primary,
+                      backgroundColor: Theme.of(context).colorScheme.primary,
                       child: Icon(
                         Icons.arrow_forward,
                         color: Colors.white,

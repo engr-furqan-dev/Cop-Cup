@@ -1,24 +1,17 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
+import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 class FoodDetailPage extends StatelessWidget {
-  final int id;
-  final String title;
-  final String imageUrl;
-  final String duration;
-  final double rating;
-  final double price;
+  final FoodItemModel foodModel;
 
   const FoodDetailPage({
-    required this.id,
-    required this.title,
-    required this.imageUrl,
-    required this.duration,
-    required this.rating,
-    required this.price,
+    required this.foodModel,
   });
 
   @override
@@ -31,10 +24,27 @@ class FoodDetailPage extends StatelessWidget {
           Container(
             height: 200,
             width: double.infinity,
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: NetworkImage(imageUrl),
-                fit: BoxFit.cover,
+            // decoration: BoxDecoration(
+            //   image: DecorationImage(
+            //     image: NetworkImage(foodModel.image!),
+            //     fit: BoxFit.cover,
+            //   ),
+            // ),
+            child: CachedNetworkImage(
+              imageUrl: foodModel.image!,
+              fit: BoxFit.cover,
+              placeholder: (context, url) => Shimmer.fromColors(
+                baseColor: Colors.grey[300]!,
+                highlightColor: Colors.grey[100]!,
+                child: Container(
+                  color: Colors.grey[300],
+                  height: 200,
+                  width: double.infinity,
+                ),
+              ),
+              errorWidget: (context, url, error) => Icon(
+                Icons.error_outline,
+                color: Colors.red,
               ),
             ),
           ),
@@ -44,7 +54,7 @@ class FoodDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  foodModel.name!,
                   style: textTheme(context).headlineLarge?.copyWith(
                         color: colorScheme(context).onSurface,
                         fontSize: 28,
@@ -57,7 +67,7 @@ class FoodDetailPage extends StatelessWidget {
                     Icon(Icons.timer, color: Colors.grey, size: 18),
                     SizedBox(width: 5),
                     Text(
-                      duration,
+                      foodModel.startTime.toString(),
                       style: textTheme(context).bodyLarge?.copyWith(
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.6),
@@ -68,7 +78,7 @@ class FoodDetailPage extends StatelessWidget {
                     Icon(Icons.star, color: Colors.yellow, size: 18),
                     SizedBox(width: 5),
                     Text(
-                      rating.toString(),
+                      foodModel.eventId.toString(),
                       style: textTheme(context).bodyLarge?.copyWith(
                             color:
                                 colorScheme(context).onSurface.withOpacity(0.6),
@@ -177,7 +187,7 @@ class FoodDetailPage extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Lorem Ipsum" ek placeholder text hai jo printing aur web design mein istemal hota hai...',
+                  foodModel.description!,
                   style: textTheme(context).titleMedium?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.6),
                         fontWeight: FontWeight.w400,
@@ -220,7 +230,7 @@ class FoodDetailPage extends StatelessWidget {
                       } else {
                         provider.addToCart(
                             context: context,
-                            productId: id,
+                            productId: foodModel.id!,
                             quantity: quantity.value);
                       }
                     },

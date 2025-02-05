@@ -49,6 +49,7 @@ class _ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.profilePageTitle,
+        onLeadingPressed: () {},
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),

@@ -24,6 +24,8 @@ class FoodItemRepository {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
+
+        log('-----------@@@@@@@@@@------------${responseBody}');
         final List data = responseBody['data'];
 
         return data.map((e) => FoodItemModel.fromJson(e)).toList();

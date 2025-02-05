@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
@@ -44,31 +45,32 @@ class _SignInPageState extends State<SignInPage> {
   @override
   void initState() {
     super.initState();
-    email.text = 'zargulkhan920@gmail.com';
-    password.text = 'Zargul@12';
+    email.text = 'cawago5771@numerobo.com';
+    password.text = 'Saim@123';
   }
 
   bool _rememberMe = false;
   bool _isPasswordVisible = false;
-  Future<void> _loadSavedCredentials() async {
-    email.text = await SharedPrefHelper.getString(emailText) ?? '';
-    password.text = await SharedPrefHelper.getString(passwordText) ?? '';
-    setState(() {});
-  }
+  // Future<void> _loadSavedCredentials() async {
+  //   email.text = await SharedPrefHelper.getString(emailText) ?? '';
+  //   password.text = await SharedPrefHelper.getString(passwordText) ?? '';
+  //   setState(() {});
+  // }
 
-  Future<void> _saveCredentials() async {
-    if (_rememberMe) {
-      await SharedPrefHelper.saveBool(isLoggedInText, true);
-      await SharedPrefHelper.saveString(emailText, email.text);
-      await SharedPrefHelper.saveString(passwordText, password.text);
-    } else {
-      await SharedPrefHelper.remove(emailText);
-      await SharedPrefHelper.remove(passwordText);
-    }
-  }
+  // Future<void> _saveCredentials() async {
+  //   if (_rememberMe) {
+  //     await SharedPrefHelper.saveBool(isLoggedInText, true);
+  //     await SharedPrefHelper.saveString(emailText, email.text);
+  //     await SharedPrefHelper.saveString(passwordText, password.text);
+  //   } else {
+  //     await SharedPrefHelper.remove(emailText);
+  //     await SharedPrefHelper.remove(passwordText);
+  //   }
+  // }
 
   navigate() async {
-    await SharedPrefHelper.saveBool(isLoggedInText, true);
+    // await SharedPrefHelper.saveBool(isLoggedInText, true);
+
     Future.delayed(const Duration(seconds: 1), () {
       MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
 
@@ -77,8 +79,10 @@ class _SignInPageState extends State<SignInPage> {
   }
 
   void _onLoginPressed() async {
-    _loadSavedCredentials();
-    await _saveCredentials();
+    // _loadSavedCredentials();
+    // await _saveCredentials();
+    StaticData.isLoggedIn = true;
+    SharedPrefHelper.saveBool(isLoggedInText, true);
 
     navigate();
   }

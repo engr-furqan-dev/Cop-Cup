@@ -97,9 +97,36 @@ class UserDataProvider extends ChangeNotifier {
     }
   }
 
+  // Future<void> updateProfileControllerData(
+  //     {required BuildContext context,
+  //     required dynamic profileimage,
+  //     required String name,
+  //     required String email,
+  //     required String contact_number,
+  //     required String countryCode,
+  //     required int id}) async {
+  //   context.loaderOverlay.show();
+
+  //   final bool result = await updateProfileRepoData(
+  //     countryCode: countryCode,
+  //     name: name,
+  //     profileImage: profileimage,
+  //     id: id,
+  //     email: email,
+  //     contact_number: contact_number,
+  //   ).whenComplete(getUsersData);
+  //   if (result) {
+  //     context.loaderOverlay.hide();
+  //     showSnackbar(message: "user updated successfully");
+  //     notifyListeners();
+  //   } else {
+  //     context.loaderOverlay.hide();
+  //     showSnackbar(message: "somthing went wrong", isError: true);
+  //   }
+  // }
   Future<void> updateProfileControllerData(
       {required BuildContext context,
-      required File profileimage,
+      required dynamic profileimage,
       required String name,
       required String email,
       required String contact_number,
@@ -126,7 +153,7 @@ class UserDataProvider extends ChangeNotifier {
   }
 
   Future<bool> updateProfileRepoData({
-    required File profileImage,
+    required dynamic profileImage,
     required int id,
     required String name,
     required String email,

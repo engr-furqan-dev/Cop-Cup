@@ -55,7 +55,7 @@ class ChatRepository {
       if (response.statusCode == 200 || response.statusCode == 201) {
         final responseBody = jsonDecode(response.body);
 
-        final data = responseBody['chat_rooms'];
+        final data = responseBody['data'];
 
         return Right(ChatRoomsModel.fromJson(data));
       } else {

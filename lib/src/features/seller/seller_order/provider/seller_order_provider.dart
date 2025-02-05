@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
@@ -50,7 +52,7 @@ class SellerOrderProvider with ChangeNotifier {
       (failure) => showSnackbar(message: 'No Orders', isError: false),
       (allUserOrders) => _allUserOrders = allUserOrders,
     );
-    print("all user order list: $_allUserOrders");
+    log("all user order list: $_allUserOrders");
     _isAllUserOrdersLoading = false;
     notifyListeners();
   }

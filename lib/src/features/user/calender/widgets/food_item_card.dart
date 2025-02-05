@@ -1,5 +1,7 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:shimmer/shimmer.dart';
 
 class FoodItemCard extends StatelessWidget {
   final String title;
@@ -42,128 +44,148 @@ class FoodItemCard extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Column(children: [
-                SizedBox(height: 40),
-                Text(
-                  title,
-                  style: textTheme(context).bodyLarge?.copyWith(
-                      color: colorScheme(context).onSurface,
-                      fontWeight: FontWeight.w700),
-                ),
-                SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(duration,
-                        style: TextStyle(fontSize: 14, color: Colors.grey)),
-                    SizedBox(width: 4),
-                    Icon(Icons.star, color: Colors.amber, size: 16),
+                    SizedBox(height: 40),
                     Text(
-                      rating.toString(),
-                      style: textTheme(context).labelMedium?.copyWith(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.3),
-                          fontWeight: FontWeight.w600),
+                      title,
+                      style: textTheme(context).bodyLarge?.copyWith(
+                          color: colorScheme(context).onSurface,
+                          fontWeight: FontWeight.w700),
                     ),
-                  ],
-                ),
-                SizedBox(height: 10),
-                Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
+                    SizedBox(height: 4),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(duration,
+                            style: TextStyle(fontSize: 14, color: Colors.grey)),
+                        SizedBox(width: 4),
+                        Icon(Icons.star, color: Colors.amber, size: 16),
+                        Text(
+                          rating.toString(),
+                          style: textTheme(context).labelMedium?.copyWith(
+                              color: colorScheme(context)
+                                  .onSurface
+                                  .withOpacity(0.3),
+                              fontWeight: FontWeight.w600),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 10),
+                    Row(mainAxisAlignment: MainAxisAlignment.start, children: [
                       RichText(
                         text: TextSpan(
-                          text: '\$14'.split(" ").isNotEmpty
-                              ? '\$14'.split(" ")[0] + " "
-                              : "\$14",
+                          text: '\$${price}'.split(" ").isNotEmpty
+                              ? '\$${price}'.split(" ")[0] + " "
+                              : "\$${price}",
                           style: textTheme(context).titleSmall!.copyWith(
                                 color: colorScheme(context).primary,
                                 fontWeight: FontWeight.w700,
                               ),
                           children: <TextSpan>[
-                            TextSpan(
-                              text: '.99',
-                              style: textTheme(context).labelMedium!.copyWith(
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.3),
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
+                            // TextSpan(
+                            //   text: '.99',
+                            //   style: textTheme(context).labelMedium!.copyWith(
+                            //         color: colorScheme(context)
+                            //             .onSurface
+                            //             .withOpacity(0.3),
+                            //         fontWeight: FontWeight.w700,
+                            //       ),
+                            // ),
                           ],
                         ),
                       ),
                       SizedBox(width: 5),
-                      Container(
-                        height: 26,
-                        width: 28,
-                        decoration: BoxDecoration(
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.3),
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: Center(
-                          child: GestureDetector(
-                            onTap: () {
-                              if (quantity.value > 1) {
-                                quantity.value -= 1;
-                              }
-                            },
-                            child: Icon(
-                              Icons.remove,
-                              color: colorScheme(context).primary,
-                              size: 15,
-                            ),
-                          ),
-                        ),
-                      ),
+                      // Container(
+                      //   height: 26,
+                      //   width: 28,
+                      //   decoration: BoxDecoration(
+                      //     color:
+                      //         colorScheme(context).onSurface.withOpacity(0.3),
+                      //     borderRadius: BorderRadius.circular(9),
+                      //   ),
+                      //   child: Center(
+                      //     child: GestureDetector(
+                      //       onTap: () {
+                      //         if (quantity.value > 1) {
+                      //           quantity.value -= 1;
+                      //         }
+                      //       },
+                      //       child: Icon(
+                      //         Icons.remove,
+                      //         color: colorScheme(context).primary,
+                      //         size: 15,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
                       SizedBox(width: 5),
-                      ValueListenableBuilder<int>(
-                        valueListenable: quantity,
-                        builder: (context, value, _) {
-                          return Text(
-                            value
-                                .toString()
-                                .padLeft(1, '0'), // Ensures "03" format
-                            style: textTheme(context).bodyLarge?.copyWith(
-                                  color: colorScheme(context).onSurface,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                          );
-                        },
-                      ),
+                      // ValueListenableBuilder<int>(
+                      //   valueListenable: quantity,
+                      //   builder: (context, value, _) {
+                      //     return Text(
+                      //       value
+                      //           .toString()
+                      //           .padLeft(1, '0'), // Ensures "03" format
+                      //       style: textTheme(context).bodyLarge?.copyWith(
+                      //             color: colorScheme(context).onSurface,
+                      //             fontWeight: FontWeight.w600,
+                      //           ),
+                      //     );
+                      //   },
+                      // ),
                       SizedBox(width: 7),
-                      Container(
-                        height: 26,
-                        width: 28,
-                        decoration: BoxDecoration(
-                          color: colorScheme(context).primary,
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: Center(
-                          child: GestureDetector(
-                            onTap: () {
-                              quantity.value += 1;
-                            },
-                            child: Icon(
-                              Icons.add,
-                              color: colorScheme(context).surface,
-                              size: 15,
-                            ),
-                          ),
-                        ),
-                      )
+                      // Container(
+                      //   height: 26,
+                      //   width: 28,
+                      //   decoration: BoxDecoration(
+                      //     color: colorScheme(context).primary,
+                      //     borderRadius: BorderRadius.circular(9),
+                      //   ),
+                      //   child: Center(
+                      //     child: GestureDetector(
+                      //       onTap: () {
+                      //         quantity.value += 1;
+                      //       },
+                      //       child: Icon(
+                      //         Icons.add,
+                      //         color: colorScheme(context).surface,
+                      //         size: 15,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // )
                     ]),
-              ]),
+                  ]),
             ),
           ),
         ),
         Positioned(
           top: 0,
-          child: CircleAvatar(
-            backgroundColor: Colors.transparent,
-            radius: 50,
-            backgroundImage: NetworkImage(imageUrl),
+          child: GestureDetector(
+            onTap: ontap,
+            child: Container(
+              height: 100,
+              width: 100,
+              decoration: BoxDecoration(shape: BoxShape.circle),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(100),
+                child: CachedNetworkImage(
+                  imageUrl: imageUrl,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.grey[100]!,
+                    child: Container(
+                      height: 100,
+                      width: 100,
+                      decoration: BoxDecoration(shape: BoxShape.circle),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ],

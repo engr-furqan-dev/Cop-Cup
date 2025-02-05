@@ -262,7 +262,7 @@ void _showLogoutBottomSheet(BuildContext context) {
                           );
                           // context.pushNamed(AppRoute.signInPage,
                           //     extra: {'role': 'user'});
-                           context.goNamed(AppRoute.sigInMethodSelectionPage);
+                          context.goNamed(AppRoute.sigInMethodSelectionPage);
                         },
                         (error) {
                           showSnackbar(

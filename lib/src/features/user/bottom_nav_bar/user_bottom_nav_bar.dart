@@ -3,7 +3,7 @@ import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/pages/all_orders_page.dart';
+import 'package:flutter_application_copcup/src/features/user/my_order-page/page/all_orders_page.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/provider/cart_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';

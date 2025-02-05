@@ -20,6 +20,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 20),
       child: AppBar(
+        centerTitle: true,
         forceMaterialTransparency: true,
         automaticallyImplyLeading: false,
         title: Padding(
@@ -33,13 +34,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
           ),
         ),
-        leading: onLeadingPressed != null
-            ? IconButton(
-                icon: SvgPicture.asset(AppIcons.backIcon,
-                    height: 15, color: colorScheme(context).onSurface),
-                onPressed: onLeadingPressed,
-              )
-            : null, //
+        // leading: onLeadingPressed != null
+        //     ? IconButton(
+        //         icon: SvgPicture.asset(AppIcons.backIcon,
+        //             height: 15, color: colorScheme(context).onSurface),
+        //         onPressed: onLeadingPressed,
+        //       )
+        //     : null, //
         actions: action != null ? [action!] : null,
       ),
     );

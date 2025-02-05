@@ -1,7 +1,9 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
@@ -22,7 +24,7 @@ class EventCard extends StatelessWidget {
         // Determine if the event is favorited or not
         bool isFavorite = favoritesController.favoriteEvents
             .any((favEvent) => favEvent.id == event.id);
-        
+
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           child: Stack(
@@ -38,14 +40,17 @@ class EventCard extends StatelessWidget {
                     await eventController.getEventList();
                   }
                 },
-                child: Container(
-                  height: 200,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    image: DecorationImage(
-                      image: NetworkImage("${event.image}"),
-                      fit: BoxFit.cover,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: CachedNetworkImage(
+                    imageUrl: event.image,
+                    height: 200,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    placeholder: (context, url) => CustomShimmer(
+                      height: 200,
                     ),
+                    errorWidget: (context, url, error) => Icon(Icons.error),
                   ),
                 ),
               ),

@@ -200,13 +200,14 @@ class _SignUpPageState extends State<SignUpPage> {
                   CustomTextFormField(
                     controller: _controller,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (value) =>
-                        Validation.fieldValidation(value, 'Country'),
+                    validator: (value) => Validation.phoneValidation(
+                      value,
+                    ),
                     textStyle: textTheme(context).bodyLarge?.copyWith(
                         color: colorScheme(context).onSurface.withOpacity(0.7),
                         fontWeight: FontWeight.w700),
                     borderRadius: 12,
-                    hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                    hintColor: colorScheme(context).onSurface.withOpacity(0.6),
                     filled: true,
                     fillColor: colorScheme(context).surface,
                     borderColor:
@@ -233,7 +234,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               country.flagEmoji,
                               '+${country.phoneCode}',
                             );
-                            _controller.text = '+${country.phoneCode} ';
+                            // _controller.text = '+${country.phoneCode} ';
                             _controller.selection = TextSelection.fromPosition(
                               TextPosition(offset: _controller.text.length),
                             );
@@ -244,7 +245,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const SizedBox(width: 10),
-                          Text(countryPickerProvider.selectedFlag),
+                          Text(countryPickerProvider.selectedPrefix),
                           const SizedBox(width: 3),
                           Icon(
                             Icons.keyboard_arrow_down,
@@ -254,8 +255,67 @@ class _SignUpPageState extends State<SignUpPage> {
                         ],
                       ),
                     ),
-                    hint: countryPickerProvider.selectedPrefix,
+                    hint: '${countryPickerProvider.selectedPrefix}',
                   ),
+                  // CustomTextFormField(
+                  //   controller: _controller,
+                  //   autoValidateMode: AutovalidateMode.onUserInteraction,
+                  //   validator: (value) =>
+                  //       Validation.fieldValidation(value, 'Country'),
+                  //   textStyle: textTheme(context).bodyLarge?.copyWith(
+                  //       color: colorScheme(context).onSurface.withOpacity(0.7),
+                  //       fontWeight: FontWeight.w700),
+                  //   borderRadius: 12,
+                  //   hintColor: colorScheme(context).onSurface.withOpacity(0.8),
+                  //   filled: true,
+                  //   fillColor: colorScheme(context).surface,
+                  //   borderColor:
+                  //       colorScheme(context).onSurface.withOpacity(.10),
+                  //   height: 70,
+                  //   keyboardType: TextInputType.number,
+                  //   inputFormatters: [
+                  //     FilteringTextInputFormatter.digitsOnly,
+                  //     LengthLimitingTextInputFormatter(12),
+                  //   ],
+                  //   focusBorderColor:
+                  //       colorScheme(context).onSurface.withOpacity(.10),
+                  //   contentPadding: const EdgeInsets.symmetric(
+                  //     vertical: 20.0,
+                  //     horizontal: 10.0,
+                  //   ),
+                  //   prefixIcon: GestureDetector(
+                  //     onTap: () {
+                  //       showCountryPicker(
+                  //         context: context,
+                  //         showPhoneCode: true,
+                  //         onSelect: (Country country) {
+                  //           countryPickerProvider.updateCountry(
+                  //             country.flagEmoji,
+                  //             '+${country.phoneCode}',
+                  //           );
+                  //           _controller.text = '+${country.phoneCode} ';
+                  //           _controller.selection = TextSelection.fromPosition(
+                  //             TextPosition(offset: _controller.text.length),
+                  //           );
+                  //         },
+                  //       );
+                  //     },
+                  //     child: Row(
+                  //       mainAxisSize: MainAxisSize.min,
+                  //       children: [
+                  //         const SizedBox(width: 10),
+                  //         Text(countryPickerProvider.selectedFlag),
+                  //         const SizedBox(width: 3),
+                  //         Icon(
+                  //           Icons.keyboard_arrow_down,
+                  //           color: colorScheme(context).onSurface,
+                  //         ),
+                  //         const SizedBox(width: 5),
+                  //       ],
+                  //     ),
+                  //   ),
+                  //   hint: countryPickerProvider.selectedPrefix,
+                  // ),
                   const SizedBox(
                     height: 30,
                   ),

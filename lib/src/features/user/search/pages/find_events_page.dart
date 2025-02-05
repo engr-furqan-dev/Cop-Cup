@@ -45,6 +45,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.findEventsTitle,
+        onLeadingPressed: () {},
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -64,10 +65,10 @@ class _FindEventsPageState extends State<FindEventsPage> {
                     TextButton(
                       onPressed: () {
                         context.pushNamed(AppRoute.allEventsPages, extra: {
-                            "title":
-                                "${AppLocalizations.of(context)!.all_events}",
-                            "events": eventcontroller.eventList
-                          });
+                          "title":
+                              "${AppLocalizations.of(context)!.all_events}",
+                          "events": eventcontroller.eventList
+                        });
                       },
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -83,92 +84,6 @@ class _FindEventsPageState extends State<FindEventsPage> {
                         ],
                       ),
                     ),
-                    // Container(
-                    //   height: 37,
-                    //   width: 115,
-                    //   decoration: BoxDecoration(
-                    //     color: colorScheme(context).surface,
-                    //     borderRadius: BorderRadius.circular(19),
-                    //     border: Border.all(
-                    //       color: Theme.of(context)
-                    //           .colorScheme
-                    //           .onSurface
-                    //           .withOpacity(0.3),
-                    //     ),
-                    //   ),
-                    //   child: Row(
-                    //     children: [
-                    //       // Padding(
-                    //       //   padding: const EdgeInsets.all(8.0),
-                    //       //   child: Text(
-                    //       //     "Sort by:",
-                    //       //     style: textTheme(context).bodySmall?.copyWith(
-                    //       //           color: colorScheme(context)
-                    //       //               .onSurface
-                    //       //               .withOpacity(0.5),
-                    //       //         ),
-                    //       //   ),
-                    //       // ),
-                    //       ValueListenableBuilder<int>(
-                    //         valueListenable: selectedKg,
-                    //         builder: (context, value, _) {
-                    //           return Row(
-                    //             children: [
-                    //               Padding(
-                    //                 padding: const EdgeInsets.all(8.0),
-                    //                 child: DropdownButton<int>(
-                    //                   value: value,
-                    //                   icon: Icon(Icons.expand_more, size: 16),
-                    //                   underline: SizedBox(),
-                    //                   onChanged: (int? newValue) {
-                    //                     if (newValue != null) {
-                    //                       selectedKg.value = newValue;
-
-                    //                       if (newValue == 0) {
-                    //                         searchEventController
-                    //                             .fetchNearbyEvents();
-                    //                       } else {
-                    //                         eventController.getEventList();
-                    //                       }
-                    //                     }
-                    //                   },
-                    //                   items: [
-                    //                     DropdownMenuItem<int>(
-                    //                       value: 0,
-                    //                       child: Text(
-                    //                         "All Events",
-                    //                         style: textTheme(context)
-                    //                             .bodySmall
-                    //                             ?.copyWith(
-                    //                               color: colorScheme(context)
-                    //                                   .onSurface
-                    //                                   .withOpacity(0.5),
-                    //                             ),
-                    //                       ),
-                    //                     ),
-                    //                     DropdownMenuItem<int>(
-                    //                       value: 1,
-                    //                       child: Text(
-                    //                         "Nearest Events",
-                    //                         style: textTheme(context)
-                    //                             .bodySmall
-                    //                             ?.copyWith(
-                    //                               color: colorScheme(context)
-                    //                                   .onSurface
-                    //                                   .withOpacity(0.5),
-                    //                             ),
-                    //                       ),
-                    //                     ),
-                    //                   ],
-                    //                 ),
-                    //               ),
-                    //             ],
-                    //           );
-                    //         },
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
                   ],
                 ),
                 SizedBox(height: 10),
@@ -178,7 +93,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                             eventcontroller.eventList.isEmpty
                         ? const Center(child: Text("No Event Available"))
                         : SizedBox(
-                            height: size.height * 0.28,
+                            height: size.height * 0.3,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: eventcontroller.eventList.length,
@@ -211,7 +126,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                             searchEventController.popularEvents.isEmpty
                         ? const Center(child: Text("No Popular Events"))
                         : SizedBox(
-                            height: size.height * 0.28,
+                            height: size.height * 0.3,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount:
@@ -246,7 +161,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                             searchEventController.recentEvents.isEmpty
                         ? const Center(child: Text("No Recent Events"))
                         : SizedBox(
-                            height: size.height * 0.28,
+                            height: size.height * 0.3,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount:
@@ -283,7 +198,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
                         ? const Center(
                             child: Text("No latest orders available"))
                         : SizedBox(
-                            height: size.height * 0.25,
+                            height: size.height * 0.27,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               itemCount: searchEventController
@@ -446,27 +361,6 @@ class _FindEventsPageState extends State<FindEventsPage> {
                 ),
               ),
             ),
-            // GestureDetector(
-            //   onTap: () {
-            //     final query = searchController.text.trim();
-            //     searchEventController.searchEvents(eventName: query);
-            //   },
-            //   child: Container(
-            //     height: 40,
-            //     width: 45,
-            //     decoration: BoxDecoration(
-            //       color: colorScheme(context).primary,
-            //       borderRadius: BorderRadius.circular(10),
-            //     ),
-            //     child: Center(
-            //       child: SvgPicture.asset(
-            //         AppIcons.filterIcon,
-            //         height: 20,
-            //         width: 20,
-            //       ),
-            //     ),
-            //   ),
-            // ),
           ],
         ),
       ),

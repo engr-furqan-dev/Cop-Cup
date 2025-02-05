@@ -58,12 +58,14 @@ class EventController with ChangeNotifier {
     notifyListeners();
 
     try {
-      _eventDetails = await _eventRepository.getEventDetails(id);
+      var result = await _eventRepository.getEventDetails(id);
       print('event details ----------$_eventDetails');
-      notifyListeners();
+      if (result != null) {
+        _eventDetails = result;
+        notifyListeners();
+      }
     } catch (e) {
       print("Error fetching event or food categories: $e");
-      _eventDetails = null;
     } finally {
       _isEventDetailLoading = false;
       notifyListeners();

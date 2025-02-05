@@ -201,7 +201,7 @@ class _SearchPageState extends State<SearchPage> {
         : searchEventController.eventList.isEmpty
             ? const Center(child: Text("No Event Available"))
             : SizedBox(
-                height: size.height * 0.28,
+                height: 240,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: searchEventController.eventList.length,

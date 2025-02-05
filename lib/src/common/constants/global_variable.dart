@@ -9,3 +9,4 @@ final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 const String isLoggedInText = 'isLoggedIn';
 const String emailText = 'email';
 const String passwordText = 'password';
+const String roleText = 'roleText';
