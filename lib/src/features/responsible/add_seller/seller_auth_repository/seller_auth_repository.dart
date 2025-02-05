@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
@@ -44,7 +43,7 @@ class SellerAuthRepository {
 
         return true;
       } else {
-        log('Request failed with status ');
+        log('Request failed with status ${response.statusCode}');
         return false;
       }
     } catch (e) {
@@ -147,7 +146,7 @@ class SellerAuthRepository {
   }
 
   Future<bool> updateSellerProfileRepoData({
-    required File profileImage,
+    required dynamic profileImage,
     required int id,
     required String name,
     required String email,

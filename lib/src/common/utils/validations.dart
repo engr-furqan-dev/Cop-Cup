@@ -78,6 +78,16 @@ class Validation {
     return null;
   }
 
+  static String? phoneValidation(String? value) {
+    if (value!.isEmpty) {
+      return 'Please enter a phone number';
+    } else if (value.length < 6) {
+      return 'Enter a valid phone number';
+    } else {
+      return null;
+    }
+  }
+
   static String? phoneNumberValidation(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter a phone number';

@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
+import 'package:fpdart/fpdart.dart';
 
 class EventRepository {
   ApiHelper _apiHelper = ApiHelper();
@@ -220,6 +221,71 @@ class EventRepository {
     } catch (e) {
       log('Error fetching Events: $e');
       return true;
+    }
+  }
+
+  //! ############## ASSOCIATE ESTABLISHMENT WITH EVENT ##############
+  Future<Either<String, String>> associateEstablishmentWithEvent({
+    required int eventId,
+  }) async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final data = {
+        'event_id': eventId.toString(),
+      };
+
+      final response = await _apiHelper.postRequest(
+        authToken: token,
+        data: data,
+        endpoint: ApiEndpoints.associateEstablishmentWithEvent,
+      );
+
+      final statusCode = response.statusCode;
+      final responseBody = jsonDecode(response.body);
+      if (statusCode == 200 || statusCode == 201) {
+        return Right("Request Sent Successfully");
+      } else {
+        final message = responseBody['message'];
+        return Left("$statusCode: $message");
+      }
+    } catch (e, stackTrace) {
+      log('Error associating establishment with event: $e, stackTrace: $stackTrace');
+      return Left('Error associating establishment with event: $e');
+    }
+  }
+
+  //! ############## ALL PROFESSIONAL EVENTS ##############
+  Future<Either<String, List<EventModel>>> getProfessionalEvents() async {
+    try {
+      final token = StaticData.accessToken;
+      if (token == null || token.isEmpty) {
+        throw Exception('Authorization token is missing or expired');
+      }
+
+      final response = await _apiHelper.getRequest(
+        authToken: token,
+        endpoint: ApiEndpoints.professionalEvents,
+      );
+
+      final statusCode = response.statusCode;
+      final responseBody = jsonDecode(response.body);
+      if (statusCode == 200 || statusCode == 201) {
+        final List data = responseBody['data'];
+        final List<EventModel> events =
+            data.map((e) => EventModel.fromJson(e)).toList();
+
+        return Right(events);
+      } else {
+        final message = responseBody['message'];
+        return Left("$statusCode: $message");
+      }
+    } catch (e, stackTrace) {
+      log('Error fetching professional events: $e, stackTrace: $stackTrace');
+      return Left('Error fetching professional events: $e');
     }
   }
 }

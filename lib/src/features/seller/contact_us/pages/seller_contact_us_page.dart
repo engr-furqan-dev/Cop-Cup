@@ -90,7 +90,7 @@ class SellerContactUsPage extends StatelessWidget {
                   borderRadius: 12,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   borderColor: AppColor.appGreyColor.withOpacity(.15),
-                  focusNode: FocusNode(),
+                  // focusNode: FocusNode(),
                   contentPadding:
                       EdgeInsets.symmetric(vertical: 15, horizontal: 10),
                   hint: 'Enter here name',

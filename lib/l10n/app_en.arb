@@ -928,7 +928,7 @@
   "@na_registerHere": {
     "description": "Button text for navigating to the registration page."
   },
-  "explore_responsible": "Explore things as\nResponsible!",
+  "explore_responsible": "Explore things as\nProfessional!",
   "@explore_responsible": {
     "description": "Tagline under the greeting on the homepage."
   },

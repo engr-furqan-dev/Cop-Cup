@@ -1,6 +1,7 @@
 // ignore_for_file: unused_local_variable, unused_field
 import 'dart:developer';
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
@@ -11,18 +12,20 @@ import 'package:flutter_application_copcup/src/features/responsible/add_event/co
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../../common/constants/global_variable.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditSellerPage extends StatefulWidget {
-  const EditSellerPage({super.key});
+  final UserProfessionalModel userProfessionalModel;
+  const EditSellerPage({super.key, required this.userProfessionalModel});
 
   @override
   State<EditSellerPage> createState() => _EditSellerPageState();
@@ -32,6 +35,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
   final name = TextEditingController();
   final email = TextEditingController();
   final password = TextEditingController();
+
   final attributedEvent = TextEditingController();
 
   final ImagePicker _picker = ImagePicker();
@@ -110,30 +114,32 @@ class _EditSellerPageState extends State<EditSellerPage> {
 
   @override
   void initState() {
+    super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final seller =
           Provider.of<SellerAuthController>(context, listen: false).seller;
-      if (seller != null) {
-        name.text = seller.name ?? '';
-        email.text = seller.email ?? '';
-        _controller.text = seller.contactNumber ?? '';
-      }
-      getEvents();
+      // if (seller != null) {
+      name.text = widget.userProfessionalModel.name ?? '';
+      email.text = widget.userProfessionalModel.email ?? '';
+      _controller.text = widget.userProfessionalModel.contactNumber ?? '';
+      // selectedEvent = widget.userProfessionalModel.
+      // }
+      getProfessionalEvents();
     });
-    super.initState();
   }
 
-  getEvents() async {
+  getProfessionalEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
+    await provider.getProfessionalEvents();
     setState(() {
-      events = provider.eventList;
+      events = provider.professionalEventList;
       print(provider.eventList);
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    log('seller id is this ---------------${widget.userProfessionalModel.eventId}');
     final size = MediaQuery.of(context).size;
     final _provider =
         Provider.of<PasswordVisibilityProvider>(context, listen: false);
@@ -164,13 +170,61 @@ class _EditSellerPageState extends State<EditSellerPage> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
+                          // CircleAvatar(
+                          //   radius: 50,
+                          //   backgroundImage: _selectedImage == null
+                          //       ? NetworkImage(
+                          //           'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                          //         )
+                          //       : FileImage(_selectedImage!) as ImageProvider,
+                          // ),
+
                           CircleAvatar(
                             radius: 50,
-                            backgroundImage: _selectedImage == null
-                                ? NetworkImage(
-                                    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                            child: _selectedImage != null
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(1000),
+                                    child: Image.file(
+                                      _selectedImage!,
+                                      fit: BoxFit.cover,
+                                    ),
                                   )
-                                : FileImage(_selectedImage!) as ImageProvider,
+                                : CachedNetworkImage(
+                                    imageUrl: widget
+                                            .userProfessionalModel.image ??
+                                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                                    imageBuilder: (context, imageProvider) =>
+                                        CircleAvatar(
+                                      radius: 50,
+                                      backgroundImage: imageProvider,
+                                    ),
+                                    placeholder: (context, url) =>
+                                        Shimmer.fromColors(
+                                      baseColor: Colors.grey[300]!,
+                                      highlightColor: Colors.grey[100]!,
+                                      child: CircleAvatar(
+                                        radius: 50,
+                                      ),
+                                    ),
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.error),
+                                  ),
+                            // backgroundImage: _selectedImage != null
+                            //     ? FileImage(_selectedImage!) as ImageProvider
+                            //     : (Provider.of<UserDataProvider>(context,
+                            //                     listen: false)
+                            //                 .user
+                            //                 ?.image !=
+                            //             null
+                            //         ? NetworkImage(
+                            //             Provider.of<UserDataProvider>(context,
+                            //                     listen: false)
+                            //                 .user!
+                            //                 .image!,
+                            //           )
+                            //         : const NetworkImage(
+                            //             'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                            //           )),
                           ),
                         ],
                       ),
@@ -222,6 +276,7 @@ class _EditSellerPageState extends State<EditSellerPage> {
                 height: 20,
               ),
               CustomTextFormField(
+                isEnabled: false,
                 hint: AppLocalizations.of(context)!.emailHint,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 validationType: ValidationType.email,
@@ -248,48 +303,128 @@ class _EditSellerPageState extends State<EditSellerPage> {
               const SizedBox(
                 height: 20,
               ),
-              Container(
-                width: double.infinity,
-                height: size.height * 0.07,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: colorScheme(context).onSurface.withOpacity(.10),
-                  ),
-                  borderRadius: BorderRadius.circular(12),
+
+              DropdownButtonFormField<String>(
+                hint: Text(
+                  AppLocalizations.of(context)!.select_event,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: DropdownButton(
-                    underline: SizedBox.shrink(),
-                    value: selectedEvent,
-                    hint: Text(AppLocalizations.of(context)!.select_event),
-                    isExpanded: true,
-                    icon: Icon(Icons.arrow_drop_down),
-                    items: events.map((event) {
-                      return DropdownMenuItem(
-                        value: event.eventName,
-                        child: Text(
-                          event.eventName,
-                          style: textTheme(context).bodyLarge?.copyWith(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.7),
-                              fontWeight: FontWeight.w500),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      setState(() {
-                        selectedEvent = value;
-                        selectedEventId = events
-                            .firstWhere((event) => event.eventName == value)
-                            .id;
-                        print('$selectedEventId');
-                      });
-                    },
+                value:
+                    attributedEvent.text.isEmpty ? null : attributedEvent.text,
+                // onChanged: (String? newValue) {
+                //   setState(() {
+                //     attributedEvent.text = newValue!;
+                //   });
+                // },
+                onChanged: (value) {
+                  setState(() {
+                    selectedEvent = value;
+                    selectedEventId = events
+                        .firstWhere((event) => event.eventName == value)
+                        .id;
+                    print('---------------------------$selectedEventId');
+                  });
+                },
+                validator: (String? value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Please select a event ';
+                  }
+                  return null;
+                },
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                decoration: InputDecoration(
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(
+                        color: colorScheme(context).onSurface.withOpacity(.10)),
+                  ),
+                  // labelText: "Discount Type",
+                  // labelStyle: TextStyle(color: Color(0xff555555)),
+                  filled: true,
+                  fillColor: colorScheme(context).surface,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(
+                        color: colorScheme(context).onSurface.withOpacity(.10)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(
+                        color: colorScheme(context).onSurface.withOpacity(.10)),
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(color: colorScheme(context).error),
                   ),
                 ),
+
+                items: events.map((event) {
+                  return DropdownMenuItem(
+                    value: event.eventName,
+                    child: Text(
+                      event.eventName,
+                      style: textTheme(context).bodyLarge?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.7),
+                          fontWeight: FontWeight.w500),
+                    ),
+                  );
+                }).toList(),
+                // items:events .map<DropdownMenuItem<String>>((String value) {
+                //   return DropdownMenuItem<String>(
+                //     value: value,
+                //     child: Text(
+                //       value,
+                //       style: TextStyle(
+                //           color: Colors.grey,
+                //           fontSize: 16,
+                //           fontWeight: FontWeight.w500),
+                //     ),
+                //   );
+                // }).toList(),
               ),
+              // Container(
+              //   width: double.infinity,
+              //   height: size.height * 0.07,
+              //   decoration: BoxDecoration(
+              //     border: Border.all(
+              //       color: colorScheme(context).onSurface.withOpacity(.10),
+              //     ),
+              //     borderRadius: BorderRadius.circular(12),
+              //   ),
+              //   child: Padding(
+              //     padding: const EdgeInsets.all(8.0),
+              //     child: DropdownButton(
+              //       underline: SizedBox.shrink(),
+              //       value: selectedEvent,
+              //       hint: Text(AppLocalizations.of(context)!.select_event),
+              //       isExpanded: true,
+              //       icon: Icon(Icons.arrow_drop_down),
+              //       items: events.map((event) {
+              //         return DropdownMenuItem(
+              //           value: event.eventName,
+              //           child: Text(
+              //             event.eventName,
+              //             style: textTheme(context).bodyLarge?.copyWith(
+              //                 color: colorScheme(context)
+              //                     .onSurface
+              //                     .withOpacity(0.7),
+              //                 fontWeight: FontWeight.w500),
+              //           ),
+              //         );
+              //       }).toList(),
+              //       onChanged: (value) {
+              //         setState(() {
+              //           selectedEvent = value;
+              //           selectedEventId = events
+              //               .firstWhere((event) => event.eventName == value)
+              //               .id;
+              //           print('---------------------------$selectedEventId');
+              //         });
+              //       },
+              //     ),
+              //   ),
+              // ),
+
               SizedBox(
                 height: 80,
               ),
@@ -302,24 +437,28 @@ class _EditSellerPageState extends State<EditSellerPage> {
                   backgroundColor: colorScheme(context).secondary,
                   onPressed: () async {
                     log(_provider.password.text);
+
+                    log('---------------select event ${selectedEvent}');
                     final overlay = context.loaderOverlay;
-                    if (_formKey.currentState?.validate() ?? false) {
+                    if (_formKey.currentState!.validate()) {
                       final eventid = selectedEventId;
                       overlay.show();
                       await sellerauthcontroller
                           .updateSellerProfileControllerData(
                         eventid: eventid!,
                         context: context,
-                        image: _selectedImage!,
+                        image: _selectedImage != null
+                            ? File(_selectedImage!.path)
+                            : null, //_selectedImage!,
                         name: name.text,
                         email: email.text,
                         password: _provider.password.text,
-                        id: sellerauthcontroller.seller!.id,
+                        id: widget.userProfessionalModel.id,
                         onSuccess: (message) async {
                           overlay.hide();
                           showSnackbar(message: 'Sucess$message');
 
-                          context.pushNamed(AppRoute.responsibleBottomBar);
+                          context.pop();
                         },
                         onError: (error) {
                           log('${sellerauthcontroller.seller!.id}');

@@ -29,6 +29,7 @@ class EventCardContainer extends StatelessWidget {
           ),
           child: Container(
             width: 170,
+            
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
               color: Colors.white,

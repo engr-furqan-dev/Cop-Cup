@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/features/user/auth/controller/aut
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 
 class SellerLogOutDialogue extends StatefulWidget {
   const SellerLogOutDialogue({super.key});
@@ -76,21 +77,28 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
               CustomContainer(
                 onTap: () {
                   authController.logout(
-                    context,
-                    (sucess) {
-                      showSnackbar(
-                        message: "Logout Sucessfully",
-                        isError: false,
-                      );
-                      context.pushNamed(AppRoute.sellerSignIn,
-                          extra: {'role': 'seller'});
+                    context: context,
+                    onSuccess: () {
+                      Navigator.pop(context);
+                      MyAppRouter.clearAndNavigate(
+                          context, AppRoute.sigInMethodSelectionPage);
                     },
-                    (error) {
-                      showSnackbar(
-                        message: "Logout Failed",
-                        isError: true,
-                      );
-                    },
+                    // (sucess) {
+                    //   context.loaderOverlay.hide();
+                    //   showSnackbar(
+                    //     message: "Logout Sucessfully",
+                    //     isError: false,
+                    //   );
+                    //   context.goNamed(AppRoute.sigInMethodSelectionPage,
+                    //       extra: {'role': 'seller'});
+                    // },
+                    // (error) {
+                    //   context.loaderOverlay.hide();
+                    //   showSnackbar(
+                    //     message: "Logout Failed",
+                    //     isError: true,
+                    //   );
+                    // },
                   );
                 },
                 height: 45,

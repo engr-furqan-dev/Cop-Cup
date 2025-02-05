@@ -1,15 +1,21 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/widgets/account_alert_dialog.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../common/utils/custom_snack_bar.dart';
 import '../../../user/profile/provider/user_data_provider.dart';
@@ -23,20 +29,51 @@ class ResponsibleProfilePage extends StatefulWidget {
 
 class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
   @override
+  void initState() {
+    super.initState();
+
+    // Provider.of<UserDataProvider>(context, listen: false).getUser();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      getUser();
+    });
+  }
+
+  getUser() async {
+    final provider =
+        Provider.of<ResponsibleAuthController>(context, listen: false);
+    if (provider.userProfessionalModel == null) {
+      await provider.getProfessionalDetail(
+        context: context,
+        onError: (error) {
+          customAlertDialog(
+            context: context,
+            content: error,
+            onPressed: () {
+              getUser();
+              context.pop();
+            },
+          );
+        },
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SingleChildScrollView(
-        child: Consumer<UserDataProvider>(builder: (context, provider, child) {
-          log(provider.user.toString());
-          log('${StaticData.userId}');
+        child: Consumer<ResponsibleAuthController>(
+            builder: (context, provider, child) {
+          // log(provider.user.toString());
+          // log('${StaticData.userId}');
 
-          final user = provider.user;
-          log(user.toString());
-          log('Baner image-----------${user?.professional.first.bannerImage}');
+          final user = provider.userProfessionalModel;
+          // log('Baner image-----------${user?.professional.first.bannerImage}');
           log(user?.image.toString() ?? '');
           if (user == null) {
             return Center(child: CircularProgressIndicator());
           }
+          log(user.name);
           return Stack(
             children: [
               Column(
@@ -49,12 +86,36 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         height: 200,
                         width: double.infinity,
                         decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: NetworkImage(user
-                                    .professional.first.bannerImage ??
-                                'https://static.vecteezy.com/system/resources/thumbnails/037/814/719/small_2x/ai-generated-autumn-leaves-in-the-forest-nature-background-photo.jpg'),
-                            fit: BoxFit.cover,
+                            // image: DecorationImage(
+                            //   image: NetworkImage(user
+                            //           .professional.first.bannerImage ??
+                            //       'https://static.vecteezy.com/system/resources/thumbnails/037/814/719/small_2x/ai-generated-autumn-leaves-in-the-forest-nature-background-photo.jpg'),
+                            //   fit: BoxFit.cover,
+                            // ),
+
+                            ),
+                        child: CachedNetworkImage(
+                          imageUrl: user.professional.first.bannerImage ??
+                              StaticData.defultImage,
+                          imageBuilder: (context, imageProvider) => Container(
+                            height: 200,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: imageProvider,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
+                          placeholder: (context, url) => Shimmer.fromColors(
+                              baseColor: Colors.grey[300]!,
+                              highlightColor: Colors.grey[100]!,
+                              child: Container(
+                                height: 200,
+                                width: double.infinity,
+                              )),
+                          errorWidget: (context, url, error) =>
+                              Icon(Icons.error),
                         ),
                       ),
                       Positioned(
@@ -66,11 +127,23 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             CircleAvatar(
                               radius: 45,
                               backgroundColor: Colors.white,
-                              child: CircleAvatar(
-                                radius: 42,
-                                backgroundImage: NetworkImage(
-                                  user.image ?? '',
+                              child: CachedNetworkImage(
+                                imageUrl: user.image ?? StaticData.defultImage,
+                                imageBuilder: (context, imageProvider) =>
+                                    CircleAvatar(
+                                  radius: 42,
+                                  backgroundImage: imageProvider,
                                 ),
+                                placeholder: (context, url) =>
+                                    Shimmer.fromColors(
+                                  baseColor: Colors.grey[300]!,
+                                  highlightColor: Colors.grey[100]!,
+                                  child: CircleAvatar(
+                                    radius: 42,
+                                  ),
+                                ),
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.error),
                               ),
                             ),
                             Positioned(
@@ -79,7 +152,7 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                               child: GestureDetector(
                                 onTap: () {},
                                 child: Container(
-                                  padding: EdgeInsets.all(6),
+                                  padding: EdgeInsets.all(4),
                                   decoration: BoxDecoration(
                                     border: Border.all(
                                         color: colorScheme(context).primary,
@@ -143,13 +216,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                                 .pushNamed(AppRoute.responsibleManageAccount);
                           },
                         ),
-                        buildMenuItem(
-                          AppIcons.boxIcon,
-                          AppLocalizations.of(context)!.na_modifyEstablishment,
-                          () {
-                            context.pushNamed(AppRoute.editSellerPage);
-                          },
-                        ),
+                        // buildMenuItem(
+                        //   AppIcons.boxIcon,
+                        //   AppLocalizations.of(context)!.na_modifyEstablishment,
+                        //   () {
+                        //     context.pushNamed(AppRoute.editSellerPage);
+                        //   },
+                        // ),
                         buildMenuItem(
                           AppIcons.boxIcon,
                           AppLocalizations.of(context)!.all_delivery_charges,
@@ -178,14 +251,14 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             context.pushNamed(AppRoute.responsibleSalesReport);
                           },
                         ),
-                        buildMenuItem(
-                          AppIcons.adminUserManagement,
-                          'Update Responsible Account',
-                          () {
-                            context
-                                .pushNamed(AppRoute.responsibleUpdateAccount);
-                          },
-                        ),
+                        // buildMenuItem(
+                        //   AppIcons.adminUserManagement,
+                        //   'Create Professional Account',
+                        //   () {
+                        //     context
+                        //         .pushNamed(AppRoute.responsibleUpdateAccount);
+                        //   },
+                        // ),
                         // buildMenuItem(
                         //   AppIcons.circleQuestionIcon,
                         //   'Setting',
@@ -212,13 +285,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                             context.pushNamed(AppRoute.responsibleOrderPage);
                           },
                         ),
-                        buildMenuItem(
-                          AppIcons.boxIcon,
-                          AppLocalizations.of(context)!.add_events,
-                          () {
-                            context.pushNamed(AppRoute.addEventsPage);
-                          },
-                        ),
+                        // buildMenuItem(
+                        //   AppIcons.boxIcon,
+                        //   AppLocalizations.of(context)!.add_events,
+                        //   () {
+                        //     context.pushNamed(AppRoute.addEventsPage);
+                        //   },
+                        // ),
                         buildMenuItem(
                           AppIcons.boxIcon,
                           AppLocalizations.of(context)!.add_seller_bank_account,
@@ -235,52 +308,60 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                                 AppRoute.responsiblechangePasswordPage);
                           },
                         ),
+                        // buildMenuItem(
+                        //   AppIcons.clipCircle,
+                        //   AppLocalizations.of(context)!.add_event_category,
+                        //   () {
+                        //     context.pushNamed(AppRoute.allEventCatagories);
+                        //   },
+                        // ),
                         buildMenuItem(
-                          AppIcons.clipCircle,
-                          AppLocalizations.of(context)!.add_event_category,
+                          AppIcons.languageXaIcon,
+                          AppLocalizations.of(context)!.language,
                           () {
-                            context.pushNamed(AppRoute.allEventCatagories);
-                          },
-                        ),
-                        SizedBox(height: 20),
-                        GestureDetector(
-                          onTap: () {
                             context.pushNamed(
                                 AppRoute.responsibleChooseLanguagePage);
                           },
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16),
-                                child: SvgPicture.asset(
-                                  AppIcons.languageXaIcon,
-                                  height: 14,
-                                  width: 14,
-                                  color: colorScheme(context).onSurface,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(right: 180),
-                                child: Text(
-                                  AppLocalizations.of(context)!.language,
-                                  style: textTheme(context).bodyLarge?.copyWith(
-                                      color: colorScheme(context).onSurface,
-                                      fontWeight: FontWeight.w700),
-                                ),
-                              ),
-                              Padding(
-                                  padding: const EdgeInsets.only(right: 30),
-                                  child: Icon(
-                                    Icons.arrow_forward_ios,
-                                    color: colorScheme(context).onSurface,
-                                    size: 16,
-                                  )),
-                            ],
-                          ),
                         ),
-                        SizedBox(height: 20),
+                        // SizedBox(height: 20),
+                        // GestureDetector(
+                        //   onTap: () {
+                        //     context.pushNamed(
+                        //         AppRoute.responsibleChooseLanguagePage);
+                        //   },
+                        //   child: Row(
+                        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //     crossAxisAlignment: CrossAxisAlignment.start,
+                        //     children: [
+                        //       Padding(
+                        //         padding: const EdgeInsets.only(left: 16),
+                        //         child: SvgPicture.asset(
+                        //           AppIcons.languageXaIcon,
+                        //           height: 14,
+                        //           width: 14,
+                        //           color: colorScheme(context).onSurface,
+                        //         ),
+                        //       ),
+                        //       Padding(
+                        //         padding: const EdgeInsets.only(right: 180),
+                        //         child: Text(
+                        //           AppLocalizations.of(context)!.language,
+                        //           style: textTheme(context).bodyLarge?.copyWith(
+                        //               color: colorScheme(context).onSurface,
+                        //               fontWeight: FontWeight.w700),
+                        //         ),
+                        //       ),
+                        //       Padding(
+                        //           padding: const EdgeInsets.only(right: 30),
+                        //           child: Icon(
+                        //             Icons.arrow_forward_ios,
+                        //             color: colorScheme(context).onSurface,
+                        //             size: 16,
+                        //           )),
+                        //     ],
+                        //   ),
+                        // ),
+                        // SizedBox(height: 20),
                         buildMenuItem(
                           AppIcons.logOutIcon,
                           AppLocalizations.of(context)!.logout,
@@ -386,22 +467,31 @@ void _showLogoutBottomSheet(BuildContext context) {
                   height: size.height * 0.07,
                   child: ElevatedButton(
                     onPressed: () async {
-                      authController.logout(
-                        context,
-                        (sucess) {
-                          showSnackbar(
-                            message: "Logout Sucessfully",
-                            isError: false,
-                          );
-                          context.pushNamed(AppRoute.responsiblesignInPage,
-                              extra: {'role': 'professional'});
+                      await authController.logout(
+                        context: context,
+                        onSuccess: () {
+                          StaticData.isLoggedIn = false;
+                          SharedPrefHelper.saveBool(isLoggedInText, false);
+                          MyAppRouter.clearAndNavigate(
+                              context, AppRoute.sigInMethodSelectionPage);
                         },
-                        (error) {
-                          showSnackbar(
-                            message: "Logout Failed",
-                            isError: true,
-                          );
-                        },
+                        //   context,
+                        //   (sucess) {
+                        //     context.loaderOverlay.hide();
+                        //     showSnackbar(
+                        //       message: "Logout Sucessfully",
+                        //       isError: false,
+                        //     );
+                        //     context.goNamed(AppRoute.sigInMethodSelectionPage,
+                        //         extra: {'role': 'professional'});
+                        //   },
+                        //   (error) {
+                        //     context.loaderOverlay.hide();
+                        //     showSnackbar(
+                        //       message: "Logout Failed",
+                        //       isError: true,
+                        //     );
+                        //   },
                       );
                     },
                     style: ElevatedButton.styleFrom(

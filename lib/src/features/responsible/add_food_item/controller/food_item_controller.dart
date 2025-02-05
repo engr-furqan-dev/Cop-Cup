@@ -145,15 +145,21 @@ class FoodItemController with ChangeNotifier {
     required String id,
   }) async {
     context.loaderOverlay.show();
+    notifyListeners();
+    try {
+      final bool result = await _foodItemRepository.InStockFoodItem(id: id);
 
-    final bool result = await _foodItemRepository.deleteFoodItem(id: id);
-
-    context.loaderOverlay.hide();
-    if (result) {
-      showSnackbar(message: "Food item in stock ");
-      notifyListeners();
-    } else {
+      if (result) {
+        showSnackbar(message: "Food item in stock ");
+        context.pop();
+      } else {
+        showSnackbar(message: "Something went wrong", isError: true);
+      }
+    } catch (e) {
       showSnackbar(message: "Something went wrong", isError: true);
+    } finally {
+      context.loaderOverlay.hide();
+      notifyListeners();
     }
   }
 
@@ -162,15 +168,22 @@ class FoodItemController with ChangeNotifier {
     required String id,
   }) async {
     context.loaderOverlay.show();
+    notifyListeners();
+    try {
+      final bool result = await _foodItemRepository.OutStockFoodItem(id: id);
 
-    final bool result = await _foodItemRepository.deleteFoodItem(id: id);
-
-    context.loaderOverlay.hide();
-    if (result) {
-      showSnackbar(message: "Food item out of stock ");
-      notifyListeners();
-    } else {
+      context.loaderOverlay.hide();
+      if (result) {
+        showSnackbar(message: "Food item out of stock ");
+        context.pop();
+      } else {
+        showSnackbar(message: "Something went wrong", isError: true);
+      }
+    } catch (e) {
       showSnackbar(message: "Something went wrong", isError: true);
+    } finally {
+      context.loaderOverlay.hide();
+      notifyListeners();
     }
   }
 

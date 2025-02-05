@@ -18,47 +18,52 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Future<void> _navigateToNextScreen(UserProfessionalModel? user) async {
-    if (user == null || user.roles.isEmpty) {
-      context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
-      return;
-    }
+  Future<void> _navigateToNextScreen() async {
+    // if (user == null || user.roles.isEmpty) {
+    //   context.pushReplacementNamed(AppRoute.sigInMethodSelectionPage);
+    //   return;
+    // }
 
-    switch (user.roles.first.name.toLowerCase()) {
-      case 'seller':
-        MyAppRouter.clearAndNavigate(context, AppRoute.sellerBottomBar);
-        break;
-      case 'user':
-        MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
-        break;
-      case 'professional':
-        MyAppRouter.clearAndNavigate(context, AppRoute.responsibleBottomBar);
-        break;
-      default:
-        MyAppRouter.clearAndNavigate(
-            context, AppRoute.sigInMethodSelectionPage);
+    if (StaticData.isLoggedIn) {
+      switch (StaticData.role) {
+        case 'seller':
+          MyAppRouter.clearAndNavigate(context, AppRoute.sellerBottomBar);
+          break;
+        case 'user':
+          MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
+          break;
+        case 'professional':
+          MyAppRouter.clearAndNavigate(context, AppRoute.responsibleBottomBar);
+          break;
+        default:
+          MyAppRouter.clearAndNavigate(
+              context, AppRoute.sigInMethodSelectionPage);
+      }
+    } else {
+      MyAppRouter.clearAndNavigate(context, AppRoute.sigInMethodSelectionPage);
     }
   }
 
-  Future<void> getUser() async {
-    final provider = Provider.of<UserDataProvider>(context, listen: false);
-    await provider.getUsersData();
+  // Future<void> getUser() async {
+  //   final provider = Provider.of<UserDataProvider>(context, listen: false);
+  //   await provider.getUsersData();
 
-    _navigateToNextScreen(provider.user);
-  }
+  //   _navigateToNextScreen(provider.user);
+  // }
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (StaticData.accessToken.isEmpty) {
-        Future.delayed(
-          Duration(milliseconds: 2500),
-          () => context.pushNamed(AppRoute.sigInMethodSelectionPage),
-        );
-      } else {
-        getUser();
-      }
+      _navigateToNextScreen();
+      // if (StaticData.accessToken.isEmpty) {
+      //   Future.delayed(
+      //     Duration(milliseconds: 2500),
+      //     () => context.pushNamed(AppRoute.sigInMethodSelectionPage),
+      //   );
+      // } else {
+      //   getUser();
+      // }
     });
   }
 

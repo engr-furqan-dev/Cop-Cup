@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
+import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventDetailsPage extends StatefulWidget {
   final EventModel eventModel;
@@ -61,13 +61,9 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
             ),
             SizedBox(height: 10),
             Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  AppIcons.calenderIcon,
-                  height: 15,
-                  width: 15,
-                  color: colorScheme(context).onSurface,
-                ),
+                Icon(Icons.calendar_today, size: 16),
                 SizedBox(width: 5),
                 Text(
                   widget.eventModel.days.toString(),
@@ -142,17 +138,22 @@ class _EventDetailsPageState extends State<EventDetailsPage> {
                     fontWeight: FontWeight.w400,
                   ),
             ),
-            SizedBox(height: 10),
-            SizedBox(height: 30),
-            CustomButton(
-                iconColor: colorScheme(context).primary,
-                arrowCircleColor: colorScheme(context).surface,
-                text: AppLocalizations.of(context)!.edit_event,
-                backgroundColor: colorScheme(context).primary,
-                onPressed: () async {
-                  context.pushNamed(AppRoute.responsibleManageEventsPage,
-                      extra: widget.eventModel);
-                }),
+            SizedBox(height: 40),
+            Consumer<EventController>(
+              builder: (context, eventController, child) => CustomButton(
+                  iconColor: colorScheme(context).primary,
+                  arrowCircleColor: colorScheme(context).surface,
+                  // text: AppLocalizations.of(context)!.edit_event,
+                  text: "Send Request",
+                  backgroundColor: colorScheme(context).primary,
+                  onPressed: () async {
+                    print("user id is ${StaticData.userId}");
+                    eventController.associateEstablishmentWithEvent(
+                      eventId: widget.eventModel.id,
+                      context: context,
+                    );
+                  }),
+            ),
             SizedBox(height: 20),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -8,8 +9,9 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/widgets/account_alert_dialog.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -17,6 +19,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ResponsibleHomePage extends StatefulWidget {
   const ResponsibleHomePage({super.key});
@@ -34,6 +37,7 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      getUser();
       getEvents();
     });
     super.initState();
@@ -50,18 +54,36 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
     }
   }
 
+  getUser() async {
+    final provider =
+        Provider.of<ResponsibleAuthController>(context, listen: false);
+    if (provider.userProfessionalModel == null) {
+      await provider.getProfessionalDetail(
+        context: context,
+        onError: (error) {
+          customAlertDialog(
+            context: context,
+            content: error,
+            onPressed: () {
+              getUser();
+              context.pop();
+            },
+          );
+        },
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: SingleChildScrollView(
-        child: Consumer<UserDataProvider>(builder: (context, provider, child) {
-          log(provider.user.toString());
-          log('${StaticData.userId}');
+        child: Consumer<ResponsibleAuthController>(
+            builder: (context, responsibleAuthController, child) {
+          final user = responsibleAuthController.userProfessionalModel;
+          log("professuinal user $user");
 
-          final user = provider.user;
-          log(user.toString());
-          log(user?.image.toString() ?? '');
           if (user == null) {
             return Center(child: CircularProgressIndicator());
           }
@@ -123,9 +145,26 @@ class _ResponsibleHomePageState extends State<ResponsibleHomePage> {
                                           shape: BoxShape.circle,
                                         ),
                                         child: ClipOval(
-                                          child: Image.network(
-                                            user.image ?? '',
-                                            fit: BoxFit.cover,
+                                          child: CachedNetworkImage(
+                                            imageUrl: user.image ??
+                                                StaticData.defultImage,
+                                            imageBuilder:
+                                                (context, imageProvider) =>
+                                                    CircleAvatar(
+                                              radius: 42,
+                                              backgroundImage: imageProvider,
+                                            ),
+                                            placeholder: (context, url) =>
+                                                Shimmer.fromColors(
+                                              baseColor: Colors.grey[300]!,
+                                              highlightColor: Colors.grey[100]!,
+                                              child: CircleAvatar(
+                                                radius: 42,
+                                              ),
+                                            ),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
                                           ),
                                         ),
                                       ),

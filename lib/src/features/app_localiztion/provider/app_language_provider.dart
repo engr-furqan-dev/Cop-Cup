@@ -6,19 +6,19 @@ class AppLanguageNotifier extends ChangeNotifier {
 
   Locale get locale => _locale;
 
-  AppLanguageNotifier() {
-    _fetchLocale();
-  }
+  // AppLanguageNotifier() {
+  //   _fetchLocale();
+  // }
 
-  Future<void> _fetchLocale() async {
-    var prefs = await SharedPreferences.getInstance();
-    String? languageCode = prefs.getString('language_code');
+  // Future<void> _fetchLocale() async {
+  //   var prefs = await SharedPreferences.getInstance();
+  //   String? languageCode = prefs.getString('language_code');
 
-    if (languageCode != null) {
-      _locale = Locale(languageCode);
-      notifyListeners();
-    }
-  }
+  //   if (languageCode != null) {
+  //     _locale = Locale(languageCode);
+  //     notifyListeners();
+  //   }
+  // }
 
   Future<void> changeLanguage(Locale type) async {
     var prefs = await SharedPreferences.getInstance();

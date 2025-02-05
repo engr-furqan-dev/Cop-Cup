@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/main.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
@@ -10,6 +11,8 @@ import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common/constants/app_images.dart';
@@ -18,6 +21,7 @@ import '../../../../common/utils/image_picker_dialog.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import '../../../../common/widgets/custom_buton.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:http/http.dart' as http;
 
 class UpdateFoodCatagoryPage extends StatefulWidget {
   final FoodCatagoryModel foodcatagory;
@@ -33,6 +37,46 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
 
   XFile? _selectedImage;
   final _formKey = GlobalKey<FormState>();
+
+  Future<XFile?> urlToXFile(String imageUrl) async {
+    context.loaderOverlay.show();
+    try {
+      // Get the temporary directory
+      final tempDir = await getTemporaryDirectory();
+
+      // Create a new file path in the temp directory
+      final filePath =
+          '${tempDir.path}/temp_image${DateTime.now().millisecondsSinceEpoch}.jpg';
+
+      // Download the image bytes
+      final response = await http.get(Uri.parse(imageUrl));
+
+      if (response.statusCode == 200) {
+        // Write the image bytes to the file
+        final file = File(filePath);
+        await file.writeAsBytes(response.bodyBytes);
+
+        // Convert to XFile and return
+        return XFile(file.path);
+      } else {
+        print('Failed to download image');
+        return null;
+      }
+    } catch (e) {
+      print('Error converting image URL to XFile: $e');
+      return null;
+    } finally {
+      context.loaderOverlay.hide();
+    }
+  }
+
+  convertImage() async {
+    if (widget.foodcatagory.image != null &&
+        widget.foodcatagory.image!.isNotEmpty) {
+      _selectedImage = await urlToXFile(widget.foodcatagory.image!);
+      setState(() {}); // Update UI after fetching the image
+    }
+  }
 
   Future<void> _showImagePickerDialog() async {
     showDialog(
@@ -62,29 +106,32 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
     );
   }
 
-  List<EventModel> events = [];
-  int? selectedEventId;
-  String? selectedEvent;
+  // List<EventModel> events = [];
+  // int? selectedEventId;
+  // String? selectedEvent;
 
   @override
   void initState() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      getEvents();
+      // getEvents();
       catagoryName.text = widget.foodcatagory.categoryName!;
+      convertImage();
+      print("Selected Image: $_selectedImage");
     });
     super.initState();
   }
 
-  getEvents() async {
-    final provider = Provider.of<EventController>(context, listen: false);
-    await provider.getEventList();
-    if (mounted) {
-      setState(() {
-        events = provider.eventList;
-        print(provider.eventList);
-      });
-    }
-  }
+  // getEvents() async {
+  //   final provider = Provider.of<EventController>(context, listen: false);
+  //   await provider.getEventList();
+  //   if (mounted) {
+  //     setState(() {
+  //       events = provider.eventList;
+
+  //       print(provider.eventList);
+  //     });
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -119,33 +166,28 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
                     ],
                   ),
                   child: _selectedImage == null
-                      ? widget.foodcatagory.image!.isNotEmpty
-                          ? Image.network(widget.foodcatagory.image!)
-                          : Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Center(
-                                    child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: SvgPicture.asset(
-                                    AppIcons.uploadIcon,
-                                    fit: BoxFit.fill,
-                                  ),
-                                )),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Text(
-                                  'Upload Icon',
-                                  style: textTheme(context)
-                                      .titleMedium
-                                      ?.copyWith(
-                                          fontSize: 16,
-                                          color:
-                                              colorScheme(context).onSurface),
-                                )
-                              ],
+                      ? Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Center(
+                                child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: SvgPicture.asset(
+                                AppIcons.uploadIcon,
+                                fit: BoxFit.fill,
+                              ),
+                            )),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              'Upload Icon',
+                              style: textTheme(context).titleMedium?.copyWith(
+                                  fontSize: 16,
+                                  color: colorScheme(context).onSurface),
                             )
+                          ],
+                        )
                       : Image.file(
                           File(_selectedImage!.path),
                           fit: BoxFit.cover,
@@ -176,50 +218,50 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
               SizedBox(
                 height: 20,
               ),
-              Container(
-                width: double.infinity,
-                height: size.height * 0.07,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: colorScheme(context).onSurface.withOpacity(.10),
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: DropdownButton(
-                    underline: SizedBox.shrink(),
-                    value: selectedEvent,
-                    hint: Text(AppLocalizations.of(context)!.select_event),
-                    isExpanded: true,
-                    icon: Icon(Icons.arrow_drop_down),
-                    items: events.map((event) {
-                      return DropdownMenuItem(
-                        value: event.eventName,
-                        child: Text(
-                          event.eventName,
-                          style: textTheme(context).bodyLarge?.copyWith(
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.7),
-                              fontWeight: FontWeight.w500),
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      setState(() {
-                        selectedEvent = value;
-                        selectedEventId = events
-                            .firstWhere((event) => event.eventName == value)
-                            .id;
-                        print('$selectedEventId');
-                      });
-                    },
-                  ),
-                ),
-              ),
+              // Container(
+              //   width: double.infinity,
+              //   height: size.height * 0.07,
+              //   decoration: BoxDecoration(
+              //     border: Border.all(
+              //       color: colorScheme(context).onSurface.withOpacity(.10),
+              //     ),
+              //     borderRadius: BorderRadius.circular(12),
+              //   ),
+              //   child: Padding(
+              //     padding: const EdgeInsets.all(8.0),
+              //     child: DropdownButton(
+              //       underline: SizedBox.shrink(),
+              //       value: selectedEvent,
+              //       hint: Text(AppLocalizations.of(context)!.select_event),
+              //       isExpanded: true,
+              //       icon: Icon(Icons.arrow_drop_down),
+              //       items: events.map((event) {
+              //         return DropdownMenuItem(
+              //           value: event.eventName,
+              //           child: Text(
+              //             event.eventName,
+              //             style: textTheme(context).bodyLarge?.copyWith(
+              //                 color: colorScheme(context)
+              //                     .onSurface
+              //                     .withOpacity(0.7),
+              //                 fontWeight: FontWeight.w500),
+              //           ),
+              //         );
+              //       }).toList(),
+              //       onChanged: (value) {
+              //         setState(() {
+              //           selectedEvent = value;
+              //           selectedEventId = events
+              //               .firstWhere((event) => event.eventName == value)
+              //               .id;
+              //           print('$selectedEventId');
+              //         });
+              //       },
+              //     ),
+              //   ),
+              // ),
               SizedBox(
-                height: 280,
+                height: 100,
               ),
               Consumer<FoodCatagoryController>(
                 builder: (context, provider, child) => CustomButton(
@@ -228,12 +270,13 @@ class _UpdateFoodCatagoryPageState extends State<UpdateFoodCatagoryPage> {
                   backgroundColor: colorScheme(context).secondary,
                   text: 'Update Category',
                   onPressed: () {
+                    print("Selected Image: $_selectedImage");
                     if (_formKey.currentState!.validate() &&
                         _selectedImage != null) {
                       final String name = catagoryName.text.trim();
-                      final id = selectedEventId;
+                      // final id = selectedEventId;
                       provider.updateFoodCatagory(
-                        eventid: id!,
+                        // eventid: id,
                         id: widget.foodcatagory.id!,
                         context: context,
                         name: name,

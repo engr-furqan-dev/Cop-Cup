@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/features/responsible/add_food_cat
 import 'package:flutter_application_copcup/src/models/food_catagory_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import 'package:provider/provider.dart';
 
@@ -56,34 +57,38 @@ class FoodCatagoryDetailPage extends StatelessWidget {
                 style: textTheme(context).titleLarge,
               ),
             ),
-            Text(
-              'We prioritize your privacy and are committed to protecting your personal information. Our app collects data in accordance with our Privacy Policy, which details how we gather, use, and safeguard your information. By using the app, you consent to our data practices, including the use of cookies and tracking technologies to enhance your user experience.',
-              style: textTheme(context).titleSmall?.copyWith(
-                  fontSize: 14,
-                  color: colorScheme(context).onSurface.withOpacity(0.3)),
-            ),
-            SizedBox(
-              height: 10,
-            ),
+            // Text(
+            //   'We prioritize your privacy and are committed to protecting your personal information. Our app collects data in accordance with our Privacy Policy, which details how we gather, use, and safeguard your information. By using the app, you consent to our data practices, including the use of cookies and tracking technologies to enhance your user experience.',
+            //   style: textTheme(context).titleSmall?.copyWith(
+            //       fontSize: 14,
+            //       color: colorScheme(context).onSurface.withOpacity(0.3)),
+            // ),
+            // SizedBox(
+            //   height: 10,
+            // ),
             Row(
+              mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                Text(
-                  '\$25.00',
-                  style: textTheme(context).bodyMedium?.copyWith(
-                        color: colorScheme(context).primary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                ),
-                Spacer(),
-                Text(
-                  'Mon to Thu: 10:15 AM',
-                  style: textTheme(context).bodyMedium?.copyWith(
-                        color: colorScheme(context).onSurface.withOpacity(0.2),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                      ),
-                ),
+                // Text(
+                //   '\$25.00',
+                //   style: textTheme(context).bodyMedium?.copyWith(
+                //         color: colorScheme(context).primary,
+                //         fontSize: 16,
+                //         fontWeight: FontWeight.w700,
+                //       ),
+                // ),
+                // Spacer(),
+                if (foodcategory.createdAt != null)
+                  Text(
+                    DateFormat('dd-MMM-YYYY hh:mm a')
+                        .format(foodcategory.createdAt!),
+                    style: textTheme(context).bodyMedium?.copyWith(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(0.2),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                        ),
+                  ),
               ],
             ),
             SizedBox(

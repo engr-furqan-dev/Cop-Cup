@@ -1,6 +1,7 @@
 // ignore_for_file: unused_local_variable, unused_field
 
 import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +11,7 @@ import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
-import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/responsible_auth_controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/country_picker_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/provider/password_visibility_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
@@ -21,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -107,12 +109,12 @@ class ResponsibleEditProfilePageState
     }
   }
 
-  getResponsible() async {
-    final provider =
-        Provider.of<ResponsibleAuthController>(context, listen: false);
-    await provider.getProfessionalData();
-    print(provider.professional);
-  }
+  // getResponsible() async {
+  //   final provider =
+  //       Provider.of<ResponsibleAuthController>(context, listen: false);
+  //   await provider.getProfessionalData();
+  //   print(provider.professional);
+  // }
 
   @override
   void initState() {
@@ -125,7 +127,8 @@ class ResponsibleEditProfilePageState
     if (responsible != null) {
       name.text = responsible.name ?? '';
       email.text = responsible.email ?? '';
-      _controller.text = responsible.professional.first.phoneNumber ?? '';
+      _controller.text = responsible.contactNumber ?? '';
+      countryPickerProvider.selectedPrefixVaue = responsible.countryCode!;
     }
   }
 
@@ -167,24 +170,76 @@ class ResponsibleEditProfilePageState
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
+                            // CircleAvatar(
+                            //   radius: 50,
+                            //   backgroundImage: _selectedImage != null
+                            //       ? FileImage(_selectedImage!) as ImageProvider
+                            //       : (Provider.of<UserDataProvider>(context,
+                            //                       listen: false)
+                            //                   .user
+                            //                   ?.image !=
+                            //               null
+                            //           ? NetworkImage(
+                            //               Provider.of<UserDataProvider>(context,
+                            //                       listen: false)
+                            //                   .user!
+                            //                   .image!,
+                            //             )
+                            //           : const NetworkImage(
+                            //               'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                            //             )),
+                            // ),
+
                             CircleAvatar(
                               radius: 50,
-                              backgroundImage: _selectedImage != null
-                                  ? FileImage(_selectedImage!) as ImageProvider
-                                  : (Provider.of<UserDataProvider>(context,
+                              child: _selectedImage != null
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(1000),
+                                      child: Image.file(
+                                        _selectedImage!,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : CachedNetworkImage(
+                                      imageUrl: Provider.of<
+                                                      ResponsibleAuthController>(
+                                                  context,
                                                   listen: false)
-                                              .user
-                                              ?.image !=
-                                          null
-                                      ? NetworkImage(
-                                          Provider.of<UserDataProvider>(context,
-                                                  listen: false)
-                                              .user!
-                                              .image!,
-                                        )
-                                      : const NetworkImage(
+                                              .professional
+                                              ?.image ??
                                           'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                        )),
+                                      imageBuilder: (context, imageProvider) =>
+                                          CircleAvatar(
+                                        radius: 50,
+                                        backgroundImage: imageProvider,
+                                      ),
+                                      placeholder: (context, url) =>
+                                          Shimmer.fromColors(
+                                        baseColor: Colors.grey[300]!,
+                                        highlightColor: Colors.grey[100]!,
+                                        child: CircleAvatar(
+                                          radius: 50,
+                                        ),
+                                      ),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                              // backgroundImage: _selectedImage != null
+                              //     ? FileImage(_selectedImage!) as ImageProvider
+                              //     : (Provider.of<UserDataProvider>(context,
+                              //                     listen: false)
+                              //                 .user
+                              //                 ?.image !=
+                              //             null
+                              //         ? NetworkImage(
+                              //             Provider.of<UserDataProvider>(context,
+                              //                     listen: false)
+                              //                 .user!
+                              //                 .image!,
+                              //           )
+                              //         : const NetworkImage(
+                              //             'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
+                              //           )),
                             ),
                           ],
                         ),
@@ -306,7 +361,7 @@ class ResponsibleEditProfilePageState
                             country.flagEmoji,
                             '+${country.phoneCode}',
                           );
-                          _controller.text = '+${country.phoneCode} ';
+                          // _controller.text = '+${country.phoneCode} ';
                           _controller.selection = TextSelection.fromPosition(
                             TextPosition(offset: _controller.text.length),
                           );
@@ -317,19 +372,19 @@ class ResponsibleEditProfilePageState
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const SizedBox(width: 10),
-                        Text(countryPickerProvider.selectedFlag),
+                        Text(countryPickerProvider.selectedPrefix),
                         const SizedBox(width: 3),
                         Icon(
                           Icons.keyboard_arrow_down,
                           color: colorScheme(context).onSurface,
                         ),
                         const SizedBox(width: 5),
-                        Text(
-                          countryPickerProvider.selectedPrefix,
-                          style: textTheme(context)
-                              .bodyLarge
-                              ?.copyWith(color: colorScheme(context).surface),
-                        ),
+                        // Text(
+                        //   countryPickerProvider.selectedPrefix,
+                        //   style: textTheme(context)
+                        //       .bodyLarge
+                        //       ?.copyWith(color: colorScheme(context).surface),
+                        // ),
                       ],
                     ),
                   ),
@@ -347,7 +402,9 @@ class ResponsibleEditProfilePageState
                         await userDataProvider.updateProfileControllerData(
                           countryCode: countryPickerProvider.selectedPrefix,
                           context: context,
-                          profileimage: _selectedImage!,
+                          profileimage: _selectedImage != null
+                              ? File(_selectedImage!.path)
+                              : null,
                           name: name.text,
                           email: email.text,
                           contact_number: _controller.text,

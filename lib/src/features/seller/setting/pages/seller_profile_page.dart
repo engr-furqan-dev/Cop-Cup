@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:shimmer/shimmer.dart';
 
 class SellerProfilePage extends StatefulWidget {
   const SellerProfilePage({super.key});
@@ -84,92 +86,109 @@ class _SellerProfilePageState extends State<SellerProfilePage> {
                             width: 90,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              image: DecorationImage(
-                                  image: value.profilePmageFile != null
-                                      ? FileImage(value.profilePmageFile!)
-                                      : NetworkImage(user.image ?? ''),
-                                  fit: BoxFit.cover),
+                              // image: DecorationImage(
+                              //     image: value.profilePmageFile != null
+                              //         ? FileImage(value.profilePmageFile!)
+                              //         : NetworkImage(user.image ?? ''),
+                              //     fit: BoxFit.cover),
                               // border: Border.all(
                               //   color: colorScheme(context).secondary,
                               //   width: 2,
                               // ),
+                            ),
+                            child: CachedNetworkImage(
+                              imageUrl: user.image ?? StaticData.defultImage,
+                              imageBuilder: (context, imageProvider) =>
+                                  CircleAvatar(
+                                radius: 42,
+                                backgroundImage: imageProvider,
+                              ),
+                              placeholder: (context, url) => Shimmer.fromColors(
+                                baseColor: Colors.grey[300]!,
+                                highlightColor: Colors.grey[100]!,
+                                child: CircleAvatar(
+                                  radius: 42,
+                                ),
+                              ),
+                              errorWidget: (context, url, error) =>
+                                  Icon(Icons.error),
                             ),
                           ),
                         ),
                       ),
                       CustomContainer(
                         onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            shape: Border.all(),
-                            builder: (context) => CustomContainer(
-                                height: m.height * 0.2,
-                                color: colorScheme(context).surface,
-                                child: Column(
-                                  children: [
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    Text(
-                                      'Pick Image ',
-                                      style: textTheme(context)
-                                          .titleSmall
-                                          ?.copyWith(
-                                              color: colorScheme(context)
-                                                  .onSurface),
-                                    ),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    Column(
-                                      children: List.generate(2, (index) {
-                                        return Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              value.selectProfileImageIndex(
-                                                  index);
-                                              value
-                                                  .pickImageFromGalleryProfile();
-                                              Navigator.pop(context);
-                                            },
-                                            child: Row(
-                                              children: [
-                                                SizedBox(
-                                                  width: 30,
-                                                ),
-                                                index == 0
-                                                    ? Icon(Icons
-                                                        .camera_alt_outlined)
-                                                    : SvgPicture.asset(
-                                                        AppIcons.galleryIcon,
-                                                        color:
-                                                            colorScheme(context)
-                                                                .onSurface,
-                                                      ),
-                                                SizedBox(
-                                                  width: 20,
-                                                ),
-                                                Text(
-                                                  index == 0
-                                                      ? 'Camera'
-                                                      : 'Gallery',
-                                                  style: textTheme(context)
-                                                      .titleSmall
-                                                      ?.copyWith(
-                                                          color: colorScheme(
-                                                                  context)
-                                                              .onSurface),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        );
-                                      }),
-                                    ),
-                                  ],
-                                )),
-                          );
+                          // showModalBottomSheet(
+                          //   context: context,
+                          //   shape: Border.all(),
+                          //   builder: (context) => CustomContainer(
+                          //       height: m.height * 0.2,
+                          //       color: colorScheme(context).surface,
+                          //       child: Column(
+                          //         children: [
+                          //           SizedBox(
+                          //             height: 20,
+                          //           ),
+                          //           Text(
+                          //             'Pick Image ',
+                          //             style: textTheme(context)
+                          //                 .titleSmall
+                          //                 ?.copyWith(
+                          //                     color: colorScheme(context)
+                          //                         .onSurface),
+                          //           ),
+                          //           SizedBox(
+                          //             height: 20,
+                          //           ),
+                          //           Column(
+                          //             children: List.generate(2, (index) {
+                          //               return Padding(
+                          //                 padding: const EdgeInsets.all(8.0),
+                          //                 child: GestureDetector(
+                          //                   onTap: () {
+                          //                     value.selectProfileImageIndex(
+                          //                         index);
+                          //                     value
+                          //                         .pickImageFromGalleryProfile();
+                          //                     Navigator.pop(context);
+                          //                   },
+                          //                   child: Row(
+                          //                     children: [
+                          //                       SizedBox(
+                          //                         width: 30,
+                          //                       ),
+                          //                       index == 0
+                          //                           ? Icon(Icons
+                          //                               .camera_alt_outlined)
+                          //                           : SvgPicture.asset(
+                          //                               AppIcons.galleryIcon,
+                          //                               color:
+                          //                                   colorScheme(context)
+                          //                                       .onSurface,
+                          //                             ),
+                          //                       SizedBox(
+                          //                         width: 20,
+                          //                       ),
+                          //                       Text(
+                          //                         index == 0
+                          //                             ? 'Camera'
+                          //                             : 'Gallery',
+                          //                         style: textTheme(context)
+                          //                             .titleSmall
+                          //                             ?.copyWith(
+                          //                                 color: colorScheme(
+                          //                                         context)
+                          //                                     .onSurface),
+                          //                       ),
+                          //                     ],
+                          //                   ),
+                          //                 ),
+                          //               );
+                          //             }),
+                          //           ),
+                          //         ],
+                          //       )),
+                          // );
                         },
                         height: 30,
                         width: 30,

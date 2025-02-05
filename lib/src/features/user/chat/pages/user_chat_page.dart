@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -12,6 +14,7 @@ import 'package:provider/provider.dart';
 
 class UserChatPage extends StatefulWidget {
   final int chatRoomID;
+  
   const UserChatPage({super.key, required this.chatRoomID});
 
   @override
@@ -24,9 +27,11 @@ class _UserChatPageState extends State<UserChatPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    log('id ----------- ${widget.chatRoomID}');
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final provider = Provider.of<ChatController>(context, listen: false);
-      provider.getAllMessages(context: context, chatRoomID: widget.chatRoomID);
+      await provider.getAllMessages(
+          context: context, chatRoomID: widget.chatRoomID);
     });
   }
 
@@ -39,34 +44,37 @@ class _UserChatPageState extends State<UserChatPage> {
       bottomNavigationBar: Container(
         padding:
             EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: CustomTextFormField(
-          fillColor: Colors.transparent,
-          controller: _controller,
-          hint: "Enter message...",
-          suffixIcon: IconButton(
-            icon: Icon(
-              Icons.send,
-              color: colorScheme(context).secondary,
+        child: Card(
+          elevation: 2,
+          child: CustomTextFormField(
+            fillColor: Colors.transparent,
+            controller: _controller,
+            hint: "Enter message...",
+            suffixIcon: IconButton(
+              icon: Icon(
+                Icons.send,
+                color: colorScheme(context).secondary,
+              ),
+              onPressed: () {
+                if (_controller.text.isNotEmpty) {
+                  final message = _controller.text.trim();
+                  provider
+                      .sendMessage(
+                        context: context,
+                        chatRoomID: widget.chatRoomID,
+                        message: message,
+                      )
+                      .then(
+                        (value) => _controller.clear(),
+                      );
+                }
+              },
             ),
-            onPressed: () {
-              if (_controller.text.isNotEmpty) {
-                final message = _controller.text.trim();
-                provider
-                    .sendMessage(
-                      context: context,
-                      chatRoomID: widget.chatRoomID,
-                      message: message,
-                    )
-                    .then(
-                      (value) => _controller.clear(),
-                    );
-              }
-            },
           ),
         ),
       ),
       appBar: CustomAppBar(
-        title: provider.receiver!.name,
+        title: "provider.receiver!.name",
         onLeadingPressed: () {
           context.pop();
         },

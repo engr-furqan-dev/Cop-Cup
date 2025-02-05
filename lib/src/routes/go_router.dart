@@ -1,9 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_login_page.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/auth/pages/admin_otp_verified.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/drawer/layouts/admin_dashboard.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/chat_screen.dart';
-import 'package:flutter_application_copcup/src/features/copcup_admin_pannel/support/mobile_support/user_info_page.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_otp_verify_with_email_page.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_otp_with_phone_page.dart';
 import 'package:flutter_application_copcup/src/features/professional_signup/pages/professional_select_sign_up_method.dart';
@@ -120,7 +115,7 @@ import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:flutter_application_copcup/src/routes/route_transition.dart';
 import 'package:go_router/go_router.dart';
-import '../features/responsible/responsible_auth/pages/reponsible_otp_send_method.dart';
+import '../features/responsible/responsible_auth/pages/reponsible_forgot_password_page.dart';
 import '../features/responsible/add_food_catagory/pages/add_food_catagory_page.dart';
 import '../features/responsible/responsible_bottom_nav_bar/pages/responsible_bottom_bar.dart';
 import '../features/responsible/add_event_catagory/pages/all_event_catagories.dart';
@@ -128,10 +123,10 @@ import '../features/responsible/responsible_home/pages/responsible_chat_page.dar
 import '../features/responsible/add_food_item/pages/create_food_item_page.dart';
 import '../features/responsible/add_event_catagory/pages/event_catagory_detail_page.dart';
 import '../features/responsible/responsible_home/pages/responsible_stock.dart';
+import '../features/responsible/responsible_profile/pages/responsible_change_password_page.dart';
+import '../features/responsible/responsible_profile/email_change/pages/otp_verify_email.dart';
 import '../features/responsible/responsible_home/pages/responsible_support_request_page.dart';
 import '../features/responsible/responsible_profile/email_change/pages/email_enter_page.dart';
-import '../features/responsible/responsible_profile/email_change/pages/otp_verify_email.dart';
-import '../features/responsible/responsible_profile/pages/responsible_change_password_page.dart';
 import '../features/user/profile/pages/change_password_page.dart';
 import 'error_route.dart';
 
@@ -148,14 +143,13 @@ class MyAppRouter {
           child: const SplashScreen(),
         ),
       ),
+
       GoRoute(
         name: AppRoute.signInPage,
         path: '/${AppRoute.signInPage}',
         builder: (context, state) {
           var data = state.extra as Map<String, dynamic>;
-          return SignInPage(
-            role: data['role'] as String,
-          );
+          return SignInPage();
         },
       ),
 
@@ -645,10 +639,7 @@ class MyAppRouter {
       GoRoute(
         name: AppRoute.responsiblesignInPage,
         builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-          return ResponsibleSignInPage(
-            role: data['role'] as String,
-          );
+          return ResponsibleSignInPage();
         },
         path: '/${AppRoute.responsiblesignInPage}',
       ),
@@ -671,7 +662,9 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
           state: state,
-          child: ResponsibleCreateNewPinPage(),
+          child: ResponsibleCreateNewPinPage(
+            email: state.extra as String,
+          ),
         ),
         path: '/${AppRoute.responsibleOtpCreateNewPin}',
       ),
@@ -721,14 +714,19 @@ class MyAppRouter {
         path: '/${AppRoute.responsibleManageEventsPage}',
       ),
       GoRoute(
-        name: AppRoute.editSellerPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: EditSellerPage(),
-        ),
-        path: '/${AppRoute.editSellerPage}',
-      ),
+          name: AppRoute.editSellerPage,
+          path: '/${AppRoute.editSellerPage}',
+          pageBuilder: (context, state) {
+            var data = state.extra as Map<String, dynamic>;
+
+            return buildPageWithFadeTransition(
+              context: context,
+              state: state,
+              child: EditSellerPage(
+                userProfessionalModel: data['userProfessionalModel'],
+              ),
+            );
+          }),
       GoRoute(
         name: AppRoute.responsibleOrderPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -808,12 +806,11 @@ class MyAppRouter {
       GoRoute(
         name: AppRoute.responsibleChangePasswordPage,
         builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-
+          final data = state.extra as Map<String, dynamic>;
+          final email = data['email'] as String;
+          final token = data['token'] as String;
           return ResponsibleChangePasswordPage(
-            role: data['role'] as String,
-            email: data['email'] as String,
-            token: data['token'] as String,
+            email: email, token: token,
           );
         },
         path: '/${AppRoute.responsibleChangePasswordPage}',
@@ -821,11 +818,8 @@ class MyAppRouter {
       GoRoute(
         name: AppRoute.responsibleotpVerificationEmailPage,
         builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-
           return ResponsibleOtpEmailPage(
-            role: data['role'] as String,
-            email: data['email'] as String,
+            email: state.extra as String,
           );
         },
         path: '/${AppRoute.responsibleotpVerificationEmailPage}',
@@ -842,12 +836,7 @@ class MyAppRouter {
       GoRoute(
         name: AppRoute.responsibleforgotPasswordPage,
         builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-
-          return ReponsibleForgotPasswordPage(
-            email: data['email'] as String,
-            role: data['role'] as String,
-          );
+          return ReponsibleForgotPasswordPage();
         },
         path: '/${AppRoute.responsibleforgotPasswordPage}',
       ),
@@ -1028,26 +1017,6 @@ class MyAppRouter {
       ),
 
       GoRoute(
-        name: AppRoute.adminChatScreen,
-        builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-
-          return AdminChatScreen(
-              image: data['image'] as String, name: data['name'] as String);
-        },
-        path: '/${AppRoute.adminChatScreen}',
-      ),
-      GoRoute(
-        name: AppRoute.userInfoPage,
-        builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-
-          return UserInfoPage(
-              image: data['image'] as String, name: data['name'] as String);
-        },
-        path: '/${AppRoute.userInfoPage}',
-      ),
-      GoRoute(
         name: AppRoute.userChat,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
           context: context,
@@ -1056,35 +1025,7 @@ class MyAppRouter {
         ),
         path: '/${AppRoute.userChat}',
       ),
-      GoRoute(
-        name: AppRoute.adminLoginPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: AdminLoginPage(),
-        ),
-        path: '/${AppRoute.adminLoginPage}',
-      ),
-      GoRoute(
-        name: AppRoute.adminOtpVerifiedPage,
-        builder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
 
-          return AdminOtpVerifiedPage(
-            email: data['email'] as String,
-          );
-        },
-        path: '/${AppRoute.adminOtpVerifiedPage}',
-      ),
-      GoRoute(
-        name: AppRoute.adminDashboard,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: AdminDashboard(),
-        ),
-        path: '/${AppRoute.adminDashboard}',
-      ),
       GoRoute(
         name: AppRoute.googleMapPage,
         pageBuilder: (context, state) => buildPageWithFadeTransition(
@@ -1232,6 +1173,21 @@ class AppRoute {
   static const String errorPage = 'error-page';
   static const String splashScreen = 'splash-screen';
 
+  static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
+
+  //! ###################### RESPOSIBLE ##########################
+  // ------------------------ AUTH ------------------------------
+  static const String responsiblesignInPage = 'responsiblesignInPage';
+  static const String responsiblesignUpPage = 'responsiblesignUpPage';
+  static const String responsibleOtpCreateNewPin = 'responsibleOtpCreateNewPin';
+  static const String responsibleforgotPasswordPage =
+      'responsibleforgotPasswordPage';
+  static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
+  static const String responsibleotpVerificationEmailPage =
+      'responsibleotpVerificationEmailPage';
+  static const String responsibleChangePasswordPage =
+      'responsibleChangePasswordPage';
+
   // get Started Page
   static const String getStartedPage = 'getStartedPage';
   static const String roleSelectionPage = 'roleSelectionPage';
@@ -1240,13 +1196,13 @@ class AppRoute {
       'responsibleChooseLanguagePage';
   static const String sellerChooseLanguagePage = 'sellerChooseLanguagePage';
   //User auth section
-  static const String sigInMethodSelectionPage = 'sigInMethodSelectionPage';
+
   static const String signInPage = 'signin-page';
   static const String signUpPage = 'signUpPage';
   static const String otpVerificationPhonePage = 'otpVerificationPhonePage';
   static const String forgotPasswordPage = 'forgotPasswordPage';
   static const String otpWithEmailPage = 'otpWithEmailPage';
-  static const String otpVerificationEmailPage = 'otpVerificationEmailPage';
+
   static const String resetPasswordPage = 'resetPasswordPage';
   static const String selectSignUpMethod = 'selectSignUpMethod';
 
@@ -1351,16 +1307,9 @@ class AppRoute {
   static const String responsibleChatPage = 'responsible-chat_page';
   static const String responsibleOrderPage = 'responsibleOrderPage';
   // responsible auth section
-  static const String responsiblesignInPage = 'responsiblesignInPage';
-  static const String responsiblesignUpPage = 'responsiblesignUpPage';
-  static const String responsibleOtpCreateNewPin = 'responsibleOtpCreateNewPin';
-  static const String responsibleChangePasswordPage =
-      'responsibleChangePasswordPage';
-  static const String responsibleforgotPasswordPage =
-      'responsibleforgotPasswordPage';
+
   static const String responsiblOtpWithPhone = 'responsiblOtpWithPhone';
-  static const String responsibleotpVerificationEmailPage =
-      'responsibleotpVerificationEmailPage';
+
   static const String responsiblechangePasswordPage = 'changePasswordPage';
   static const String changeEmailPage = 'changeEmailPage';
   static const String changeEmailOtpVerifyPage = 'changeEmailOtpVerifyPage';
@@ -1402,14 +1351,6 @@ class AppRoute {
   static const sellerSendOtpWithEmail = 'sellerSendOtpWithEmail';
   static const sellerResetPassword = 'sellerResetPassword';
 
-  //_________________________________Admin Home Page
-  static const adminLoginPage = 'AdminLoginPage';
-  static const adminOtpVerifiedPage = 'adminOtpVerifiedPage';
-  static const adminDashboard = 'adminDashboard';
-
   /// google map
   static const googleMapPage = 'googleMapPage';
-
-  static const adminChatScreen = 'adminChatScreen';
-  static const userInfoPage = 'userInfoPage';
 }

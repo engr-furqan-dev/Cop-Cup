@@ -396,6 +396,8 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                                               ontap: () {
                                                 FoodItemModel foodItemModel =
                                                     FoodItemModel(
+                                                        isInStock:
+                                                            food.isInStock,
                                                         name: food.name,
                                                         image: food.image,
                                                         foodCategoryId:

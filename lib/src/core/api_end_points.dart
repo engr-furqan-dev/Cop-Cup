@@ -70,6 +70,9 @@ class ApiEndpoints {
   static const String deleteUser = '$baseUrl/deleteUser';
   static const String specificCatagoryEvents =
       '$baseUrl/categoryWithSpecifiedEvents';
+  static const String associateEstablishmentWithEvent =
+      '$baseUrl/associate-establishment-with-event';
+  static const String professionalEvents = '$baseUrl/professionalEvents';
 
   /// ############################# [Contact Us] #############################
   static const String contactUs = '$baseUrl/contactUs';
@@ -163,4 +166,8 @@ class ApiEndpoints {
 
   static const String logoutAdmin = '$baseUrl/logout';
   static const String changePassword = '$baseUrl/change-password';
+
+  /// ############################  [ create event category] #########################
+  static const String createCategory = '$baseUrl/create-event-category';
+  static const String getCategory = '$baseUrl/all-event-categories';
 }

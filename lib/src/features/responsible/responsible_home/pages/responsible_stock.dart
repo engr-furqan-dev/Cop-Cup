@@ -52,135 +52,211 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
     final fooditem = Provider.of<FoodItemController>(context, listen: false);
     return Scaffold(
       appBar: ResponsibleAppBar(
-        title: AppLocalizations.of(context)!.bottomBarStocks,
+        title: "Foods",
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 15.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CustomContainer(
-              boxShadow: [
-                BoxShadow(
-                    color: colorScheme(context).onSurface.withOpacity(.10),
-                    offset: Offset(0, 3),
-                    blurRadius: 12)
-              ],
-              child: CustomTextFormField(
-                controller: searchController,
-                fillColor: colorScheme(context).surface,
-                borderRadius: 15,
-                hint: AppLocalizations.of(context)!.searchHere,
-                hintColor: AppColor.appGreyColor.withOpacity(.5),
-                prefixIcon: Padding(
-                  padding: const EdgeInsets.all(12.0),
-                  child: Transform.scale(
-                      scale: 0.8, child: SvgPicture.asset(AppIcons.searchIcon)),
-                ),
-                suffixIcon: GestureDetector(
-                  onTap: () {
-                    final query = searchController.text.trim();
-                    fooditem.searchFood(query);
-                  },
-                  child: SizedBox(
-                    width: 40,
-                    height: 30,
-                    child: Center(
-                      child: CustomContainer(
-                        height: 35,
-                        width: 35,
-                        borderRadius: 10,
-                        color: colorScheme(context).secondary,
-                        child: Center(
-                            child: SvgPicture.asset(
-                          AppIcons.filterIcon,
-                          height: 16,
-                        )),
+      body: Consumer<FoodCatagoryController>(
+        builder: (context, foodCatagoryController, child) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.symmetric(horizontal: 15.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (foodCatagoryController.foodCategoryList.isNotEmpty)
+                  CustomContainer(
+                    boxShadow: [
+                      BoxShadow(
+                          color:
+                              colorScheme(context).onSurface.withOpacity(.10),
+                          offset: Offset(0, 3),
+                          blurRadius: 12)
+                    ],
+                    child: CustomTextFormField(
+                      controller: searchController,
+                      fillColor: colorScheme(context).surface,
+                      borderRadius: 15,
+                      hint: AppLocalizations.of(context)!.searchHere,
+                      hintColor: AppColor.appGreyColor.withOpacity(.5),
+                      prefixIcon: Padding(
+                        padding: const EdgeInsets.all(12.0),
+                        child: Transform.scale(
+                            scale: 0.8,
+                            child: SvgPicture.asset(AppIcons.searchIcon)),
                       ),
+                      suffixIcon: GestureDetector(
+                        onTap: () {
+                          final query = searchController.text.trim();
+                          fooditem.searchFood(query);
+                        },
+                        child: SizedBox(
+                          width: 40,
+                          height: 30,
+                          child: Center(
+                            child: CustomContainer(
+                              height: 35,
+                              width: 35,
+                              borderRadius: 10,
+                              color: colorScheme(context).secondary,
+                              child: Center(
+                                  child: SvgPicture.asset(
+                                AppIcons.filterIcon,
+                                height: 16,
+                              )),
+                            ),
+                          ),
+                        ),
+                      ),
+                      contentPadding: EdgeInsets.symmetric(vertical: 15),
                     ),
                   ),
+                SizedBox(
+                  height: 20,
                 ),
-                contentPadding: EdgeInsets.symmetric(vertical: 15),
-              ),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            Text(
-              AppLocalizations.of(context)!.manage_catagory,
-              style: textTheme(context).titleSmall?.copyWith(
-                  letterSpacing: 0.2,
-                  fontSize: 16,
-                  color: colorScheme(context).onSurface),
-            ),
-            SizedBox(
-              height: 20,
-            ),
-            SizedBox(
-              height: 95,
-              width: double.infinity,
-              child: Consumer<FoodCatagoryController>(
-                builder: (context, provider, child) {
-                  int length = provider.foodCategoryList.length;
-                  if (provider.isFoodCategoryLoading) {
-                    return Shimmer.fromColors(
-                      baseColor: Colors.grey[300]!,
-                      highlightColor: Colors.grey[100]!,
-                      child: Container(
-                        color: Colors.grey[300],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        "Categories",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme(context).titleSmall?.copyWith(
+                            letterSpacing: 0.2,
+                            fontSize: 16,
+                            color: colorScheme(context).onSurface),
                       ),
-                    );
-                  }
-                  return Row(
-                    children: [
-                      Expanded(
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: length > 3 ? 3 : length,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
-                            crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        context.pushNamed(AppRoute.allFoodCatagoriesPage);
+                      },
+                      child: Text(
+                        "More",
+                        style: textTheme(context).titleSmall!.copyWith(
+                              color: colorScheme(context).primary,
+                              decoration: TextDecoration.underline,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 20),
+                SizedBox(
+                  height: 100,
+                  width: double.infinity,
+                  child: Consumer<FoodCatagoryController>(
+                    builder: (context, provider, child) {
+                      int length = provider.foodCategoryList.length;
+                      if (provider.isFoodCategoryLoading) {
+                        return Shimmer.fromColors(
+                          baseColor: Colors.grey[300]!,
+                          highlightColor: Colors.grey[100]!,
+                          child: Container(
+                            color: Colors.grey[300],
                           ),
-                          itemBuilder: (context, index) {
-                            final category = provider.foodCategoryList[index];
-                            if (provider.foodCategoryList.isEmpty) {
-                              return Center(
-                                child: Text("No Category Found"),
-                              );
-                            }
+                        );
+                      }
 
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Expanded(
-                                  child: CustomContainer(
-                                    onTap: () {},
-                                    borderRadius: 5,
-                                    color: AppColor.categoryColor,
-                                    child: CachedNetworkImage(
-                                      imageUrl: "${category.image}",
-                                      width: double.infinity,
-                                      fit: BoxFit.fill,
-                                      placeholder: (context, url) =>
-                                          Shimmer.fromColors(
-                                        baseColor: Colors.grey[300]!,
-                                        highlightColor: Colors.grey[100]!,
-                                        child: Container(
-                                          color: Colors.grey[300],
+                      if (provider.foodCategoryList.isEmpty) {
+                        return Center(child: Text("No Category Found"));
+                      }
+                      return Row(
+                        children: [
+                          Expanded(
+                            child: GridView.builder(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemCount: length > 3 ? 3 : length,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 3,
+                                crossAxisSpacing: 10,
+                                mainAxisSpacing: 10,
+                              ),
+                              itemBuilder: (context, index) {
+                                final category =
+                                    provider.foodCategoryList[index];
+                                if (provider.foodCategoryList.isEmpty) {
+                                  return Center(
+                                    child: Text("No Category Found"),
+                                  );
+                                }
+
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: CustomContainer(
+                                        onTap: () {},
+                                        borderRadius: 5,
+                                        color: AppColor.categoryColor,
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(10),
+                                          ),
+                                          child: CachedNetworkImage(
+                                            imageUrl: "${category.image}",
+                                            width: double.infinity,
+                                            fit: BoxFit.fill,
+                                            placeholder: (context, url) =>
+                                                Shimmer.fromColors(
+                                              baseColor: Colors.grey[300]!,
+                                              highlightColor: Colors.grey[100]!,
+                                              child: Container(
+                                                color: Colors.grey[300],
+                                              ),
+                                            ),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
+                                          ),
                                         ),
                                       ),
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.error),
                                     ),
+                                    Text(
+                                      category.categoryName!,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: textTheme(context)
+                                          .labelLarge
+                                          ?.copyWith(
+                                              letterSpacing: 0.2,
+                                              fontSize: 12,
+                                              color: colorScheme(context)
+                                                  .onSurface),
+                                    )
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                          SizedBox(
+                            width: 8,
+                          ),
+                          if (!provider.isFoodCategoryLoading && length > 3)
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                CustomContainer(
+                                  height: 60,
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(0.05),
+                                  borderRadius: 12,
+                                  width: 80,
+                                  onTap: () {
+                                    context.pushNamed(
+                                        AppRoute.allFoodCatagoriesPage);
+                                  },
+                                  child: Icon(
+                                    Icons.more_horiz_outlined,
+                                    size: 35,
                                   ),
                                 ),
                                 Text(
-                                  category.categoryName!,
+                                  "More",
                                   textAlign: TextAlign.center,
-                                  maxLines: 2,
+                                  maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: textTheme(context)
                                       .labelLarge
@@ -191,282 +267,299 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                                               colorScheme(context).onSurface),
                                 )
                               ],
-                            );
-                          },
-                        ),
-                      ),
-                      SizedBox(
-                        width: 8,
-                      ),
-                      if (!provider.isFoodCategoryLoading)
-                        Column(
-                          children: [
-                            CustomContainer(
-                              height: 73,
-                              color: colorScheme(context)
-                                  .onSurface
-                                  .withOpacity(0.05),
-                              borderRadius: 12,
-                              width: 85,
-                              onTap: () {
-                                context
-                                    .pushNamed(AppRoute.allFoodCatagoriesPage);
-                              },
-                              child: Icon(
-                                Icons.more_horiz_outlined,
-                                size: 35,
-                              ),
-                            ),
-                            Text(
-                              "More",
-                              textAlign: TextAlign.center,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme(context).labelLarge?.copyWith(
-                                  letterSpacing: 0.2,
-                                  fontSize: 12,
-                                  color: colorScheme(context).onSurface),
                             )
-                          ],
-                        )
-                    ],
-                  );
-                },
-              ),
-            ),
-            SizedBox(
-              height: 25,
-            ),
-            Consumer<FoodItemController>(builder: (context, provider, child) {
-              int length = provider.foodItemList.length;
-              if (provider.isFoodItemLoading) {
-                return Shimmer.fromColors(
-                  baseColor: Colors.grey[300]!,
-                  highlightColor: Colors.grey[100]!,
-                  child: Container(
-                    color: Colors.grey[300],
+                        ],
+                      );
+                    },
                   ),
-                );
-              }
-              return GridView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: provider.foodItemList.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisExtent: 155,
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 10),
-                  itemBuilder: (context, index) {
-                    final foodItem = provider.foodItemList[index];
-                    if (provider.foodItemList.isEmpty) {
-                      return Center(
-                        child: Text("No Food Item Found"),
+                ),
+                SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        "Foods",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme(context).titleSmall?.copyWith(
+                            letterSpacing: 0.2,
+                            fontSize: 16,
+                            color: colorScheme(context).onSurface),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        // context.pushNamed(AppRoute.allFoodCatagoriesPage);
+                      },
+                      child: Text(
+                        "More",
+                        style: textTheme(context).titleSmall!.copyWith(
+                              color: colorScheme(context).primary,
+                              decoration: TextDecoration.underline,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (foodCatagoryController.foodCategoryList.isNotEmpty)
+                  SizedBox(height: 10),
+                if (foodCatagoryController.foodCategoryList.isNotEmpty)
+                  Consumer<FoodItemController>(
+                      builder: (context, foodItemController, child) {
+                    if (foodItemController.isFoodItemLoading) {
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey[300]!,
+                        highlightColor: Colors.grey[100]!,
+                        child: Container(
+                          color: Colors.grey[300],
+                        ),
                       );
                     }
+                    print(foodItemController.foodItemList);
+                    if (foodItemController.foodItemList.isEmpty) {
+                      return Center(child: Text("No Food Item Found"));
+                    }
+                    return GridView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: foodItemController.foodItemList.length,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisExtent: 165,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 10),
+                        itemBuilder: (context, index) {
+                          final foodItem =
+                              foodItemController.foodItemList[index];
 
-                    return Stack(
-                      children: [
-                        CustomContainer(
-                          onTap: () {
-                            showStockDialog(context, foodItem);
-                          },
-                          height: 235,
-                          color: colorScheme(context).surface,
-                          boxShadow: [
-                            BoxShadow(
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(.25),
-                                offset: Offset(0, 1),
-                                blurRadius: 2)
-                          ],
-                          width: 235,
-                          borderColor: AppColor.appGreyColor.withOpacity(.02),
-                          borderRadius: 24,
-                          child: Column(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.vertical(
-                                    top: Radius.circular(24)),
-                                child: CachedNetworkImage(
-                                  imageUrl: '${foodItem.image}',
-                                  width: double.infinity,
-                                  height: 100,
-                                  fit: BoxFit.cover,
-                                  placeholder: (context, url) =>
-                                      Shimmer.fromColors(
-                                    baseColor: Colors.grey[300]!,
-                                    highlightColor: Colors.grey[100]!,
-                                    child: Container(
-                                      color: Colors.grey[300],
-                                      width: double.infinity,
-                                      height: 100,
-                                    ),
-                                  ),
-                                  errorWidget: (context, url, error) =>
-                                      Icon(Icons.error),
-                                ),
-                              ),
-                              CustomContainer(
-                                padding: EdgeInsets.symmetric(
-                                    vertical: 5, horizontal: 8),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text(
-                                          "${foodItem.name}",
-                                          style: textTheme(context)
-                                              .bodyMedium
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
+                          return InkWell(
+                            onTap: () {
+                              showStockDialog(context, foodItem);
+                            },
+                            child: Stack(
+                              children: [
+                                CustomContainer(
+                                  // onTap: () {
+
+                                  // },
+                                  height: 255,
+                                  color: colorScheme(context).surface,
+                                  boxShadow: [
+                                    BoxShadow(
+                                        color: colorScheme(context)
+                                            .onSurface
+                                            .withOpacity(.25),
+                                        offset: Offset(0, 1),
+                                        blurRadius: 2)
                                   ],
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsets.symmetric(horizontal: 8.0),
-                                child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceEvenly,
+                                  width: 235,
+                                  borderColor:
+                                      AppColor.appGreyColor.withOpacity(.02),
+                                  borderRadius: 24,
+                                  child: Column(
                                     children: [
-                                      Text(
-                                        '${foodItem.price}',
-                                        style: textTheme(context)
-                                            .bodyMedium
-                                            ?.copyWith(
-                                              color:
-                                                  colorScheme(context).primary,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                      ),
-                                      Row(
-                                        children: [
-                                          GestureDetector(
-                                            onTap: () async {
-                                              provider
-                                                  .selectItem(foodItem.name!);
-                                              final result =
-                                                  await context.pushNamed(
-                                                AppRoute.foodItemDetailPage,
-                                                extra: foodItem,
-                                              );
-                                              print(result);
-                                              if (result == true) {
-                                                await provider
-                                                    .getFoodItemList();
-                                              }
-                                            },
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.vertical(
+                                            top: Radius.circular(24)),
+                                        child: CachedNetworkImage(
+                                          imageUrl: '${foodItem.image}',
+                                          width: double.infinity,
+                                          height: 100,
+                                          fit: BoxFit.cover,
+                                          placeholder: (context, url) =>
+                                              Shimmer.fromColors(
+                                            baseColor: Colors.grey[300]!,
+                                            highlightColor: Colors.grey[100]!,
                                             child: Container(
-                                              height: 20,
-                                              width: 20,
-                                              child: Center(
-                                                  child: SvgPicture.asset(
-                                                AppIcons.editIcon,
-                                                height: 10,
-                                              )),
-                                              decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: AppColor.kellyGreen),
+                                              color: Colors.grey[300],
+                                              width: double.infinity,
+                                              height: 100,
                                             ),
                                           ),
-                                          SizedBox(
-                                            width: 8,
-                                          ),
-                                          Consumer<FoodItemController>(
-                                              builder: (context, provider,
-                                                      child) =>
-                                                  GestureDetector(
-                                                    onTap: () {
-                                                      provider.deleteFoodItem(
-                                                        context: context,
-                                                        id: foodItem.id!
-                                                            .toString(),
-                                                      );
-                                                    },
-                                                    child: Container(
-                                                      height: 20,
-                                                      width: 20,
-                                                      child: Center(
-                                                          child:
-                                                              SvgPicture.asset(
-                                                        AppIcons.deleteIcon1,
-                                                        height: 10,
-                                                      )),
-                                                      decoration: BoxDecoration(
-                                                          shape:
-                                                              BoxShape.circle,
-                                                          color: AppColor
-                                                              .redColor),
-                                                    ),
-                                                  )),
-                                        ],
+                                          errorWidget: (context, url, error) =>
+                                              Icon(Icons.error),
+                                        ),
                                       ),
-                                    ]),
-                              )
-                            ],
-                          ),
-                        ),
-                        index == 10
-                            ? Container(
-                                color: colorScheme(context)
-                                    .surface
-                                    .withOpacity(.6),
-                                child: Align(
-                                  alignment: Alignment.topRight,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(10.0),
-                                    child: CustomContainer(
-                                        color: colorScheme(context).secondary,
-                                        borderRadius: 30,
+                                      CustomContainer(
                                         padding: EdgeInsets.symmetric(
-                                            horizontal: 5, vertical: 1),
-                                        child: Text(
-                                          'Out Of Stock',
-                                          style: textTheme(context)
-                                              .bodySmall
-                                              ?.copyWith(
-                                                fontSize: 7,
-                                                color: colorScheme(context)
-                                                    .surface,
-                                                fontWeight: FontWeight.w600,
+                                            vertical: 8, horizontal: 8),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    "${foodItem.name}",
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    maxLines: 1,
+                                                    style: textTheme(context)
+                                                        .bodyMedium
+                                                        ?.copyWith(
+                                                            color: colorScheme(
+                                                                    context)
+                                                                .onSurface,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            fontSize: 12),
+                                                  ),
+                                                ),
+                                                Text(
+                                                  '${foodItem.price}',
+                                                  style: textTheme(context)
+                                                      .bodyMedium
+                                                      ?.copyWith(
+                                                        color:
+                                                            colorScheme(context)
+                                                                .primary,
+                                                        fontSize: 12,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                      ),
+                                                )
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 8.0),
+                                        child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              GestureDetector(
+                                                onTap: () async {
+                                                  foodItemController.selectItem(
+                                                      foodItem.name!);
+                                                  final result =
+                                                      await context.pushNamed(
+                                                    AppRoute.foodItemDetailPage,
+                                                    extra: foodItem,
+                                                  );
+                                                  print(result);
+                                                  if (result == true) {
+                                                    await foodItemController
+                                                        .getFoodItemList();
+                                                  }
+                                                },
+                                                child: Container(
+                                                  height: 20,
+                                                  width: 20,
+                                                  child: Center(
+                                                      child: SvgPicture.asset(
+                                                    AppIcons.editIcon,
+                                                    height: 10,
+                                                  )),
+                                                  decoration: BoxDecoration(
+                                                      shape: BoxShape.circle,
+                                                      color:
+                                                          AppColor.kellyGreen),
+                                                ),
                                               ),
-                                        )),
+                                              SizedBox(
+                                                width: 8,
+                                              ),
+                                              Consumer<FoodItemController>(
+                                                  builder: (context, provider,
+                                                          child) =>
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          provider
+                                                              .deleteFoodItem(
+                                                            context: context,
+                                                            id: foodItem.id!
+                                                                .toString(),
+                                                          );
+                                                        },
+                                                        child: Container(
+                                                          height: 20,
+                                                          width: 20,
+                                                          child: Center(
+                                                              child: SvgPicture
+                                                                  .asset(
+                                                            AppIcons
+                                                                .deleteIcon1,
+                                                            height: 10,
+                                                          )),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                  shape: BoxShape
+                                                                      .circle,
+                                                                  color: AppColor
+                                                                      .redColor),
+                                                        ),
+                                                      )),
+                                            ]),
+                                      )
+                                    ],
                                   ),
                                 ),
-                              )
-                            : SizedBox()
-                      ],
-                    );
-                  });
-            }),
-            SizedBox(
-              height: 40,
+                                !foodItem.isInStock
+                                    ? Container(
+                                        color: colorScheme(context)
+                                            .surface
+                                            .withOpacity(.6),
+                                        child: Align(
+                                          alignment: Alignment.topRight,
+                                          child: Padding(
+                                            padding: const EdgeInsets.all(10.0),
+                                            child: CustomContainer(
+                                                color: colorScheme(context)
+                                                    .secondary,
+                                                borderRadius: 30,
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 5, vertical: 1),
+                                                child: Text(
+                                                  'Out Of Stock',
+                                                  style: textTheme(context)
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                        fontSize: 7,
+                                                        color:
+                                                            colorScheme(context)
+                                                                .surface,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                )),
+                                          ),
+                                        ),
+                                      )
+                                    : SizedBox()
+                              ],
+                            ),
+                          );
+                        });
+                  }),
+                if (foodCatagoryController.foodCategoryList.isNotEmpty)
+                  SizedBox(
+                    height: 40,
+                  ),
+                if (foodCatagoryController.foodCategoryList.isNotEmpty)
+                  CustomButton(
+                    height: 55,
+                    iconColor: colorScheme(context).secondary,
+                    backgroundColor: colorScheme(context).secondary,
+                    text: AppLocalizations.of(context)!.add_item,
+                    onPressed: () {
+                      context.pushNamed(AppRoute.createFoodItemPage);
+                    },
+                  ),
+                SizedBox(
+                  height: 25,
+                )
+              ],
             ),
-            CustomButton(
-              height: 55,
-              iconColor: colorScheme(context).secondary,
-              backgroundColor: colorScheme(context).secondary,
-              text: AppLocalizations.of(context)!.add_item,
-              onPressed: () {
-                context.pushNamed(AppRoute.createFoodItemPage);
-              },
-            ),
-            SizedBox(
-              height: 25,
-            )
-          ],
-        ),
+          );
+        },
       ),
     );
   }

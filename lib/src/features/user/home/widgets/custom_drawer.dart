@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/user/profile/provider/us
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 
 class CustomDrawer extends StatelessWidget {
@@ -254,22 +255,29 @@ void _showLogoutBottomSheet(BuildContext context) {
                   child: ElevatedButton(
                     onPressed: () {
                       authController.logout(
-                        context,
-                        (sucess) {
-                          showSnackbar(
-                            message: "Logout Sucessfully",
-                            isError: true,
-                          );
-                          // context.pushNamed(AppRoute.signInPage,
-                          //     extra: {'role': 'user'});
-                          context.goNamed(AppRoute.sigInMethodSelectionPage);
+                        context: context,
+                        onSuccess: () {
+                          MyAppRouter.clearAndNavigate(
+                              context, AppRoute.sigInMethodSelectionPage);
                         },
-                        (error) {
-                          showSnackbar(
-                            message: "Logout Failed",
-                            isError: true,
-                          );
-                        },
+                        // context,
+                        // (sucess) {
+                        //   context.loaderOverlay.hide();
+                        //   showSnackbar(
+                        //     message: "Logout Sucessfully",
+                        //     isError: true,
+                        //   );
+                        //   // context.pushNamed(AppRoute.signInPage,
+                        //   //     extra: {'role': 'user'});
+                        //   context.goNamed(AppRoute.sigInMethodSelectionPage);
+                        // },
+                        // (error) {
+                        //   context.loaderOverlay.hide();
+                        //   showSnackbar(
+                        //     message: "Logout Failed",
+                        //     isError: true,
+                        //   );
+                        // },
                       );
                     },
                     style: ElevatedButton.styleFrom(

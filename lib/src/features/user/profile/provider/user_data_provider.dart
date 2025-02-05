@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
@@ -31,6 +30,8 @@ class UserDataProvider extends ChangeNotifier {
     notifyListeners();
     log('fetching user');
     _user = await getUser();
+    notifyListeners();
+    log('user data ${user!.id}');
     if (_user != null) {
       log('data fetched');
     }
@@ -58,9 +59,13 @@ class UserDataProvider extends ChangeNotifier {
         _user = UserProfessionalModel.fromJson(responseBody['user']);
         log('${response}');
         log('${token}');
+        notifyListeners();
+
         return _user;
       } else {
         log('Failed to get user: ${response.statusCode}');
+        notifyListeners();
+
         return null;
       }
     } catch (e) {

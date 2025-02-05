@@ -98,10 +98,23 @@ class _UserHomePageState extends State<UserHomePage> {
                 if (user == null) {
                   return Center(child: CircularProgressIndicator());
                 }
-                return CircleAvatar(
-                  backgroundImage: NetworkImage(user.image ??
-                      'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+                return CachedNetworkImage(
+                  imageUrl: user.image ?? StaticData.defultImage,
+                  imageBuilder: (context, imageProvider) => CircleAvatar(
+                    backgroundImage: imageProvider,
+                  ),
+                  placeholder: (context, url) => Shimmer.fromColors(
+                    baseColor: Colors.grey[300]!,
+                    highlightColor: Colors.grey[100]!,
+                    child: CircleAvatar(),
+                  ),
+                  errorWidget: (context, url, error) => Icon(Icons.error),
                 );
+
+                // CircleAvatar(
+                //   backgroundImage: NetworkImage(user.image ??
+                //       'https://media.istockphoto.com/id/1396644902/photo/businesswoman-posing-and-smiling-during-a-meeting-in-an-office.jpg?s=612x612&w=0&k=20&c=7wzUE1CRFOccGnps-XZWOJIyDvqA3xGbL2c49PU5_m8='),
+                // );
               }),
             ),
           )
@@ -119,7 +132,7 @@ class _UserHomePageState extends State<UserHomePage> {
             return Column(
               children: [
                 Container(
-                  height: 120,
+                  height: size.height * 0.15,
                   decoration: BoxDecoration(
                     color: colorScheme(context).primary,
                     borderRadius: BorderRadius.only(
@@ -164,19 +177,19 @@ class _UserHomePageState extends State<UserHomePage> {
                                         fontWeight: FontWeight.w400,
                                       ),
                               border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                               focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                               enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                               disabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
                             ),

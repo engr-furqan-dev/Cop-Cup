@@ -1,4 +1,6 @@
 // ignore_for_file: use_key_in_widget_constructors
+import 'dart:developer';
+
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -48,11 +50,12 @@ class _UserBottomNavBarState extends State<UserBottomNavBar> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final sellerProvider =
           Provider.of<SellerOrderProvider>(context, listen: false);
-      sellerProvider.getUserAllOrders(context: context);
+      await sellerProvider.getUserAllOrders(context: context);
       orderCount = sellerProvider.allUserOrders.length;
+      log('bottom-------------${sellerProvider.allUserOrders.length}');
     });
   }
 

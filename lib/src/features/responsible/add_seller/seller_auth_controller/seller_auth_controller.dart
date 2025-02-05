@@ -1,7 +1,6 @@
 // ignore_for_file: unused_field
 
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
@@ -136,7 +135,7 @@ class SellerAuthController extends ChangeNotifier {
 
   Future<void> updateSellerProfileControllerData({
     required BuildContext context,
-    required File image,
+    required dynamic image,
     required String name,
     required String email,
     required String password,

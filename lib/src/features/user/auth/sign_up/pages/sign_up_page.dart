@@ -1,4 +1,6 @@
 // ignore_for_file: unused_local_variable, must_be_immutable
+import 'dart:developer';
+
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -326,6 +328,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     backgroundColor: colorScheme(context).primary,
                     onPressed: () async {
                       final overlay = context.loaderOverlay;
+                      log('--------------Phonr numvber controller ${_controller.text}');
 
                       if (_formKey.currentState?.validate() ?? false) {
                         overlay.show();
@@ -336,34 +339,36 @@ class _SignUpPageState extends State<SignUpPage> {
                             name: name.text,
                             surname: surName.text,
                             email: email.text,
-                            phonenumber:
-                                "${countryPickerProvider.selectedPrefix}${_controller.text}",
+                            phonenumber: "${_controller.text}",
                             id: 1,
                             profileImage: '',
                             role: 'user',
                           );
-
-                          await authcontroller.registerUser(
-                            countryCode: countryPickerProvider.selectedPrefix,
-                            onError: (error) {
-                              showSnackbar(message: error, isError: true);
-                            },
-                            onSuccess: (message) {
-                              context.pushNamed(
-                                AppRoute.selectSignUpMethod,
-                                extra: {
-                                  'user': user,
-                                  'password': password.text
-                                },
-                              );
-                            },
-                            name: name.text,
-                            surname: surName.text,
-                            email: email.text,
-                            password: password.text,
-                            contactNumber:
-                                "+${countryPickerProvider.selectedPrefix}${_controller.text}",
+                          context.goNamed(
+                            AppRoute.selectSignUpMethod,
+                            extra: {'user': user, 'password': password.text},
                           );
+                          // await authcontroller.registerUser(
+                          //   countryCode: countryPickerProvider.selectedPrefix,
+                          //   onError: (error) {
+                          //     showSnackbar(message: error, isError: true);
+                          //   },
+                          //   onSuccess: (message) {
+                          //     context.goNamed(
+                          //       AppRoute.selectSignUpMethod,
+                          //       extra: {
+                          //         'user': user,
+                          //         'password': password.text
+                          //       },
+                          //     );
+                          //   },
+                          //   name: name.text,
+                          //   surname: surName.text,
+                          //   email: email.text,
+                          //   password: password.text,
+                          //   contactNumber:
+                          //       "+${countryPickerProvider.selectedPrefix}${_controller.text}",
+                          // );
                         } finally {
                           overlay.hide();
                         }

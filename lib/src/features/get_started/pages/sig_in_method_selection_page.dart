@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
+import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
@@ -62,15 +64,72 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
               svgIconPath: AppIcons.googleIcon,
               text: 'Continue with Google',
               onPressed: () async {
-                bool isSuccess =
-                    await authController.signInWithGoogle(context, 'user');
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) => Container(
+                    height: MediaQuery.of(context).size.height * 0.5,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                        color: colorScheme(context).surface,
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(30))),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'Choose Registeration Type',
+                            style: textTheme(context).headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          selectedSignupRoleBottomSheet(
+                              context: context,
+                              text: 'User',
+                              onTap: () {
+                                StaticData.role = 'user';
+                                SharedPrefHelper.saveString(roleText, 'user');
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          selectedSignupRoleBottomSheet(
+                              context: context, text: 'Seller', onTap: () {}),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          selectedSignupRoleBottomSheet(
+                              context: context,
+                              text: 'Professional',
+                              onTap: () async {
+                                StaticData.role = 'professional';
+                                SharedPrefHelper.saveString(
+                                    roleText, 'professional');
 
-                if (isSuccess) {
-                  MyAppRouter.clearAndNavigate(
-                      context, AppRoute.userBottomNavBar);
-                } else {
-                  print("not logged in");
-                }
+                                bool isSuccess = await authController
+                                    .signInWithGoogle(context, 'professional');
+
+                                if (isSuccess) {
+                                  MyAppRouter.clearAndNavigate(
+                                      context, AppRoute.userBottomNavBar);
+                                } else {
+                                  print("not logged in");
+                                }
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
               },
             ),
             const SizedBox(height: 10),
@@ -115,6 +174,8 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                               context: context,
                               text: 'User',
                               onTap: () {
+                                StaticData.role = 'user';
+                                SharedPrefHelper.saveString(roleText, 'user');
                                 context.pushNamed(
                                   AppRoute.signUpPage,
                                   extra: {
@@ -125,23 +186,26 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                           SizedBox(
                             height: 15,
                           ),
-                          selectedSignupRoleBottomSheet(
-                              context: context,
-                              text: 'Seller',
-                              onTap: () {
-                                context.pushNamed(AppRoute.sellerSignIn,
-                                    extra: {"role": "seller"});
-                              }),
-                          SizedBox(
-                            height: 15,
-                          ),
+                          // selectedSignupRoleBottomSheet(
+                          //     context: context,
+                          //     text: 'Seller',
+                          //     onTap: () {
+                          //       context.pushNamed(AppRoute.sellerSignIn,
+                          //           extra: {"role": "seller"});
+                          //     }),
+                          // SizedBox(
+                          //   height: 15,
+                          // ),
                           selectedSignupRoleBottomSheet(
                               context: context,
                               text: 'Professional',
                               onTap: () {
+                                StaticData.role = 'professional';
+                                SharedPrefHelper.saveString(
+                                    roleText, 'professional');
                                 context.pushNamed(
-                                    AppRoute.ProfessionalSignUpPage,
-                                    extra: {"role": "professional"});
+                                  AppRoute.responsiblesignUpPage,
+                                );
                               }),
                           SizedBox(
                             height: 15,
@@ -189,6 +253,8 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                                 context: context,
                                 text: 'User',
                                 onTap: () {
+                                  StaticData.role = 'user';
+                                  SharedPrefHelper.saveString(roleText, 'user');
                                   context.pushNamed(
                                     AppRoute.signInPage,
                                     extra: {
@@ -203,6 +269,9 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                                 context: context,
                                 text: 'Seller',
                                 onTap: () {
+                                  StaticData.role = 'seller';
+                                  SharedPrefHelper.saveString(
+                                      roleText, 'seller');
                                   context.pushNamed(AppRoute.sellerSignIn,
                                       extra: {"role": "seller"});
                                 }),
@@ -213,9 +282,12 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                                 context: context,
                                 text: 'Responsible',
                                 onTap: () {
+                                  StaticData.role = 'professional';
+                                  SharedPrefHelper.saveString(
+                                      roleText, 'professional');
                                   context.pushNamed(
-                                      AppRoute.responsiblesignInPage,
-                                      extra: {"role": "professional"});
+                                    AppRoute.responsiblesignInPage,
+                                  );
                                 }),
                             SizedBox(
                               height: 15,

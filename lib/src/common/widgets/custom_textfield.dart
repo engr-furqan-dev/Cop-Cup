@@ -98,6 +98,7 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onTap: onTap,
       controller: controller,
       focusNode: focusNode,
       maxLength: maxLength,
