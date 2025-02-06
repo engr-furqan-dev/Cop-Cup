@@ -48,6 +48,38 @@ class AuthRepositary {
 
   static UserProfile? userProfile;
 
+  Future<bool> verifyUserOtp({
+    required String email,
+    required String otpCode,
+  }) async {
+    try {
+      final data = {
+        'otp': otpCode,
+        'email': email,
+      };
+
+      log('REQUEST DATA: $data');
+      final response = await _apiHelper.postRequest(
+        endpoint: ApiEndpoints.verifyOtp,
+        data: data,
+      );
+
+      log('RESPONSE STATUS CODE: ${response.statusCode}');
+      log('RESPONSE BODY: ${response.body}');
+
+      if (response.statusCode == 200) {
+        log('OTP verified successfully');
+        return true;
+      } else {
+        log('Failed to verify OTP: ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      log('Error verifying OTP: $e');
+      return false;
+    }
+  }
+
   Future<bool> verifyOtp({
     required String fcmToken,
     required String name,
@@ -237,8 +269,14 @@ class AuthRepositary {
     }
   }
 
-  Future<bool> registerUser(String email, String password, String contactNumber,
-      String fcmToken, String name, String surname, String countryCode) async {
+  Future<Either<String, String>> registerUser(
+      String email,
+      String password,
+      String contactNumber,
+      String fcmToken,
+      String name,
+      String surname,
+      String countryCode) async {
     try {
       final data = {
         'name': name,
@@ -258,18 +296,21 @@ class AuthRepositary {
         endpoint: ApiEndpoints.register,
         data: data,
       );
+      var responseBody = jsonDecode(response.body);
 
       if (response.statusCode == 200) {
         log('Otp Send Sucessfully');
 
-        return true;
+        return Right('Login successful');
       } else {
         log('Request failed with status ');
-        return false;
+
+        final message = responseBody['errors']['contact_number'][0];
+        return Left("${response.statusCode}: $message");
       }
     } catch (e) {
       log('Error during registration: $e');
-      return false;
+      return Left('error :$e');
     }
   }
 

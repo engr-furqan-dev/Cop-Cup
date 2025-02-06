@@ -37,7 +37,6 @@ class _OtpVerifyWithEmailPageState extends State<OtpVerifyWithEmailPage> {
   final authcontroller = AuthController();
   String otpCode = "";
   @override
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(

@@ -3,16 +3,10 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_copcup/main.dart';
-import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
-import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
-import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/repository/auth_repository.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 
 class AuthController extends ChangeNotifier {
   final AuthRepositary _repository = AuthRepositary();
@@ -83,8 +77,6 @@ class AuthController extends ChangeNotifier {
 
       if (isOtpVerified) {
         onSuccess('OTP has been verified');
-        StaticData.isLoggedIn;
-        SharedPrefHelper.saveBool(isLoggedInText, true);
       } else {
         onError('Invalid OTP, Please try again.');
       }
@@ -106,40 +98,39 @@ class AuthController extends ChangeNotifier {
     notifyListeners();
   }
 
-  //! #####################  LOGIN ##########################
   Future<void> loginUser({
     required String email,
     required String password,
-    required BuildContext context,
-    required Function() onSuccess,
-    // required Function(String error) onError,
+    required Function(String message) onSuccess,
+    required Function(String error) onError,
   }) async {
-    context.loaderOverlay.show();
-    notifyListeners();
     try {
+      _isLoading = true;
+      notifyListeners();
       getFCMToken();
 
-      final response = await _repository.loginUser(
+      log('Logging in user: $email');
+      log('FCM Token: $_fcmToken');
+
+      final isLogin = await _repository.loginUser(
         email: email,
         password: password,
         fcmToken: _fcmToken ?? '',
       );
 
-      response.fold((error) {
-        showSnackbar(message: error, isError: true);
+      isLogin.fold((error) {
+        onError(error);
       }, (message) {
-        onSuccess();
+        onSuccess(message);
       });
     } catch (e) {
       log('Error during login: $e');
-      showSnackbar(message: 'An error occurred. $e');
+      onError('An error occurred: ${e.toString()}');
     } finally {
-      context.loaderOverlay.hide();
+      _isLoading = false;
       notifyListeners();
     }
   }
-
-  //! #####################  FORGOT PASSWORD ################################
 
   Future<void> sendOtptoforgetPassword({
     required String email,
@@ -147,13 +138,10 @@ class AuthController extends ChangeNotifier {
     required Function(String error) onError,
     required BuildContext context,
   }) async {
-    context.loaderOverlay.show();
-    notifyListeners();
     try {
       OtpResponse isOtpSent = await _repository.sendOtptoforgetPassword(
         email: email,
       );
-
       if (isOtpSent.success) {
         onSuccess('OTP sent successfully to ${email}');
       } else {
@@ -162,18 +150,16 @@ class AuthController extends ChangeNotifier {
     } catch (e) {
       onError(e.toString());
     } finally {
-      context.loaderOverlay.hide();
       notifyListeners();
     }
   }
 
-  //! #####################  VERIFY RESET OTP ################################
   Future<void> verifyOtpforgotPassword({
     required Function(String message) onSuccess,
+    required String email,
     required Function(String error) onError,
     required BuildContext context,
     required String token,
-    required String email,
   }) async {
     try {
       bool isOtpVerified = await _repository.verifyOtpforResetPassword(
@@ -190,7 +176,6 @@ class AuthController extends ChangeNotifier {
     }
   }
 
-  //! #####################  RESET PASSWORD ################################
   Future<void> resetPassword({
     required String email,
     required String token,
@@ -232,7 +217,7 @@ class AuthController extends ChangeNotifier {
     try {
       log('Starting registration for: $email');
 
-      final bool isRegistered = await _repository.registerUser(
+      final isRegistered = await _repository.registerUser(
         email,
         password,
         contactNumber,
@@ -241,44 +226,44 @@ class AuthController extends ChangeNotifier {
         surname,
         countryCode,
       );
-
-      if (isRegistered) {
-        onSuccess('Registration successful for $email');
-      } else {
-        onError('Registration failed for $email');
-      }
+      isRegistered.fold((error) {
+        showSnackbar(message: '${error}');
+        onError('Registration failed for $error');
+      }, (message) {
+        onSuccess('Registration successful for $message');
+      });
+      // if (isRegistered) {
+      // } else {
+      //   onError('Registration failed for $email');
+      // }
     } catch (e) {
       log('Error in AuthController: $e');
       onError('An unexpected error occurred: $e');
     }
   }
 
-  //! ###################### LOGOUT ######################
   Future<void> logout({
     required BuildContext context,
-    required Function() onSuccess,
+    required Function(String sucess) onSuccess,
+    required Function(String error) onError,
   }) async {
     print('Logging out...');
 
-    final result = await _repository.logout();
-    result.fold(
-      (error) {
-        showSnackbar(message: error, isError: true);
-      },
-      (sucess) {
-        showSnackbar(message: sucess);
-        StaticData.isLoggedIn = false;
-        SharedPrefHelper.saveBool(isLoggedInText, false);
-        onSuccess();
-      },
-    );
+    final success = await _repository.logout();
+
+    print('Logout success: $success');
+
+    success.fold((error) {
+      onError(error);
+    }, (onRight) {
+      onSuccess(onRight);
+    });
   }
 
   User? _users;
 
   User? get users => _users;
 
-  //! ###################### GOOGLE SIGN IN ######################
   Future<bool> signInWithGoogle(BuildContext context, String role) async {
     try {
       // Attempt to sign in with Google
@@ -288,8 +273,7 @@ class AuthController extends ChangeNotifier {
         final String? token = await _users?.getIdToken(true);
         if (token != null) {
           // Token retrieved successfully, proceed with login
-          await loginWithFirebaseAPI(
-              token: token, role: role, context: context);
+          await _repository.loginWithFirebaseAPI(token, role);
           log('Tokenid $token');
           return true; // Return true indicating successful sign-in
         } else {
@@ -315,43 +299,6 @@ class AuthController extends ChangeNotifier {
       return false; // Return false indicating sign-in failed
     } finally {
       // Notify listeners (if needed)
-      notifyListeners();
-    }
-  }
-
-  //! ###################### FIREBASE LOGIN ######################
-  Future<void> loginWithFirebaseAPI(
-      {required String token,
-      required String role,
-      required BuildContext context}) async {
-    try {
-      context.loaderOverlay.show();
-      notifyListeners();
-      final response = await _repository.loginWithFirebaseAPI(token, role);
-
-      response.fold(
-        (error) {
-          showSnackbar(message: error, isError: true);
-        },
-        (message) {
-          if (role == 'professional') {
-            MyAppRouter.clearAndNavigate(
-                context, AppRoute.responsibleBottomBar);
-          }
-          if (role == 'user') {
-            MyAppRouter.clearAndNavigate(context, AppRoute.userBottomNavBar);
-          }
-          if (role == 'seller') {
-            MyAppRouter.clearAndNavigate(context, AppRoute.sellerBottomBar);
-          }
-          showSnackbar(message: message);
-        },
-      );
-    } catch (e) {
-      log('Error during Firebase login: $e');
-      showSnackbar(message: 'An error occurred. $e');
-    } finally {
-      context.loaderOverlay.hide();
       notifyListeners();
     }
   }

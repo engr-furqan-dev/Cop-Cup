@@ -3,7 +3,6 @@ import 'package:universal_html/html.dart';
 class StaticData {
   static bool isLoggedIn = false;
   static String email = '';
-  static String role = '';
   static String accessToken = '';
   static int userId = 0;
   static String defultImage =

@@ -255,8 +255,9 @@ void _showLogoutBottomSheet(BuildContext context) {
                   child: ElevatedButton(
                     onPressed: () {
                       authController.logout(
+                        onError: (error) {},
                         context: context,
-                        onSuccess: () {
+                        onSuccess: (message) {
                           MyAppRouter.clearAndNavigate(
                               context, AppRoute.sigInMethodSelectionPage);
                         },

@@ -18,6 +18,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import '../../../../../common/widgets/custom_textfield.dart';
@@ -242,13 +243,13 @@ class _SignInPageState extends State<SignInPage> {
                     children: [
                       TextButton(
                         onPressed: () {
-                          // context.pushNamed(
-                          //   AppRoute.forgotPasswordPage,
-                          //   extra: {
-                          //     'email': email.text,
-                          //     'role': widget.role,
-                          //   },
-                          // );
+                          context.pushNamed(
+                            AppRoute.forgotPasswordPage,
+                            extra: {
+                              'email': email.text,
+                              'role': 'user',
+                            },
+                          );
                         },
                         child: Text(
                           AppLocalizations.of(context)!.forgotPassword,
@@ -269,7 +270,37 @@ class _SignInPageState extends State<SignInPage> {
                 arrowCircleColor: colorScheme(context).surface,
                 text: AppLocalizations.of(context)!.signInButton,
                 backgroundColor: colorScheme(context).primary,
-                onPressed: () async {},
+                onPressed: () async {
+                  final overlay = context.loaderOverlay;
+
+                  if (_formKey.currentState!.validate()) {
+                    overlay.show();
+                    try {
+                      await authcontroller.loginUser(
+                          email: email.text,
+                          password: password.text,
+                          onError: (va) {},
+                          onSuccess: (val) {
+                            StaticData.isLoggedIn = true;
+                            SharedPrefHelper.saveBool(isLoggedInText, true);
+
+                            MyAppRouter.clearAndNavigate(
+                                context, AppRoute.userBottomNavBar);
+                            overlay.hide();
+                          });
+                    } catch (e) {
+                      overlay.hide();
+                      showSnackbar(
+                          message: 'An unexpected error occurred: $e',
+                          isError: true);
+                    }
+                  } else {
+                    overlay.hide();
+                    showSnackbar(
+                        message: 'Please check the login credentials.',
+                        isError: true);
+                  }
+                },
               ),
               const SizedBox(height: 20),
               Center(

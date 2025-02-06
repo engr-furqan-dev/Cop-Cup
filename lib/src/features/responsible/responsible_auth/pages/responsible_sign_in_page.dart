@@ -207,8 +207,8 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                           await authcontroller.loginUser(
                               email: emailController.text,
                               password: passwordController.text,
-                              context: context,
-                              onSuccess: () {
+                              onError: (val) {},
+                              onSuccess: (val) {
                                 StaticData.isLoggedIn = true;
                                 SharedPrefHelper.saveBool(isLoggedInText, true);
 

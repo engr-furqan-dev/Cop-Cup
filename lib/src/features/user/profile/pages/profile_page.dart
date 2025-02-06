@@ -512,29 +512,12 @@ void _showLogoutBottomSheet(BuildContext context) {
                   child: ElevatedButton(
                     onPressed: () async {
                       await authController.logout(
+                        onError: (error) {},
                         context: context,
-                        onSuccess: () {
+                        onSuccess: (message) {
                           MyAppRouter.clearAndNavigate(
                               context, AppRoute.sigInMethodSelectionPage);
                         },
-                        //  context:  context,
-                        //   (sucess) {
-                        //      context.loaderOverlay.hide();
-                        //     showSnackbar(
-                        //       message: "Logout Sucessfully",
-                        //       isError: false,
-                        //     );
-                        //     // context.pushNamed(AppRoute.signInPage,
-                        //     //     extra: {'role': 'user'});
-                        //     context.goNamed(AppRoute.sigInMethodSelectionPage);
-                        //   },
-                        //   (error) {
-                        //      context.loaderOverlay.hide();
-                        //     showSnackbar(
-                        //       message: "Logout Failed",
-                        //       isError: true,
-                        //     );
-                        //   },
                       );
                     },
                     style: ElevatedButton.styleFrom(

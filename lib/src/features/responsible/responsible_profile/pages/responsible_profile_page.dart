@@ -469,7 +469,9 @@ void _showLogoutBottomSheet(BuildContext context) {
                     onPressed: () async {
                       await authController.logout(
                         context: context,
-                        onSuccess: () {
+                        onError: (error) {},
+
+                        onSuccess: (val) {
                           StaticData.isLoggedIn = false;
                           SharedPrefHelper.saveBool(isLoggedInText, false);
                           MyAppRouter.clearAndNavigate(

@@ -78,7 +78,8 @@ class _SellerLogOutDialogueState extends State<SellerLogOutDialogue> {
                 onTap: () {
                   authController.logout(
                     context: context,
-                    onSuccess: () {
+                    onError: (val) {},
+                    onSuccess: (message) {
                       Navigator.pop(context);
                       MyAppRouter.clearAndNavigate(
                           context, AppRoute.sigInMethodSelectionPage);

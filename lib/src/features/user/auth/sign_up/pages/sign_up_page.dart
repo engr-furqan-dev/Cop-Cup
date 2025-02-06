@@ -344,31 +344,25 @@ class _SignUpPageState extends State<SignUpPage> {
                             profileImage: '',
                             role: 'user',
                           );
-                          context.goNamed(
-                            AppRoute.selectSignUpMethod,
-                            extra: {'user': user, 'password': password.text},
-                          );
-                          // await authcontroller.registerUser(
-                          //   countryCode: countryPickerProvider.selectedPrefix,
-                          //   onError: (error) {
-                          //     showSnackbar(message: error, isError: true);
-                          //   },
-                          //   onSuccess: (message) {
-                          //     context.goNamed(
-                          //       AppRoute.selectSignUpMethod,
-                          //       extra: {
-                          //         'user': user,
-                          //         'password': password.text
-                          //       },
-                          //     );
-                          //   },
-                          //   name: name.text,
-                          //   surname: surName.text,
-                          //   email: email.text,
-                          //   password: password.text,
-                          //   contactNumber:
-                          //       "+${countryPickerProvider.selectedPrefix}${_controller.text}",
-                          // );
+
+                          await authcontroller.registerUser(
+                              email: email.text,
+                              password: password.text,
+                              contactNumber: _controller.text,
+                              name: name.text,
+                              surname: surName.text,
+                              countryCode: countryPickerProvider.selectedPrefix,
+                              onSuccess: (message) {
+                                context.goNamed(
+                                  AppRoute.otpVerificationEmailPage,
+                                  extra: {
+                                    'userProfile': user,
+                                    'password': password.text,
+                                    'email': email.text
+                                  },
+                                );
+                              },
+                              onError: (onError) {});
                         } finally {
                           overlay.hide();
                         }

@@ -218,10 +218,10 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                       overlay.show();
                       try {
                         await authcontroller.loginUser(
-                          context: context,
+                          onError: (val) {},
                           email: emailController.text.trim(),
                           password: passwordController.text.trim(),
-                          onSuccess: () async {
+                          onSuccess: (val) async {
                             StaticData.isLoggedIn = true;
                             SharedPrefHelper.saveBool(isLoggedInText, true);
                             StaticData.role = 'seller';
