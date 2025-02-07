@@ -218,7 +218,9 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                       overlay.show();
                       try {
                         await authcontroller.loginUser(
-                          onError: (val) {},
+                          onError: (val) {
+                            overlay.hide();
+                          },
                           email: emailController.text.trim(),
                           password: passwordController.text.trim(),
                           onSuccess: (val) async {

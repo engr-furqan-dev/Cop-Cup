@@ -38,9 +38,9 @@ class _SellerAllOrderPageState extends State<SellerAllOrderPage>
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.orders,
-        // onLeadingPressed: () {
-        //   context.pop();
-        // },
+        onLeadingPressed: () {
+          // context.pop();
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.all(13.0),

@@ -40,8 +40,8 @@ class _SignInPageState extends State<SignInPage> {
   @override
   void initState() {
     super.initState();
-    email.text = 'cawago5771@numerobo.com';
-    password.text = 'Saim@123';
+    email.text = '';
+    password.text = '';
   }
 
   bool _rememberMe = false;
@@ -279,7 +279,9 @@ class _SignInPageState extends State<SignInPage> {
                       await authcontroller.loginUser(
                           email: email.text,
                           password: password.text,
-                          onError: (va) {},
+                          onError: (va) {
+                            overlay.hide();
+                          },
                           onSuccess: (val) {
                             StaticData.isLoggedIn = true;
                             SharedPrefHelper.saveBool(isLoggedInText, true);
