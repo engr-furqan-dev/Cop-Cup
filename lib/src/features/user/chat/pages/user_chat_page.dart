@@ -77,6 +77,7 @@ class _UserChatPageState extends State<UserChatPage> {
         title: "provider.receiver!.name",
         onLeadingPressed: () {
           context.pop();
+          log('message');
         },
       ),
       body: Consumer<ChatController>(
