@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/repository/event_repository.dart';
+import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/models/specific_event_details.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -207,4 +208,6 @@ class EventController with ChangeNotifier {
       notifyListeners();
     }
   }
+
+  ///------------
 }

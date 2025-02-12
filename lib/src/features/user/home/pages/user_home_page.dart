@@ -38,6 +38,9 @@ class _UserHomePageState extends State<UserHomePage> {
       getEvents();
       Provider.of<LocationController>(context, listen: false)
           .getCurrentLocation();
+      log('-------static data of user id is---${StaticData.userId}');
+      log('-------static data of user email is---${StaticData.email}');
+      log('-------static data of user token is---${StaticData.accessToken}');
 
       // getEvents();
     });

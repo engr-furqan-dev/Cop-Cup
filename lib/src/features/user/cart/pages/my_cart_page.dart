@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -100,10 +102,12 @@ class _MyCartPageState extends State<MyCartPage> {
                           ),
                         ),
                       ),
-                      onDismissed: (direction) {
-                        provider.removeFromCart(
+                      onDismissed: (direction) async {
+                        // log('the crd is remove ${provider.cart!.cartItems[index].id}');
+                        await provider.removeFromCart(
                             productId: provider.cartItemList[index].id,
-                            context: context);
+                            context: context,
+                            index: index);
                       },
                       child: Container(
                         margin: const EdgeInsets.only(bottom: 10),
@@ -149,7 +153,7 @@ class _MyCartPageState extends State<MyCartPage> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    food.name!,
+                                    food.name.toString()!,
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleSmall
@@ -398,6 +402,7 @@ class _MyCartPageState extends State<MyCartPage> {
                       await Future.wait(tasks);
 
                       // Navigate after all tasks are done
+                      log('-----selected food item ${tasks}');
                       context.pushNamed(AppRoute.checkOutPage);
                     } else {
                       context.pushNamed(AppRoute.checkOutPage);

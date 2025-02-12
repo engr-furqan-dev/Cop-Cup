@@ -92,6 +92,7 @@ class AppImages {
 
 class AppIcons {
   static String googleIcon = 'assets/icons/google_icon.svg';
+  static String basketIcon = 'assets/icons/basket_icon.svg';
   static String eventMangementIcon = 'assets/icons/event_mangement_icon.svg';
   static String adminViewIcon = 'assets/icons/admin_view_icon.svg';
   static String adminEmailIcon = 'assets/icons/admin_email_icon.svg';

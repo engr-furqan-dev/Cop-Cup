@@ -23,8 +23,7 @@ class PaymentController with ChangeNotifier {
           orderId: orderId, coupanCode: coupanCode);
 
       notifyListeners();
-      context.pushNamed(AppRoute.payementMethodPage);
-      showSnackbar(message: url);
+      // showSnackbar(message: url);
     } catch (e) {
       showSnackbar(message: e.toString(), isError: true);
 

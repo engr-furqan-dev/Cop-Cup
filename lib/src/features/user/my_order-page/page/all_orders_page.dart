@@ -40,9 +40,9 @@ class _AllOrdersPageState extends State<AllOrdersPage>
     return Scaffold(
       appBar: CustomAppBar(
         title: "My Orders",
-        // onLeadingPressed: () {
-        //   context.pop();
-        // },
+        onLeadingPressed: () {
+          // context.pop();
+        },
       ),
       body: Padding(
         padding: const EdgeInsets.all(13.0),

@@ -14,6 +14,8 @@ class SharedPrefHelper {
 
     StaticData.accessToken = getString(accessTokenText) ?? '';
     StaticData.email = getString(emailText) ?? '';
+    StaticData.userId = getInt(id) ?? 0;
+
     StaticData.role = getString(roleText) ?? '';
     StaticData.isLoggedIn = getBool(isLoggedInText) ?? false;
   }

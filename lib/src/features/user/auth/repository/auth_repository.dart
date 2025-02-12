@@ -152,11 +152,19 @@ class AuthRepositary {
 
       if (statusCode == 200 || response.statusCode == 201) {
         String accessToken = responseBody['access_token'];
+
         int userId = responseBody['user']['id'];
+
+        String userEmail = responseBody['user']['email'];
 
         StaticData.accessToken = accessToken;
         StaticData.userId = userId;
         await SharedPrefHelper.saveAccessToken(accessToken);
+        SharedPrefHelper.saveInt(id, userId) ?? 0;
+
+        SharedPrefHelper.saveString(email, userEmail) ?? 0;
+        await SharedPrefHelper.saveAccessToken(accessToken);
+
         await SharedPrefHelper.saveUserId(userId);
         return Right('Login successful');
       } else {

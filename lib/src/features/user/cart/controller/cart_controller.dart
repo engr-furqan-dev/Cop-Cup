@@ -1,9 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/model/cart_model.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/repository/cart_repository.dart';
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
-import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 
 class CartController with ChangeNotifier {
@@ -23,7 +24,7 @@ class CartController with ChangeNotifier {
           productId: productId, quantity: quantity);
       if (isAdded) {
         showSnackbar(message: "Add to Cart Successfully");
-        context.pop();
+        // context.pop();
       }
     } catch (e) {
       showSnackbar(message: e.toString(), isError: true);
@@ -79,6 +80,7 @@ class CartController with ChangeNotifier {
       if (_cart != null) {
         _cartItemList.clear();
         _cartItemList.addAll(_cart!.cartItems);
+        log('the cartItem is this ${_cartItemList.toList()}');
       }
       notifyListeners();
     } catch (e) {
@@ -93,11 +95,15 @@ class CartController with ChangeNotifier {
   //! Remove From Cart
 
   Future<void> removeFromCart(
-      {required int productId, required BuildContext context}) async {
+      {required int productId,
+      required BuildContext context,
+      required int index}) async {
     try {
       context.loaderOverlay.show();
       final isDeleted =
           await _cartRepository.removeFromCart(productId: productId);
+
+      _cartItemList.removeAt(index);
       await getAllCarts(context: context);
       notifyListeners();
 

@@ -5,6 +5,7 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
@@ -12,9 +13,14 @@ import 'package:flutter_application_copcup/src/features/responsible/add_event/co
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/provider/food_catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/widgets/custom_cart_card.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/food_item_card.dart';
+import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/cart/model/cart_model.dart';
+import 'package:flutter_application_copcup/src/features/user/events/all_food_list_page.dart';
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,17 +38,21 @@ class SpecificEventDetailPage extends StatefulWidget {
 
 class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
   bool isAddressExpanded = false;
-  int selectedCategoryId = -1;
   int selectedCategoryIndex = -1;
   String selectedCategoryname = '';
-  List<FoodItemModel> filteredFoods = [];
+  int selectedCategoryId = -1;
+  var totalPrice;
   @override
   void initState() {
     super.initState();
+
+    log('-------');
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getSpecifcEventFoodCatagory();
       getFoodCategiry();
       getAllFoods();
+      log('selected id is thsi ${selectedCategoryId}');
     });
   }
 
@@ -56,16 +66,23 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
 
   getAllFoods() async {
     final provider = Provider.of<FoodItemController>(context, listen: false);
-    //  final foodCategoryProvider =
-    //       Provider.of<FoodCatagoryController>(context, listen: false);
+    final foodProvider =
+        Provider.of<FoodItemController>(context, listen: false);
     await provider.getFoodItemList();
+
     if (provider.foodItemList != null) {
       log('-id\\\\\\\\\\\\\\\\\\\\${selectedCategoryId}}');
-      filteredFoods = provider.foodItemList
-          .where((food) => food.foodCategoryId == selectedCategoryId)
-          .toList();
-      log('--filteredFoods-----${filteredFoods}');
-      setState(() {});
+      provider.changeListWithIndexes();
+      // if (foodProvider.foodCatgoerySelectedIndex == -1) {
+      //   filteredFoods = provider.foodItemList;
+      //   log('the filter list index is -1');
+      // } else {
+      //   filteredFoods = provider.foodItemList
+      //       .where((food) =>
+      //           food.foodCategoryId == foodProvider.foodCatgoerySelectedIndex)
+      //       .toList();
+      //   log('the filter list index is ${foodProvider.foodCatgoerySelectedIndex}');
+      // }
     }
   }
 
@@ -76,9 +93,9 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
     await provider.getFoodCategoryList();
     if (provider.foodCategoryList != null) {
       selectedCategoryIndex = 0;
-      selectedCategoryId = await provider.foodCategoryList.first.id!;
-      selectedCategoryname =
-          await provider.foodCategoryList.first.categoryName!;
+      // selectedCategoryId = await provider.foodCategoryList.first.id!;
+      // selectedCategoryname =
+      //     await provider.foodCategoryList.first.categoryName!;
 
       setState(() {});
     }
@@ -86,11 +103,13 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
 
   final FoodCategoryProvider foodCategoryProvider = FoodCategoryProvider();
   @override
+  final ValueNotifier<int> quantity = ValueNotifier<int>(0);
   Widget build(BuildContext context) {
     final provider = Provider.of<EventController>(context, listen: false);
     log('Length ------------${provider.eventDetails}');
     final size = MediaQuery.of(context).size;
 
+    final cartController = Provider.of<CartController>(context, listen: false);
     return Scaffold(
       body: Consumer2<EventController, FoodItemController>(
           builder: (context, provider, fooditemCtrl, child) {
@@ -114,20 +133,46 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
             CachedNetworkImage(
               imageUrl: event.image,
               width: double.infinity,
-              height: 230,
+              height: 200,
               fit: BoxFit.cover,
             ),
-            Container(
-              height: size.height,
-              width: size.width,
-              decoration: BoxDecoration(),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    SizedBox(
-                      height: 200,
-                    ),
-                    Container(
+            Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(10.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                          onPressed: () {
+                            Navigator.pop(context);
+                            log('---------');
+                          },
+                          icon: Icon(
+                            Icons.arrow_back,
+                            color: Colors.white,
+                          )),
+                      GestureDetector(
+                        onTap: () {
+                          log('xnjasdjkasdjksabdjksa');
+                        },
+                        child: SvgPicture.asset(
+                          AppIcons.basketIcon,
+                          height: 30,
+                          color: colorScheme(context).primary,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    height: size.height - 200,
+                    width: size.width,
+                    decoration: BoxDecoration(),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(vertical: 10),
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.only(
@@ -224,7 +269,7 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                               ),
                               SizedBox(height: 10),
                               SizedBox(
-                                height: 100,
+                                height: 120,
                                 width: double.infinity,
                                 child: Consumer<FoodCatagoryController>(
                                   builder: (context, provider, child) {
@@ -248,10 +293,10 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                                       shrinkWrap: true,
                                       scrollDirection: Axis.horizontal,
                                       // physics: NeverScrollableScrollPhysics(),
-                                      itemCount: length,
+                                      itemCount: 4,
                                       separatorBuilder: (context, index) =>
                                           SizedBox(
-                                        width: 10,
+                                        width: 20,
                                       ),
                                       itemBuilder: (context, index) {
                                         final category =
@@ -262,92 +307,230 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                                           );
                                         }
 
-                                        return InkWell(
-                                          onTap: () {},
-                                          child: Container(
-                                            height: 100,
-                                            width: 100,
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Expanded(
-                                                  child: CustomContainer(
-                                                    onTap: () {
-                                                      log('--------');
-                                                      filteredFoods = fooditemCtrl
-                                                          .foodItemList
-                                                          .where((food) =>
-                                                              food.foodCategoryId ==
-                                                              category.id)
-                                                          .toList();
-                                                      selectedCategoryname =
-                                                          category
-                                                              .categoryName!;
-                                                      selectedCategoryIndex =
-                                                          index;
-
-                                                      setState(() {});
-                                                    },
-                                                    borderRadius: 5,
-                                                    borderWidth: 2,
-                                                    borderColor:
-                                                        selectedCategoryIndex ==
-                                                                index
-                                                            ? colorScheme(
-                                                                    context)
-                                                                .primary
-                                                            : null,
-                                                    color:
-                                                        AppColor.categoryColor,
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.all(
-                                                        Radius.circular(5),
-                                                      ),
-                                                      child: CachedNetworkImage(
-                                                        imageUrl:
-                                                            "${category.image}",
-                                                        width: double.infinity,
-                                                        fit: BoxFit.fill,
-                                                        placeholder: (context,
-                                                                url) =>
-                                                            Shimmer.fromColors(
-                                                          baseColor:
-                                                              Colors.grey[300]!,
-                                                          highlightColor:
-                                                              Colors.grey[100]!,
-                                                          child: Container(
-                                                            color: Colors
-                                                                .grey[300],
-                                                          ),
-                                                        ),
-                                                        errorWidget: (context,
-                                                                url, error) =>
-                                                            Icon(Icons.error),
+                                        return index == 3
+                                            ? GestureDetector(
+                                                onTap: () {
+                                                  Navigator.push(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            AllFoodListPage(),
+                                                      ));
+                                                },
+                                                child: Column(
+                                                  children: [
+                                                    Container(
+                                                      height: 80,
+                                                      width: 80,
+                                                      decoration: BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: Colors.white,
+                                                          border: Border.all(
+                                                              color: AppColor
+                                                                  .appGreyColor
+                                                                  .withOpacity(
+                                                                      .1))),
+                                                      child: Icon(
+                                                        Icons
+                                                            .more_horiz_outlined,
+                                                        color: AppColor
+                                                            .appGreyColor
+                                                            .withOpacity(.7),
+                                                        size: 35,
                                                       ),
                                                     ),
+                                                    SizedBox(
+                                                      height: 10,
+                                                    ),
+                                                    Text('more')
+                                                  ],
+                                                ),
+                                              )
+                                            : Consumer<FoodItemController>(
+                                                builder:
+                                                    (context, foods, child) =>
+                                                        GestureDetector(
+                                                  onTap: () {
+                                                    foods
+                                                        .changeColorIndexOfFood(
+                                                            index,
+                                                            category
+                                                                .categoryName!);
+                                                    foods
+                                                        .changeFoodCategoryIndexFunction(
+                                                            category.id);
+
+                                                    foods
+                                                        .changeListWithIndexes();
+                                                  },
+                                                  child: Column(
+                                                    children: [
+                                                      Container(
+                                                          height: 80,
+                                                          width: 80,
+                                                          decoration: BoxDecoration(
+                                                              shape: BoxShape
+                                                                  .circle,
+                                                              border: Border.all(
+                                                                  color: foods
+                                                                              .changeindex ==
+                                                                          index
+                                                                      ? colorScheme(
+                                                                              context)
+                                                                          .primary
+                                                                      : Colors
+                                                                          .transparent,
+                                                                  width: foods.changeindex ==
+                                                                          index
+                                                                      ? 1.8
+                                                                      : 0.1)),
+                                                          child: ClipRRect(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        200),
+                                                            child:
+                                                                CachedNetworkImage(
+                                                              imageUrl:
+                                                                  "${category.image}",
+                                                              width: double
+                                                                  .infinity,
+                                                              fit: BoxFit.fill,
+                                                              placeholder: (context,
+                                                                      url) =>
+                                                                  Shimmer
+                                                                      .fromColors(
+                                                                baseColor:
+                                                                    Colors.grey[
+                                                                        300]!,
+                                                                highlightColor:
+                                                                    Colors.grey[
+                                                                        100]!,
+                                                                child:
+                                                                    Container(
+                                                                  color: Colors
+                                                                          .grey[
+                                                                      300],
+                                                                ),
+                                                              ),
+                                                              errorWidget: (context,
+                                                                      url,
+                                                                      error) =>
+                                                                  Icon(Icons
+                                                                      .error),
+                                                            ),
+                                                          )),
+                                                      SizedBox(
+                                                        height: 10,
+                                                      ),
+                                                      Container(
+                                                          width: 90,
+                                                          child: Center(
+                                                            child: Text(
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              category
+                                                                  .categoryName!,
+                                                              style: textTheme(context).bodyMedium?.copyWith(
+                                                                  color: colorScheme(
+                                                                          context)
+                                                                      .onSurface,
+                                                                  fontWeight: foods
+                                                                              .changeindex ==
+                                                                          index
+                                                                      ? FontWeight
+                                                                          .w700
+                                                                      : FontWeight
+                                                                          .w400),
+                                                            ),
+                                                          ))
+                                                    ],
                                                   ),
                                                 ),
-                                                Text(
-                                                  category.categoryName!,
-                                                  textAlign: TextAlign.center,
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: textTheme(context)
-                                                      .labelLarge
-                                                      ?.copyWith(
-                                                          letterSpacing: 0.2,
-                                                          fontSize: 12,
-                                                          color: colorScheme(
-                                                                  context)
-                                                              .onSurface),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                        );
+                                              );
+                                        // Container(
+                                        //   height: 100,
+                                        //   width: 100,
+                                        //   decoration: BoxDecoration(
+                                        //       shape: BoxShape.circle),
+                                        //   child: Column(
+                                        //     crossAxisAlignment:
+                                        //         CrossAxisAlignment.center,
+                                        //     children: [
+                                        //       Expanded(
+                                        //         child: CustomContainer(
+                                        //           onTap: () {
+                                        //             log('--------');
+                                        //             filteredFoods = fooditemCtrl
+                                        //                 .foodItemList
+                                        //                 .where((food) =>
+                                        //                     food.foodCategoryId ==
+                                        //                     category.id)
+                                        //                 .toList();
+                                        //             selectedCategoryname =
+                                        //                 category.categoryName!;
+                                        //             selectedCategoryIndex =
+                                        //                 index;
+
+                                        //             setState(() {});
+                                        //           },
+                                        //           borderRadius: 500,
+                                        //           borderWidth: 2,
+                                        //           borderColor:
+                                        //               selectedCategoryIndex ==
+                                        //                       index
+                                        //                   ? colorScheme(context)
+                                        //                       .primary
+                                        //                   : null,
+                                        //           color: AppColor.categoryColor,
+                                        //           child: ClipRRect(
+                                        //             borderRadius:
+                                        //                 BorderRadius.all(
+                                        //               Radius.circular(5),
+                                        //             ),
+                                        //             child: CachedNetworkImage(
+                                        //               imageUrl:
+                                        //                   "${category.image}",
+                                        //               width: double.infinity,
+                                        //               fit: BoxFit.fill,
+                                        //               placeholder: (context,
+                                        //                       url) =>
+                                        //                   Shimmer.fromColors(
+                                        //                 baseColor:
+                                        //                     Colors.grey[300]!,
+                                        //                 highlightColor:
+                                        //                     Colors.grey[100]!,
+                                        //                 child: Container(
+                                        //                   color:
+                                        //                       Colors.grey[300],
+                                        //                 ),
+                                        //               ),
+                                        //               errorWidget: (context,
+                                        //                       url, error) =>
+                                        //                   Icon(Icons.error),
+                                        //             ),
+                                        //           ),
+                                        //         ),
+                                        //       ),
+                                        //       Text(
+                                        //         category.categoryName!,
+                                        //         textAlign: TextAlign.center,
+                                        //         maxLines: 1,
+                                        //         overflow: TextOverflow.ellipsis,
+                                        //         style: textTheme(context)
+                                        //             .labelLarge
+                                        //             ?.copyWith(
+                                        //                 letterSpacing: 0.2,
+                                        //                 fontSize: 12,
+                                        //                 color:
+                                        //                     colorScheme(context)
+                                        //                         .onSurface),
+                                        //       )
+                                        //     ],
+                                        //   ),
+                                        // );
                                       },
                                     );
                                   },
@@ -357,87 +540,565 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                               SizedBox(height: 10),
 
                               SizedBox(height: 10),
-                              Text(
-                                selectedCategoryname,
-                                style:
-                                    textTheme(context).headlineLarge?.copyWith(
-                                          color: colorScheme(context).onSurface,
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                              ),
                               Consumer<FoodItemController>(
-                                builder: (context, provider, child) =>
-                                    Container(
-                                  height: 230,
-                                  width: double.infinity,
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceAround,
-                                    children: [
-                                      Expanded(
-                                        child: ListView.builder(
-                                          scrollDirection: Axis.horizontal,
-                                          itemCount: filteredFoods.length,
-                                          itemBuilder: (context, index) {
-                                            final food = filteredFoods[index];
-                                            Duration difference = food.endTime!
-                                                .difference(food.startTime!);
-
-                                            int hours = difference.inHours;
-                                            int minutes =
-                                                difference.inMinutes % 60;
-
-                                            String formattedDifference =
-                                                "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
-                                            log('-----------------saimsaisaik----------------------${food.createdAt}');
-
-                                            return FoodItemCard(
-                                              ontap: () {
-                                                FoodItemModel foodItemModel =
-                                                    FoodItemModel(
-                                                        isInStock:
-                                                            food.isInStock,
-                                                        name: food.name,
-                                                        image: food.image,
-                                                        foodCategoryId:
-                                                            food.foodCategoryId,
-                                                        eventId: food.eventId,
-                                                        price: food.price,
-                                                        description:
-                                                            food.description,
-                                                        isAlcoholic:
-                                                            food.isAlcoholic,
-                                                        createdAt:
-                                                            food.createdAt,
-                                                        endTime: food.endTime,
-                                                        event: food.event,
-                                                        id: food.id,
-                                                        quantity: food.quantity,
-                                                        startTime:
-                                                            food.startTime,
-                                                        updatedAt:
-                                                            food.updatedAt);
-                                                context.pushNamed(
-                                                  AppRoute.productDetailPage,
-                                                  extra: {
-                                                    'foodModel': foodItemModel,
-                                                  },
-                                                );
-                                              },
-                                              title: food.name!,
-                                              imageUrl: food.image!,
-                                              duration: formattedDifference,
-                                              rating: 0,
-                                              price: food.price!,
-                                            );
-                                          },
-                                        ),
+                                builder: (context, value, child) => Text(
+                                  value.selectedFoodName,
+                                  style: textTheme(context)
+                                      .headlineLarge
+                                      ?.copyWith(
+                                        color: colorScheme(context).onSurface,
+                                        fontSize: 24,
+                                        fontWeight: FontWeight.bold,
                                       ),
-                                    ],
-                                  ),
                                 ),
                               ),
+                              SizedBox(
+                                height: 10,
+                              ),
+                              // Consumer<FoodItemController>(
+                              //   builder: (context, provider, child) =>
+                              //       GridView.builder(
+                              //     shrinkWrap: true,
+                              //     physics: NeverScrollableScrollPhysics(),
+                              //     gridDelegate:
+                              //         SliverGridDelegateWithFixedCrossAxisCount(
+                              //             crossAxisCount: 2,
+                              //             childAspectRatio: 0.76),
+                              //     itemCount: provider.filteredFoods.length,
+                              //     itemBuilder: (context, index) {
+                              //       final food = provider.filteredFoods[index];
+                              //       Duration difference = food.endTime!
+                              //           .difference(food.startTime!);
+
+                              //       int hours = difference.inHours;
+                              //       int minutes = difference.inMinutes % 60;
+
+                              //       String formattedDifference =
+                              //           "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
+                              //       log('-----------------saimsaisaik----------------------${food.createdAt}');
+
+                              //       return FoodItemCard(
+                              //         textIncrements: quantity,
+                              //         addonTap: () {
+                              //           quantity.value += 1;
+                              //         },
+                              //         removeOnTap: () {
+                              //           if (quantity.value > 1) {
+                              //             quantity.value -= 1;
+                              //           }
+                              //         },
+                              //         addCardOnTap: () {
+                              //           cartController.addToCart(
+                              //               context: context,
+                              //               productId: food.id!,
+                              //               quantity: 1);
+                              //         },
+                              //         ontap: () {
+                              //           FoodItemModel foodItemModel =
+                              //               FoodItemModel(
+                              //                   isInStock: food.isInStock,
+                              //                   name: food.name,
+                              //                   image: food.image,
+                              //                   foodCategoryId:
+                              //                       food.foodCategoryId,
+                              //                   eventId: food.eventId,
+                              //                   price: food.price,
+                              //                   description: food.description,
+                              //                   isAlcoholic: food.isAlcoholic,
+                              //                   createdAt: food.createdAt,
+                              //                   endTime: food.endTime,
+                              //                   event: food.event,
+                              //                   id: food.id,
+                              //                   quantity: food.quantity,
+                              //                   startTime: food.startTime,
+                              //                   updatedAt: food.updatedAt);
+                              //           context.pushNamed(
+                              //             AppRoute.productDetailPage,
+                              //             extra: {
+                              //               'foodModel': foodItemModel,
+                              //             },
+                              //           );
+                              //         },
+                              //         title: food.name!,
+                              //         imageUrl: food.image!,
+                              //         duration: formattedDifference,
+                              //         rating: 0,
+                              //         price: food.price!,
+                              //       );
+                              //     },
+                              //   ),
+                              // ),
+
+                              Consumer<FoodItemController>(
+                                builder: (context, provider, child) =>
+                                    GridView.builder(
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  gridDelegate:
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 0.76,
+                                  ),
+                                  itemCount: provider.filteredFoods.length,
+                                  itemBuilder: (context, index) {
+                                    final food = provider.filteredFoods[index];
+
+                                    // Create a separate ValueNotifier for each item
+                                    ValueNotifier<int> quantity =
+                                        ValueNotifier<int>(1);
+
+                                    Duration difference = food.endTime!
+                                        .difference(food.startTime!);
+                                    int hours = difference.inHours;
+                                    int minutes = difference.inMinutes % 60;
+                                    String formattedDifference =
+                                        "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
+
+                                    return ValueListenableBuilder<int>(
+                                      valueListenable: quantity,
+                                      builder: (context, value, child) =>
+                                          FoodItemCard(
+                                        basketWidget: GestureDetector(
+                                          onTap: () {
+                                            cartController.addToCart(
+                                              context: context,
+                                              productId: food.id!,
+                                              quantity: 1,
+                                            );
+                                          },
+                                          child: Container(
+                                              height: 40,
+                                              width: 40,
+                                              decoration: BoxDecoration(
+                                                  color: colorScheme(context)
+                                                      .primary,
+                                                  border: Border.all(
+                                                      // color: colorScheme(context)
+                                                      //     .onSurface
+                                                      //     .withOpacity(.2)
+                                                      ),
+                                                  shape: BoxShape.circle),
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: SvgPicture.asset(
+                                                  AppIcons.basketIcon,
+                                                  color: colorScheme(context)
+                                                      .surface,
+                                                ),
+                                              )),
+                                        ),
+                                        addCardOnTap: () {},
+                                        ontap: () {
+                                          FoodItemModel foodItemModel =
+                                              FoodItemModel(
+                                            isInStock: food.isInStock,
+                                            name: food.name,
+                                            image: food.image,
+                                            foodCategoryId: food.foodCategoryId,
+                                            eventId: food.eventId,
+                                            price: food.price,
+                                            description: food.description,
+                                            isAlcoholic: food.isAlcoholic,
+                                            createdAt: food.createdAt,
+                                            endTime: food.endTime,
+                                            event: food.event,
+                                            id: food.id,
+                                            quantity: food.quantity,
+                                            startTime: food.startTime,
+                                            updatedAt: food.updatedAt,
+                                          );
+                                          ValueNotifier<int> totalPrice =
+                                              ValueNotifier<int>(
+                                                  food.price?.toInt() ?? 1);
+
+                                          showDialog(
+                                            context: context,
+                                            builder: (context) => Center(
+                                              child: CustomContainer(
+                                                borderRadius: 20,
+                                                color: colorScheme(context)
+                                                    .surface,
+                                                height: MediaQuery.of(context)
+                                                        .size
+                                                        .height *
+                                                    0.6,
+                                                width: MediaQuery.of(context)
+                                                        .size
+                                                        .width *
+                                                    0.9,
+                                                child: Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 15.0),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      SizedBox(
+                                                        height: 10,
+                                                      ),
+                                                      CustomContainer(
+                                                        height: 120,
+                                                        borderRadius: 20,
+                                                        width: double.infinity,
+                                                        color: Colors.amber,
+                                                        child: ClipRRect(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(20),
+                                                          child:
+                                                              CachedNetworkImage(
+                                                            imageUrl:
+                                                                food.image!,
+                                                            fit: BoxFit.cover,
+                                                            placeholder: (context,
+                                                                    url) =>
+                                                                Shimmer
+                                                                    .fromColors(
+                                                              baseColor: Colors
+                                                                  .grey[300]!,
+                                                              highlightColor:
+                                                                  Colors.grey[
+                                                                      100]!,
+                                                              child: Container(
+                                                                height: 120,
+                                                                width: double
+                                                                    .infinity,
+                                                                color: Colors
+                                                                    .grey[300],
+                                                              ),
+                                                            ),
+                                                            errorWidget:
+                                                                (context, url,
+                                                                        error) =>
+                                                                    Icon(Icons
+                                                                        .error),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        height: 10,
+                                                      ),
+                                                      Text(
+                                                        food.name!,
+                                                        style: textTheme(
+                                                                context)
+                                                            .headlineSmall
+                                                            ?.copyWith(
+                                                                color: colorScheme(
+                                                                        context)
+                                                                    .onSurface,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w400),
+                                                      ),
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                      Expanded(
+                                                        child: Text(
+                                                          '${food.description!}',
+                                                          maxLines: 5,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style: textTheme(
+                                                                  context)
+                                                              .titleSmall
+                                                              ?.copyWith(
+                                                                  color: colorScheme(
+                                                                          context)
+                                                                      .onSurface,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w400),
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        height: 5,
+                                                      ),
+                                                      Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Text(
+                                                            'Price/item',
+                                                            style: textTheme(
+                                                                    context)
+                                                                .titleSmall
+                                                                ?.copyWith(
+                                                                    color: colorScheme(
+                                                                            context)
+                                                                        .onSurface,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w400),
+                                                          ),
+                                                          Text(
+                                                            food.price
+                                                                .toString(),
+                                                            style: textTheme(
+                                                                    context)
+                                                                .bodyMedium
+                                                                ?.copyWith(
+                                                                    color: colorScheme(
+                                                                            context)
+                                                                        .onSurface,
+                                                                    fontSize:
+                                                                        18),
+                                                          )
+                                                        ],
+                                                      ),
+                                                      Padding(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
+                                                                vertical: 8.0),
+                                                        child: Row(
+                                                          children: [
+                                                            Text(
+                                                              'Item Count',
+                                                              style: textTheme(
+                                                                      context)
+                                                                  .titleSmall
+                                                                  ?.copyWith(
+                                                                      color: colorScheme(
+                                                                              context)
+                                                                          .onSurface,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w400),
+                                                            ),
+                                                            Spacer(),
+                                                            Container(
+                                                              height: 26,
+                                                              width: 28,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                color: colorScheme(
+                                                                        context)
+                                                                    .onSurface
+                                                                    .withOpacity(
+                                                                        0.3),
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            9),
+                                                              ),
+                                                              child: Center(
+                                                                child:
+                                                                    GestureDetector(
+                                                                  onTap: () {
+                                                                    if (quantity
+                                                                            .value >
+                                                                        1) {
+                                                                      quantity
+                                                                          .value -= 1;
+
+                                                                      setState(
+                                                                          () {
+                                                                        totalPrice.value -= food
+                                                                            .price!
+                                                                            .toInt();
+                                                                      });
+                                                                      // totalPrice -
+                                                                      //     (food.price *
+                                                                      //         quantity.value);
+                                                                    }
+                                                                  },
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .remove,
+                                                                    color: colorScheme(
+                                                                            context)
+                                                                        .primary,
+                                                                    size: 15,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            SizedBox(
+                                                              width: 5,
+                                                            ),
+                                                            ValueListenableBuilder<
+                                                                int>(
+                                                              valueListenable:
+                                                                  quantity,
+                                                              builder: (context,
+                                                                  value, _) {
+                                                                return Text(
+                                                                  value
+                                                                      .toString()
+                                                                      .padLeft(
+                                                                          1,
+                                                                          '0'), // Ensures "03" format
+                                                                  style: textTheme(
+                                                                          context)
+                                                                      .bodyLarge
+                                                                      ?.copyWith(
+                                                                        color: colorScheme(context)
+                                                                            .onSurface,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                      ),
+                                                                );
+                                                              },
+                                                            ),
+                                                            SizedBox(width: 7),
+                                                            Container(
+                                                              height: 26,
+                                                              width: 28,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                color: colorScheme(
+                                                                        context)
+                                                                    .primary,
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            9),
+                                                              ),
+                                                              child: Center(
+                                                                child:
+                                                                    GestureDetector(
+                                                                  onTap: () {
+                                                                    quantity
+                                                                        .value += 1;
+                                                                    setState(
+                                                                        () {
+                                                                      totalPrice.value += food
+                                                                          .price!
+                                                                          .toInt();
+                                                                    });
+                                                                  },
+                                                                  child: Icon(
+                                                                    Icons.add,
+                                                                    color: colorScheme(
+                                                                            context)
+                                                                        .surface,
+                                                                    size: 15,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+
+                                                      // Row(
+                                                      //   mainAxisAlignment:
+                                                      //       MainAxisAlignment
+                                                      //           .spaceBetween,
+                                                      //   children: [
+                                                      //     Text(
+                                                      //       'Total amount',
+                                                      //       style: textTheme(
+                                                      //               context)
+                                                      //           .titleSmall
+                                                      //           ?.copyWith(
+                                                      //               color: colorScheme(
+                                                      //                       context)
+                                                      //                   .onSurface,
+                                                      //               fontWeight:
+                                                      //                   FontWeight
+                                                      //                       .w400),
+                                                      //     ),
+                                                      //     ValueListenableBuilder<
+                                                      //         int>(
+                                                      //       valueListenable:
+                                                      //           totalPrice,
+                                                      //       builder: (context,
+                                                      //           value, _) {
+                                                      //         return Text(
+                                                      //           totalPrice.value
+                                                      //               .toString(),
+                                                      //           style: textTheme(
+                                                      //                   context)
+                                                      //               .bodyMedium
+                                                      //               ?.copyWith(
+                                                      //                   color: colorScheme(context)
+                                                      //                       .onSurface,
+                                                      //                   fontSize:
+                                                      //                       18),
+                                                      //         );
+                                                      //       },
+                                                      //     ),
+                                                      //   ],
+                                                      // ),
+
+                                                      SizedBox(
+                                                        height: 20,
+                                                      ),
+                                                      GestureDetector(
+                                                        onTap: () {
+                                                          cartController
+                                                              .addToCart(
+                                                            context: context,
+                                                            productId: food.id!,
+                                                            quantity:
+                                                                quantity.value,
+                                                          )
+                                                              .then((onValue) {
+                                                            context.pop();
+                                                          });
+                                                        },
+                                                        child: CustomContainer(
+                                                          height: 50,
+                                                          width:
+                                                              double.infinity,
+                                                          color: colorScheme(
+                                                                  context)
+                                                              .primary,
+                                                          borderRadius: 100,
+                                                          child: Center(
+                                                            child: Text(
+                                                              'Add to cart',
+                                                              style: textTheme(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  ?.copyWith(
+                                                                      color: colorScheme(
+                                                                              context)
+                                                                          .surface,
+                                                                      fontSize:
+                                                                          18,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        height: 20,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                          // context.pushNamed(
+
+                                          //   AppRoute.productDetailPage,
+                                          //   extra: {
+                                          //     'foodModel': foodItemModel,
+                                          //   },
+                                          // );
+                                        },
+                                        title: food.name!,
+                                        imageUrl: food.image!,
+                                        duration: formattedDifference,
+                                        rating: 0,
+                                        price: food.price!,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+
                               SizedBox(height: 20),
 
                               Center(
@@ -788,9 +1449,9 @@ class _SpecificEventDetailPageState extends State<SpecificEventDetailPage> {
                             ]),
                       ),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ],
         );

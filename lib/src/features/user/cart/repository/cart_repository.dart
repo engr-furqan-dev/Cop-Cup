@@ -18,12 +18,12 @@ class CartRepository {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
-
+        log('all carts list ${responseBody}');
         final data = responseBody['cart'];
         final deliveryCharges = responseBody['deliveryCharges'];
         print("deliveryCharges is $deliveryCharges");
         return CartModel.fromJson(data);
-        // return data.map((e) => CartModel.fromJson(e)).toList();
+        // return data.map((e) => CartModel.fromJson(e)).toList();~~
       } else {
         print("repository response is ${response.body}");
         return null;
@@ -51,6 +51,7 @@ class CartRepository {
 
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
+        log('...........................response body ${responseBody}');
         final message = responseBody['message'];
         print(response);
         return true;
@@ -73,10 +74,15 @@ class CartRepository {
         authToken: StaticData.accessToken,
         endpoint: "${ApiEndpoints.removeFromCart}/${productId}",
       );
-      print("respoinse is ${response.body}");
+      log("---------------respoinse is ${response.body}");
+
+      log('---------${response.statusCode}');
       if (response.statusCode == 200) {
         final responseBody = jsonDecode(response.body);
         final message = responseBody['message'];
+
+        log('---------${message}');
+        log('---------${responseBody}');
         print(response);
         return true;
       } else {

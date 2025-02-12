@@ -441,8 +441,15 @@ class MyAppRouter {
       ),
       GoRoute(
         name: AppRoute.payementMethodPage,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-            context: context, state: state, child: PayementMethod()),
+        pageBuilder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return buildPageWithFadeTransition(
+              context: context,
+              state: state,
+              child: PayementMethod(
+                totalPrice: data['totalprice'],
+              ));
+        },
         path: '/${AppRoute.payementMethodPage}',
       ),
       GoRoute(
@@ -810,7 +817,8 @@ class MyAppRouter {
           final email = data['email'] as String;
           final token = data['token'] as String;
           return ResponsibleChangePasswordPage(
-            email: email, token: token,
+            email: email,
+            token: token,
           );
         },
         path: '/${AppRoute.responsibleChangePasswordPage}',

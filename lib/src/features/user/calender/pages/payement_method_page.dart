@@ -15,7 +15,8 @@ import '../provider/payement_option.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PayementMethod extends StatefulWidget {
-  const PayementMethod({super.key});
+  final String totalPrice;
+  const PayementMethod({super.key, required this.totalPrice});
 
   @override
   State<PayementMethod> createState() => _PayementMethodState();
@@ -76,6 +77,28 @@ class _PayementMethodState extends State<PayementMethod> {
             ),
             SizedBox(
               height: 60,
+            ),
+            Spacer(),
+            Padding(
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    AppLocalizations.of(context)!.total,
+                    style: textTheme(context).titleMedium?.copyWith(
+                        color: colorScheme(context).onSurface,
+                        fontWeight: FontWeight.w500),
+                  ),
+                  Text(
+                    widget.totalPrice,
+                    style: textTheme(context).titleMedium?.copyWith(
+                        color: colorScheme(context).onSurface,
+                        fontWeight: FontWeight.w500),
+                  ),
+                ],
+              ),
             ),
             Consumer<PaymentController>(
               builder: (context, provider, child) => CustomButton(

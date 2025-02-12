@@ -8,7 +8,6 @@ import 'package:flutter_svg/svg.dart';
 
 import 'package:provider/provider.dart';
 
-
 class UserQrScanPage extends StatefulWidget {
   const UserQrScanPage({super.key});
 
@@ -18,14 +17,6 @@ class UserQrScanPage extends StatefulWidget {
 
 class UserQrScanPageState extends State<UserQrScanPage> {
   final UserDataProvider userdataprovider = UserDataProvider();
-
-  // @override
-  // void initState() {
-  //   super.initState();
-
-  //   final user = Provider.of<UserDataProvider>(context, listen: false).user;
-
-  // }
 
   @override
   Widget build(BuildContext context) {

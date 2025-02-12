@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/seller/coupons/controlle
 import 'package:flutter_application_copcup/src/features/user/calender/widgets/dashed_divider.dart';
 import 'package:flutter_application_copcup/src/features/user/cart/controller/cart_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/payment/controller/payment_controller.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -96,62 +97,40 @@ class _CheckOutPageState extends State<CheckOutPage> {
                       top: 20,
                       child: Center(
                           child: Stack(children: [
-                        Container(
-                          height: 90,
-                          width: 100,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border:
-                                Border.all(color: colorScheme(context).primary),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              CircleAvatar(
-                                radius: 40,
-                                backgroundImage: NetworkImage(
-                                  'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRPWpO-12m19irKlg8znjldmcZs5PO97B6A&s',
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                         const SizedBox(width: 12),
                       ])),
                     ),
-                    Positioned(
-                      top: 40,
-                      left: 110,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                              provider
-                                  .cartItemList.first.foodItem.event!.eventName,
-                              // : 'Cultural Event',
-                              style: textTheme(context)
-                                  .headlineMedium
-                                  ?.copyWith(
-                                      color: colorScheme(context).surface,
-                                      fontWeight: FontWeight.w600)),
-                        ],
-                      ),
-                    ),
+                    // Positioned(
+                    //   top: 40,
+                    //   left: 110,
+                    //   child: Column(
+                    //     crossAxisAlignment: CrossAxisAlignment.start,
+                    //     children: [
+                    //       Text(
+                    //           provider
+                    //               .cartItemList.first.foodItem.event!.eventName,
+                    //           // : 'Cultural Event',
+                    //           style: textTheme(context)
+                    //               .headlineMedium
+                    //               ?.copyWith(
+                    //                   color: colorScheme(context).surface,
+                    //                   fontWeight: FontWeight.w600)),
+                    //     ],
+                    //   ),
+                    // ),
                   ]),
                   const SizedBox(height: 16),
-                  Text(AppLocalizations.of(context)!.information,
+                  Text(provider.cartItemList.first.foodItem.event!.eventName,
+                      // AppLocalizations.of(context)!.information,
                       style: textTheme(context).bodyLarge?.copyWith(
                           color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w600)),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20)),
                   const SizedBox(height: 4),
-                  Text(
-                      provider.cartItemList.first.foodItem.event!.description ??
-                          'Lorem ipsum is a placeholder text commonly used in the design and publishing industry. '
-                              'It helps to fill a space on a page to give an idea of how the final text will look.',
+                  Text(provider.cartItemList.first.foodItem.event!.address,
                       style: textTheme(context).labelSmall?.copyWith(
                           color: colorScheme(context).onSurface,
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500)),
                   const SizedBox(height: 20),
 
@@ -191,7 +170,8 @@ class _CheckOutPageState extends State<CheckOutPage> {
                         onDismissed: (direction) {
                           provider.removeFromCart(
                               productId: provider.cartItemList[index].id,
-                              context: context);
+                              context: context,
+                              index: index);
                         },
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 10),
@@ -439,11 +419,18 @@ class _CheckOutPageState extends State<CheckOutPage> {
                       text: AppLocalizations.of(context)!.payNow,
                       backgroundColor: colorScheme(context).primary,
                       onPressed: () {
-                        paymentProvider.makePayment(
+                        paymentProvider
+                            .makePayment(
                           context: context,
                           orderId: provider.cart!.id,
                           coupanCode: _couponController.text,
-                        );
+                        )
+                            .then((onValue) {
+                          context.pushNamed(AppRoute.payementMethodPage,
+                              extra: {
+                                'totalprice': provider.subTotal.toString()
+                              });
+                        });
                       },
                     ),
                   ),

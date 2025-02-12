@@ -262,6 +262,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                                       "$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}";
 
                                   return FoodItemCard(
+                                    addCardOnTap: () {},
                                     ontap: () {
                                       context.pushNamed(
                                         AppRoute.productDetailPage,

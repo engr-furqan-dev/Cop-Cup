@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -7,7 +6,6 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
-import 'package:flutter_application_copcup/src/models/user_professional_model.dart';
 import 'package:provider/provider.dart';
 
 userRecipeDialogue({
@@ -41,9 +39,7 @@ userRecipeDialogue({
                     child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          SizedBox(
-                            width: 10,
-                          ),
+                          Text('Company name'),
                           GestureDetector(
                             onTap: () {
                               Navigator.pop(context);
@@ -59,10 +55,15 @@ userRecipeDialogue({
                   SizedBox(
                     height: 10,
                   ),
+                  Align(
+                      alignment: Alignment.topLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                        child: Text('information of this orders '),
+                      )),
                   SizedBox(
-                    height: 20,
+                    height: 10,
                   ),
-
                   SizedBox(
                     height: 5,
                   ),
@@ -187,8 +188,7 @@ userRecipeDialogue({
                     ),
                   ),
                   Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 20.0, vertical: 15),
+                    padding: EdgeInsets.symmetric(horizontal: 20.0),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -209,36 +209,35 @@ userRecipeDialogue({
                     ),
                   ),
                   SizedBox(
-                    height: 25,
+                    height: 10,
                   ),
-                  // value.acceptOrder == true
-                  //     ? CustomButton(
-                  //         text: 'Finish Order',
-                  //         onPressed: () {
-                  //           value.finishOrderTrue(true);
-                  //         },
-                  //         textColor: colorScheme(context).surface,
-                  //         backgroundColor: colorScheme(context).secondary,
-                  //         iconColor: colorScheme(context).secondary,
-                  //       )
-                  //     :
+                  CustomButton(
+                    height: 50,
+                    arrowCircleRadius: 18,
+                    boxShadow: [BoxShadow(color: colorScheme(context).surface)],
+                    text: 'Qr code',
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    borderColor: colorScheme(context).primary,
+                    textColor: colorScheme(context).surface,
+                    arrowCircleColor: colorScheme(context).surface,
+                    iconColor: colorScheme(context).primary,
+                  ),
                   SizedBox(
                     height: 10,
                   ),
-
                   CustomButton(
+                    height: 50,
+                    arrowCircleRadius: 20,
                     boxShadow: [BoxShadow(color: colorScheme(context).surface)],
                     text: 'Cancel the Order',
                     onPressed: () {
                       Navigator.pop(context);
-                      // value.declineOrder(
-                      //   context: context,
-                      //   orderId: order.id,
-                      // );
                     },
-                    borderColor: colorScheme(context).secondary,
-                    textColor: colorScheme(context).secondary,
-                    arrowCircleColor: colorScheme(context).secondary,
+                    borderColor: colorScheme(context).primary,
+                    textColor: colorScheme(context).primary,
+                    arrowCircleColor: colorScheme(context).primary,
                     backgroundColor: colorScheme(context).surface,
                     iconColor: colorScheme(context).surface,
                   ),

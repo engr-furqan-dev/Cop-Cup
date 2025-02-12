@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_order_dialog.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/my_order-page/widget/recipe_dialogue.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -110,22 +112,11 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                 final order = provider.allUserOrders[index];
                 return InkWell(
                   onTap: () async {
-                    // context.loaderOverlay.show();
-                    // final userProvider =
-                    //     Provider.of<UserDataProvider>(context, listen: false);
-                    // final customer =
-                    //     await userProvider.getUserById(userId: order.userId);
-                    // context.loaderOverlay.hide();
-                    // if (customer != null) {
-                    // print(customer);
                     print(order.status);
                     userRecipeDialogue(
                       context: context,
                       order: order,
-                      // customer: customer,
-                      // isAccepted: order.status == 'In Progress' ? true : false,
                     );
-                    // }
                   },
                   child: Container(
                     margin: const EdgeInsets.only(bottom: 20),
@@ -177,6 +168,7 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
+                                  Text('Company name'),
                                   CustomContainer(
                                       borderRadius: 100,
                                       padding: EdgeInsets.symmetric(
@@ -241,6 +233,17 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                                       ],
                                     )
                                   ]),
+                              Consumer<ChatController>(
+                                builder: (context, value, child) =>
+                                    GestureDetector(
+                                        onTap: () {
+                                          value.createChatRoom(members: [
+                                            StaticData.userId,
+                                            order.sellerId
+                                          ], type: 'private', context: context);
+                                        },
+                                        child: Icon(Icons.message)),
+                              )
                             ],
                           ),
                         )

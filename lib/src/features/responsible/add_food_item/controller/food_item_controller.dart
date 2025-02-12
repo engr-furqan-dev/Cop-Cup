@@ -24,6 +24,7 @@ class FoodItemController with ChangeNotifier {
     notifyListeners();
     _foodItemList = await _foodItemRepository.getAllFoodItem();
     _isFoodItemLoading = false;
+    log('--------show me the all food length ${_foodItemList.length}');
     notifyListeners();
     print(_foodItemList);
   }
@@ -207,6 +208,40 @@ class FoodItemController with ChangeNotifier {
       notifyListeners();
     } catch (e) {
       throw Exception('Error: $e');
+    }
+  }
+
+  int _foodCatgoerySelectedIndex = -1;
+  int get foodCatgoerySelectedIndex => _foodCatgoerySelectedIndex;
+  int _changeindex = -1;
+  int get changeindex => _changeindex;
+  String _selectedFoodName = '';
+  String get selectedFoodName => _selectedFoodName;
+  void changeColorIndexOfFood(index, String foodName) {
+    _changeindex = index;
+
+    _selectedFoodName = foodName;
+    notifyListeners();
+  }
+
+  void changeFoodCategoryIndexFunction(index) {
+    _foodCatgoerySelectedIndex = index;
+    log('the food categoory id is this ${_foodCatgoerySelectedIndex}');
+    notifyListeners();
+  }
+
+  List<FoodItemModel> _filteredFoods = [];
+  List<FoodItemModel> get filteredFoods => _filteredFoods;
+
+  void changeListWithIndexes() {
+    if (_foodCatgoerySelectedIndex == -1) {
+      _filteredFoods = foodItemList;
+      notifyListeners();
+    } else {
+      _filteredFoods = foodItemList
+          .where((food) => food.foodCategoryId == _foodCatgoerySelectedIndex)
+          .toList();
+      notifyListeners();
     }
   }
 }
