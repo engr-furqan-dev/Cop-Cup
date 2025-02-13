@@ -303,6 +303,45 @@ class AuthController extends ChangeNotifier {
     }
   }
 
+  Future<bool> signInWithApple(BuildContext context, String role) async {
+    try {
+      // Attempt to sign in with Google
+      _users = await _repository.signInWithApple();
+log('here are the result of the apple login: $_users');
+      if (_users != null) {
+        final String? token = await _users?.getIdToken(true);
+        if (token != null) {
+          // Token retrieved successfully, proceed with login
+          await _repository.loginWithFirebaseAPI(token, role);
+          log('Token id $token');
+          return true; // Return true indicating successful sign-in
+        } else {
+          // Token retrieval failed
+          throw Exception('Failed to retrieve Firebase token.');
+        }
+      } else {
+        // Google sign-in failed (user is null)
+        throw Exception('Apple sign-in failed. User is null.');
+      }
+    } catch (e) {
+      // Handle errors
+      print('Error during Apple sign-in: $e');
+
+      // Show a user-friendly message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text('Something went wrong during sign-in. Please try again.'),
+        ),
+      );
+
+      return false; // Return false indicating sign-in failed
+    } finally {
+      // Notify listeners (if needed)
+      notifyListeners();
+    }
+  }
+
   Future<void> requestOtpDelete(
     BuildContext context,
     Function(String success) onSuccess,

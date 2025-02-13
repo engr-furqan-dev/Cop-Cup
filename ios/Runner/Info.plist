@@ -18,6 +18,8 @@
 	<string>flutter_application_copcup</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
+	<key>NSAppleMusicUsageDescription</key>
+    <string>We use Apple Sign In for authentication.</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
@@ -36,7 +38,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSPrincipalClass</key>
-	<string>Apple</string>
+	<string>UIApplication</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
