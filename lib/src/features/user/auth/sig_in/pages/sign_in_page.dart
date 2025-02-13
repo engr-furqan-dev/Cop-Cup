@@ -1,5 +1,6 @@
 // ignore_for_file: override_on_non_overriding_member, unused_local_variable, unused_field
 import 'dart:developer';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
@@ -332,6 +333,7 @@ class _SignInPageState extends State<SignInPage> {
               const SizedBox(
                 height: 20,
               ),
+              if(Platform.isIOS)
               CustomSigInButton(
                 svgIconPath: AppIcons.appleIcon,
                 text: AppLocalizations.of(context)!.continueWithApple,

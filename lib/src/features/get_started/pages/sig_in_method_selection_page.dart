@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -133,6 +135,7 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
               },
             ),
             const SizedBox(height: 10),
+            if(Platform.isIOS)
             CustomSigInButton(
               svgIconPath: AppIcons.appleIcon,
               text: 'Continue with Apple',
