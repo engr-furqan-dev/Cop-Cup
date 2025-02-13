@@ -136,7 +136,21 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
             CustomSigInButton(
               svgIconPath: AppIcons.appleIcon,
               text: 'Continue with Apple',
-              onPressed: () {},
+              onPressed: () async {
+                StaticData.role = 'professional';
+                SharedPrefHelper.saveString(
+                    roleText, 'professional');
+
+                bool isSuccess = await authController
+                    .signInWithApple(context, 'professional');
+
+                if (isSuccess) {
+                  MyAppRouter.clearAndNavigate(
+                      context, AppRoute.userBottomNavBar);
+                } else {
+                  print("not logged in");
+                }
+              },
             ),
             const SizedBox(height: 20),
             CustomButton(
