@@ -13,6 +13,8 @@ import 'package:shimmer/shimmer.dart';
 import '../../../../common/widgets/custom_buton.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../add_food_item/controller/food_item_controller.dart';
+
 class AllFoodCatagoriesPage extends StatefulWidget {
   const AllFoodCatagoriesPage({super.key});
 
@@ -69,6 +71,7 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                           crossAxisCount: 4, childAspectRatio: 0.8),
                       itemBuilder: (context, index) {
                         final category = provider.foodCategoryList[index];
+                        final isSelected = provider.selectedCategory == category.categoryName;
                         if (provider.foodCategoryList.isEmpty) {
                           return Center(
                             child: Text("No Category Found"),
@@ -80,36 +83,46 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                             CustomContainer(
                               height: 73,
                               onTap: () async {
+                                final foodItemProvider = Provider.of<FoodItemController>(context, listen: false);
                                 provider.selectCategory(category.categoryName!);
-                                final result = await context.pushNamed(
-                                  AppRoute.foodCatagoryDetailPage,
-                                  extra: category,
-                                );
-                                print(result);
-                                if (result == true) {
-                                  await provider.getFoodCategoryList();
-                                }
+                                foodItemProvider.filterFoodItemList(category.id!);
+                                context.pop();
+                                // final result = await context.pushNamed(
+                                //   AppRoute.foodCatagoryDetailPage,
+                                //   extra: category,
+                                // );
+                                // print(result);
+                                // if (result == true) {
+                                //   await provider.getFoodCategoryList();
+                                // }
                               },
                               width: 79,
-                              borderRadius: 5,
+                              borderRadius: 10,
+                              borderWidth: 2,
+                              borderColor: isSelected
+                                  ? colorScheme(context).secondary
+                                  : AppColor.categoryColor,
                               color: provider.selectedCategory ==
                                       category.categoryName
                                   ? colorScheme(context).secondary
                                   : AppColor.categoryColor,
-                              child: CachedNetworkImage(
-                                fit: BoxFit.cover,
-                                imageUrl: "${category.image}",
-                                width: double.infinity,
-                                placeholder: (context, url) =>
-                                    Shimmer.fromColors(
-                                  baseColor: Colors.grey[300]!,
-                                  highlightColor: Colors.grey[100]!,
-                                  child: Container(
-                                    color: Colors.grey[300],
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: CachedNetworkImage(
+                                  fit: BoxFit.cover,
+                                  imageUrl: "${category.image}",
+                                  width: double.infinity,
+                                  placeholder: (context, url) =>
+                                      Shimmer.fromColors(
+                                    baseColor: Colors.grey[300]!,
+                                    highlightColor: Colors.grey[100]!,
+                                    child: Container(
+                                      color: Colors.grey[300],
+                                    ),
                                   ),
+                                  errorWidget: (context, url, error) =>
+                                      Icon(Icons.error),
                                 ),
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.error),
                               ),
                             ),
                             SizedBox(

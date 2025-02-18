@@ -237,6 +237,11 @@ class _AddFoodCatagoryPageState extends State<AddFoodCatagoryPage> {
                         content: Text(" Food Catagory added successfully "),
                         backgroundColor: colorScheme(context).secondary,
                       ));
+                    }else{
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                        content: Text(" Event and image also required! "),
+                        backgroundColor: colorScheme(context).secondary,
+                      ));
                     }
                   },
                 ),
