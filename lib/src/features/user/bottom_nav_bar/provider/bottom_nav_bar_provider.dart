@@ -60,4 +60,12 @@ class NavigationProvider with ChangeNotifier {
     _searchBool = val;
     notifyListeners();
   }
+
+  String? _qrImage;
+  String? get qrImage => _qrImage;
+
+  void getQrImage(String val) {
+    _qrImage = val;
+    notifyListeners();
+  }
 }

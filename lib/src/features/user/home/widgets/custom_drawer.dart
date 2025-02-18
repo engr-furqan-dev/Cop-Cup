@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/constants/app_images.dart'
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -14,6 +15,7 @@ import 'package:provider/provider.dart';
 class CustomDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final navProvider = Provider.of<NavigationProvider>(context);
     return Drawer(
       child: Consumer<UserDataProvider>(builder: (context, provider, child) {
         log(provider.user.toString());
@@ -35,6 +37,7 @@ class CustomDrawer extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: () {
+                      navProvider.updateEventBool(true);
                       context.pushNamed(AppRoute.userProfilePage);
                     },
                     child: Container(
@@ -70,6 +73,8 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.homeIcon,
                     text: 'Home',
                     onTap: () {
+                      navProvider.updateEventBool(true);
+                      context.pop();
                       context.pushNamed(AppRoute.userBottomNavBar);
                     },
                   ),
@@ -77,6 +82,10 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.searchIcon,
                     text: 'Search Event',
                     onTap: () {
+                      context.pop();
+
+                      navProvider.updateEventBool(true);
+
                       context.pushNamed(AppRoute.searchPage);
                     },
                   ),
@@ -94,7 +103,11 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.timerIcon,
                     text: 'Add My Orders',
                     onTap: () {
-                      context.pushNamed(AppRoute.allOrderPage);
+                      context.pop();
+
+                      navProvider.setCurrentIndex(3);
+
+                      // context.pushNamed(AppRoute.allOrderPage);
                     },
                   ),
                   // DrawerItem(
@@ -106,6 +119,10 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.notificationIcon,
                     text: 'Notifications',
                     onTap: () {
+                      context.pop();
+
+                      navProvider.updateEventBool(true);
+
                       context.pushNamed(AppRoute.notificationsPage);
                     },
                   ),
@@ -113,6 +130,10 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.favouriteIcon,
                     text: 'Favorites',
                     onTap: () {
+                      navProvider.updateEventBool(true);
+
+                      context.pop();
+
                       context.pushNamed(AppRoute.favouriteEventPage);
                     },
                   ),
@@ -125,6 +146,9 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.emailIcon,
                     text: 'Message',
                     onTap: () {
+                      navProvider.updateEventBool(true);
+                      context.pop();
+
                       context.pushNamed(AppRoute.inbox);
                     },
                   ),
@@ -132,6 +156,9 @@ class CustomDrawer extends StatelessWidget {
                     svgImage: AppIcons.callIcon,
                     text: 'Contact Us',
                     onTap: () {
+                      navProvider.updateEventBool(true);
+                      context.pop();
+
                       context.pushNamed(AppRoute.contactUsPage);
                     },
                   ),

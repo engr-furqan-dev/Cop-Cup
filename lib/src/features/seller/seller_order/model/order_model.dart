@@ -110,7 +110,7 @@ class OrderModel {
       status: json['status'] as String?,
       stripeSessionId: json['stripe_session_id'] as String?,
       sellerId: json['seller_id'] ?? 0,
-      qrCodePath: json['qr_code'] as String?,
+      qrCodePath: json['qr_code_path'] as String?,
       createdAt: DateTime.parse(json['created_at']),
       updatedAt: DateTime.parse(json['updated_at']),
       confirmationToken: json['confirmation_token'] as String?,

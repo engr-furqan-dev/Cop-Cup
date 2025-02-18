@@ -3,14 +3,16 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:provider/provider.dart';
 
 class UserQrScanPage extends StatefulWidget {
-  final String? qrImage;
-  const UserQrScanPage({super.key, this.qrImage});
+  const UserQrScanPage({
+    super.key,
+  });
 
   @override
   UserQrScanPageState createState() => UserQrScanPageState();
@@ -37,67 +39,78 @@ class UserQrScanPageState extends State<UserQrScanPage> {
           ),
         ),
         body: Center(
-          child: widget.qrImage == null || widget.qrImage!.isEmpty
-              ? Center(child: Text('You have no any order right now'))
-              : Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: 80,
-                    ),
-
-                    SvgPicture.network(
-                      Uri.parse(ApiEndpoints.baseImageUrl)
-                          .resolve(widget.qrImage.toString())
-                          .toString(),
-                      height: 230,
-                      width: 190,
-                      placeholderBuilder: (BuildContext context) =>
-                          CircularProgressIndicator(),
-                      fit: BoxFit.contain,
-                    ),
-                    SizedBox(
-                      height: 40,
-                    ),
-                    Text(
-                      'Scan QR Code',
-                      style: textTheme(context).headlineMedium?.copyWith(
-                          color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w600),
-                    ),
-                    SizedBox(
-                      height: 5,
-                    ),
-                    Text(
-                      'The QR code will be automatically detected \nwhen you position it between the guide lines',
-                      textAlign: TextAlign.center,
-                      style: textTheme(context).bodySmall?.copyWith(
-                            fontSize: 10,
-                            color:
-                                colorScheme(context).onSurface.withOpacity(.50),
+          child: Consumer<NavigationProvider>(
+            builder: (context, value, child) =>
+                value.qrImage == null || value.qrImage!.isEmpty
+                    ? Center(
+                        child: Text(
+                        'Please select an order first',
+                        style: textTheme(context).bodyLarge?.copyWith(
+                            color: colorScheme(context).onSurface,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18),
+                      ))
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(
+                            height: 80,
                           ),
-                    ),
-                    SizedBox(
-                      height: 35,
-                    ),
-                    // CustomContainer(
-                    //   borderRadius: 100,
-                    //   color: colorScheme(context).primary,
-                    //   padding: EdgeInsets.symmetric(vertical: 16),
-                    //   width: MediaQuery.of(context).size.width - 50,
-                    //   child: Center(
-                    //     child: Text(
-                    //       'Scan',
-                    //       style: textTheme(context).bodyMedium?.copyWith(
-                    //           color: colorScheme(context).surface,
-                    //           fontSize: 18,
-                    //           fontWeight: FontWeight.w600),
-                    //     ),
-                    //   ),
-                    // )
-                  ],
-                ),
+
+                          SvgPicture.network(
+                            Uri.parse(ApiEndpoints.baseImageUrl)
+                                .resolve(value.qrImage.toString())
+                                .toString(),
+                            height: 230,
+                            width: 190,
+                            placeholderBuilder: (BuildContext context) =>
+                                CircularProgressIndicator(),
+                            fit: BoxFit.contain,
+                          ),
+                          SizedBox(
+                            height: 40,
+                          ),
+                          Text(
+                            'Scan QR Code',
+                            style: textTheme(context).headlineMedium?.copyWith(
+                                color: colorScheme(context).onSurface,
+                                fontWeight: FontWeight.w600),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Text(
+                            'The QR code will be automatically detected \nwhen you position it between the guide lines',
+                            textAlign: TextAlign.center,
+                            style: textTheme(context).bodySmall?.copyWith(
+                                  fontSize: 10,
+                                  color: colorScheme(context)
+                                      .onSurface
+                                      .withOpacity(.50),
+                                ),
+                          ),
+                          SizedBox(
+                            height: 35,
+                          ),
+                          // CustomContainer(
+                          //   borderRadius: 100,
+                          //   color: colorScheme(context).primary,
+                          //   padding: EdgeInsets.symmetric(vertical: 16),
+                          //   width: MediaQuery.of(context).size.width - 50,
+                          //   child: Center(
+                          //     child: Text(
+                          //       'Scan',
+                          //       style: textTheme(context).bodyMedium?.copyWith(
+                          //           color: colorScheme(context).surface,
+                          //           fontSize: 18,
+                          //           fontWeight: FontWeight.w600),
+                          //     ),
+                          //   ),
+                          // )
+                        ],
+                      ),
+          ),
         ));
   }
 }

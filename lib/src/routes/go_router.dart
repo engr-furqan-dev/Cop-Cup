@@ -1187,14 +1187,10 @@ class MyAppRouter {
         name: AppRoute.userQrScanPage,
         path: '/${AppRoute.userQrScanPage}',
         pageBuilder: (context, state) {
-          var data = state.extra as Map<String, dynamic>;
-
           return buildPageWithFadeTransition(
             context: context,
             state: state,
-            child: UserQrScanPage(
-              qrImage: data['qrimage'],
-            ),
+            child: UserQrScanPage(),
           );
         },
       ),

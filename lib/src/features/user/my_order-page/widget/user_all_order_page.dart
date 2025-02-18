@@ -120,11 +120,9 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                     userRecipeDialogue(
                       qrCodeOnTap: () {
                         context.pop();
-                        navProvider.setCurrentIndex(2);
 
-                        context.pushNamed(AppRoute.userQrScanPage, extra: {
-                          'qrimage': order.qrCodePath,
-                        });
+                        navProvider.getQrImage(order.qrCodePath!);
+                        navProvider.setCurrentIndex(2);
 
                         log('--------QrImage path  ${order.qrCodePath}');
                       },

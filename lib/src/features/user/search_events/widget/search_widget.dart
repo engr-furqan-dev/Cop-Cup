@@ -40,7 +40,11 @@ class _SearchScreenWidgetState extends State<SearchScreenWidget> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Icon(Icons.arrow_back),
+                GestureDetector(
+                    onTap: () {
+                      context.goNamed(AppRoute.userBottomNavBar);
+                    },
+                    child: Icon(Icons.arrow_back)),
                 Text(
                   '${AppLocalizations.of(context)!.searchHere}',
                   style: textTheme(context).headlineSmall?.copyWith(

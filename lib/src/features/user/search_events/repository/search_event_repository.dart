@@ -13,8 +13,6 @@ import 'package:flutter_application_copcup/src/models/recent_search_model.dart';
 class SearchEventRepository {
   ApiHelper _apiHelper = ApiHelper();
 
-
-
   Future<List<RecentSearch>> getRecentSearches() async {
     final token = StaticData.accessToken;
     if (token == null || token.isEmpty) {
