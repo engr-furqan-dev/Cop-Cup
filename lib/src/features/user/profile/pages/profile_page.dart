@@ -12,11 +12,11 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/widgets/settings_option.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:shimmer/shimmer.dart';
@@ -49,18 +49,33 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<NavigationProvider>(context);
     log('-|||||||-------------------${StaticData.email}');
     log('--ZZZZZZZZZZZZZ------------------${SharedPrefHelper.getString(emailText)}');
     return Scaffold(
-      appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.profilePageTitle,
-        onLeadingPressed: () {},
-      ),
+      // appBar: CustomAppBar(
+      //   title: AppLocalizations.of(context)!.profilePageTitle,
+      //   onLeadingPressed: () {},
+      // ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: SingleChildScrollView(
             child: Column(
           children: [
+            SizedBox(
+              height: 20,
+            ),
+            Text(
+              AppLocalizations.of(context)!.profilePageTitle,
+              style: textTheme(context).headlineSmall?.copyWith(
+                    fontSize: 21,
+                    color: colorScheme(context).onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
             Consumer<UserDataProvider>(builder: (context, provider, child) {
               log(provider.user.toString());
               log('${StaticData.userId}');
@@ -150,6 +165,7 @@ class _ProfilePageState extends State<ProfilePage> {
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
+                provider.updateEventBool(true);
                 context.pushNamed(AppRoute.editProfilePage);
               },
               style: ElevatedButton.styleFrom(
@@ -178,6 +194,8 @@ class _ProfilePageState extends State<ProfilePage> {
             SizedBox(height: 10),
             GestureDetector(
               onTap: () {
+                provider.updateEventBool(true);
+
                 context.pushNamed(AppRoute.editProfilePage);
               },
               child: SettingsOption(
@@ -193,6 +211,7 @@ class _ProfilePageState extends State<ProfilePage> {
             SizedBox(height: 10),
             GestureDetector(
               onTap: () {
+                provider.updateEventBool(true);
                 context.pushNamed(AppRoute.notificationsPage);
               },
               child: Consumer<SellerSettingProvider>(
@@ -236,6 +255,8 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             GestureDetector(
               onTap: () {
+                provider.updateEventBool(true);
+
                 context.pushNamed(AppRoute.changePasswordPage);
               },
               child: SettingsOption(
@@ -250,6 +271,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             GestureDetector(
               onTap: () {
+                provider.updateEventBool(true);
                 context.pushNamed(AppRoute.chooseLanguagePage);
               },
               child: SettingsOption(
@@ -278,6 +300,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             GestureDetector(
               onTap: () {
+                provider.updateEventBool(true);
                 context.pushNamed(AppRoute.transactionPage);
               },
               child: SettingsOption(
@@ -448,6 +471,8 @@ void _showDeleteBottomSheet(BuildContext context) {
 void _showLogoutBottomSheet(BuildContext context) {
   final AuthController authController = AuthController();
   final size = MediaQuery.of(context).size;
+  final btmBarProvider =
+      Provider.of<NavigationProvider>(context, listen: false);
 
   showModalBottomSheet(
     context: context,
@@ -517,6 +542,8 @@ void _showLogoutBottomSheet(BuildContext context) {
                         onSuccess: (message) {
                           MyAppRouter.clearAndNavigate(
                               context, AppRoute.sigInMethodSelectionPage);
+
+                          btmBarProvider.setCurrentIndex(0);
                         },
                       );
                     },

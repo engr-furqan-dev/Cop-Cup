@@ -282,13 +282,19 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                                           //     .allUserOrders.first.sellerId);
 
                                           log("id ${userId}");
-                                          chatProvider.createChatRoom(members: [
-                                            userId,
-                                            widget.isUser
-                                                ? provider.allUserOrders[index]
-                                                    .sellerId
-                                                : provider.allOrders[index].id
-                                          ], type: "private", context: context);
+                                          chatProvider.createChatRoom(
+                                              name: order.sellerName,
+                                              members: [
+                                                userId,
+                                                widget.isUser
+                                                    ? provider
+                                                        .allUserOrders[index]
+                                                        .sellerId
+                                                    : provider
+                                                        .allOrders[index].id
+                                              ],
+                                              type: "private",
+                                              context: context);
                                           // chatProvider.updateReceiver(newReceiver: );
                                         },
                                         child: Column(

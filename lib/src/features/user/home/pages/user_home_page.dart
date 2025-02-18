@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event_catagory/controller/event_category_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/location_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/widgets/custom_drawer.dart';
@@ -64,6 +65,7 @@ class _UserHomePageState extends State<UserHomePage> {
   final TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<NavigationProvider>(context);
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: AppBar(
@@ -248,6 +250,7 @@ class _UserHomePageState extends State<UserHomePage> {
                       ),
                       TextButton(
                         onPressed: () {
+                          provider.updateEventBool(true);
                           context.pushNamed(AppRoute.allCatagoriesPage);
                         },
                         child: Row(
@@ -373,6 +376,7 @@ class _UserHomePageState extends State<UserHomePage> {
                               fontWeight: FontWeight.w600)),
                       TextButton(
                         onPressed: () {
+                          provider.updateEventBool(true);
                           context.pushNamed(AppRoute.allEventsPages, extra: {
                             "title":
                                 "${AppLocalizations.of(context)!.nearestEvents}",

@@ -115,12 +115,19 @@ class _AllFoodCatagoriesPageState extends State<AllFoodCatagoriesPage> {
                             SizedBox(
                               height: 4,
                             ),
-                            Text(
-                              category.categoryName!,
-                              style: textTheme(context).bodyLarge?.copyWith(
-                                  letterSpacing: 0.2,
-                                  fontWeight: FontWeight.w500,
-                                  color: colorScheme(context).onSurface),
+                            SizedBox(
+                              width: 80,
+                              child: Center(
+                                child: Text(
+                                  category.categoryName!,
+                                  textAlign: TextAlign.center,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme(context).bodyLarge?.copyWith(
+                                      letterSpacing: 0.2,
+                                      fontWeight: FontWeight.w500,
+                                      color: colorScheme(context).onSurface),
+                                ),
+                              ),
                             )
                           ],
                         );

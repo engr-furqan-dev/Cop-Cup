@@ -58,7 +58,6 @@
 //   }
 // }
 
-
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 
 class OrderModel {
@@ -72,11 +71,16 @@ class OrderModel {
   final DateTime createdAt;
   final DateTime updatedAt;
   final String? confirmationToken; // Nullable
+  final String establishmentName; // Nullable
+
   final List<OrderItemModel> orderItems;
+  final String sellerName;
 
   OrderModel({
+    required this.establishmentName,
     required this.id,
     required this.userId,
+    required this.sellerName,
     this.amount,
     this.status,
     this.stripeSessionId,
@@ -98,6 +102,8 @@ class OrderModel {
           .toList();
     }
     return OrderModel(
+      establishmentName: json['establishment'],
+      sellerName: json['seller_name'],
       id: json['id'] ?? 0,
       userId: json['user_id'] ?? 0,
       amount: json['amount'] as String?,

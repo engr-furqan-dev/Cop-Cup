@@ -16,6 +16,7 @@ class AppColor {
   static Color settingIconColor = Color(0xffe7e7e7);
   static Color textFieldHintColor = Color(0xffE4E4E4);
   static Color greenish = Color(0xff10B981);
+  static Color basketColor = Color(0xffEDE8FE);
   static Color purpleShade = Color(0xffc7bfe1);
   static Color chatBorderColor = Color(0xffEAECEF);
   static Color adminTextColor = Color(0xff171717);

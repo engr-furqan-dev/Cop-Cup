@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:isolate';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -9,15 +10,14 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
-import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_order_dialog.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 import 'package:flutter_application_copcup/src/features/user/my_order-page/widget/recipe_dialogue.dart';
-import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -49,6 +49,8 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
 
   @override
   Widget build(BuildContext context) {
+    final navProvider = Provider.of<NavigationProvider>(context);
+
     return RefreshIndicator(
       onRefresh: () {
         return getUserAllOrders();
@@ -115,6 +117,17 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                     print(order.status);
                     userRecipeDialogue(
                       context: context,
+                      trackOnTap: () {
+                        // Navigator.push(
+                        //     context,
+                        //     MaterialPageRoute(
+                        //       builder: (context) => TrackOrder(),
+                        //     ));
+                        context.pushNamed(AppRoute.trackOrderPage);
+                        Navigator.pop(context);
+
+                        log('-----------go next track page');
+                      },
                       order: order,
                     );
                   },
@@ -168,7 +181,16 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text('Company name'),
+                                  Text(
+                                    order.establishmentName,
+                                    style: textTheme(context)
+                                        .bodyMedium
+                                        ?.copyWith(
+                                            color:
+                                                colorScheme(context).onSurface,
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 18),
+                                  ),
                                   CustomContainer(
                                       borderRadius: 100,
                                       padding: EdgeInsets.symmetric(
@@ -233,16 +255,35 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                                       ],
                                     )
                                   ]),
-                              Consumer<ChatController>(
-                                builder: (context, value, child) =>
-                                    GestureDetector(
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: Consumer<ChatController>(
+                                  builder: (context, value, child) {
+                                    return GestureDetector(
                                         onTap: () {
-                                          value.createChatRoom(members: [
-                                            StaticData.userId,
-                                            order.sellerId
-                                          ], type: 'private', context: context);
+                                          log('--------user id ${StaticData.userId}\n--------------${order.sellerId}');
+
+                                          // value.updateReceiver(newReceiver:order.userId );
+
+                                          value.createChatRoom(
+                                              name: order.sellerName,
+                                              members: [
+                                                StaticData.userId,
+                                                order.sellerId,
+                                              ],
+                                              type: 'private',
+                                              context: context);
                                         },
-                                        child: Icon(Icons.message)),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 0.0),
+                                          child: Image.asset(
+                                            AppImages.messageImage,
+                                            height: 25,
+                                          ),
+                                        ));
+                                  },
+                                ),
                               )
                             ],
                           ),

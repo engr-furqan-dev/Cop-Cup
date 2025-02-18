@@ -1026,11 +1026,17 @@ class MyAppRouter {
 
       GoRoute(
         name: AppRoute.userChat,
-        pageBuilder: (context, state) => buildPageWithFadeTransition(
-          context: context,
-          state: state,
-          child: UserChatPage(chatRoomID: state.extra as int),
-        ),
+        pageBuilder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: UserChatPage(
+              chatRoomID: data['id'],
+              reciverName: data['reciverName'],
+            ),
+          );
+        },
         path: '/${AppRoute.userChat}',
       ),
 

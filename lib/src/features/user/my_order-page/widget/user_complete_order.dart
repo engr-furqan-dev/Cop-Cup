@@ -259,11 +259,15 @@ class _UserCompleteOrderState extends State<UserCompleteOrder> {
                                           // print(provider
                                           //     .allUserOrders.first.sellerId);
                                           // print(StaticData.userId);
-                                          chatProvider.createChatRoom(members: [
-                                            StaticData.userId,
-                                            provider
-                                                .allUserOrders[index].sellerId
-                                          ], type: "private", context: context);
+                                          chatProvider.createChatRoom(
+                                              name: order.sellerName,
+                                              members: [
+                                                StaticData.userId,
+                                                provider.allUserOrders[index]
+                                                    .sellerId
+                                              ],
+                                              type: "private",
+                                              context: context);
                                         },
                                         child: Column(
                                           children: [

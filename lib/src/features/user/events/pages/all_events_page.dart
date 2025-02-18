@@ -2,7 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/widget/bottom_bar_widget.dart';
+import 'package:flutter_application_copcup/src/features/user/events/widget/all_event_widget.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/provider/catagory_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/my_order-page/page/all_orders_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
+import 'package:flutter_application_copcup/src/features/user/qr_scan/user_qr_scan_page.dart';
+import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
@@ -28,6 +36,16 @@ class _AllEventPageState extends State<AllEventsDisplayPage> {
     super.initState();
   }
 
+  List<Widget> get _pages => [
+        Consumer<NavigationProvider>(
+            builder: (context, value, child) => value.allEventBool == false
+                ? UserHomePage()
+                : AllEventWidget(title: widget.title, events: widget.events)),
+        FindEventsPage(),
+        UserQrScanPage(),
+        AllOrdersPage(),
+        ProfilePage(),
+      ];
   getEvents() async {
     final provider = Provider.of<EventController>(context, listen: false);
     await provider.getUserEventList();
@@ -40,89 +58,15 @@ class _AllEventPageState extends State<AllEventsDisplayPage> {
     final categoryProvider = Provider.of<CategoryProvider>(context);
     final providerEvent = Provider.of<EventController>(context);
     return Scaffold(
-      appBar: CustomAppBar(
-        title: widget.title,
-        onLeadingPressed: () {
-          context.pop();
-        },
-      ),
+      bottomNavigationBar: BottomBarWidget(),
       body:
           //  RefreshIndicator(
           //   onRefresh: () async {
           //     await getEvents();
           //   },
           //   child:
-          SingleChildScrollView(
-        child: Column(
-          children: [
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              itemCount: widget.events.length,
-              itemBuilder: (context, index) {
-                print(widget.events.length);
-
-                final events = widget.events[index];
-                if (widget.events.isEmpty) {
-                  return Center(child: Text('No events found'));
-                }
-                return Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                  child: Stack(
-                    children: [
-                      GestureDetector(
-                        onTap: () async {
-                          providerEvent.selectEvent(events.eventName);
-                          context.pushNamed(AppRoute.specificEventDetailPage,
-                              extra: events.id);
-                          // print(result);
-                          // if (result == true) {
-                          //   log('Sucess');
-                          // }
-                        },
-                        child: Container(
-                          height: 200,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            image: DecorationImage(
-                              image: NetworkImage("${events.image}"),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        bottom: 10,
-                        left: 20,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "${events.eventName}",
-                              style: textTheme(context).headlineSmall?.copyWith(
-                                  color: colorScheme(context).surface,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 5),
-                            Text(
-                              "${events.description}",
-                              style: textTheme(context).titleSmall?.copyWith(
-                                  color: colorScheme(context).surface,
-                                  fontWeight: FontWeight.w400),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ],
-        ),
-      ),
+          Consumer<NavigationProvider>(
+              builder: (context, value, child) => _pages[value.currentIndex]),
       // ),
     );
   }

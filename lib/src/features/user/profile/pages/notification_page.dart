@@ -2,87 +2,37 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/widget/bottom_bar_widget.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
+import 'package:flutter_application_copcup/src/features/user/my_order-page/page/all_orders_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/widgets/notification_widget.dart';
+import 'package:flutter_application_copcup/src/features/user/qr_scan/user_qr_scan_page.dart';
+import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+import '../../bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 
 class NotificationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Notifications',
-        onLeadingPressed: () {
-          context.pop();
-        },
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  AppLocalizations.of(context)!.todayLabel,
-                  style: textTheme(context).headlineSmall?.copyWith(
-                      color: colorScheme(context).onSurface,
-                      fontWeight: FontWeight.w500),
-                ),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              NotificationTile(
-                imagesvg: AppIcons.bookMarkIcon,
-                title: "30% Special Discount",
-                subtitle: 'Special Discount valid today',
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              NotificationTile(
-                imagesvg: AppIcons.lockIcon,
-                title: "Password Updated",
-                subtitle: 'Your password Updated successfuly',
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  AppLocalizations.of(context)!.yesterdayLabel,
-                  style: textTheme(context).headlineSmall?.copyWith(
-                      color: colorScheme(context).onSurface,
-                      fontWeight: FontWeight.w500),
-                ),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              GestureDetector(
-                onTap: () {},
-                child: NotificationTile(
-                  imagesvg: AppIcons.recipientIcon,
-                  title: "Account Setup Successfully",
-                  subtitle: 'Account has been set',
-                ),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              NotificationTile(
-                imagesvg: AppIcons.profileInActiveIcon,
-                title: "Debit Card Added Successfully",
-                subtitle: 'Card has been added successfully',
-              ),
-            ],
-          ),
-        ),
-      ),
+      bottomNavigationBar: BottomBarWidget(),
+      body: Consumer<NavigationProvider>(
+          builder: (context, value, child) => pages[value.currentIndex]),
     );
   }
+
+  List<Widget> pages = [
+    UserHomePage(),
+    FindEventsPage(),
+    UserQrScanPage(),
+    AllOrdersPage(),
+    Consumer<NavigationProvider>(
+        builder: (context, value, child) =>
+            value.notificationBool ? NotificationWidget() : ProfilePage()),
+  ];
 }
 
 class NotificationTile extends StatelessWidget {

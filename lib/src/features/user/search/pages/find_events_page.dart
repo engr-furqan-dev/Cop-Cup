@@ -5,6 +5,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dar
 import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/section_header.dart';
 import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
@@ -42,6 +43,7 @@ class _FindEventsPageState extends State<FindEventsPage> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final searchEventController = Provider.of<SearchEventController>(context);
+    final navigationProvider = Provider.of<NavigationProvider>(context);
     return Scaffold(
       appBar: CustomAppBar(
         title: AppLocalizations.of(context)!.findEventsTitle,
@@ -106,6 +108,8 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                   onTap: () async {
                                     eventcontroller
                                         .selectEvent(events.eventName);
+                                    navigationProvider.setCurrentIndex(0);
+                                    navigationProvider.updateEventBool(true);
                                     final result = await context.pushNamed(
                                       AppRoute.specificEventDetailPage,
                                       extra: events.id,
@@ -139,8 +143,10 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                   eventName: event.eventName,
                                   address: event.address,
                                   onTap: () async {
+                                    navigationProvider.setCurrentIndex(0);
                                     eventcontroller
                                         .selectEvent(event.eventName);
+                                    navigationProvider.updateEventBool(true);
                                     final result = await context.pushNamed(
                                       AppRoute.specificEventDetailPage,
                                       extra: event.id,
@@ -176,6 +182,9 @@ class _FindEventsPageState extends State<FindEventsPage> {
                                   onTap: () async {
                                     eventcontroller
                                         .selectEvent(event.eventName);
+                                    navigationProvider.setCurrentIndex(0);
+
+                                    navigationProvider.updateEventBool(true);
                                     final result = await context.pushNamed(
                                       AppRoute.specificEventDetailPage,
                                       extra: event.id,

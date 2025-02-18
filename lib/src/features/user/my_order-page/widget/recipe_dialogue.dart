@@ -6,11 +6,15 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart'
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 userRecipeDialogue({
   required BuildContext context,
   required OrderModel order,
+  required VoidCallback trackOnTap,
   // required UserProfessionalModel customer,
   // required bool isAccepted,
 }) async {
@@ -39,7 +43,13 @@ userRecipeDialogue({
                     child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Company name'),
+                          Text(
+                            '${order.establishmentName}',
+                            style: textTheme(context).bodyMedium?.copyWith(
+                                color: colorScheme(context).onSurface,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 22),
+                          ),
                           GestureDetector(
                             onTap: () {
                               Navigator.pop(context);
@@ -59,7 +69,7 @@ userRecipeDialogue({
                       alignment: Alignment.topLeft,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                        child: Text('information of this orders '),
+                        child: Text("order information"),
                       )),
                   SizedBox(
                     height: 10,
@@ -231,10 +241,8 @@ userRecipeDialogue({
                     height: 50,
                     arrowCircleRadius: 20,
                     boxShadow: [BoxShadow(color: colorScheme(context).surface)],
-                    text: 'Cancel the Order',
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
+                    text: 'Track the Order',
+                    onPressed: trackOnTap,
                     borderColor: colorScheme(context).primary,
                     textColor: colorScheme(context).primary,
                     arrowCircleColor: colorScheme(context).primary,

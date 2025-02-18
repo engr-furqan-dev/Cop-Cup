@@ -21,6 +21,7 @@ class ChatController with ChangeNotifier {
     required List<int> members,
     required String type,
     required BuildContext context,
+    required String name,
   }) async {
     context.loaderOverlay.show();
     notifyListeners();
@@ -28,12 +29,16 @@ class ChatController with ChangeNotifier {
       members: members,
       type: type,
     );
-    result.fold((failure) => showSnackbar(message: failure, isError: true),
-        (success) {
+    result.fold(
+        (failure) => showSnackbar(
+            message: '-----------------------------failure',
+            isError: true), (success) {
+      log('----------------------success ${success.id}');
 
-     log('success ${success.id}');
-      
-      context.pushNamed(AppRoute.userChat, extra: success.id);
+      context.pushNamed(
+        AppRoute.userChat,
+        extra: {'id': success.id, 'reciverName': name},
+      );
     });
     context.loaderOverlay.hide();
     notifyListeners();
@@ -45,16 +50,26 @@ class ChatController with ChangeNotifier {
   bool _isChatRoomLoading = false;
   bool get isChatRoomLoading => _isChatRoomLoading;
 
-  Future<void> getChatRooms({
-    required BuildContext context,
-  }) async {
+  Future<void> getChatRooms({required BuildContext context}) async {
     _isChatRoomLoading = true;
     notifyListeners();
+
     final result = await _chatRepository.getChatRooms();
+
+    log('--------------API response received--------------');
+
     result.fold(
-      (failure) => showSnackbar(message: 'No Chats ', isError: false),
-      (allChatRoomsData) => _chatRooms = allChatRoomsData,
+      (failure) {
+        showSnackbar(message: 'No Chats', isError: false);
+        log('Failure: $failure');
+      },
+      (allChatRoomsData) {
+        showSnackbar(message: 'Chat data retrieved successfully');
+        _chatRooms = allChatRoomsData;
+        log('Chat Rooms Data: $_chatRooms');
+      },
     );
+
     _isChatRoomLoading = false;
     notifyListeners();
   }
@@ -63,10 +78,11 @@ class ChatController with ChangeNotifier {
   ChatMemberModel? receiver;
   void updateReceiver({required ChatMemberModel newReceiver}) {
     receiver = newReceiver;
+    notifyListeners();
   }
 
   //! Send Message
-  Future<void> sendMessage({
+  Future<SingleMessageModel?> sendMessage({
     required BuildContext context,
     required int chatRoomID,
     required String message,

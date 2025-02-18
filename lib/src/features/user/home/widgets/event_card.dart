@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/home/controller/favourite_controller.dart';
 import 'package:flutter_application_copcup/src/models/event_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -17,6 +18,8 @@ class EventCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final EventController eventController = EventController();
+
+    final navigationProvider = Provider.of<NavigationProvider>(context);
     return Consumer<FavouriteController>(
       builder: (context, favoritesController, child) {
         // Determine if the event is favorited or not
@@ -30,6 +33,7 @@ class EventCard extends StatelessWidget {
               GestureDetector(
                 onTap: () async {
                   eventController.selectEvent(event.eventName);
+                  navigationProvider.updateEventBool(true);
                   final result = await context.pushNamed(
                     AppRoute.specificEventDetailPage,
                     extra: event.id,

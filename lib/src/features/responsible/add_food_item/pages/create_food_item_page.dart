@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
@@ -568,6 +569,10 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                       final alcoholType =
                           itemType.text.toLowerCase() == "alcoholic" ? 1 : 0;
 
+                      // if (startTime!.isNotEmpty &&
+                      //     selectedFoodCategory!.isNotEmpty &&
+                      //     alcoholType != 0 &&
+                      //     endTime!.isNotEmpty) {
                       Provider.of<FoodItemController>(context, listen: false)
                           .addFoodItem(
                               quantity: int.parse(itemQuantity.text.trim()),
@@ -580,6 +585,13 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                               description: itemDescription.text.trim(),
                               start_time: startTime!,
                               end_time: endTime!);
+
+                      // } else {
+                      //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                      //     content: Text("please Fill All Inputs "),
+                      //     backgroundColor: colorScheme(context).secondary,
+                      //   ));
+                      // }
 
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                         content: Text("Item created successfully"),

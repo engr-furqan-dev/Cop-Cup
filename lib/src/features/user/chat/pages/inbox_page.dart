@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -8,6 +10,7 @@ import 'package:flutter_application_copcup/src/features/user/chat/model/chat_roo
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -23,9 +26,9 @@ class _InboxPageState extends State<InboxPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
       final provider = Provider.of<ChatController>(context, listen: false);
-      provider.getChatRooms(context: context);
+      await provider.getChatRooms(context: context);
       // filteredChatList = provider.chatRooms.data;
     });
   }
@@ -97,6 +100,10 @@ class _InboxPageState extends State<InboxPage> {
                   itemCount: provider.chatRooms!.data.length,
                   itemBuilder: (context, index) {
                     final chat = provider.chatRooms!.data[index];
+                    String formattedDate = chat.lastMessageTime != null
+                        ? DateFormat('hh:mm a').format(chat.lastMessageTime!)
+                        : '';
+
                     ChatMemberModel receiver;
                     if (chat.members.first.id == StaticData.userId) {
                       receiver = chat.members[1];
@@ -107,7 +114,12 @@ class _InboxPageState extends State<InboxPage> {
                     return ListTile(
                       onTap: () {
                         provider.updateReceiver(newReceiver: receiver);
-                        context.pushNamed(AppRoute.userChat, extra: chat.id);
+                        context.pushNamed(AppRoute.userChat, extra: {
+                          'id': chat.id,
+                          'reciverName': receiver.name
+                        });
+
+                        log('------chat id is ${chat.id}');
                       },
                       contentPadding: EdgeInsets.all(0),
                       leading: CircleAvatar(
@@ -131,7 +143,7 @@ class _InboxPageState extends State<InboxPage> {
                         ),
                       ),
                       subtitle: Text(
-                        "this is subtitle",
+                        "${chat.lastmessage ?? ''}",
                         style: GoogleFonts.roboto(
                             fontWeight: FontWeight.w700,
                             fontSize: 12,
@@ -141,29 +153,29 @@ class _InboxPageState extends State<InboxPage> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            "time",
+                            "${formattedDate ?? ''}",
                             style: GoogleFonts.roboto(
                               fontWeight: FontWeight.w700,
                               fontSize: 12,
                               color: Colors.grey.shade700,
                             ),
                           ),
-                          Container(
-                            padding: EdgeInsets.all(3),
-                            decoration: BoxDecoration(
-                              color: colorScheme(context).primary,
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(4),
-                              ),
-                            ),
-                            child: Text(
-                              "0",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          )
+                          // Container(
+                          //   padding: EdgeInsets.all(3),
+                          //   decoration: BoxDecoration(
+                          //     color: colorScheme(context).primary,
+                          //     borderRadius: BorderRadius.all(
+                          //       Radius.circular(4),
+                          //     ),
+                          //   ),
+                          //   child: Text(
+                          //     "0",
+                          //     style: TextStyle(
+                          //       color: Colors.white,
+                          //       fontWeight: FontWeight.w500,
+                          //     ),
+                          //   ),
+                          // )
                         ],
                       ),
                     );
