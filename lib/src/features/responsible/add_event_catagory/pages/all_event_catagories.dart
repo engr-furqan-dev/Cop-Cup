@@ -75,7 +75,7 @@ class _AllEventCatagoriesState extends State<AllEventCatagories> {
                             CustomContainer(
                               height: 70,
                               onTap: () async {
-                                provider.selectCategory(category.categoryName!);
+                                provider.selectCategory(category.categoryName!, category.id!);
                                 final result = await context.pushNamed(
                                   AppRoute.eventCatagoryDetailPage,
                                   extra: category,
