@@ -50,6 +50,7 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
 
   Widget build(BuildContext context) {
     final fooditem = Provider.of<FoodItemController>(context, listen: false);
+    bool _isSelected = false;
     return Scaffold(
       appBar: ResponsibleAppBar(
         title: "Foods",
@@ -175,6 +176,7 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                               itemBuilder: (context, index) {
                                 final category =
                                     provider.foodCategoryList[index];
+                               _isSelected  = provider.selectedCategory == category.categoryName;
                                 if (provider.foodCategoryList.isEmpty) {
                                   return Center(
                                     child: Text("No Category Found"),
@@ -186,9 +188,14 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                                   children: [
                                     Expanded(
                                       child: CustomContainer(
-                                        onTap: () {},
-                                        borderRadius: 5,
+                                        onTap: () {
+                                          provider.selectCategory(category.categoryName!);
+                                          fooditem.filterFoodItemList(category.id!);
+                                        },
+                                        borderRadius: 12,
                                         color: AppColor.categoryColor,
+                                        borderColor: _isSelected? colorScheme(context).primary : Colors.grey,
+                                        borderWidth: 2,
                                         child: ClipRRect(
                                           borderRadius: BorderRadius.all(
                                             Radius.circular(10),
@@ -307,6 +314,8 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                 if (foodCatagoryController.foodCategoryList.isNotEmpty)
                   Consumer<FoodItemController>(
                       builder: (context, foodItemController, child) {
+                        final foodCategoryProvider =
+                        Provider.of<FoodCatagoryController>(context, listen: false);
                     if (foodItemController.isFoodItemLoading) {
                       return Shimmer.fromColors(
                         baseColor: Colors.grey[300]!,
@@ -323,15 +332,15 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                     return GridView.builder(
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
-                        itemCount: foodItemController.foodItemList.length,
+                        itemCount: foodCategoryProvider.selectedCategory==null? foodItemController.foodItemList.length : foodItemController.foodItemListFiltered.length,
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             mainAxisExtent: 165,
                             mainAxisSpacing: 12,
                             crossAxisSpacing: 10),
                         itemBuilder: (context, index) {
-                          final foodItem =
-                              foodItemController.foodItemList[index];
+                          final foodItem =foodCategoryProvider.selectedCategory==null?
+                              foodItemController.foodItemList[index] : foodItemController.foodItemListFiltered[index];
 
                           return InkWell(
                             onTap: () {

@@ -18,6 +18,8 @@ class FoodItemController with ChangeNotifier {
   //! Get All Food Items
   List<FoodItemModel> _foodItemList = [];
   List<FoodItemModel> get foodItemList => _foodItemList;
+  List<FoodItemModel> _foodItemListFiltered = [];
+  List<FoodItemModel> get foodItemListFiltered => _foodItemListFiltered;
 
   Future<void> getFoodItemList() async {
     _isFoodItemLoading = true;
@@ -27,6 +29,16 @@ class FoodItemController with ChangeNotifier {
     log('--------show me the all food length ${_foodItemList.length}');
     notifyListeners();
     print(_foodItemList);
+  }
+
+  Future<void> filterFoodItemList(int id) async {
+    _isFoodItemLoading = true;
+    notifyListeners();
+    _foodItemListFiltered = _foodItemList.where((e)=>e.id == id).toList();
+    _isFoodItemLoading = false;
+    log('--------show me the all food length ${_foodItemListFiltered.length}');
+    notifyListeners();
+    print(_foodItemListFiltered);
   }
 
   //! Selected Item
