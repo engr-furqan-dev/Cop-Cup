@@ -21,6 +21,7 @@ class UserQrScanPageState extends State<UserQrScanPage> {
 
   @override
   Widget build(BuildContext context) {
+    log('---');
     return Scaffold(
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(60),
