@@ -98,7 +98,10 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                             category: category,
                             isSelected: isSelected,
                             onTap: () {
-                              provider.selectCategory(category.categoryName!);
+                              final eventProvider = Provider.of<EventController>(context, listen: false);
+                              provider.selectCategory(category.categoryName!, category.id!);
+                              eventProvider.filterEventList(category.id!);
+                              context.pop();
                             },
                           );
                         },

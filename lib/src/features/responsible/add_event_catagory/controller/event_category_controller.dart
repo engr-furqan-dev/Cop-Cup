@@ -38,9 +38,12 @@ class EventCategoryController with ChangeNotifier {
   //! Selected Category
   String? _selectedCategory;
   String? get selectedCategory => _selectedCategory;
+  int? _selectedCategoryId;
+  int? get selectedCategoryId => _selectedCategoryId;
 
-  void selectCategory(String category) {
+  void selectCategory(String category, int id) {
     _selectedCategory = category;
+    _selectedCategoryId = id;
     notifyListeners();
   }
 
