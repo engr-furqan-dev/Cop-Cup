@@ -1277,7 +1277,7 @@ class AppRoute {
   static const String myCartPage = 'myCartPage';
   static const String payementMethodPage = 'payementMethodPage';
   static const String addNewCardPage = 'addNewCardPage';
-  static const String trackOrderPage = 'trackOrderPage';
+  static const String trackOrderPage = 'track-Order-Page';
   static const String myOrderPage = 'myOrderPage';
   static const String allOrderPage = 'allOrderPage';
   static const String checkOutPage = 'checkOutPage';

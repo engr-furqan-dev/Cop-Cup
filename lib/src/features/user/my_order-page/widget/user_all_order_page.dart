@@ -114,19 +114,14 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                 final order = provider.allUserOrders[index];
                 return InkWell(
                   onTap: () async {
+                    navProvider.updateEventBool(true);
                     print(order.status);
+
                     userRecipeDialogue(
                       context: context,
                       trackOnTap: () {
-                        log('-----');
-                        // Navigator.push(
-                        //     context,
-                        //     MaterialPageRoute(
-                        //       builder: (context) => TrackOrder(),
-                        //     ));
                         context.pushNamed(AppRoute.trackOrderPage);
-                        Navigator.pop(context);
-
+                        navProvider.setCurrentIndex(0);
                         log('-----------go next track page');
                       },
                       order: order,
