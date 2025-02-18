@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -133,10 +135,25 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
               },
             ),
             const SizedBox(height: 10),
+            if(Platform.isIOS)
             CustomSigInButton(
               svgIconPath: AppIcons.appleIcon,
               text: 'Continue with Apple',
-              onPressed: () {},
+              onPressed: () async {
+                StaticData.role = 'professional';
+                SharedPrefHelper.saveString(
+                    roleText, 'professional');
+
+                bool isSuccess = await authController
+                    .signInWithApple(context, 'professional');
+
+                if (isSuccess) {
+                  MyAppRouter.clearAndNavigate(
+                      context, AppRoute.userBottomNavBar);
+                } else {
+                  print("not logged in");
+                }
+              },
             ),
             const SizedBox(height: 20),
             CustomButton(

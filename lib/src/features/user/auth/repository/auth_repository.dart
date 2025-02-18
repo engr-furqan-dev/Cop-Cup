@@ -10,6 +10,7 @@ import 'package:flutter_application_copcup/src/models/user_model.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../../../common/constants/static_data.dart';
 
@@ -381,6 +382,33 @@ class AuthRepositary {
       throw Exception('Google Sign-In failed: ${e.toString()}');
     }
     return null;
+  }
+
+  //! ################### CONTINUE WITH Apple ########################
+
+  Future<User?> signInWithApple() async {
+    try {
+      // Check if Apple Sign-In is available
+      final appleCredential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      // Create an OAuth credential for Firebase
+      final oauthCredential = OAuthProvider("apple.com").credential(
+        idToken: appleCredential.identityToken,
+        accessToken: appleCredential.authorizationCode,
+      );
+
+      // Sign in to Firebase
+      final UserCredential userCredential = await _auth.signInWithCredential(oauthCredential);
+      return userCredential.user;
+    } catch (e) {
+      print("Apple Sign-In Error: $e");
+      return null;
+    }
   }
 
   //! ################### LOGIN WITH FIREBASE API ########################

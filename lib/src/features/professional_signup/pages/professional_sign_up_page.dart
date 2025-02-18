@@ -1,5 +1,6 @@
 // ignore_for_file: unused_local_variable, must_be_immutable
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
@@ -351,6 +352,7 @@ class _ProfessionalSignUpPageState extends State<ProfessionalSignUpPage> {
                   const SizedBox(
                     height: 10,
                   ),
+                  if(Platform.isIOS)
                   CustomSigInButton(
                     svgIconPath: AppIcons.appleIcon,
                     text: 'Continue with Apple',
