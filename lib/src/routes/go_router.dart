@@ -27,12 +27,14 @@ import 'package:flutter_application_copcup/src/features/seller/setting/pages/sel
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/pages/otp_verify_with_phone.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 import 'package:flutter_application_copcup/src/features/user/chat/pages/user_chat_page.dart';
+import 'package:flutter_application_copcup/src/features/user/events/all_food_list_page.dart';
 import 'package:flutter_application_copcup/src/features/user/events/pages/all_events_page.dart';
 import 'package:flutter_application_copcup/src/features/user/events/pages/specific_catagory_food_items.dart';
 import 'package:flutter_application_copcup/src/features/user/events/pages/specific_event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/google_map.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/otp_verify_delete_user.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/user_choose_language_page.dart';
+import 'package:flutter_application_copcup/src/features/user/qr_scan/user_qr_scan_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/splash.dart';
@@ -1159,6 +1161,17 @@ class MyAppRouter {
         },
       ),
       GoRoute(
+        name: AppRoute.allFoodListPage,
+        path: '/${AppRoute.allFoodListPage}',
+        pageBuilder: (context, state) {
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: AllFoodListPage(),
+          );
+        },
+      ),
+      GoRoute(
         name: AppRoute.withDrawPayement,
         path: '/${AppRoute.withDrawPayement}',
         pageBuilder: (context, state) {
@@ -1166,6 +1179,22 @@ class MyAppRouter {
             context: context,
             state: state,
             child: WithdrawPayementPage(amount: state.extra as int),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: AppRoute.userQrScanPage,
+        path: '/${AppRoute.userQrScanPage}',
+        pageBuilder: (context, state) {
+          var data = state.extra as Map<String, dynamic>;
+
+          return buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: UserQrScanPage(
+              qrImage: data['qrimage'],
+            ),
           );
         },
       ),
@@ -1248,7 +1277,11 @@ class AppRoute {
   ///home
   static const String favouriteEventPage = 'favouriteEventPage';
   static const String searchPage = 'searchPage';
+  static const String allFoodListPage = 'All-Food-List-Page';
+
   static const String allEventsPages = 'allEventsPages';
+  static const String userQrScanPage = 'user-Qr-Scan-Page';
+
   static const String specificEventDetailPage = 'specificEventDetailPage';
   // search pages
   static const String searchEventsPage = 'searchEventsPage';

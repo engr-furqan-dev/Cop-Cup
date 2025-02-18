@@ -11,6 +11,7 @@ import 'package:flutter_application_copcup/src/features/user/my_order-page/page/
 import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
 import 'package:flutter_application_copcup/src/features/user/qr_scan/user_qr_scan_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_app_bar.dart';
@@ -64,13 +65,26 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                   SizedBox(
                     height: 20,
                   ),
-                  Text(
-                    'All Categories',
-                    style: textTheme(context).headlineSmall?.copyWith(
-                          fontSize: 21,
-                          color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w600,
-                        ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                          onTap: () {
+                            context.goNamed(AppRoute.userBottomNavBar);
+                          },
+                          child: Icon(Icons.arrow_back)),
+                      Text(
+                        'All Categories',
+                        style: textTheme(context).bodyLarge?.copyWith(
+                              fontSize: 21,
+                              color: colorScheme(context).onSurface,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      )
+                    ],
                   ),
                   SizedBox(
                     height: 20,
@@ -98,10 +112,15 @@ class _AllCategoriesPageState extends State<AllCategoriesPage> {
                             category: category,
                             isSelected: isSelected,
                             onTap: () {
-                              final eventProvider = Provider.of<EventController>(context, listen: false);
-                              provider.selectCategory(category.categoryName!, category.id!);
+                              final eventProvider =
+                                  Provider.of<EventController>(context,
+                                      listen: false);
+
+                              provider.selectCategory(
+                                  category.categoryName!, category.id!);
                               eventProvider.filterEventList(category.id!);
-                              context.pop();
+                              // context.pop();
+                              context.goNamed(AppRoute.userBottomNavBar);
                             },
                           );
                         },

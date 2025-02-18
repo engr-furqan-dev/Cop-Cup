@@ -40,14 +40,31 @@ class _AllFoodListPageState extends State<AllFoodListPage> {
                 SizedBox(
                   height: 20,
                 ),
-                Center(
-                  child: Text(
-                    'Food List',
-                    style: textTheme(context).headlineSmall?.copyWith(
-                          fontSize: 21,
-                          color: colorScheme(context).onSurface,
-                          fontWeight: FontWeight.w600,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          context.pop();
+                        },
+                        child: Icon(
+                          Icons.arrow_back,
                         ),
+                      ),
+                      Text(
+                        'Food List',
+                        style: textTheme(context).headlineSmall?.copyWith(
+                              fontSize: 21,
+                              color: colorScheme(context).onSurface,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                      SizedBox(
+                        width: 20,
+                      )
+                    ],
                   ),
                 ),
                 SizedBox(
@@ -60,9 +77,9 @@ class _AllFoodListPageState extends State<AllFoodListPage> {
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 4,
-                        crossAxisSpacing: 10.0,
-                        mainAxisSpacing: 2.0,
-                        childAspectRatio: 1.1,
+                        crossAxisSpacing: 3.0,
+                        mainAxisSpacing: 1,
+                        childAspectRatio: 1,
                       ),
                       itemCount: provider.foodCategoryList.length,
                       padding: EdgeInsets.zero,
@@ -85,8 +102,8 @@ class _AllFoodListPageState extends State<AllFoodListPage> {
                           child: Column(
                             children: [
                               Container(
-                                height: 60,
-                                width: 60,
+                                height: 70,
+                                width: 70,
                                 decoration: BoxDecoration(
                                   color: food.changeindex == index
                                       ? Theme.of(context).colorScheme.primary
@@ -127,7 +144,7 @@ class _AllFoodListPageState extends State<AllFoodListPage> {
                               Text(
                                 category.categoryName!,
                                 style: TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: food.changeindex == index
                                       ? FontWeight.bold
                                       : FontWeight.normal,

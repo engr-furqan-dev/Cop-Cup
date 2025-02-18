@@ -12,6 +12,9 @@ class NavigationProvider with ChangeNotifier {
 
   bool _eventBool = false;
   bool get eventBool => _eventBool;
+
+  bool _searchBool = false;
+  bool get searchBool => _searchBool;
   bool _languageBool = false;
   bool get languageBool => _languageBool;
 
@@ -54,6 +57,7 @@ class NavigationProvider with ChangeNotifier {
     _editprofilebool = val;
     _transactionBool = val;
     _languageBool = val;
+    _searchBool = val;
     notifyListeners();
   }
 }

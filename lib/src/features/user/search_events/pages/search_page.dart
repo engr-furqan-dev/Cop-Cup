@@ -4,8 +4,16 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_shimer.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_event/controller/event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
+import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/widget/bottom_bar_widget.dart';
+import 'package:flutter_application_copcup/src/features/user/home/pages/user_home_page.dart';
+import 'package:flutter_application_copcup/src/features/user/my_order-page/page/all_orders_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/profile_page.dart';
+import 'package:flutter_application_copcup/src/features/user/qr_scan/user_qr_scan_page.dart';
+import 'package:flutter_application_copcup/src/features/user/search/pages/find_events_page.dart';
 import 'package:flutter_application_copcup/src/features/user/search/widgets/event_card.dart';
 import 'package:flutter_application_copcup/src/features/user/search_events/controller/search_event_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/search_events/widget/search_widget.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -20,8 +28,6 @@ class SearchPage extends StatefulWidget {
 }
 
 class _SearchPageState extends State<SearchPage> {
-  final searchController = TextEditingController();
-
   @override
   void initState() {
     super.initState();
@@ -36,191 +42,20 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final searchEventController = Provider.of<SearchEventController>(context);
     return Scaffold(
-      appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.searchHere,
-        onLeadingPressed: () {
-          context.pop();
-        },
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              // Search bar
-              Card(
-                elevation: 2,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: colorScheme(context).surface,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        AppIcons.searchBLackIcon,
-                        height: 15,
-                        width: 15,
-                        color: colorScheme(context).onSurface,
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: TextField(
-                          onChanged: (query) {
-                            // Show recent searches while typing
-                            if (query.isEmpty) {
-                              searchEventController.fetchRecentSearches();
-                            } else {
-                              searchEventController.searchEvents(
-                                  eventName: query);
-                            }
-                          },
-                          onSubmitted: (query) {
-                            // Perform search when submit is pressed
-                            searchEventController.searchEvents(
-                                eventName: query);
-                          },
-                          controller: searchController,
-                          decoration: InputDecoration(
-                            hintText:
-                                AppLocalizations.of(context)!.searchBarHint,
-                            hintStyle: textTheme(context).titleSmall?.copyWith(
-                                color: colorScheme(context)
-                                    .onSurface
-                                    .withOpacity(0.3),
-                                fontWeight: FontWeight.w700),
-                            border: InputBorder.none,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(height: 20),
-              // Recent searches or event cards
-              searchEventController.isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : searchController.text.isEmpty
-                      ? _buildRecentSearches(searchEventController)
-                      : _buildEventCards(searchEventController),
-            ],
-          ),
-        ),
-      ),
+      bottomNavigationBar: BottomBarWidget(),
+      body: Consumer<NavigationProvider>(
+          builder: (context, value, child) => pages[value.currentIndex]),
     );
   }
 
-  Widget _buildRecentSearches(SearchEventController searchEventController) {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              AppLocalizations.of(context)!.recentsSearch,
-              style: textTheme(context).titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme(context).onSurface),
-            ),
-            TextButton(
-              onPressed: () {
-                searchEventController.fetchAllRecentSearches();
-              },
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!.seeAllButton,
-                    style: textTheme(context).labelMedium?.copyWith(
-                        color: colorScheme(context).primary,
-                        fontWeight: FontWeight.w800),
-                  ),
-                  const SizedBox(width: 10),
-                  const Icon(Icons.arrow_forward_ios, size: 15),
-                ],
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: 10),
-        ListView.builder(
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemCount: searchEventController.recentSearches.length,
-          itemBuilder: (context, index) {
-            final search = searchEventController.recentSearches[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 15.0),
-              child: GestureDetector(
-                onTap: () {
-                  searchController.text = search.eventName;
-                  searchEventController.searchEvents(
-                      eventName: search.eventName);
-                },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      search.eventName,
-                      style: textTheme(context).titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                          color:
-                              colorScheme(context).onSurface.withOpacity(0.6)),
-                    ),
-                    GestureDetector(
-                      onTap: () async {
-                        searchEventController.recentSearches.removeAt(index);
-                        // searchEventController.
-                        await searchEventController.deleteRecentSearches(
-                          id: search.searchLogId.toString(),
-                          context: context,
-                        );
-                      },
-                      child: Icon(
-                        Icons.close,
-                        color: colorScheme(context).onSurface.withOpacity(0.6),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        )
-      ],
-    );
-  }
-
-  Widget _buildEventCards(SearchEventController searchEventController) {
-    final eventController = Provider.of<EventController>(context);
-    final size = MediaQuery.of(context).size;
-    return searchEventController.isEventLoading
-        ? const Center(child: CustomShimmer())
-        : searchEventController.eventList.isEmpty
-            ? const Center(child: Text("No Event Available"))
-            : SizedBox(
-                height: 240,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: searchEventController.eventList.length,
-                  itemBuilder: (context, index) {
-                    final event = searchEventController.eventList[index];
-                    return EventCardContainer(
-                      imageUrl: event.image,
-                      eventName: event.eventName,
-                      address: event.address,
-                      onTap: () async {
-                        eventController.selectEvent(event.eventName);
-                        final result = await context.pushNamed(
-                          AppRoute.specificEventDetailPage,
-                          extra: event.id,
-                        );
-                      },
-                    );
-                  },
-                ),
-              );
-  }
+  List<Widget> pages = [
+    Consumer<NavigationProvider>(
+      builder: (context, value, child) =>
+          value.searchBool ? SearchScreenWidget() : UserHomePage(),
+    ),
+    FindEventsPage(),
+    UserQrScanPage(),
+    AllOrdersPage(),
+    ProfilePage(),
+  ];
 }

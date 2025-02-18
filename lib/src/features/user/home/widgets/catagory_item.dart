@@ -32,6 +32,7 @@ class CategoryItem extends StatelessWidget {
                     : Theme.of(context).colorScheme.surface,
                 shape: BoxShape.circle,
                 border: Border.all(
+                  width: 2,
                   color: isSelected
                       ? Theme.of(context).colorScheme.primary
                       : Theme.of(context)
@@ -60,11 +61,17 @@ class CategoryItem extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 5),
-            Text(
-              category.categoryName!,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+            Container(
+              width: 100,
+              child: Text(
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                category.categoryName!,
+                style: TextStyle(
+                  fontSize: 12,
+                  wordSpacing: 0.1,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                ),
               ),
             ),
           ],

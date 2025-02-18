@@ -9,15 +9,14 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
-import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
-import 'package:flutter_application_copcup/src/routes/go_router.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 void userRecipeDialogue({
   required BuildContext context,
   required OrderModel order,
   required VoidCallback trackOnTap,
+  required VoidCallback qrCodeOnTap,
+
   // required UserProfessionalModel customer,
   // required bool isAccepted,
 }) async {
@@ -253,7 +252,7 @@ void userRecipeDialogue({
                         BoxShadow(color: colorScheme(context).surface)
                       ],
                       text: 'Qr code',
-                      onPressed: () {},
+                      onPressed: qrCodeOnTap,
                       borderColor: colorScheme(context).primary,
                       textColor: colorScheme(context).surface,
                       arrowCircleColor: colorScheme(context).surface,

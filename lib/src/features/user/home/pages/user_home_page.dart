@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
@@ -153,6 +154,7 @@ class _UserHomePageState extends State<UserHomePage> {
                           padding: const EdgeInsets.all(10.0),
                           child: TextField(
                             onTap: () {
+                              provider.updateEventBool(true);
                               context.pushNamed(AppRoute.searchPage);
                             },
                             readOnly: true,
@@ -282,7 +284,12 @@ class _UserHomePageState extends State<UserHomePage> {
                               padding: const EdgeInsets.symmetric(
                                   vertical: 10, horizontal: 10),
                               itemCount:
-                                  categoryProvider.eventCategoryList.length,
+                                  // categoryProvider.eventCategoryList.length
+
+                                  categoryProvider.eventCategoryList.length > 3
+                                      ? 4
+                                      : categoryProvider
+                                          .eventCategoryList.length,
                               itemBuilder: (context, index) {
                                 print(categoryProvider.eventCategoryList);
 
@@ -292,72 +299,115 @@ class _UserHomePageState extends State<UserHomePage> {
                                     categoryProvider.selectedCategory ==
                                         category.categoryName;
 
-                                return GestureDetector(
-                                  onTap: () {
-                                    categoryProvider.selectCategory(category.categoryName!, category.id!);
-                                    eventProvider.filterEventList(category.id!);
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 2),
-                                    child: Column(
-                                      children: [
-                                        Container(
-                                          height: 60,
-                                          width: 60,
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .surface,
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                              color:
-                                                  isSelected
-                                                      ? Colors.purple
-                                                  :
-                                                  Colors.grey,
-                                              width: 2,
+                                return index > 2
+                                    ? GestureDetector(
+                                        onTap: () {
+                                          provider.updateEventBool(true);
+                                          context.pushNamed(
+                                              AppRoute.allCatagoriesPage);
+                                        },
+                                        child: Column(
+                                          children: [
+                                            Container(
+                                              height: 80,
+                                              width: 80,
+                                              decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: Colors.white,
+                                                  border: Border.all(
+                                                      color: AppColor
+                                                          .appGreyColor
+                                                          .withOpacity(.1))),
+                                              child: Icon(
+                                                Icons.more_horiz_outlined,
+                                                color: AppColor.appGreyColor
+                                                    .withOpacity(.7),
+                                                size: 35,
+                                              ),
                                             ),
-                                          ),
-                                          child: ClipOval(
-                                            child: CachedNetworkImage(
-                                              imageUrl: "${category.image}",
-                                              height: double.infinity,
-                                              width: double.infinity,
-                                              fit: BoxFit.cover,
-                                              placeholder: (context, url) =>
-                                                  Shimmer.fromColors(
-                                                baseColor: Colors.grey[300]!,
-                                                highlightColor:
-                                                    Colors.grey[100]!,
-                                                child: Container(
-                                                  height: double.infinity,
-                                                  width: double.infinity,
-                                                  color: Colors.grey[300],
+                                            SizedBox(
+                                              height: 10,
+                                            ),
+                                            Text('more')
+                                          ],
+                                        ),
+                                      )
+                                    : GestureDetector(
+                                        onTap: () {
+                                          categoryProvider.selectCategory(
+                                              category.categoryName!,
+                                              category.id!);
+                                          eventProvider
+                                              .filterEventList(category.id!);
+                                        },
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 2),
+                                          child: Column(
+                                            children: [
+                                              Container(
+                                                height: 65,
+                                                width: 65,
+                                                decoration: BoxDecoration(
+                                                  color: Theme.of(context)
+                                                      .colorScheme
+                                                      .surface,
+                                                  shape: BoxShape.circle,
+                                                  border: Border.all(
+                                                    color: isSelected
+                                                        ? colorScheme(context)
+                                                            .primary
+                                                        : Colors.transparent,
+                                                    width: 2.5,
+                                                  ),
+                                                ),
+                                                child: ClipOval(
+                                                  child: CachedNetworkImage(
+                                                    imageUrl:
+                                                        "${category.image}",
+                                                    height: double.infinity,
+                                                    width: double.infinity,
+                                                    fit: BoxFit.cover,
+                                                    placeholder:
+                                                        (context, url) =>
+                                                            Shimmer.fromColors(
+                                                      baseColor:
+                                                          Colors.grey[300]!,
+                                                      highlightColor:
+                                                          Colors.grey[100]!,
+                                                      child: Container(
+                                                        height: double.infinity,
+                                                        width: double.infinity,
+                                                        color: Colors.grey[300],
+                                                      ),
+                                                    ),
+                                                    errorWidget:
+                                                        (context, url, error) =>
+                                                            Icon(Icons.error),
+                                                  ),
                                                 ),
                                               ),
-                                              errorWidget:
-                                                  (context, url, error) =>
-                                                      Icon(Icons.error),
-                                            ),
+                                              const SizedBox(height: 5),
+                                              SizedBox(
+                                                width: 100,
+                                                child: Center(
+                                                  child: Text(
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    category.categoryName!,
+                                                    style: TextStyle(
+                                                      fontSize: 10,
+                                                      fontWeight: isSelected
+                                                          ? FontWeight.bold
+                                                          : FontWeight.normal,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ),
-                                        const SizedBox(height: 5),
-                                        Text(
-                                          category.categoryName!,
-                                          style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight:
-                                                isSelected
-                                                    ? FontWeight.bold
-                                                :
-                                                FontWeight.normal,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
+                                      );
                               },
                             ),
                           ),
@@ -410,11 +460,17 @@ class _UserHomePageState extends State<UserHomePage> {
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            itemCount: categoryProvider.selectedCategory==null? eventProvider.eventList.length : eventProvider.eventListFiltered.length,
+                            itemCount: categoryProvider.selectedCategory == null
+                                ? eventProvider.eventList.length
+                                : eventProvider.eventListFiltered.length,
                             itemBuilder: (context, index) {
                               // print("event data is ${eventList[index]}");
-                              final events = categoryProvider.selectedCategory==null? eventProvider.eventList[index] : eventProvider.eventListFiltered[index];
-                              print('here is the name....:${events.eventCategoryId}');
+                              final events =
+                                  categoryProvider.selectedCategory == null
+                                      ? eventProvider.eventList[index]
+                                      : eventProvider.eventListFiltered[index];
+                              print(
+                                  'here is the name....:${events.eventCategoryId}');
                               return EventCard(event: events);
                             },
                           ),
