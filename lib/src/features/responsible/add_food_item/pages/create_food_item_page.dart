@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_copcup/main.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
@@ -16,6 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/constants/app_images.dart';
@@ -574,6 +576,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                           endTime.isNotEmpty && selectedEvent!.isNotEmpty && _selectedImage!=null) {
                         final id = selectedFoodCatgoryId;
                         final eventid = selectedEventId;
+                        context.loaderOverlay.show();
                       Provider.of<FoodItemController>(context, listen: false)
                           .addFoodItem(
                               quantity: int.parse(itemQuantity.text.trim()),
@@ -586,7 +589,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                               description: itemDescription.text.trim(),
                               start_time: startTime!,
                               end_time: endTime!).then((val){
-
+                        context.loaderOverlay.hide();
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                           content: Text("Item created successfully"),
                           backgroundColor: colorScheme(context).secondary,
