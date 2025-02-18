@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_copcup/main.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
@@ -16,6 +17,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/constants/app_images.dart';
@@ -115,8 +117,8 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
     );
   }
 
-  String? startTime;
-  String? endTime;
+  String startTime = '';
+  String endTime = '';
 
   Future<void> _pickTime(BuildContext context, String timeType) async {
     TimeOfDay? pickedTime = await showTimePicker(
@@ -485,8 +487,8 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              startTime ??
-                                  AppLocalizations.of(context)!.start_time,
+                              startTime.isEmpty ?
+                                  AppLocalizations.of(context)!.start_time:startTime,
                               style: TextStyle(
                                 color: colorScheme(context)
                                     .onSurface
@@ -528,7 +530,7 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              endTime ?? AppLocalizations.of(context)!.end_time,
+                              endTime.isEmpty? AppLocalizations.of(context)!.end_time:endTime,
                               style: TextStyle(
                                 color: colorScheme(context)
                                     .onSurface
@@ -564,15 +566,17 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                   text: AppLocalizations.of(context)!.create_item,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
-                      final id = selectedFoodCatgoryId;
-                      final eventid = selectedEventId;
+
                       final alcoholType =
                           itemType.text.toLowerCase() == "alcoholic" ? 1 : 0;
 
-                      // if (startTime!.isNotEmpty &&
-                      //     selectedFoodCategory!.isNotEmpty &&
-                      //     alcoholType != 0 &&
-                      //     endTime!.isNotEmpty) {
+                      if (startTime.isNotEmpty &&
+                          selectedFoodCategory!.isNotEmpty &&
+                          // alcoholType != 0 &&
+                          endTime.isNotEmpty && selectedEvent!.isNotEmpty && _selectedImage!=null) {
+                        final id = selectedFoodCatgoryId;
+                        final eventid = selectedEventId;
+                        context.loaderOverlay.show();
                       Provider.of<FoodItemController>(context, listen: false)
                           .addFoodItem(
                               quantity: int.parse(itemQuantity.text.trim()),
@@ -584,124 +588,127 @@ class _CreateFoodItemPageState extends State<CreateFoodItemPage> {
                               is_alcoholic: alcoholType,
                               description: itemDescription.text.trim(),
                               start_time: startTime!,
-                              end_time: endTime!);
+                              end_time: endTime!).then((val){
+                        context.loaderOverlay.hide();
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text("Item created successfully"),
+                          backgroundColor: colorScheme(context).secondary,
+                        ));
 
-                      // } else {
-                      //   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                      //     content: Text("please Fill All Inputs "),
-                      //     backgroundColor: colorScheme(context).secondary,
-                      //   ));
-                      // }
-
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        content: Text("Item created successfully"),
-                        backgroundColor: colorScheme(context).secondary,
-                      ));
-
-                      showGeneralDialog(
-                        context: context,
-                        barrierDismissible: true,
-                        barrierLabel: MaterialLocalizations.of(context)
-                            .modalBarrierDismissLabel,
-                        barrierColor: Colors.black45,
-                        transitionDuration: const Duration(milliseconds: 200),
-                        pageBuilder: (BuildContext buildContext,
-                            Animation animation, Animation secondaryAnimation) {
-                          return Center(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(12),
-                                color: Colors.white,
-                              ),
-                              width: MediaQuery.of(context).size.width * 0.7,
-                              height: MediaQuery.of(context).size.height * 0.5,
-                              padding: EdgeInsets.all(20),
-                              child: Column(
-                                children: [
-                                  Center(
-                                    child: Lottie.asset(
-                                      AppLottieImage.lottieCongrats,
-                                      height: 142,
-                                      width: 139,
+                        showGeneralDialog(
+                          context: context,
+                          barrierDismissible: true,
+                          barrierLabel: MaterialLocalizations.of(context)
+                              .modalBarrierDismissLabel,
+                          barrierColor: Colors.black45,
+                          transitionDuration: const Duration(milliseconds: 200),
+                          pageBuilder: (BuildContext buildContext,
+                              Animation animation, Animation secondaryAnimation) {
+                            return Center(
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: Colors.white,
+                                ),
+                                width: MediaQuery.of(context).size.width * 0.7,
+                                height: MediaQuery.of(context).size.height * 0.5,
+                                padding: EdgeInsets.all(20),
+                                child: Column(
+                                  children: [
+                                    Center(
+                                      child: Lottie.asset(
+                                        AppLottieImage.lottieCongrats,
+                                        height: 142,
+                                        width: 139,
+                                      ),
                                     ),
-                                  ),
-                                  Center(
-                                    child: Text(
-                                        AppLocalizations.of(context)!
-                                            .congratulations,
-                                        style: textTheme(context)
-                                            .titleLarge
-                                            ?.copyWith(
+                                    Center(
+                                      child: Text(
+                                          AppLocalizations.of(context)!
+                                              .congratulations,
+                                          style: textTheme(context)
+                                              .titleLarge
+                                              ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w600)),
+                                    ),
+                                    SizedBox(height: 20),
+                                    Center(
+                                      child: Text(
+                                          AppLocalizations.of(context)!
+                                              .item_created_message,
+                                          style: textTheme(context)
+                                              .bodySmall
+                                              ?.copyWith(
+                                              color: colorScheme(context)
+                                                  .onSurface,
+                                              fontWeight: FontWeight.w400)),
+                                    ),
+                                    const SizedBox(height: 30),
+                                    SizedBox(
+                                      width: size.width * 0.7,
+                                      height: size.height * 0.07,
+                                      child: ElevatedButton(
+                                        onPressed: () {
+                                          context.pushNamed(
+                                              AppRoute.responsibleBottomBar);
+                                        },
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor:
+                                          colorScheme(context).secondary,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                            BorderRadius.circular(30.0),
+                                          ),
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            SizedBox(width: 20),
+                                            Text(
+                                                AppLocalizations.of(context)!
+                                                    .view_item,
+                                                style: textTheme(context)
+                                                    .bodySmall
+                                                    ?.copyWith(
+                                                    color:
+                                                    colorScheme(context)
+                                                        .surface,
+                                                    fontWeight:
+                                                    FontWeight.w600)),
+                                            CircleAvatar(
+                                              radius: 15,
+                                              backgroundColor:
+                                              colorScheme(context).surface,
+                                              child: Icon(
+                                                Icons.arrow_forward,
                                                 color: colorScheme(context)
-                                                    .onSurface,
-                                                fontWeight: FontWeight.w600)),
-                                  ),
-                                  SizedBox(height: 20),
-                                  Center(
-                                    child: Text(
-                                        AppLocalizations.of(context)!
-                                            .item_created_message,
-                                        style: textTheme(context)
-                                            .bodySmall
-                                            ?.copyWith(
-                                                color: colorScheme(context)
-                                                    .onSurface,
-                                                fontWeight: FontWeight.w400)),
-                                  ),
-                                  const SizedBox(height: 30),
-                                  SizedBox(
-                                    width: size.width * 0.7,
-                                    height: size.height * 0.07,
-                                    child: ElevatedButton(
-                                      onPressed: () {
-                                        context.pushNamed(
-                                            AppRoute.responsibleBottomBar);
-                                      },
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor:
-                                            colorScheme(context).secondary,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(30.0),
+                                                    .secondary,
+                                                size: 15.0,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          SizedBox(width: 20),
-                                          Text(
-                                              AppLocalizations.of(context)!
-                                                  .view_item,
-                                              style: textTheme(context)
-                                                  .bodySmall
-                                                  ?.copyWith(
-                                                      color:
-                                                          colorScheme(context)
-                                                              .surface,
-                                                      fontWeight:
-                                                          FontWeight.w600)),
-                                          CircleAvatar(
-                                            radius: 15,
-                                            backgroundColor:
-                                                colorScheme(context).surface,
-                                            child: Icon(
-                                              Icons.arrow_forward,
-                                              color: colorScheme(context)
-                                                  .secondary,
-                                              size: 15.0,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          );
-                        },
-                      );
+                            );
+                          },
+                        );
+                      });
+
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                          content: Text("please Fill All Inputs "),
+                          backgroundColor: colorScheme(context).secondary,
+                        ));
+                      }
+
+
                     }
                   },
                 ),
