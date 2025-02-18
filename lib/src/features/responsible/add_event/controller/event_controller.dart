@@ -26,6 +26,8 @@ class EventController with ChangeNotifier {
 
   List<EventModel> _eventList = [];
   List<EventModel> get eventList => _eventList;
+  List<EventModel> _eventListFiltered = [];
+  List<EventModel> get eventListFiltered => _eventListFiltered;
 
   Future<void> getEventList() async {
     _isEventLoading = true;
@@ -34,6 +36,15 @@ class EventController with ChangeNotifier {
     _isEventLoading = false;
     notifyListeners();
     print(_eventList);
+  }
+
+  Future<void> filterEventList(int id) async {
+    _isEventLoading = true;
+    notifyListeners();
+    _eventListFiltered = _eventList.where((e) => e.id == id).toList();
+    _isEventLoading = false;
+    notifyListeners();
+    print(_eventListFiltered);
   }
 
   Future<void> getUserEventList() async {

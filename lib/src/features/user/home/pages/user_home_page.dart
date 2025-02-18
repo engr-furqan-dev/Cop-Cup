@@ -288,13 +288,14 @@ class _UserHomePageState extends State<UserHomePage> {
 
                                 final category =
                                     categoryProvider.eventCategoryList[index];
-                                // final isSelected =
-                                //     categoryProvider.selectedCategory!.categoryName ==
-                                //         category.categoryName;
+                                final isSelected =
+                                    categoryProvider.selectedCategory ==
+                                        category.categoryName;
 
                                 return GestureDetector(
                                   onTap: () {
-                                    // categoryProvider.selectCategory(category);
+                                    categoryProvider.selectCategory(category.categoryName!, category.id!);
+                                    eventProvider.filterEventList(category.id!);
                                   },
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -311,9 +312,9 @@ class _UserHomePageState extends State<UserHomePage> {
                                             shape: BoxShape.circle,
                                             border: Border.all(
                                               color:
-                                                  // isSelected
-                                                  //     ? Colors.purple
-                                                  // :
+                                                  isSelected
+                                                      ? Colors.purple
+                                                  :
                                                   Colors.grey,
                                               width: 2,
                                             ),
@@ -347,9 +348,9 @@ class _UserHomePageState extends State<UserHomePage> {
                                           style: TextStyle(
                                             fontSize: 10,
                                             fontWeight:
-                                                // isSelected
-                                                //     ? FontWeight.bold
-                                                // :
+                                                isSelected
+                                                    ? FontWeight.bold
+                                                :
                                                 FontWeight.normal,
                                           ),
                                         ),
@@ -409,10 +410,11 @@ class _UserHomePageState extends State<UserHomePage> {
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            itemCount: eventProvider.eventList.length,
+                            itemCount: categoryProvider.selectedCategory==null? eventProvider.eventList.length : eventProvider.eventListFiltered.length,
                             itemBuilder: (context, index) {
                               // print("event data is ${eventList[index]}");
-                              final events = eventProvider.eventList[index];
+                              final events = categoryProvider.selectedCategory==null? eventProvider.eventList[index] : eventProvider.eventListFiltered[index];
+                              print('here is the name....:${events.eventCategoryId}');
                               return EventCard(event: events);
                             },
                           ),
