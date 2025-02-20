@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SellerQrScanPage extends StatefulWidget {
   const SellerQrScanPage({super.key});
@@ -26,9 +27,14 @@ class SellerQrScanPageState extends State<SellerQrScanPage> {
       });
 
       if (result?.code != null) {
-        await _handleQrCode(result!.code!);
+        // await _handleQrCode(result!.code!);
+        _launchBrowser(result!.code.toString());
       }
     });
+  }
+
+  void _launchBrowser(String url)async{
+    await launchUrl(Uri.parse(url));
   }
 
   Future<void> _handleQrCode(String qrCode) async {
