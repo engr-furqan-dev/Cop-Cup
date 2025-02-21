@@ -74,7 +74,7 @@ Future<void> main() async {
 
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (_) => RoleProvider()),
-    ChangeNotifierProvider(create: (_) => LanguageProvider()),
+    ChangeNotifierProvider(create: (_) => LanguageProvider()), 
     ChangeNotifierProvider(create: (_) => SellerAuthProvider()),
     ChangeNotifierProvider(create: (_) => PasswordVisibilityProvider()),
     ChangeNotifierProvider(create: (_) => AuthController()),

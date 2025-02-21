@@ -19,32 +19,34 @@ class SellerQrScanPageState extends State<SellerQrScanPage> {
   Barcode? result;
   QRViewController? controller;
 
-  void _onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
-    controller.scannedDataStream.listen((scanData) async {
-      setState(() {
-        result = scanData;
-      });
+void _onQRViewCreated(QRViewController controller) {
+  this.controller = controller;
+  bool isProcessing = false; // Flag to prevent rapid scanning
 
-      if (result?.code != null) {
-        // await _handleQrCode(result!.code!);
-        _launchBrowser(result!.code.toString());
-      }
+  controller.scannedDataStream.listen((scanData) async {
+    if (isProcessing) return; // Ignore new scans while processing
+
+    setState(() {
+      result = scanData;
     });
-  }
 
-  void _launchBrowser(String url)async{
-    await launchUrl(Uri.parse(url));
-  }
+    if (result?.code != null) {
+      isProcessing = true; // Set flag to prevent duplicate scans
+      await _handleQrCode(result!.code!);
+      await Future.delayed(Duration(seconds: 2)); // Small delay before scanning again
+      isProcessing = false; // Reset flag after handling QR code
+    }
+  });
+}
 
-  Future<void> _handleQrCode(String qrCode) async {
-    final provider = Provider.of<ContactUsController>(context, listen: false);
-    final message = await provider.verifyQrCode(qrCode);
+Future<void> _handleQrCode(String qrCode) async {
+  final provider = Provider.of<ContactUsController>(context, listen: false);
+  final message = await provider.verifyQrCode(qrCode);
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
-  }
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
+  );
+}
 
   @override
   void dispose() {

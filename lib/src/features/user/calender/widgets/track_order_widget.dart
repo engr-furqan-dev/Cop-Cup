@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/features/user/calender/widgets/or
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:provider/provider.dart';
 import '../../../../common/widgets/custom_buton.dart';
 
@@ -153,18 +154,24 @@ class TrackOrderWidget extends StatelessWidget {
                                           ),
                                         ],
                                       ),
-                                      SvgPicture.network(
-                                        Uri.parse(ApiEndpoints.baseImageUrl)
-                                            .resolve(provider.allUserOrders
-                                                .first.qrCodePath!)
-                                            .toString(),
-                                        height: 190,
-                                        width: 190,
-                                        placeholderBuilder:
-                                            (BuildContext context) =>
-                                                CircularProgressIndicator(),
-                                        fit: BoxFit.contain,
-                                      ),
+                                      // SvgPicture.network(
+                                      //   Uri.parse(ApiEndpoints.baseImageUrl)
+                                      //       .resolve(provider.allUserOrders
+                                      //           .first.qrCodePath!)
+                                      //       .toString(),
+                                      //   height: 190,
+                                      //   width: 190,
+                                      //   placeholderBuilder:
+                                      //       (BuildContext context) =>
+                                      //           CircularProgressIndicator(),
+                                      //   fit: BoxFit.contain,
+                                      // ),
+                                      QrImageView(
+  data: provider.allUserOrders.first
+                                                .confirmationToken!,
+  version: QrVersions.auto,
+  size: 200.0,
+),
 
                                       // Lottie.asset(
                                       //   AppLottieImage.scanLottie,

@@ -6,6 +6,7 @@ import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/provider/user_data_provider.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import 'package:provider/provider.dart';
 
@@ -57,17 +58,21 @@ class UserQrScanPageState extends State<UserQrScanPage> {
                           SizedBox(
                             height: 80,
                           ),
-
-                          SvgPicture.network(
-                            Uri.parse(ApiEndpoints.baseImageUrl)
-                                .resolve(value.qrImage.toString())
-                                .toString(),
-                            height: 230,
-                            width: 190,
-                            placeholderBuilder: (BuildContext context) =>
-                                CircularProgressIndicator(),
-                            fit: BoxFit.contain,
-                          ),
+                          QrImageView(
+  data: '1234567890',
+  version: QrVersions.auto,
+  size: 200.0,
+),
+                          // SvgPicture.network(
+                          //   Uri.parse(ApiEndpoints.baseImageUrl)
+                          //       .resolve(value.qrImage.toString())
+                          //       .toString(),
+                          //   height: 230,
+                          //   width: 190,
+                          //   placeholderBuilder: (BuildContext context) =>
+                          //       CircularProgressIndicator(),
+                          //   fit: BoxFit.contain,
+                          // ),
                           SizedBox(
                             height: 40,
                           ),
