@@ -24,12 +24,29 @@ class _SellerFAQSPageState extends State<SellerFAQSPage> {
     var m = MediaQuery.of(context).size;
 
     return Scaffold(
-      appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.faqs,
-        onLeadingPressed: () {
-          context.pop();
-        },
+      appBar: AppBar(
+        leading: GestureDetector(
+            onTap: () {
+              context.pop();
+            },
+            child: Icon(Icons.arrow_back)),
+        centerTitle: true,
+        title: Text(
+          AppLocalizations.of(context)!.faqs,
+          style: textTheme(context).headlineSmall?.copyWith(
+                fontSize: 21,
+                color: colorScheme(context).onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+        ),
       ),
+      //  CustomAppBar(
+      //   title: AppLocalizations.of(context)!.faqs,
+      //   onLeadingPressed: () {
+      //     context.pop();
+      //   },
+
+      // ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),
         child: Column(

@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/features/responsible/professional_qr/professional_qr_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_bottom_nav_bar/provider/responsible_bottom_bar.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_bottom_nav_bar/widget/responsible_bottom-bar_widget.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_home_page.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_home/pages/responsible_stock.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_profile/pages/responsible_profile_page.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/pages/inbox_page.dart';
 
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import '../../../../common/widgets/custom_app_bar.dart';
+import 'package:provider/provider.dart';
 
 class FoodItemDetailPage extends StatelessWidget {
   final FoodItemModel fooditem;
@@ -16,77 +22,125 @@ class FoodItemDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.manage_food_items,
-        onLeadingPressed: () {
-          Navigator.pop(context);
-        },
-        action: IconButton(
-          onPressed: () {
-            context.pushNamed(AppRoute.editFoodItemPage, extra: fooditem);
-          },
-          icon: Icon(Icons.edit),
-        ),
+      bottomNavigationBar: ResponsibleBottomBarWidget(),
+      body: Consumer<ResponsibleHomeProvider>(
+        builder: (context, value, child) => page[value.currentIndex],
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              height: 200,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: colorScheme(context).secondary,
-                borderRadius: BorderRadius.circular(12),
+    );
+  }
+
+  List<Widget> get page => [
+        ResponsibleHomePage(),
+        Consumer<ResponsibleHomeProvider>(
+            builder: (context, value, child) => value.resFoodDetailBool
+                ? ResponsibleFoodItemDetailWidget(
+                    aditOntap: () {
+                      context.pushNamed(AppRoute.editFoodItemPage,
+                          extra: fooditem);
+                    },
+                    fooditem: fooditem,
+                  )
+                : ResponsibleStock()),
+        ProfessionalQrScanPage(),
+        InboxPage(),
+        ResponsibleProfilePage(),
+      ];
+}
+
+class ResponsibleFoodItemDetailWidget extends StatelessWidget {
+  final FoodItemModel fooditem;
+  final VoidCallback aditOntap;
+  const ResponsibleFoodItemDetailWidget(
+      {super.key, required this.fooditem, required this.aditOntap});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            height: 20,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: Icon(Icons.arrow_back)),
+              Text(
+                AppLocalizations.of(context)!.manage_food_items,
+                style: textTheme(context).headlineSmall?.copyWith(
+                      fontSize: 21,
+                      color: colorScheme(context).onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
               ),
-              child: Image.network(
-                fooditem.image!,
-                fit: BoxFit.cover,
+              IconButton(
+                onPressed: aditOntap,
+                icon: Icon(Icons.edit),
+              )
+            ],
+          ),
+          SizedBox(
+            height: 20,
+          ),
+          Container(
+            height: 200,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: colorScheme(context).secondary,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Image.network(
+              fooditem.image!,
+              fit: BoxFit.cover,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 15),
+            child: Text(
+              fooditem.name!,
+              style: textTheme(context).titleLarge,
+            ),
+          ),
+          Text(
+            fooditem.description!,
+            style: textTheme(context).titleSmall?.copyWith(
+                fontSize: 14,
+                color: colorScheme(context).onSurface.withOpacity(0.3)),
+          ),
+          SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              Text(
+                fooditem.price.toString(),
+                style: textTheme(context).bodyMedium?.copyWith(
+                      color: colorScheme(context).primary,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 15),
-              child: Text(
-                fooditem.name!,
-                style: textTheme(context).titleLarge,
+              Spacer(),
+              Text(
+                'Mon to Thu: 10:15 AM',
+                style: textTheme(context).bodyMedium?.copyWith(
+                      color: colorScheme(context).onSurface.withOpacity(0.2),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                    ),
               ),
-            ),
-            Text(
-              fooditem.description!,
-              style: textTheme(context).titleSmall?.copyWith(
-                  fontSize: 14,
-                  color: colorScheme(context).onSurface.withOpacity(0.3)),
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Row(
-              children: [
-                Text(
-                  fooditem.price.toString(),
-                  style: textTheme(context).bodyMedium?.copyWith(
-                        color: colorScheme(context).primary,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                ),
-                Spacer(),
-                Text(
-                  'Mon to Thu: 10:15 AM',
-                  style: textTheme(context).bodyMedium?.copyWith(
-                        color: colorScheme(context).onSurface.withOpacity(0.2),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                      ),
-                ),
-              ],
-            ),
-            SizedBox(
-              height: 60,
-            ),
-          ],
-        ),
+            ],
+          ),
+          SizedBox(
+            height: 60,
+          ),
+        ],
       ),
     );
   }

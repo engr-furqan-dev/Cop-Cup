@@ -44,7 +44,11 @@ class NavigationProvider with ChangeNotifier {
 
   bool _eventCategoryBool = true;
   bool get eventCategoryBool => _eventCategoryBool;
+
+  bool _userContactUsBool = true;
+  bool get userContactUsBool => _userContactUsBool;
   void updateEventBool(val) {
+    _userContactUsBool = val;
     _notificationBool = val;
     _trackBoolean = val;
     _checkoutBool = val;

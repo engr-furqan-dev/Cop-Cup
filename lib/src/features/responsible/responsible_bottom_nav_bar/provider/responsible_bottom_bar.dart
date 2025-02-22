@@ -24,4 +24,19 @@ class ResponsibleHomeProvider with ChangeNotifier {
     _currentIndex = index;
     notifyListeners();
   }
+
+  bool _resAllCategoryBool = false;
+  bool get resAllCategoryBool => _resAllCategoryBool;
+
+  bool _resCreateItem = false;
+  bool get resCreateItem => _resCreateItem;
+
+  bool _resFoodDetailBool = false;
+  bool get resFoodDetailBool => _resFoodDetailBool;
+  void updateResponsibleBool(val) {
+    _resAllCategoryBool = val;
+    _resFoodDetailBool = val;
+    _resCreateItem = val;
+    notifyListeners();
+  }
 }

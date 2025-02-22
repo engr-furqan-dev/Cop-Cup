@@ -91,6 +91,8 @@ class _UserHomePageState extends State<UserHomePage> {
             padding: EdgeInsets.all(8.0),
             child: InkWell(
               onTap: () {
+                provider.updateEventBool(true);
+                provider.setCurrentIndex(4);
                 context.pushNamed(AppRoute.userProfilePage);
               },
               child: Consumer<UserDataProvider>(
@@ -278,7 +280,7 @@ class _UserHomePageState extends State<UserHomePage> {
                             categoryProvider.eventCategoryList.isEmpty
                         ? const Center(child: Text("No Event Catagory found"))
                         : Container(
-                            height: 110,
+                            height: 120,
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               padding: const EdgeInsets.symmetric(
@@ -309,8 +311,8 @@ class _UserHomePageState extends State<UserHomePage> {
                                         child: Column(
                                           children: [
                                             Container(
-                                              height: 80,
-                                              width: 80,
+                                              height: 65,
+                                              width: 65,
                                               decoration: BoxDecoration(
                                                   shape: BoxShape.circle,
                                                   color: Colors.white,
@@ -326,7 +328,7 @@ class _UserHomePageState extends State<UserHomePage> {
                                               ),
                                             ),
                                             SizedBox(
-                                              height: 10,
+                                              height: 5,
                                             ),
                                             Text('more')
                                           ],

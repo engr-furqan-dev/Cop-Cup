@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class TermsConditionPage extends StatelessWidget {
   const TermsConditionPage({super.key});
@@ -10,16 +11,35 @@ class TermsConditionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: 'Terms & Conditions',
-        onLeadingPressed: () {
-          context.pop();
-        },
-      ),
+      // appBar: CustomAppBar(title: title),
       body: Padding(
           padding: const EdgeInsets.all(16.0),
           child: SingleChildScrollView(
               child: Column(children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                GestureDetector(
+                    onTap: () {
+                      context.pop();
+                    },
+                    child: Icon(Icons.arrow_back)),
+                Text(
+                  'Terms & Conditions',
+                  style: textTheme(context).headlineSmall?.copyWith(
+                        fontSize: 21,
+                        color: colorScheme(context).onSurface,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+                SizedBox(
+                  width: 10,
+                )
+              ],
+            ),
+            SizedBox(
+              height: 10,
+            ),
             Align(
               alignment: Alignment.centerLeft,
               child: Text(

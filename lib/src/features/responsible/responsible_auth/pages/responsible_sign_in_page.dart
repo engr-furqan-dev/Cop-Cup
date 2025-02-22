@@ -205,6 +205,7 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                         overlay.show();
                         try {
                           await authcontroller.loginUser(
+                              context: context,
                               email: emailController.text,
                               password: passwordController.text,
                               onError: (val) {
@@ -214,8 +215,8 @@ class _ResponsibleSignInPageState extends State<ResponsibleSignInPage> {
                                 StaticData.isLoggedIn = true;
                                 SharedPrefHelper.saveBool(isLoggedInText, true);
 
-                                MyAppRouter.clearAndNavigate(
-                                    context, AppRoute.responsibleBottomBar);
+                                // MyAppRouter.clearAndNavigate(
+                                //     context, AppRoute.responsibleBottomBar);
                                 overlay.hide();
                               }
                               // onSuccess: (message) async {

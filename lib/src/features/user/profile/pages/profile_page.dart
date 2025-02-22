@@ -272,6 +272,22 @@ class _ProfilePageState extends State<ProfilePage> {
             GestureDetector(
               onTap: () {
                 provider.updateEventBool(true);
+
+                context.pushNamed(AppRoute.userContactUsPage);
+              },
+              child: SettingsOption(
+                imagesvg: AppIcons.contactUsIcon,
+                title: AppLocalizations.of(context)!.contactUsTitle,
+                trailing: Icon(
+                  Icons.arrow_forward,
+                  color: colorScheme(context).primary,
+                  size: 18,
+                ),
+              ),
+            ),
+            GestureDetector(
+              onTap: () {
+                provider.updateEventBool(true);
                 context.pushNamed(AppRoute.chooseLanguagePage);
               },
               child: SettingsOption(

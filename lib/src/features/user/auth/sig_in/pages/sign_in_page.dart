@@ -276,6 +276,7 @@ class _SignInPageState extends State<SignInPage> {
                     overlay.show();
                     try {
                       await authcontroller.loginUser(
+                          context: context,
                           email: email.text,
                           password: password.text,
                           onError: (va) {
@@ -285,8 +286,8 @@ class _SignInPageState extends State<SignInPage> {
                             StaticData.isLoggedIn = true;
                             SharedPrefHelper.saveBool(isLoggedInText, true);
 
-                            MyAppRouter.clearAndNavigate(
-                                context, AppRoute.userBottomNavBar);
+                            // MyAppRouter.clearAndNavigate(
+                            //     context, AppRoute.userBottomNavBar);
                             overlay.hide();
                           });
                     } catch (e) {
@@ -333,12 +334,12 @@ class _SignInPageState extends State<SignInPage> {
               const SizedBox(
                 height: 20,
               ),
-              if(Platform.isIOS)
-              CustomSigInButton(
-                svgIconPath: AppIcons.appleIcon,
-                text: AppLocalizations.of(context)!.continueWithApple,
-                onPressed: () {},
-              ),
+              if (Platform.isIOS)
+                CustomSigInButton(
+                  svgIconPath: AppIcons.appleIcon,
+                  text: AppLocalizations.of(context)!.continueWithApple,
+                  onPressed: () {},
+                ),
             ],
           ),
         ),

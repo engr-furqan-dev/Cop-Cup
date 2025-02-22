@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/common/widgets/app_bar/app_bar.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_bottom_nav_bar/provider/responsible_bottom_bar.dart';
 import 'package:flutter_application_copcup/src/models/food_item_model.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/svg.dart';
@@ -50,10 +52,13 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
 
   Widget build(BuildContext context) {
     final fooditem = Provider.of<FoodItemController>(context, listen: false);
+    final navigationProvider = Provider.of<ResponsibleHomeProvider>(context);
+
     bool _isSelected = false;
     return Scaffold(
-      appBar: ResponsibleAppBar(
+      appBar: CustomAppBar(
         title: "Foods",
+        onLeadingPressed: () {},
       ),
       body: Consumer<FoodCatagoryController>(
         builder: (context, foodCatagoryController, child) {
@@ -128,6 +133,8 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                     ),
                     TextButton(
                       onPressed: () {
+                        navigationProvider.updateResponsibleBool(true);
+
                         context.pushNamed(AppRoute.allFoodCatagoriesPage);
                       },
                       child: Text(
@@ -176,7 +183,8 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                               itemBuilder: (context, index) {
                                 final category =
                                     provider.foodCategoryList[index];
-                               _isSelected  = provider.selectedCategory == category.categoryName;
+                                _isSelected = provider.selectedCategory ==
+                                    category.categoryName;
                                 if (provider.foodCategoryList.isEmpty) {
                                   return Center(
                                     child: Text("No Category Found"),
@@ -189,12 +197,16 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                                     Expanded(
                                       child: CustomContainer(
                                         onTap: () {
-                                          provider.selectCategory(category.categoryName!);
-                                          fooditem.filterFoodItemList(category.id!);
+                                          provider.selectCategory(
+                                              category.categoryName!);
+                                          fooditem
+                                              .filterFoodItemList(category.id!);
                                         },
                                         borderRadius: 12,
                                         color: AppColor.categoryColor,
-                                        borderColor: _isSelected? colorScheme(context).primary : Colors.grey,
+                                        borderColor: _isSelected
+                                            ? colorScheme(context).primary
+                                            : Colors.grey,
                                         borderWidth: 2,
                                         child: ClipRRect(
                                           borderRadius: BorderRadius.all(
@@ -252,6 +264,9 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                                   borderRadius: 12,
                                   width: 80,
                                   onTap: () {
+                                    navigationProvider
+                                        .updateResponsibleBool(true);
+
                                     context.pushNamed(
                                         AppRoute.allFoodCatagoriesPage);
                                   },
@@ -295,18 +310,18 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                             color: colorScheme(context).onSurface),
                       ),
                     ),
-                    TextButton(
-                      onPressed: () {
-                        // context.pushNamed(AppRoute.allFoodCatagoriesPage);
-                      },
-                      child: Text(
-                        "More",
-                        style: textTheme(context).titleSmall!.copyWith(
-                              color: colorScheme(context).primary,
-                              decoration: TextDecoration.underline,
-                            ),
-                      ),
-                    ),
+                    // TextButton(
+                    //   onPressed: () {
+                    //     context.pushNamed(AppRoute.allFoodCatagoriesPage);
+                    //   },
+                    //   child: Text(
+                    //     "More",
+                    //     style: textTheme(context).titleSmall!.copyWith(
+                    //           color: colorScheme(context).primary,
+                    //           decoration: TextDecoration.underline,
+                    //         ),
+                    //   ),
+                    // ),
                   ],
                 ),
                 if (foodCatagoryController.foodCategoryList.isNotEmpty)
@@ -314,8 +329,9 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                 if (foodCatagoryController.foodCategoryList.isNotEmpty)
                   Consumer<FoodItemController>(
                       builder: (context, foodItemController, child) {
-                        final foodCategoryProvider =
-                        Provider.of<FoodCatagoryController>(context, listen: false);
+                    final foodCategoryProvider =
+                        Provider.of<FoodCatagoryController>(context,
+                            listen: false);
                     if (foodItemController.isFoodItemLoading) {
                       return Shimmer.fromColors(
                         baseColor: Colors.grey[300]!,
@@ -332,15 +348,20 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                     return GridView.builder(
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
-                        itemCount: foodCategoryProvider.selectedCategory==null? foodItemController.foodItemList.length : foodItemController.foodItemListFiltered.length,
+                        itemCount: foodCategoryProvider.selectedCategory == null
+                            ? foodItemController.foodItemList.length
+                            : foodItemController.foodItemListFiltered.length,
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             mainAxisExtent: 165,
                             mainAxisSpacing: 12,
                             crossAxisSpacing: 10),
                         itemBuilder: (context, index) {
-                          final foodItem =foodCategoryProvider.selectedCategory==null?
-                              foodItemController.foodItemList[index] : foodItemController.foodItemListFiltered[index];
+                          final foodItem =
+                              foodCategoryProvider.selectedCategory == null
+                                  ? foodItemController.foodItemList[index]
+                                  : foodItemController
+                                      .foodItemListFiltered[index];
 
                           return InkWell(
                             onTap: () {
@@ -446,6 +467,9 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                                             children: [
                                               GestureDetector(
                                                 onTap: () async {
+                                                  navigationProvider
+                                                      .updateResponsibleBool(
+                                                          true);
                                                   foodItemController.selectItem(
                                                       foodItem.name!);
                                                   final result =
@@ -559,6 +583,7 @@ class ResponsibleStockPageState extends State<ResponsibleStock> {
                     backgroundColor: colorScheme(context).secondary,
                     text: AppLocalizations.of(context)!.add_item,
                     onPressed: () {
+                      navigationProvider.updateResponsibleBool(true);
                       context.pushNamed(AppRoute.createFoodItemPage);
                     },
                   ),

@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/bottom_nav_bar/provider/bottom_nav_bar_provider.dart';
 import 'package:flutter_application_copcup/src/features/user/calender/pages/track_order.dart';
@@ -116,6 +117,7 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                   onTap: () async {
                     navProvider.updateEventBool(true);
                     print(order.status);
+                    log('--------QrImage path  ${order.qrCodePath}');
 
                     userRecipeDialogue(
                       qrCodeOnTap: () {
@@ -158,8 +160,13 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: CachedNetworkImage(
-                              imageUrl:
-                                  'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
+                              imageUrl: order.orderItems.isNotEmpty
+                                  ? Uri.parse(ApiEndpoints.baseImageUrl)
+                                      .resolve(order
+                                          .orderItems.first.foodItem!.image
+                                          .toString())
+                                      .toString()
+                                  : 'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
                               width: 95,
                               height: 75,
                               fit: BoxFit.cover,
@@ -270,6 +277,16 @@ class _UserAllOrderPageState extends State<UserAllOrderPage> {
                                           // value.updateReceiver(newReceiver:order.userId );
 
                                           value.createChatRoom(
+                                              onSuccess: (val) {
+                                                context.pushNamed(
+                                                  AppRoute.userChat,
+                                                  extra: {
+                                                    'id': val.id,
+                                                    'reciverName':
+                                                        '${order.sellerName}'
+                                                  },
+                                                );
+                                              },
                                               name: order.sellerName,
                                               members: [
                                                 StaticData.userId,

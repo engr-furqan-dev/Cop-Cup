@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/model/order_model.dart';
@@ -305,10 +306,12 @@ sellerOrderDialog({
                     onPressed: () {
                       isAccepted
                           ? Navigator.pop(context)
-                          : value.declineOrder(
-                              context: context,
-                              orderId: order.id,
-                            );
+                          : Navigator.pop(context);
+                      showSnackbar(message: 'This is working soon');
+                      // value.declineOrder(
+                      //     context: context,
+                      //     orderId: order.id,
+                      //   );
                     },
                     borderColor: colorScheme(context).secondary,
                     textColor: colorScheme(context).secondary,

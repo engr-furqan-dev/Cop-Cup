@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/setting_row_widget.dart';
 import 'package:flutter_application_copcup/src/features/seller/setting/widget/seller_logout_dialogue.dart';
@@ -112,6 +113,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final sellerprovider = Provider.of<SellerHomeProvider>(context);
     var m = MediaQuery.of(context).size;
     return Scaffold(
       body: Consumer<SellerAuthController>(builder: (context, provider, child) {
@@ -197,6 +199,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
                                       context.pushNamed(
                                           AppRoute.sellerProfilePage);
                                     },
@@ -209,6 +212,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
                                       context.pushNamed(
                                           AppRoute.sellerNotificationPage);
                                     },
@@ -221,6 +225,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
+
                                       context.pushNamed(
                                           AppRoute.sellerChangePasswordPage);
                                     },
@@ -236,6 +242,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     settingName: AppLocalizations.of(context)!
                                         .na_personalDataManagement,
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
+
                                       context.pushNamed(
                                           AppRoute.sellerContactUsPage);
                                     },
@@ -248,6 +256,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                     settingName: AppLocalizations.of(context)!
                                         .contactUsTitle,
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
+
                                       context.pushNamed(
                                           AppRoute.sellerContactUsPage);
                                     },
@@ -279,6 +289,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
+
                                       context.pushNamed(
                                           AppRoute.sellerMaximumOrderPage);
                                     },
@@ -291,6 +303,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
                                       context.pushNamed(AppRoute.allCoupon);
                                     },
                                     iconImage: AppIcons.cuponIcon,
@@ -302,6 +315,8 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
+
                                       context.pushNamed(
                                           AppRoute.createDeliveryCharges);
                                     },
@@ -373,6 +388,7 @@ class _SellerSettingPageState extends State<SellerSettingPage> {
                                   ),
                                   SettingRowWidget(
                                     ontap: () {
+                                      sellerprovider.updateSellerBool(true);
                                       context.pushNamed(
                                           AppRoute.sellerChooseLanguagePage);
                                     },

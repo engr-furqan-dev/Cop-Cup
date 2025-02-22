@@ -10,11 +10,21 @@ class SellerTermAndConditionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.termsConditionOption,
-        onLeadingPressed: () {
-          context.pop();
-        },
+      appBar: AppBar(
+        centerTitle: true,
+        leading: GestureDetector(
+            onTap: () {
+              context.pop();
+            },
+            child: Icon(Icons.arrow_back)),
+        title: Text(
+          AppLocalizations.of(context)!.termsConditionOption,
+          style: textTheme(context).headlineSmall?.copyWith(
+                fontSize: 21,
+                color: colorScheme(context).onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 15.0),

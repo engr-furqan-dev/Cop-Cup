@@ -207,116 +207,117 @@ class _CompletedOrderTabState extends State<CompletedOrderTab> {
                             SizedBox(
                               height: 10,
                             ),
-                            Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CustomContainer(
-                                    onTap: () {
-                                      showModalBottomSheet(
-                                        context: context,
-                                        isScrollControlled: true,
-                                        shape: const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.vertical(
-                                              top: Radius.circular(16)),
-                                        ),
-                                        builder: (context) =>
-                                            ReviewBottomSheet(),
-                                      );
-                                    },
-                                    height: 26,
-                                    width: 110,
-                                    color: colorScheme(context)
-                                        .onSurface
-                                        .withOpacity(0.1),
-                                    borderRadius: 100,
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceEvenly,
-                                      children: [
-                                        Text(
-                                          'Write a review',
-                                          style: textTheme(context)
-                                              .bodySmall
-                                              ?.copyWith(
-                                                  color: colorScheme(context)
-                                                      .onSurface
-                                                      .withOpacity(0.6),
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 11),
-                                        ),
-                                        Icon(
-                                          Icons.keyboard_arrow_down,
-                                          color: colorScheme(context)
-                                              .onSurface
-                                              .withOpacity(0.3),
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  CustomContainer(
-                                    color: colorScheme(context).surface,
-                                    borderRadius: 100,
-                                    height: 23,
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 5),
-                                    borderColor: colorScheme(context).secondary,
-                                    child: Center(
-                                      child: Text(
-                                        'Order Again',
-                                        style: textTheme(context)
-                                            .bodySmall
-                                            ?.copyWith(
-                                                fontSize: 8,
-                                                color: colorScheme(context)
-                                                    .secondary),
-                                      ),
-                                    ),
-                                  ),
-                                  Consumer2<ChatController, AuthController>(
-                                    builder: (context, chatProvider, userdata,
-                                        child) {
-                                      return InkWell(
-                                        onTap: () async {
-                                          // print(provider
-                                          //     .allUserOrders.first.sellerId);
+                            // Row(
+                            //     mainAxisAlignment:
+                            //         MainAxisAlignment.spaceBetween,
+                            //     children: [
+                            //       SizedBox(),
+                            //       // CustomContainer(
+                            //       //   onTap: () {
+                            //       //     showModalBottomSheet(
+                            //       //       context: context,
+                            //       //       isScrollControlled: true,
+                            //       //       shape: const RoundedRectangleBorder(
+                            //       //         borderRadius: BorderRadius.vertical(
+                            //       //             top: Radius.circular(16)),
+                            //       //       ),
+                            //       //       builder: (context) =>
+                            //       //           ReviewBottomSheet(),
+                            //       //     );
+                            //       //   },
+                            //       //   height: 26,
+                            //       //   width: 110,
+                            //       //   color: colorScheme(context)
+                            //       //       .onSurface
+                            //       //       .withOpacity(0.1),
+                            //       //   borderRadius: 100,
+                            //       //   child: Row(
+                            //       //     mainAxisAlignment:
+                            //       //         MainAxisAlignment.spaceEvenly,
+                            //       //     children: [
+                            //       //       Text(
+                            //       //         'Write a review',
+                            //       //         style: textTheme(context)
+                            //       //             .bodySmall
+                            //       //             ?.copyWith(
+                            //       //                 color: colorScheme(context)
+                            //       //                     .onSurface
+                            //       //                     .withOpacity(0.6),
+                            //       //                 fontWeight: FontWeight.w500,
+                            //       //                 fontSize: 11),
+                            //       //       ),
+                            //       //       Icon(
+                            //       //         Icons.keyboard_arrow_down,
+                            //       //         color: colorScheme(context)
+                            //       //             .onSurface
+                            //       //             .withOpacity(0.3),
+                            //       //       )
+                            //       //     ],
+                            //       //   ),
+                            //       // ),
+                            //       // CustomContainer(
+                            //       //   color: colorScheme(context).surface,
+                            //       //   borderRadius: 100,
+                            //       //   height: 23,
+                            //       //   padding:
+                            //       //       EdgeInsets.symmetric(horizontal: 5),
+                            //       //   borderColor: colorScheme(context).secondary,
+                            //       //   child: Center(
+                            //       //     child: Text(
+                            //       //       'Order Again',
+                            //       //       style: textTheme(context)
+                            //       //           .bodySmall
+                            //       //           ?.copyWith(
+                            //       //               fontSize: 8,
+                            //       //               color: colorScheme(context)
+                            //       //                   .secondary),
+                            //       //     ),
+                            //       //   ),
+                            //       // ),
+                            //       Consumer2<ChatController, AuthController>(
+                            //         builder: (context, chatProvider, userdata,
+                            //             child) {
+                            //           return InkWell(
+                            //             onTap: () async {
+                            //               // print(provider
+                            //               //     .allUserOrders.first.sellerId);
 
-                                          log("id ${userId}");
-                                          chatProvider.createChatRoom(
-                                              name: order.sellerName,
-                                              members: [
-                                                userId,
-                                                widget.isUser
-                                                    ? provider
-                                                        .allUserOrders[index]
-                                                        .sellerId
-                                                    : provider
-                                                        .allOrders[index].id
-                                              ],
-                                              type: "private",
-                                              context: context);
-                                          // chatProvider.updateReceiver(newReceiver: );
-                                        },
-                                        child: Column(
-                                          children: [
-                                            Image.asset(
-                                              AppImages.messageImage,
-                                              height: 30,
-                                              width: 30,
-                                            ),
-                                            Text(
-                                              'Message',
-                                              style: TextStyle(
-                                                  fontSize: 5,
-                                                  color: colorScheme(context)
-                                                      .primary),
-                                            )
-                                          ],
-                                        ),
-                                      );
-                                    },
-                                  )
-                                ]),
+                            //               log("id ${userId}");
+                            //               chatProvider.createChatRoom(
+                            //                   name: order.sellerName,
+                            //                   members: [
+                            //                     userId,
+                            //                     widget.isUser
+                            //                         ? provider
+                            //                             .allUserOrders[index]
+                            //                             .sellerId
+                            //                         : provider
+                            //                             .allOrders[index].id
+                            //                   ],
+                            //                   type: "private",
+                            //                   context: context);
+                            //               // chatProvider.updateReceiver(newReceiver: );
+                            //             },
+                            //             child: Column(
+                            //               children: [
+                            //                 Image.asset(
+                            //                   AppImages.messageImage,
+                            //                   height: 30,
+                            //                   width: 30,
+                            //                 ),
+                            //                 Text(
+                            //                   'Message',
+                            //                   style: TextStyle(
+                            //                       fontSize: 5,
+                            //                       color: colorScheme(context)
+                            //                           .primary),
+                            //                 )
+                            //               ],
+                            //             ),
+                            //           );
+                            //         },
+                            //       )
+                            //     ]),
                           ],
                         ),
                       )

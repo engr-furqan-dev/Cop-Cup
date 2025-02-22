@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/widgets/custom_container.d
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_catagory/controller/add_food_catagory_controller.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_food_item/controller/food_item_controller.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
@@ -50,9 +51,14 @@ class _SellerStockPageState extends State<SellerStockPage> {
 
   Widget build(BuildContext context) {
     final fooditem = Provider.of<FoodItemController>(context, listen: false);
+    final navproviderSeller = Provider.of<SellerHomeProvider>(
+      context,
+    );
+
     var m = MediaQuery.of(context).size;
     return Scaffold(
         appBar: CustomAppBar(
+          onLeadingPressed: () {},
           title: AppLocalizations.of(context)!.bottomBarStocks,
         ),
         body: Consumer<FoodCatagoryController>(
@@ -128,6 +134,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                       ),
                       TextButton(
                         onPressed: () {
+                          navproviderSeller.updateSellerBool(true);
                           context.pushNamed(AppRoute.sellerCategoryPage);
                         },
                         child: Text(
@@ -248,6 +255,7 @@ class _SellerStockPageState extends State<SellerStockPage> {
                                     borderRadius: 12,
                                     width: 80,
                                     onTap: () {
+                                      navproviderSeller.updateSellerBool(true);
                                       context.pushNamed(
                                           AppRoute.sellerCategoryPage);
                                     },
@@ -291,18 +299,18 @@ class _SellerStockPageState extends State<SellerStockPage> {
                               color: colorScheme(context).onSurface),
                         ),
                       ),
-                      TextButton(
-                        onPressed: () {
-                          // context.pushNamed(AppRoute.allFoodCatagoriesPage);
-                        },
-                        child: Text(
-                          "More",
-                          style: textTheme(context).titleSmall!.copyWith(
-                                color: colorScheme(context).primary,
-                                decoration: TextDecoration.underline,
-                              ),
-                        ),
-                      ),
+                      // TextButton(
+                      //   onPressed: () {
+                      //     // context.pushNamed(AppRoute.allFoodCatagoriesPage);
+                      //   },
+                      //   child: Text(
+                      //     "More",
+                      //     style: textTheme(context).titleSmall!.copyWith(
+                      //           color: colorScheme(context).primary,
+                      //           decoration: TextDecoration.underline,
+                      //         ),
+                      //   ),
+                      // ),
                     ],
                   ),
                   if (foodCatagoryController.foodCategoryList.isNotEmpty)

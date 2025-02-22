@@ -9,6 +9,7 @@ import 'package:flutter_application_copcup/src/common/constants/static_data.dart
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/widget/seller_order_dialog.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
@@ -197,9 +198,13 @@ class _AllOrdersTabState extends State<AllOrdersTab> {
                             child: CachedNetworkImage(
                               // imageUrl:
                               // '${ApiEndpoints.baseImageUrl}${order.orderItems.first.foodItem!.image!}',
-                              imageUrl:
-                                  'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
-
+                              imageUrl: order.orderItems.isNotEmpty
+                                  ? Uri.parse(ApiEndpoints.baseImageUrl)
+                                      .resolve(order
+                                          .orderItems.first.foodItem!.image
+                                          .toString())
+                                      .toString()
+                                  : 'https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675',
                               width: 95,
                               height: 75,
                               fit: BoxFit.cover,

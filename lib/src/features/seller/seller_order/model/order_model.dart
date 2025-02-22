@@ -101,22 +101,53 @@ class OrderModel {
           .map((item) => OrderItemModel.fromJson(item as Map<String, dynamic>))
           .toList();
     }
+
     return OrderModel(
-      establishmentName: json['establishment'],
-      sellerName: json['seller_name'],
+      establishmentName: json['establishment'] ?? '', // Default to empty string
+      sellerName: json['seller_name'] ?? '', // Default to empty string
       id: json['id'] ?? 0,
       userId: json['user_id'] ?? 0,
-      amount: json['amount'] as String?,
-      status: json['status'] as String?,
-      stripeSessionId: json['stripe_session_id'] as String?,
+      amount: json['amount']?.toString(), // Ensure null safety
+      status: json['status']?.toString(),
+      stripeSessionId: json['stripe_session_id']?.toString(),
       sellerId: json['seller_id'] ?? 0,
-      qrCodePath: json['qr_code_path'] as String?,
-      createdAt: DateTime.parse(json['created_at']),
-      updatedAt: DateTime.parse(json['updated_at']),
-      confirmationToken: json['confirmation_token'] as String?,
+      qrCodePath: json['qr_code']?.toString(),
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'])
+          : DateTime.now(), // Default value if null
+      updatedAt: json['updated_at'] != null
+          ? DateTime.parse(json['updated_at'])
+          : DateTime.now(), // Default value if null
+      confirmationToken: json['confirmation_token']?.toString(),
       orderItems: orderItems,
     );
   }
+
+  // factory OrderModel.fromJson(Map<String, dynamic> json) {
+  //   var orderItemsJson = json['order_items'] as List<dynamic>?;
+
+  //   List<OrderItemModel> orderItems = [];
+  //   if (orderItemsJson != null) {
+  //     orderItems = orderItemsJson
+  //         .map((item) => OrderItemModel.fromJson(item as Map<String, dynamic>))
+  //         .toList();
+  //   }
+  //   return OrderModel(
+  //     establishmentName: json['establishment'],
+  //     sellerName: json['seller_name'],
+  //     id: json['id'] ?? 0,
+  //     userId: json['user_id'] ?? 0,
+  //     amount: json['amount'] as String?,
+  //     status: json['status'] as String?,
+  //     stripeSessionId: json['stripe_session_id'] as String?,
+  //     sellerId: json['seller_id'] ?? 0,
+  //     qrCodePath: json['qr_code'] as String?,
+  //     createdAt: DateTime.parse(json['created_at']),
+  //     updatedAt: DateTime.parse(json['updated_at']),
+  //     confirmationToken: json['confirmation_token'] as String?,
+  //     orderItems: orderItems,
+  //   );
+  // }
 }
 
 class OrderItemModel {
@@ -140,15 +171,33 @@ class OrderItemModel {
     this.foodItem,
   });
 
+  // factory OrderItemModel.fromJson(Map<String, dynamic> json) {
+  //   return OrderItemModel(
+  //     id: json['id'] ?? 0,
+  //     orderId: json['order_id'] ?? 0,
+  //     foodItemId: json['foodItem_id'] ?? 0,
+  //     quantity: json['quantity'] ?? 0,
+  //     price: json['price'] as String?,
+  //     createdAt: DateTime.parse(json['created_at']),
+  //     updatedAt: DateTime.parse(json['updated_at']),
+  //     foodItem: json['food_item'] != null
+  //         ? FoodItemModel.fromJson(json['food_item'])
+  //         : null,
+  //   );
+  // }
   factory OrderItemModel.fromJson(Map<String, dynamic> json) {
     return OrderItemModel(
       id: json['id'] ?? 0,
       orderId: json['order_id'] ?? 0,
       foodItemId: json['foodItem_id'] ?? 0,
       quantity: json['quantity'] ?? 0,
-      price: json['price'] as String?,
-      createdAt: DateTime.parse(json['created_at']),
-      updatedAt: DateTime.parse(json['updated_at']),
+      price: json['price']?.toString(),
+      createdAt: json['created_at'] != null
+          ? DateTime.parse(json['created_at'])
+          : DateTime.now(),
+      updatedAt: json['updated_at'] != null
+          ? DateTime.parse(json['updated_at'])
+          : DateTime.now(),
       foodItem: json['food_item'] != null
           ? FoodItemModel.fromJson(json['food_item'])
           : null,

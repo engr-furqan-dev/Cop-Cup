@@ -122,6 +122,7 @@ class CustomDrawer extends StatelessWidget {
                       context.pop();
 
                       navProvider.updateEventBool(true);
+                      navProvider.setCurrentIndex(4);
 
                       context.pushNamed(AppRoute.notificationsPage);
                     },

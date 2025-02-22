@@ -219,7 +219,7 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                     child: Text(
                                       isAddressExpanded
                                           ? 'See More'
-                                          : 'See Lesss',
+                                          : 'See Less',
                                       style: TextStyle(
                                         color: Colors.black,
                                         fontSize: 14,
@@ -262,7 +262,7 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                               ),
                               SizedBox(height: 10),
                               SizedBox(
-                                height: 120,
+                                height: 100,
                                 width: double.infinity,
                                 child: Consumer<FoodCatagoryController>(
                                   builder: (context, provider, child) {
@@ -285,7 +285,7 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                     return ListView.separated(
                                       shrinkWrap: true,
                                       scrollDirection: Axis.horizontal,
-                                      physics: NeverScrollableScrollPhysics(),
+                                      // physics: NeverScrollableScrollPhysics(),
                                       itemCount:
                                           provider.foodCategoryList.length > 3
                                               ? 4
@@ -316,8 +316,8 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                                 child: Column(
                                                   children: [
                                                     Container(
-                                                      height: 80,
-                                                      width: 80,
+                                                      height: 65,
+                                                      width: 65,
                                                       decoration: BoxDecoration(
                                                           shape:
                                                               BoxShape.circle,
@@ -363,8 +363,8 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                                   child: Column(
                                                     children: [
                                                       Container(
-                                                          height: 80,
-                                                          width: 80,
+                                                          height: 65,
+                                                          width: 65,
                                                           decoration: BoxDecoration(
                                                               shape: BoxShape
                                                                   .circle,
@@ -535,7 +535,6 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
 
                               SizedBox(height: 10),
 
-                              SizedBox(height: 10),
                               Consumer<FoodItemController>(
                                 builder: (context, value, child) => Text(
                                   value.selectedFoodName,
@@ -632,9 +631,11 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                   physics: NeverScrollableScrollPhysics(),
                                   gridDelegate:
                                       SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: 0.76,
-                                  ),
+                                          crossAxisCount: 2,
+                                          mainAxisExtent: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.32),
                                   itemCount: provider.filteredFoods.length,
                                   itemBuilder: (context, index) {
                                     final food = provider.filteredFoods[index];
@@ -864,39 +865,37 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                                                               .w400),
                                                             ),
                                                             Spacer(),
-                                                            Container(
-                                                              height: 26,
-                                                              width: 28,
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                color: colorScheme(
-                                                                        context)
-                                                                    .onSurface
-                                                                    .withOpacity(
-                                                                        0.3),
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            9),
-                                                              ),
-                                                              child: Center(
-                                                                child:
-                                                                    GestureDetector(
-                                                                  onTap: () {
-                                                                    if (quantity
-                                                                            .value >
-                                                                        1) {
-                                                                      quantity
-                                                                          .value -= 1;
+                                                            GestureDetector(
+                                                              onTap: () {
+                                                                if (quantity
+                                                                        .value >
+                                                                    1) {
+                                                                  quantity
+                                                                      .value -= 1;
 
-                                                                      setState(
-                                                                          () {
-                                                                        totalPrice.value -= food
-                                                                            .price!
-                                                                            .toInt();
-                                                                      });
-                                                                    }
-                                                                  },
+                                                                  setState(() {
+                                                                    totalPrice.value -= food
+                                                                        .price!
+                                                                        .toInt();
+                                                                  });
+                                                                }
+                                                              },
+                                                              child: Container(
+                                                                height: 26,
+                                                                width: 28,
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  color: colorScheme(
+                                                                          context)
+                                                                      .onSurface
+                                                                      .withOpacity(
+                                                                          0.3),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              9),
+                                                                ),
+                                                                child: Center(
                                                                   child: Icon(
                                                                     Icons
                                                                         .remove,
@@ -936,32 +935,31 @@ class _SpecificEventDetailWidgetState extends State<SpecificEventDetailWidget> {
                                                               },
                                                             ),
                                                             SizedBox(width: 7),
-                                                            Container(
-                                                              height: 26,
-                                                              width: 28,
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                color: colorScheme(
-                                                                        context)
-                                                                    .primary,
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            9),
-                                                              ),
-                                                              child: Center(
-                                                                child:
-                                                                    GestureDetector(
-                                                                  onTap: () {
-                                                                    quantity
-                                                                        .value += 1;
-                                                                    setState(
-                                                                        () {
-                                                                      totalPrice.value += food
-                                                                          .price!
+                                                            GestureDetector(
+                                                              onTap: () {
+                                                                quantity
+                                                                    .value += 1;
+                                                                setState(() {
+                                                                  totalPrice
+                                                                          .value +=
+                                                                      food.price!
                                                                           .toInt();
-                                                                    });
-                                                                  },
+                                                                });
+                                                              },
+                                                              child: Container(
+                                                                height: 26,
+                                                                width: 28,
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  color: colorScheme(
+                                                                          context)
+                                                                      .primary,
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              9),
+                                                                ),
+                                                                child: Center(
                                                                   child: Icon(
                                                                     Icons.add,
                                                                     color: colorScheme(

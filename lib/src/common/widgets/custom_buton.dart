@@ -12,6 +12,7 @@ class CustomButton extends StatelessWidget {
   final Color? arrowCircleColor;
   final Color? iconColor;
   final Color? borderColor;
+
   final double? arrowCircleRadius;
 
   final List<BoxShadow>? boxShadow;

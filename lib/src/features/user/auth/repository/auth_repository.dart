@@ -1,13 +1,16 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/core/api_helper.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/sign_up/helper/otp_response_helper.dart';
 import 'package:flutter_application_copcup/src/models/user_model.dart';
+import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
@@ -135,6 +138,7 @@ class AuthRepositary {
     required String email,
     required String password,
     required String fcmToken,
+    required BuildContext context,
   }) async {
     try {
       final data = {
@@ -160,14 +164,24 @@ class AuthRepositary {
 
         StaticData.accessToken = accessToken;
         StaticData.userId = userId;
+
         await SharedPrefHelper.saveAccessToken(accessToken);
         SharedPrefHelper.saveInt(id, userId) ?? 0;
 
         SharedPrefHelper.saveString(email, userEmail) ?? 0;
         await SharedPrefHelper.saveAccessToken(accessToken);
 
+        String dta = responseBody['role'];
+        dta.contains('user')
+            ? context.goNamed(AppRoute.userBottomNavBar)
+            : dta.contains('seller')
+                ? context.goNamed(AppRoute.sellerBottomBar)
+                : context.goNamed(AppRoute.responsibleBottomBar);
+
+        log('------------------${dta}');
         await SharedPrefHelper.saveUserId(userId);
-        return Right('Login successful');
+
+        return Right(dta);
       } else {
         final message = responseBody['message'];
         return Left("$statusCode: $message");
@@ -403,7 +417,8 @@ class AuthRepositary {
       );
 
       // Sign in to Firebase
-      final UserCredential userCredential = await _auth.signInWithCredential(oauthCredential);
+      final UserCredential userCredential =
+          await _auth.signInWithCredential(oauthCredential);
       return userCredential.user;
     } catch (e) {
       print("Apple Sign-In Error: $e");

@@ -299,10 +299,10 @@ class AccountCard extends StatelessWidget {
             radius: 15,
             backgroundColor: Colors.red,
             child: IconButton(
-              onPressed: deletOnTap,
-              // onPressed: () {
-              //   provider.deleteSeller(context: context, id: id);
-              // },
+              // onPressed: deletOnTap,
+              onPressed: () {
+                provider.deleteSeller(context: context, id: id);
+              },
               icon: Icon(
                 Icons.delete,
                 color: colorScheme(context).surface,

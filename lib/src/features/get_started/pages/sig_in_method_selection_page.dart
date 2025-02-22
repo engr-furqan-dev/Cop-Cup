@@ -135,26 +135,25 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
               },
             ),
             const SizedBox(height: 10),
-            if(Platform.isIOS)
-            CustomSigInButton(
-              svgIconPath: AppIcons.appleIcon,
-              text: 'Continue with Apple',
-              onPressed: () async {
-                StaticData.role = 'professional';
-                SharedPrefHelper.saveString(
-                    roleText, 'professional');
+            if (Platform.isIOS)
+              CustomSigInButton(
+                svgIconPath: AppIcons.appleIcon,
+                text: 'Continue with Apple',
+                onPressed: () async {
+                  StaticData.role = 'professional';
+                  SharedPrefHelper.saveString(roleText, 'professional');
 
-                bool isSuccess = await authController
-                    .signInWithApple(context, 'professional');
+                  bool isSuccess = await authController.signInWithApple(
+                      context, 'professional');
 
-                if (isSuccess) {
-                  MyAppRouter.clearAndNavigate(
-                      context, AppRoute.userBottomNavBar);
-                } else {
-                  print("not logged in");
-                }
-              },
-            ),
+                  if (isSuccess) {
+                    MyAppRouter.clearAndNavigate(
+                        context, AppRoute.userBottomNavBar);
+                  } else {
+                    print("not logged in");
+                  }
+                },
+              ),
             const SizedBox(height: 20),
             CustomButton(
               iconColor: colorScheme(context).primary,
@@ -234,117 +233,199 @@ class _SigInMethodSelectionPageState extends State<SigInMethodSelectionPage> {
                 );
               },
             ),
-            const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              height: size.height * 0.09,
-              child: ElevatedButton(
-                onPressed: () {
-                  showModalBottomSheet(
-                    context: context,
-                    builder: (context) => Container(
-                      height: MediaQuery.of(context).size.height * 0.5,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                          color: colorScheme(context).surface,
-                          borderRadius:
-                              BorderRadius.vertical(top: Radius.circular(30))),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                        child: Column(
-                          children: [
-                            SizedBox(
-                              height: 20,
-                            ),
-                            Text(
-                              'Choose Account Type',
-                              style:
-                                  textTheme(context).headlineMedium?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                            ),
-                            SizedBox(
-                              height: 20,
-                            ),
-                            selectedRoleBottomSheet(
-                                context: context,
-                                text: 'User',
-                                onTap: () {
-                                  StaticData.role = 'user';
-                                  SharedPrefHelper.saveString(roleText, 'user');
-                                  context.pushNamed(
-                                    AppRoute.signInPage,
-                                    extra: {
-                                      "role": "user",
-                                    },
-                                  );
-                                }),
-                            SizedBox(
-                              height: 15,
-                            ),
-                            selectedRoleBottomSheet(
-                                context: context,
-                                text: 'Seller',
-                                onTap: () {
-                                  StaticData.role = 'seller';
-                                  SharedPrefHelper.saveString(
-                                      roleText, 'seller');
-                                  context.pushNamed(AppRoute.sellerSignIn,
-                                      extra: {"role": "seller"});
-                                }),
-                            SizedBox(
-                              height: 15,
-                            ),
-                            selectedRoleBottomSheet(
-                                context: context,
-                                text: 'Responsible',
-                                onTap: () {
-                                  StaticData.role = 'professional';
-                                  SharedPrefHelper.saveString(
-                                      roleText, 'professional');
-                                  context.pushNamed(
-                                    AppRoute.responsiblesignInPage,
-                                  );
-                                }),
-                            SizedBox(
-                              height: 15,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: colorScheme(context).surface,
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(color: colorScheme(context).primary),
-                    borderRadius: BorderRadius.circular(30.0),
-                  ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const SizedBox(width: 40),
-                    Text(
-                      'Login',
-                      style: textTheme(context).titleMedium?.copyWith(
-                          color: colorScheme(context).primary,
-                          fontWeight: FontWeight.w600),
-                    ),
-                    CircleAvatar(
-                      radius: 23,
-                      backgroundColor: colorScheme(context).primary,
-                      child: Icon(
-                        Icons.arrow_forward,
+            const SizedBox(height: 20),
+            CustomButton(
+              boxShadow: [],
+              iconColor: colorScheme(context).surface,
+              arrowCircleColor: colorScheme(context).primary,
+              text: 'Login',
+              textColor: colorScheme(context).primary,
+              backgroundColor: colorScheme(context).surface,
+              onPressed: () {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) => Container(
+                    height: MediaQuery.of(context).size.height * 0.5,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
                         color: colorScheme(context).surface,
-                        size: 24.0,
+                        borderRadius:
+                            BorderRadius.vertical(top: Radius.circular(30))),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Text(
+                            'Choose Account Type',
+                            style: textTheme(context).headlineMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                          ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          selectedRoleBottomSheet(
+                              context: context,
+                              text: 'User',
+                              onTap: () {
+                                StaticData.role = 'user';
+                                SharedPrefHelper.saveString(roleText, 'user');
+                                context.pushNamed(
+                                  AppRoute.signInPage,
+                                  extra: {
+                                    "role": "user",
+                                  },
+                                );
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          selectedRoleBottomSheet(
+                              context: context,
+                              text: 'Seller',
+                              onTap: () {
+                                StaticData.role = 'seller';
+                                SharedPrefHelper.saveString(roleText, 'seller');
+                                context.pushNamed(AppRoute.sellerSignIn,
+                                    extra: {"role": "seller"});
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                          selectedRoleBottomSheet(
+                              context: context,
+                              text: 'Responsible',
+                              onTap: () {
+                                StaticData.role = 'professional';
+                                SharedPrefHelper.saveString(
+                                    roleText, 'professional');
+                                context.pushNamed(
+                                  AppRoute.responsiblesignInPage,
+                                );
+                              }),
+                          SizedBox(
+                            height: 15,
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             ),
+            // SizedBox(
+            //   width: double.infinity,
+            //   height: size.height * 0.09,
+            //   child: ElevatedButton(
+            //     onPressed: () {
+            //       showModalBottomSheet(
+            //         context: context,
+            //         builder: (context) => Container(
+            //           height: MediaQuery.of(context).size.height * 0.5,
+            //           width: double.infinity,
+            //           decoration: BoxDecoration(
+            //               color: colorScheme(context).surface,
+            //               borderRadius:
+            //                   BorderRadius.vertical(top: Radius.circular(30))),
+            //           child: Padding(
+            //             padding: const EdgeInsets.symmetric(horizontal: 15.0),
+            //             child: Column(
+            //               children: [
+            //                 SizedBox(
+            //                   height: 20,
+            //                 ),
+            //                 Text(
+            //                   'Choose Account Type',
+            //                   style:
+            //                       textTheme(context).headlineMedium?.copyWith(
+            //                             fontWeight: FontWeight.bold,
+            //                           ),
+            //                 ),
+            //                 SizedBox(
+            //                   height: 20,
+            //                 ),
+            //                 selectedRoleBottomSheet(
+            //                     context: context,
+            //                     text: 'User',
+            //                     onTap: () {
+            //                       StaticData.role = 'user';
+            //                       SharedPrefHelper.saveString(roleText, 'user');
+            //                       context.pushNamed(
+            //                         AppRoute.signInPage,
+            //                         extra: {
+            //                           "role": "user",
+            //                         },
+            //                       );
+            //                     }),
+            //                 SizedBox(
+            //                   height: 15,
+            //                 ),
+            //                 selectedRoleBottomSheet(
+            //                     context: context,
+            //                     text: 'Seller',
+            //                     onTap: () {
+            //                       StaticData.role = 'seller';
+            //                       SharedPrefHelper.saveString(
+            //                           roleText, 'seller');
+            //                       context.pushNamed(AppRoute.sellerSignIn,
+            //                           extra: {"role": "seller"});
+            //                     }),
+            //                 SizedBox(
+            //                   height: 15,
+            //                 ),
+            //                 selectedRoleBottomSheet(
+            //                     context: context,
+            //                     text: 'Responsible',
+            //                     onTap: () {
+            //                       StaticData.role = 'professional';
+            //                       SharedPrefHelper.saveString(
+            //                           roleText, 'professional');
+            //                       context.pushNamed(
+            //                         AppRoute.responsiblesignInPage,
+            //                       );
+            //                     }),
+            //                 SizedBox(
+            //                   height: 15,
+            //                 ),
+            //               ],
+            //             ),
+            //           ),
+            //         ),
+            //       );
+            //     },
+            //     style: ElevatedButton.styleFrom(
+            //       backgroundColor: colorScheme(context).surface,
+            //       shape: RoundedRectangleBorder(
+            //         side: BorderSide(color: colorScheme(context).primary),
+            //         borderRadius: BorderRadius.circular(30.0),
+            //       ),
+            //     ),
+            //     child: Row(
+            //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //       children: [
+            //         const SizedBox(width: 40),
+            //         Text(
+            //           'Login',
+            //           style: textTheme(context).titleMedium?.copyWith(
+            //               color: colorScheme(context).primary,
+            //               fontWeight: FontWeight.w600),
+            //         ),
+            //         CircleAvatar(
+            //           radius: 23,
+            //           backgroundColor: colorScheme(context).primary,
+            //           child: Icon(
+            //             Icons.arrow_forward,
+            //             color: colorScheme(context).surface,
+            //             size: 24.0,
+            //           ),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // ),
             const SizedBox(height: 20),
           ],
         ),

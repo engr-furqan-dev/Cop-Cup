@@ -84,6 +84,18 @@ class EventController with ChangeNotifier {
     }
   }
 
+  List<EventModel> _events = [];
+  List<EventModel> get events => _events;
+
+  String? _newSelectedEvents;
+  String? get newSelectedEvents => _newSelectedEvents;
+
+  void getDataInEvnetList(int eventId) {
+    _newSelectedEvents = professionalEventList
+        .firstWhere((event) => event.id == eventId)
+        .eventName;
+  }
+
   //! Add Event
 
   // Add a new event

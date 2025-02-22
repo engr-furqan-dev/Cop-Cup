@@ -30,7 +30,8 @@ class ContactUsRepositary {
         authToken: token,
       );
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        log('---------${response.body}---------');
         log('Contact us submitted');
 
         return true;

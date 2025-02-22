@@ -8,6 +8,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_container.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_switch.dart';
+import 'package:flutter_application_copcup/src/core/api_end_points.dart';
 import 'package:flutter_application_copcup/src/features/responsible/add_seller/seller_auth_controller/seller_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:flutter_application_copcup/src/features/seller/seller_order/provider/seller_order_provider.dart';
@@ -68,11 +69,11 @@ class _SellerHomePageState extends State<SellerHomePage> {
                   child: Column(
                     children: [
                       Consumer<SellerAuthController>(
-                          builder: (context, provider, child) {
-                        log(provider.seller.toString());
+                          builder: (context, authprovider, child) {
+                        log(authprovider.seller.toString());
                         log('${StaticData.userId}');
 
-                        final user = provider.seller;
+                        final user = authprovider.seller;
                         log(user.toString());
                         log(user?.image.toString() ?? '');
                         if (user == null) {
@@ -99,6 +100,8 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                   children: [
                                     GestureDetector(
                                       onTap: () {
+                                        provider.updateSellerBool(true);
+                                        provider.setCurrentIndex(4);
                                         context.pushNamed(
                                             AppRoute.sellerNotificationPage);
                                       },
@@ -121,6 +124,8 @@ class _SellerHomePageState extends State<SellerHomePage> {
                                     ),
                                     GestureDetector(
                                       onTap: () {
+                                        provider.updateSellerBool(true);
+                                        provider.setCurrentIndex(4);
                                         context.pushNamed(
                                             AppRoute.sellerProfilePage);
                                       },
@@ -290,13 +295,13 @@ class _SellerHomePageState extends State<SellerHomePage> {
                           onChanged: (p0) {
                             value.updateSwitchStatus();
 
-                            if (p0) {
-                              context.pushReplacementNamed(
-                                  AppRoute.responsibleBottomBar);
-                            } else {
-                              context.pushReplacementNamed(
-                                  AppRoute.sellerBottomBar);
-                            }
+                            // if (p0) {
+                            //   context.pushReplacementNamed(
+                            //       AppRoute.responsibleBottomBar);
+                            // } else {
+                            //   context.pushReplacementNamed(
+                            //       AppRoute.sellerBottomBar);
+                            // }
                           },
                         ),
                       ),
@@ -551,14 +556,22 @@ class _SellerHomePageState extends State<SellerHomePage> {
                             ClipRRect(
                                 borderRadius: BorderRadius.vertical(
                                     top: Radius.circular(24)),
-                                child: CachedNetworkImage(
-                                  imageUrl: 'not available',
-                                  height: 137,
-                                  fit: BoxFit.cover,
-                                  errorWidget: (context, url, error) =>
-                                      Icon(Icons.image_outlined),
-                                  placeholder: (context, url) => Center(
-                                    child: CircularProgressIndicator(),
+                                child: Container(
+                                  width: double.infinity,
+                                  child: CachedNetworkImage(
+                                    imageUrl:
+                                        Uri.parse(ApiEndpoints.baseImageUrl)
+                                            .resolve(order
+                                                .orderItems[0].foodItem!.image
+                                                .toString())
+                                            .toString(),
+                                    height: 137,
+                                    fit: BoxFit.cover,
+                                    errorWidget: (context, url, error) =>
+                                        Icon(Icons.image_outlined),
+                                    placeholder: (context, url) => Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
                                   ),
                                 )),
                             Expanded(

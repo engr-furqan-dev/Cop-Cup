@@ -7,6 +7,7 @@ import 'package:flutter_application_copcup/src/common/constants/global_variable.
 import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/shared_preference_helper.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/pages/new_change_password.dart';
 import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/widgets/account_alert_dialog.dart';
 import 'package:flutter_application_copcup/src/features/user/auth/controller/auth_controller.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -304,8 +305,17 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           AppIcons.lockIcon,
                           AppLocalizations.of(context)!.change_password,
                           () {
-                            context.pushNamed(
-                                AppRoute.responsiblechangePasswordPage);
+                            log('--------');
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => NewChangePassword(
+                                          email: StaticData.email,
+                                          token: StaticData.accessToken,
+                                        )));
+                            // context.pushNamed(
+                            //     AppRoute.responsiblechangePasswordPage);
                           },
                         ),
                         // buildMenuItem(
@@ -315,6 +325,14 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                         //     context.pushNamed(AppRoute.allEventCatagories);
                         //   },
                         // ),
+
+                        buildMenuItem(
+                          AppIcons.contactUsIcon,
+                          AppLocalizations.of(context)!.contactUsTitle,
+                          () {
+                            context.pushNamed(AppRoute.contactUsPage);
+                          },
+                        ),
                         buildMenuItem(
                           AppIcons.languageXaIcon,
                           AppLocalizations.of(context)!.language,

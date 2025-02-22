@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -51,6 +52,8 @@ class _CreateFoodItemPageState extends State<EditFoodItemPage> {
   final _formKey = GlobalKey<FormState>();
   @override
   void initState() {
+    log('----Event id ------------------------------${widget.foodItem.eventId}');
+
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       getFoodCategory();

@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_copcup/src/common/constants/app_colors.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
+import 'package:flutter_application_copcup/src/common/constants/static_data.dart';
 import 'package:flutter_application_copcup/src/common/utils/custom_snack_bar.dart';
 import 'package:flutter_application_copcup/src/common/utils/validations.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_app_bar.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_buton.dart';
 import 'package:flutter_application_copcup/src/common/widgets/custom_textfield.dart';
+import 'package:flutter_application_copcup/src/features/responsible/responsible_auth/controller/responsible_auth_controller.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
+import 'package:flutter_application_copcup/src/features/user/chat/controller/chat_controller.dart';
 import 'package:flutter_application_copcup/src/routes/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -14,179 +18,215 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
 
-class ContactUsPage extends StatelessWidget {
+class ContactUsPage extends StatefulWidget {
   const ContactUsPage({super.key});
 
   @override
+  State<ContactUsPage> createState() => _ContactUsPageState();
+}
+
+class _ContactUsPageState extends State<ContactUsPage> {
+  @override
+  TextEditingController nameController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController msgController = TextEditingController();
+
+  final _formkey = GlobalKey<FormState>();
   Widget build(BuildContext context) {
-    final name = TextEditingController();
-    final email = TextEditingController();
-    final message = TextEditingController();
-    final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+    final chatProvider = Provider.of<ChatController>(context);
+    final sellerprovider = Provider.of<ResponsibleAuthController>(context);
     return Scaffold(
-        appBar: CustomAppBar(
-          title: AppLocalizations.of(context)!.contactUsTitle,
-          onLeadingPressed: () {
-            context.pop();
-          },
-        ),
-        body: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: SingleChildScrollView(
-                child: Form(
-              key: _formKey,
-              child: Column(children: [
-                Center(
-                  child: Stack(children: [
-                    Container(
-                      height: 115,
-                      width: 140,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                            color: colorScheme(context)
-                                .onSurface
-                                .withOpacity(0.1)),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          CircleAvatar(
-                            radius: 50,
-                            backgroundColor: colorScheme(context).primary,
-                            child: SvgPicture.asset(
-                              AppIcons.contactUsIcon,
-                              height: 40,
-                              width: 40,
-                            ),
+      body: Form(
+        key: _formkey,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 15.0),
+            child: Column(
+              children: [
+                SizedBox(
+                  height: 20,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    GestureDetector(
+                        onTap: () {
+                          context.pop();
+                        },
+                        child: Icon(Icons.arrow_back)),
+                    Text(
+                      AppLocalizations.of(context)!.contactUsTitle,
+                      style: textTheme(context).headlineSmall?.copyWith(
+                            fontSize: 21,
+                            color: colorScheme(context).onSurface,
+                            fontWeight: FontWeight.w600,
                           ),
-                        ],
-                      ),
+                    ),
+                    SizedBox(
+                      width: 20,
                     )
-                  ]),
+                  ],
                 ),
                 SizedBox(
-                  height: 30,
+                  height: 10,
+                ),
+                Container(
+                  height: 115,
+                  width: 115,
+                  child: Center(
+                      child: SvgPicture.asset(
+                    AppIcons.sellerContactUsIcon,
+                    height: 40,
+                  )),
+                  decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colorScheme(context).secondary,
+                      border: Border.all(
+                        color: colorScheme(context).surface,
+                        width: 4,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                            color:
+                                colorScheme(context).onSurface.withOpacity(.25),
+                            offset: Offset(0, 2),
+                            blurRadius: 10)
+                      ]),
+                ),
+                SizedBox(
+                  height: 10,
                 ),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    "Name",
-                    style: textTheme(context).titleSmall?.copyWith(
-                        color: colorScheme(context).onSurface,
-                        fontWeight: FontWeight.w500),
+                    AppLocalizations.of(context)!.nameHint,
+                    style: textTheme(context)
+                        .titleSmall
+                        ?.copyWith(color: colorScheme(context).onSurface),
                   ),
                 ),
-                const SizedBox(
-                  height: 20,
+                SizedBox(
+                  height: 10,
                 ),
                 CustomTextFormField(
-                  hint: AppLocalizations.of(context)!.nameHint,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  fillColor: colorScheme(context).surface,
+                  filled: true,
+                  focusBorderColor: AppColor.appGreyColor.withOpacity(.15),
+                  controller: nameController,
                   validationType: ValidationType.name,
                   borderRadius: 12,
-                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: name,
-                  filled: true,
-                  fillColor: colorScheme(context).surface,
-                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                  height: 60,
-                  focusBorderColor:
-                      colorScheme(context).onSurface.withOpacity(.10),
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  borderColor: AppColor.appGreyColor.withOpacity(.15),
+                  // focusNode: FocusNode(),
                   contentPadding:
-                      const EdgeInsets.symmetric(vertical: 23, horizontal: 10),
-                  isDense: true,
+                      EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  hint: 'Enter here name',
+                  hintSize: 12,
+                  hintColor: AppColor.appGreyColor.withOpacity(.7),
                 ),
                 SizedBox(
-                  height: 20,
+                  height: 10,
                 ),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     AppLocalizations.of(context)!.emailHint,
-                    style: textTheme(context).titleSmall?.copyWith(
-                        color: colorScheme(context).onSurface,
-                        fontWeight: FontWeight.w500),
+                    style: textTheme(context)
+                        .titleSmall
+                        ?.copyWith(color: colorScheme(context).onSurface),
                   ),
                 ),
-                const SizedBox(
-                  height: 20,
+                SizedBox(
+                  height: 10,
                 ),
                 CustomTextFormField(
-                  hint: AppLocalizations.of(context)!.emailHint,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validationType: ValidationType.email,
-                  borderRadius: 12,
-                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: email,
-                  filled: true,
                   fillColor: colorScheme(context).surface,
-                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                  height: 60,
-                  focusBorderColor:
-                      colorScheme(context).onSurface.withOpacity(.10),
+                  filled: true,
+                  controller: emailController,
+                  validationType: ValidationType.email,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  borderRadius: 12,
+                  borderColor: AppColor.appGreyColor.withOpacity(.15),
                   contentPadding:
-                      const EdgeInsets.symmetric(vertical: 23, horizontal: 10),
-                  isDense: true,
+                      EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  hint: 'Enter here email',
+                  hintSize: 12,
+                  hintColor: AppColor.appGreyColor.withOpacity(.7),
                 ),
                 SizedBox(
-                  height: 20,
+                  height: 10,
                 ),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     AppLocalizations.of(context)!.messageFieldLabel,
-                    style: textTheme(context).titleSmall?.copyWith(
-                        color: colorScheme(context).onSurface,
-                        fontWeight: FontWeight.w500),
+                    style: textTheme(context)
+                        .titleSmall
+                        ?.copyWith(color: colorScheme(context).onSurface),
                   ),
                 ),
-                const SizedBox(
-                  height: 20,
+                SizedBox(
+                  height: 10,
                 ),
                 CustomTextFormField(
-                  hint: AppLocalizations.of(context)!.enter_message_hint,
+                  maxline: 8,
+                  fillColor: colorScheme(context).surface,
+                  filled: true,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
+                  controller: msgController,
                   validator: (value) =>
                       Validation.fieldValidation(value, 'Message'),
                   borderRadius: 12,
-                  hintColor: colorScheme(context).onSurface.withOpacity(0.8),
-                  controller: message,
-                  filled: true,
-                  fillColor: colorScheme(context).surface,
-                  borderColor: colorScheme(context).onSurface.withOpacity(.10),
-                  height: 60,
-                  focusBorderColor:
-                      colorScheme(context).onSurface.withOpacity(.10),
+                  focusBorderColor: AppColor.appGreyColor.withOpacity(.15),
+                  borderColor: AppColor.appGreyColor.withOpacity(.15),
                   contentPadding:
-                      const EdgeInsets.symmetric(vertical: 23, horizontal: 10),
-                  isDense: true,
-                  maxline: 7,
+                      EdgeInsets.symmetric(vertical: 15, horizontal: 10),
+                  hint: AppLocalizations.of(context)!.messageFieldHint,
+                  hintSize: 12,
+                  hintColor: AppColor.appGreyColor.withOpacity(.7),
                 ),
                 SizedBox(
-                  height: 40,
+                  height: 30,
                 ),
                 Consumer<ContactUsController>(
                   builder: (context, provider, child) => CustomButton(
-                    iconColor: colorScheme(context).primary,
-                    arrowCircleColor: colorScheme(context).surface,
+                    height: 55,
+                    arrowCircleRadius: 22,
                     text: AppLocalizations.of(context)!.submitButton,
-                    backgroundColor: colorScheme(context).primary,
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
+                    onPressed: () async {
+                      if (_formkey.currentState!.validate()) {
                         final overlay = context.loaderOverlay;
 
                         overlay.show();
+                        await chatProvider.createChatRoom(
+                            onSuccess: (val) {
+                              context.pushNamed(
+                                AppRoute.userChat,
+                                extra: {
+                                  'id': val.id,
+                                  'reciverName': 'Admin User'
+                                },
+                              );
+                              chatProvider.sendMessage(
+                                  context: context,
+                                  chatRoomID: val.id,
+                                  message: msgController.text.toString());
+                            },
+                            name: 'sellerprovider.professional!.name',
+                            members: [
+                              StaticData.userId,
+                              1,
+                            ],
+                            type: 'private',
+                            context: context);
 
                         provider.contactUs(
-                          name: name.text,
-                          email: email.text,
-                          message: message.text,
+                          name: nameController.text,
+                          email: emailController.text,
+                          message: msgController.text,
                           onSuccess: (message) async {
                             overlay.hide();
                             showSnackbar(message: 'Sucess$message');
-                            context.pushNamed(AppRoute.userBottomNavBar);
                           },
                           onError: (error) {
                             showSnackbar(message: error, isError: true);
@@ -194,9 +234,21 @@ class ContactUsPage extends StatelessWidget {
                         );
                       }
                     },
+                    iconColor: colorScheme(context).secondary,
+                    textColor: colorScheme(context).surface,
+                    arrowCircleColor: colorScheme(context).surface,
+                    backgroundColor: colorScheme(context).secondary,
+                    boxShadow: [BoxShadow()],
                   ),
                 ),
-              ]),
-            ))));
+                SizedBox(
+                  height: 20,
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -193,7 +193,7 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                         context
                             .pushNamed(AppRoute.sellerForgotPassword, extra: {
                           'email': emailController.text,
-                          'role': widget.role,
+                          'role': 'seller',
                         });
                       },
                       child: Text(
@@ -218,6 +218,8 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                       overlay.show();
                       try {
                         await authcontroller.loginUser(
+                          context: context,
+
                           onError: (val) {
                             overlay.hide();
                           },
@@ -236,8 +238,8 @@ class _SellerSigninPageState extends State<SellerSigninPage> {
                             String? fcmToken =
                                 await FirebaseMessaging.instance.getToken();
                             log('FcmToken${fcmToken}');
-                            MyAppRouter.clearAndNavigate(
-                                context, AppRoute.sellerBottomBar);
+                            // MyAppRouter.clearAndNavigate(
+                            //     context, AppRoute.sellerBottomBar);
                           },
                           // onError: (error) {
                           //   overlay.hide();

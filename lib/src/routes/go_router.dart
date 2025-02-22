@@ -33,7 +33,9 @@ import 'package:flutter_application_copcup/src/features/user/events/pages/specif
 import 'package:flutter_application_copcup/src/features/user/events/pages/specific_event_detail_page.dart';
 import 'package:flutter_application_copcup/src/features/user/home/pages/google_map.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/otp_verify_delete_user.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/responsible_notification_page.dart';
 import 'package:flutter_application_copcup/src/features/user/profile/pages/user_choose_language_page.dart';
+import 'package:flutter_application_copcup/src/features/user/profile/pages/user_contact_us_page.dart';
 import 'package:flutter_application_copcup/src/features/user/qr_scan/user_qr_scan_page.dart';
 import 'package:flutter_application_copcup/src/models/event_category_model.dart';
 import 'package:flutter_application_copcup/src/features/get_started/pages/get_started_page.dart';
@@ -379,6 +381,14 @@ class MyAppRouter {
         pageBuilder: (context, state) => buildPageWithFadeTransition(
             context: context, state: state, child: NotificationPage()),
         path: '/${AppRoute.notificationsPage}',
+      ),
+      GoRoute(
+        name: AppRoute.responsibleNotificationPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+            context: context,
+            state: state,
+            child: ResponsibleNotificationPage()),
+        path: '/${AppRoute.responsibleNotificationPage}',
       ),
       GoRoute(
         name: AppRoute.termsConditionPage,
@@ -989,6 +999,15 @@ class MyAppRouter {
         path: '/${AppRoute.allDeliveryCharges}',
       ),
       GoRoute(
+        name: AppRoute.userContactUsPage,
+        pageBuilder: (context, state) => buildPageWithFadeTransition(
+          context: context,
+          state: state,
+          child: UserContactUsPage(),
+        ),
+        path: '/${AppRoute.userContactUsPage}',
+      ),
+      GoRoute(
         name: AppRoute.sellerForgotPassword,
         builder: (context, state) {
           var data = state.extra as Map<String, dynamic>;
@@ -1283,7 +1302,11 @@ class AppRoute {
   static const String searchEventsPage = 'searchEventsPage';
 
   // profile
+
   static const String notificationsPage = 'notificationsPage';
+  static const String responsibleNotificationPage =
+      'responsibleNotificationPage';
+
   static const String termsConditionPage = 'termsConditionPage';
   static const String inbox = 'inbox';
   static const String contactUsPage = 'contactUsPage';
@@ -1304,6 +1327,7 @@ class AppRoute {
 
   // calender
   static const String myCartPage = 'myCartPage';
+  static const String userContactUsPage = 'userContactUsPage';
   static const String payementMethodPage = 'payementMethodPage';
   static const String addNewCardPage = 'addNewCardPage';
   static const String trackOrderPage = 'track-Order-Page';

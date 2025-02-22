@@ -17,12 +17,12 @@ class ChatController with ChangeNotifier {
   // bool _isChatRoomLoading = false;
   // bool get isChatRoomLoading => _isChatRoomLoading;
 
-  Future<void> createChatRoom({
-    required List<int> members,
-    required String type,
-    required BuildContext context,
-    required String name,
-  }) async {
+  Future<void> createChatRoom(
+      {required List<int> members,
+      required String type,
+      required BuildContext context,
+      required String name,
+      required Function(ChatRoomModel message) onSuccess}) async {
     context.loaderOverlay.show();
     notifyListeners();
     final result = await _chatRepository.createChatRoom(
@@ -35,10 +35,7 @@ class ChatController with ChangeNotifier {
             isError: true), (success) {
       log('----------------------success ${success.id}');
 
-      context.pushNamed(
-        AppRoute.userChat,
-        extra: {'id': success.id, 'reciverName': name},
-      );
+      onSuccess(success);
     });
     context.loaderOverlay.hide();
     notifyListeners();

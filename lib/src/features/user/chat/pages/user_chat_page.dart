@@ -591,12 +591,6 @@ class _UserChatPageState extends State<UserChatPage> {
   }
 
   Future<void> _fetchMessages(ChatController provider) async {
-    // final messagesResponse = await provider.getAllMessages(
-    //     context: context, chatRoomID: widget.chatRoomID);
-
-    // if (messagesResponse != null && messagesResponse.data != null) {
-    //   _messages = messagesResponse.data!;
-    //   _messageController.add(_messages);
     // }
     try {
       await provider.getAllMessages(
@@ -661,9 +655,27 @@ class _UserChatPageState extends State<UserChatPage> {
           ),
         ),
       ),
-      appBar: CustomAppBar(
-        title: "${widget.reciverName} ",
-        onLeadingPressed: () => context.pop(),
+      appBar: AppBar(
+        backgroundColor: StaticData.role == 'user'
+            ? colorScheme(context).primary
+            : colorScheme(context).secondary,
+        leading: GestureDetector(
+          onTap: () {
+            context.pop();
+          },
+          child: Icon(
+            Icons.arrow_back,
+            color: colorScheme(context).surface,
+          ),
+        ),
+        title: Text(
+          widget.reciverName,
+          style: textTheme(context).headlineSmall?.copyWith(
+                fontSize: 21,
+                color: colorScheme(context).surface,
+                fontWeight: FontWeight.w600,
+              ),
+        ),
       ),
       body: StreamBuilder<List<SingleMessageModel>>(
         stream: _messageController.stream,

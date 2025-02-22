@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/app_images.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
@@ -66,6 +68,9 @@ class _FindEventsPageState extends State<FindEventsPage> {
                     ),
                     TextButton(
                       onPressed: () {
+                        navigationProvider.updateEventBool(true);
+                        navigationProvider.setCurrentIndex(0);
+                        log('---------------');
                         context.pushNamed(AppRoute.allEventsPages, extra: {
                           "title":
                               "${AppLocalizations.of(context)!.all_events}",
@@ -336,6 +341,8 @@ class _FindEventsPageState extends State<FindEventsPage> {
 
   Widget _buildSearchBar(BuildContext context) {
     final searchEventController = Provider.of<SearchEventController>(context);
+    final navProvider = Provider.of<NavigationProvider>(context);
+
     return Card(
       elevation: 2,
       child: Container(
@@ -356,6 +363,8 @@ class _FindEventsPageState extends State<FindEventsPage> {
             Expanded(
               child: TextField(
                 onTap: () {
+                  navProvider.updateEventBool(true);
+                  navProvider.setCurrentIndex(0);
                   context.pushNamed(AppRoute.searchPage);
                 },
                 readOnly: true,

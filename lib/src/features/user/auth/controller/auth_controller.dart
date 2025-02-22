@@ -103,8 +103,10 @@ class AuthController extends ChangeNotifier {
     required String password,
     required Function(String message) onSuccess,
     required Function(String error) onError,
+    required BuildContext context,
   }) async {
     try {
+      log('---------Saim');
       _isLoading = true;
       notifyListeners();
       getFCMToken();
@@ -113,6 +115,7 @@ class AuthController extends ChangeNotifier {
       log('FCM Token: $_fcmToken');
 
       final isLogin = await _repository.loginUser(
+        context: context,
         email: email,
         password: password,
         fcmToken: _fcmToken ?? '',
@@ -307,7 +310,7 @@ class AuthController extends ChangeNotifier {
     try {
       // Attempt to sign in with Google
       _users = await _repository.signInWithApple();
-log('here are the result of the apple login: $_users');
+      log('here are the result of the apple login: $_users');
       if (_users != null) {
         final String? token = await _users?.getIdToken(true);
         if (token != null) {
