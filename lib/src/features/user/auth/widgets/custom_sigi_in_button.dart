@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/common/constants/global_variable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -16,6 +18,7 @@ class CustomSigInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    log('90987890');
     return SizedBox(
       height: 60,
       width: double.infinity,
