@@ -59,10 +59,25 @@ class UserQrScanPageState extends State<UserQrScanPage> {
                             height: 80,
                           ),
                           QrImageView(
-  data: '1234567890',
+  data: value.qrImage??'',
   version: QrVersions.auto,
   size: 200.0,
 ),
+// SizedBox(
+//                                         height: 10,
+//                                       ),
+//                                       Center(
+//                                         child: Text(
+//                                             value.qrImage!,
+//                                             style: textTheme(context)
+//                                                 .titleSmall
+//                                                 ?.copyWith(
+//                                                     color: colorScheme(context)
+//                                                         .onSurface
+//                                                         .withOpacity(.5),
+//                                                     fontWeight:
+//                                                         FontWeight.w400)),
+//                                       ),
                           // SvgPicture.network(
                           //   Uri.parse(ApiEndpoints.baseImageUrl)
                           //       .resolve(value.qrImage.toString())
