@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SellerQrScanPage extends StatefulWidget {
   const SellerQrScanPage({super.key});
@@ -18,27 +19,34 @@ class SellerQrScanPageState extends State<SellerQrScanPage> {
   Barcode? result;
   QRViewController? controller;
 
-  void _onQRViewCreated(QRViewController controller) {
-    this.controller = controller;
-    controller.scannedDataStream.listen((scanData) async {
-      setState(() {
-        result = scanData;
-      });
+void _onQRViewCreated(QRViewController controller) {
+  this.controller = controller;
+  bool isProcessing = false; // Flag to prevent rapid scanning
 
-      if (result?.code != null) {
-        await _handleQrCode(result!.code!);
-      }
+  controller.scannedDataStream.listen((scanData) async {
+    if (isProcessing) return; // Ignore new scans while processing
+
+    setState(() {
+      result = scanData;
     });
-  }
 
-  Future<void> _handleQrCode(String qrCode) async {
-    final provider = Provider.of<ContactUsController>(context, listen: false);
-    final message = await provider.verifyQrCode(qrCode);
+    if (result?.code != null) {
+      isProcessing = true; // Set flag to prevent duplicate scans
+      await _handleQrCode(result!.code!);
+      await Future.delayed(Duration(seconds: 2)); // Small delay before scanning again
+      isProcessing = false; // Reset flag after handling QR code
+    }
+  });
+}
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
-  }
+Future<void> _handleQrCode(String qrCode) async {
+  final provider = Provider.of<ContactUsController>(context, listen: false);
+  final message = await provider.verifyQrCode(qrCode);
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
+  );
+}
 
   @override
   void dispose() {
