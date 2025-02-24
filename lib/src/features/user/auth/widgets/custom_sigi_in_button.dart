@@ -18,7 +18,6 @@ class CustomSigInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log('90987890');
     return SizedBox(
       height: 60,
       width: double.infinity,
