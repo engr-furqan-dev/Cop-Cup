@@ -305,13 +305,13 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           AppIcons.lockIcon,
                           AppLocalizations.of(context)!.change_password,
                           () {
-                            log('--------');
+                            log('--------:${user.email ?? 'Copcup@123gmail.com'}');
 
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => NewChangePassword(
-                                          email: StaticData.email,
+                                          email: user.email ?? 'Copcup@123gmail.com',
                                           token: StaticData.accessToken,
                                         )));
                             // context.pushNamed(
