@@ -307,15 +307,15 @@ class _ResponsibleProfilePageState extends State<ResponsibleProfilePage> {
                           () {
                             log('--------:${user.email ?? 'Copcup@123gmail.com'}');
 
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => NewChangePassword(
-                                          email: user.email ?? 'Copcup@123gmail.com',
-                                          token: StaticData.accessToken,
-                                        )));
-                            // context.pushNamed(
-                            //     AppRoute.responsiblechangePasswordPage);
+                            // Navigator.push(
+                            //     context,
+                            //     MaterialPageRoute(
+                            //         builder: (context) => NewChangePassword(
+                            //               email: user.email ?? 'Copcup@123gmail.com',
+                            //               token: StaticData.accessToken,
+                            //             )));
+                            context.pushNamed(
+                                AppRoute.responsibleChangePassword);
                           },
                         ),
                         // buildMenuItem(

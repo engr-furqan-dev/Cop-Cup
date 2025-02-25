@@ -256,6 +256,7 @@ class ResponsibleChangePasswordState extends State<ResponsibleChangePassword> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Password updated successfully')),
                     );
+                    context.pop();
                   } else {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('Failed to update password')),
