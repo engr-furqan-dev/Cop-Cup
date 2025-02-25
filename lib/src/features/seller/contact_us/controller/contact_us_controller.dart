@@ -2,6 +2,9 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/repository/contact_us_repository.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/pages/seller_home_page.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
+import 'package:provider/provider.dart';
 
 class ContactUsController extends ChangeNotifier {
   final ContactUsRepositary _repository = ContactUsRepositary();
@@ -32,13 +35,14 @@ class ContactUsController extends ChangeNotifier {
 
   Future<String> verifyQrCode(String qrCode) async {
     try {
-      final isVerified = await _repository.verifyQrCode(qrCode);
+      final message = await _repository.verifyQrCode(qrCode);
+      return message;
 
-      if (isVerified) {
-        return 'Order successfully verified!';
-      } else {
-        return 'Invalid QR code. Order verification failed.';
-      }
+      // if (isVerified) {
+      //   return 'Order successfully verified!';
+      // } else {
+      //   return 'Invalid QR code. Order verification failed.';
+      // }
     } catch (e) {
       return 'Error occurred: $e';
     }
