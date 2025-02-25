@@ -45,7 +45,7 @@ class ContactUsRepositary {
     }
   }
 
-  Future<bool> verifyQrCode(String qrCode) async {
+  Future<String> verifyQrCode(String qrCode) async {
     final token = StaticData.accessToken;
     if (token == null || token.isEmpty) {
       throw Exception('Authorization token is missing or expired');
@@ -60,7 +60,7 @@ class ContactUsRepositary {
       if (response.statusCode == 200) {
         final responseData = jsonDecode(response.body);
         log('Resonse${response}');
-        return responseData['success'] ?? false; // Adjust based on API response
+        return responseData['message'] ?? 'Something went wrong!'; // Adjust based on API response
       } else {
         throw Exception('Failed to verify QR code: ${response.body}');
       }

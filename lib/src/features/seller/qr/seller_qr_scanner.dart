@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_copcup/src/features/seller/contact_us/controller/contact_us_controller.dart';
+import 'package:flutter_application_copcup/src/features/seller/home/provider/seller_home_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -41,11 +42,13 @@ void _onQRViewCreated(QRViewController controller) {
 
 Future<void> _handleQrCode(String qrCode) async {
   final provider = Provider.of<ContactUsController>(context, listen: false);
+  final sellerHomeProvider = Provider.of<SellerHomeProvider>(context, listen: false);
   final message = await provider.verifyQrCode(qrCode);
 
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(content: Text(message)),
   );
+  sellerHomeProvider.setCurrentIndex(3);
 }
 
   @override
@@ -79,10 +82,12 @@ Future<void> _handleQrCode(String qrCode) async {
           Expanded(
             flex: 1,
             child: Center(
-              child: (result != null)
-                  ? Text(
-                      'Barcode Type: ${describeEnum(result!.format)}   Data: ${result!.code}')
-                  : const Text('Scan a code'),
+              child:
+              //  (result != null)
+              //     ? Text(
+              //         'Barcode Type: ${describeEnum(result!.format)}   Data: ${result!.code}')
+              //     : 
+                  const Text('Scan a code'),
             ),
           ),
         ],
