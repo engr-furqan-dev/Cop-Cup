@@ -124,6 +124,8 @@ class _ManageEventsPageState extends State<ManageEventsPage> {
 
   @override
   Widget build(BuildContext context) {
+    print('0000');
+
     final size = MediaQuery.of(context).size;
     return Scaffold(
       appBar: ResponsibleAppBar(

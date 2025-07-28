@@ -12,9 +12,9 @@ import 'package:loader_overlay/loader_overlay.dart';
 class UserDataProvider extends ChangeNotifier {
   final ApiHelper _apiHelper = ApiHelper();
 
-  UserProfessionalModel? _user;
   bool _isLoading = false;
   String? _errorMessage;
+  UserProfessionalModel? _user;
 
   UserProfessionalModel? get user => _user;
   bool get isLoading => _isLoading;
