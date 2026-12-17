@@ -9,7 +9,7 @@ void main() {
         'quantity': 2,
         'name': 'Chicken Burger',
         'image': 'https://example.com/burger.png',
-        'foodcategory_id': 4,
+        'food_category_id': 4,
         'event_id': 9,
         'price': 7.5,
         'description': 'Grilled chicken, lettuce, mayo',
@@ -30,6 +30,28 @@ void main() {
       expect(item.isAlcoholic, 0);
       expect(item.isInStock, isTrue);
       expect(item.event, isNull);
+    });
+
+    test('still reads the legacy foodcategory_id key', () {
+      final item = FoodItemModel.fromJson({'foodcategory_id': 6});
+
+      expect(item.foodCategoryId, 6);
+    });
+
+    test('prefers food_category_id when both keys are present', () {
+      final item = FoodItemModel.fromJson({
+        'food_category_id': 8,
+        'foodcategory_id': 6,
+      });
+
+      expect(item.foodCategoryId, 8);
+    });
+
+    test('keeps foodCategoryId through a toJson round trip', () {
+      final first = FoodItemModel.fromJson({'food_category_id': 3});
+      final second = FoodItemModel.fromJson(first.toJson());
+
+      expect(second.foodCategoryId, 3);
     });
 
     test('converts integer prices to double', () {

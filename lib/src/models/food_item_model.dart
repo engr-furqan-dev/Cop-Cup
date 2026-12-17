@@ -42,7 +42,10 @@ class FoodItemModel {
       name: json['name'] as String? ?? '',
       image: json['image'] as String? ??
           'https://upload.wikimedia.org/wikipedia/commons/6/65/No-Image-Placeholder.svg',
-      foodCategoryId: json['foodcategory_id'] as int?,
+      // The API uses `food_category_id`; `foodcategory_id` is accepted for
+      // older payloads so existing responses keep parsing.
+      foodCategoryId:
+          (json['food_category_id'] ?? json['foodcategory_id']) as int?,
       eventId: json['event_id'] as int?,
       price: (json['price'] ?? 0).toDouble(),
       description: json['description'] as String? ?? '',
