@@ -1,5 +1,6 @@
 # Cop-Cup: Event, Food Ordering & Payments App
 
+[![CI](https://github.com/engr-furqan-dev/Cop-Cup/actions/workflows/ci.yml/badge.svg)](https://github.com/engr-furqan-dev/Cop-Cup/actions/workflows/ci.yml)
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
@@ -75,6 +76,14 @@ flutterfire configure     # connect your Firebase project
 flutter gen-l10n          # generate localisation classes
 flutter run
 ```
+
+## Testing
+
+```bash
+flutter test
+```
+
+Unit tests cover JSON parsing and serialisation of the core API models. CI runs analysis and tests on every push and pull request.
 
 ## Author
 
